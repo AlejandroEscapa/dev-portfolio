@@ -738,3 +738,33 @@ Source-of-truth for the following, located in `public/`:
     NEW heavy effect may reuse it, but don't spread it across small
     components casually; it creates a WebGL context just to sniff the
     GPU string.
+
+
+---
+
+## EGO v2 redesign handoff
+
+Read these documents before any EGO v2 work:
+
+- `docs/superpowers/specs/2026-10-30-ego-v2-design.md`
+- `docs/superpowers/ego-v2-handoff.md`
+- `docs/design/visual-direction.md`
+- `docs/design/typography.md`
+- `docs/design/colors.md`
+- `docs/design/hero.md`
+- `docs/design/project-cards.md`
+- `docs/design/motion.md`
+- `docs/design/design-system.md`
+- `docs/content/professional-profile.md`
+
+Rules for this work:
+
+1. The documents describe the approved direction but the formal design review is still pending. Do not implement until the user approves the specification and public profile.
+2. After that approval, create the implementation plan with Superpowers writing-plans. Follow it only after the user authorizes implementation.
+3. Work only on `redesign/ego-v2`. Never merge into `main`, deploy production, or enable auto-merge without explicit approval. Inspect Vercel's actual branch-preview settings before any push that might publish a preview.
+4. Treat `ego-data` as private source material. Publish only facts explicitly screened in `docs/content/professional-profile.md`; anonymize third-party work and follow EGO's PRIV-1..7 purge rules. Do not copy internal names, URLs, screenshots, tickets, production data, or architecture.
+5. Describe the WMS as an existing system maintained and evolved by the user. Never claim ownership or authorship of the system.
+6. Do not invent project state, metrics, credentials, architecture, or outcomes. Check source dates, links and rights before publication.
+7. Respect `prefers-reduced-motion`, keyboard use, semantic HTML, WCAG AA text contrast and mobile-first readability. The hero must keep its text and primary action prominent; its B1 artwork is conceptual, not a real architecture diagram.
+8. Preserve the existing stack and token pipeline unless code inspection provides a documented reason to change them. Verify current `package.json` and lockfiles rather than relying on stale version notes in this file.
+9. This documentation-only branch has no implementation yet. Record future commands and results only after actually running them.
