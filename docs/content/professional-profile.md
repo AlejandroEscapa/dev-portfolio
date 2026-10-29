@@ -28,7 +28,7 @@ Es un sistema de terceros. No decir que fue creado, diseñado desde cero, fundad
 
 ## Credenciales de IA
 
-EGO marca IBM AI Fundamentals y Elev8 School como verificadas. El enlace de BIG School está registrado como roto y no se publica hasta obtener una URL válida. Revisar vigencia y destino antes de mostrar cualquier distintivo.
+EGO marca IBM AI Fundamentals y Elev8 School como verificadas en el registro de credenciales, pero también señala que Elev8 aún está pendiente de incorporarse en los registros canónicos de persona y skills. No mostrar Elev8 en la web hasta resolver esa discrepancia y volver a comprobar el enlace. El enlace de BIG School está registrado como roto y no se publica hasta obtener una URL válida. Revisar vigencia y destino antes de mostrar cualquier distintivo.
 
 ## Fuentes privadas consultadas
 
