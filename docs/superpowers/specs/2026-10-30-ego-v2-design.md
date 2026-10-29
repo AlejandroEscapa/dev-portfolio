@@ -1,0 +1,91 @@
+# EGO v2: especificación de diseño
+
+**Estado:** especificación para revisión del usuario. La dirección visual y el alcance están elegidos; el copy y la selección final de pruebas públicas requieren validación. No autoriza implementación.
+**Base revisada:** `main` en `1d2a38cd56dd8089412b0d0a7e35c3a6859d4ef6` (29 de octubre de 2026).
+**Objetivo:** rediseñar el portfolio para que presente con claridad ingeniería de software, IA agéntica aplicada, sistemas e integraciones, con pruebas reales y una experiencia editorial legible.
+
+## Enfoque elegido
+
+Portfolio editorial luminoso, compacto y centrado en evidencia: personalidad visual por composición, tipografía y medios reales, manteniendo una identidad propia. Se elige la dirección **B, hero con mini panel de señales**, y la composición **B1, abstracta y minimalista**. Evoca conexiones entre agentes, herramientas, datos y sistemas; es una metáfora visual, nunca un diagrama de arquitectura real.
+
+La referencia Apple se limita a claridad, jerarquía y atención al detalle. TasteSkill aporta reglas anti-plantilla, auditoría antes del rediseño, disciplina del hero, consistencia visual y control de movimiento. No se replica una web o marca ajena.
+
+## Alternativas consideradas
+
+- **A.** Hero tipográfico sin composición lateral: máxima sobriedad, pero pierde la sensibilidad de composición que el usuario eligió.
+- **B1. Elegida.** Titular y CTAs a la izquierda; composición abstracta simple a la derecha; señales profesionales subordinadas. Equilibra personalidad, claridad y rendimiento.
+- **C.** Hero 3D cinematográfico: se descarta por peso visual y distancia respecto al minimalismo acordado. No se recuperan propuestas visuales previas completas; esta comparación registra únicamente la decisión que sí está en el historial accesible.
+
+## Objetivos
+
+- Hacer comprensible en el primer viewport móvil quién es el profesional, qué problemas de software aborda y cómo ver pruebas o contactar.
+- Dar protagonismo demostrable a ingeniería de software, IA agéntica aplicada y sistemas/integraciones.
+- Presentar proyectos elegidos y permitir llegar a un archivo completo con casos individuales.
+- Contar experiencia profesional con precisión, separar trabajo sobre un WMS ajeno de proyectos propios y preservar confidencialidad.
+- Dar al sistema una base visual accesible, adaptable a móvil y escritorio, y compatible con el stack existente.
+
+## No objetivos
+
+- No construir una identidad de marca independiente ni copiar Apple, TasteSkill, Vercel u otra referencia.
+- No publicar EGO, documentos internos, capturas de sistemas ajenos, nombres de clientes, URLs internas, personas, datos operativos ni identificadores.
+- No inventar propiedad, autoría, métricas, resultados, diagramas de arquitectura o madurez de producto.
+- No añadir dependencias o cambiar arquitectura antes de inspeccionar la implementación y demostrar que hacen falta.
+- No desplegar, fusionar a `main`, activar automerge, ni publicar previews sin revisar el efecto real de Vercel.
+
+## Arquitectura de información
+
+Orden propuesto:
+
+1. **Hero:** nombre y rol, mensaje de valor breve, acción primaria «Ver proyectos» y acción secundaria «Contactar». Composición B1 no interactiva o con movimiento mínimo. Señales de capacidades solo si añaden evidencia y no duplican el titular.
+2. **Proyectos seleccionados:** mosaico bento editorial con jerarquía asimétrica; casos diversos por tipo de evidencia. Enlace claro «Ver todos mis proyectos».
+3. **Archivo de proyectos:** listado completo y filtrable solo si las fuentes y el número de casos justifican filtros; cada proyecto abre detalle accesible con contexto, aportación, evidencia, estado y enlaces.
+4. **Stack:** categorías comprensibles, sin barras ni puntuaciones subjetivas. Incluir solo tecnologías defendibles con evidencia actual.
+5. **Experiencia:** puestos reales, fechas y alcance. WMS existente de un tercero: mantenimiento, desarrollo evolutivo, mejoras, incidencias e integraciones. Nunca describirlo como producto propio ni atribuir la creación del sistema.
+6. **Sobre mí:** trayectoria y forma de trabajar, sin biografía inflada ni frases genéricas.
+7. **Contacto:** canales públicos verificados y alternativa clara.
+
+La navegación, traducciones ES/EN, rutas actuales, SEO y enlaces existentes se auditan antes de decidir qué preservar o modificar.
+
+## Dirección visual
+
+- Paleta «Porcelana / Petróleo»: `#FAF9F6`, `#F0F2EF`, `#DCE3DD`, `#57625E`, `#162522`, acento `#0E766E`. Las combinaciones y roles están en [colors.md](../../design/colors.md).
+- Headlines: Space Grotesk. Cuerpo: Geist Sans. Datos técnicos: Geist Mono.
+- Escala de referencia inspirada en φ: 16 → 26 → 42 → 68 px. Valores fluidos con `clamp()`; son puntos de diseño iniciales, sujetos a pruebas en el sitio.
+- Tarjetas limpias y editoriales. Preferir capturas auténticas de proyectos propios o demos que el usuario autorice. Usar fotografía profesional solo como fallback cuando sea mejor que una tarjeta vacía. No fabricar capturas de sistemas de terceros.
+- Sombras suaves y formas contenidas. Un solo color de énfasis, un sistema consistente de radios y tema luminoso continuo.
+
+## Hero y responsive
+
+- En escritorio: composición dividida, titular a la izquierda y arte B1 a la derecha. H1 en no más de dos líneas como guía. Navegación en una línea si existe.
+- En móvil: H1, propuesta y CTA aparecen primero; arte debajo o en columna secundaria. Contenido esencial y acción primaria caben en el primer viewport típico sin sacrificar tamaño legible.
+- Texto del hero breve: objetivo de hasta 20 palabras y no más de cuatro líneas para el subtítulo.
+- No añadir flecha o texto «scroll», folios decorativos, tiras técnicas, estados falsos ni etiquetas sobre imágenes.
+- No reutilizar directamente el hero 3D existente; inspeccionar dependencias y rutas antes de retirarlo o conservar alternativas.
+
+## Contenido y veracidad
+
+La fuente EGO es privada: `AlejandroEscapa/ego-data`, rama predeterminada `master`. Fuentes consultadas: `data/proyectos.md`, `evidencia/kpis.md`, `data/verificaciones.md`, `docs/PROTOCOLO.md`, `data/skills.md`, `estrategia/posicionamiento.md`. La fuente define filtros PRIV-1..7. Este documento no sustituye el purge humano descrito por EGO.
+
+Datos de trabajo verificados en EGO: 210 issues creados o asignados, 138 cierres formales (65,7%), 44 incidencias con método documentado y 12 historias. Usar el lenguaje exacto y explicar que 65,7% es cierre formal sobre los issues atendidos, no una tasa de resolución del equipo. Verificar de nuevo antes de publicar por si cambian los datos.
+
+Proyectos a evaluar, no todos aprobados para portada: NixNexo, Leasba, TFM (GameVision y MatchVision), Sync App en desarrollo, más el caso profesional del WMS anonimizado. EGO marca GameVision y MatchVision como TFM con 9/10; Sync App como MVP activo/en iteración. No presentar Sync App como lanzada. NixNexo fue una práctica formativa completada, no un puesto posterior ni un rol de liderazgo. Enlaces, activos y permisos de cada proyecto requieren revisión al preparar contenido final.
+
+La documentación interna de EGO registra IBM AI Fundamentals y Elev8 School como verificados, y un enlace del certificado de BIG School roto. No usar el enlace roto como prueba pública hasta corregirlo. Validar la disponibilidad de cada credencial en el momento de publicarla.
+
+## Criterios de aceptación para la futura implementación
+
+- El primer viewport de móvil muestra H1, descripción breve y CTA principal con contraste y tamaño cómodos.
+- No hay desbordamiento horizontal ni destinos rotos; el archivo permite alcanzar todos los casos aprobados.
+- Teclado, foco visible, estructura semántica, nombres accesibles, contraste WCAG AA para texto normal (4,5:1) y movimiento reducido funcionan en el recorrido completo.
+- Cada afirmación pública tiene fuente y aprobación de privacidad; rol, fechas, estado y contribución son exactos.
+- No se presentan diagramas conceptuales como arquitectura real ni UI inventada como captura de producto.
+- Se revisan idiomas existentes en igualdad de calidad y se conserva el SEO que siga siendo válido.
+- Antes de dar por terminado: verificaciones técnicas según scripts existentes, capturas de escritorio/móvil y revisión visual humana. No realizar verificaciones ahora: esta rama solo documenta el trabajo.
+
+## Riesgos y decisiones pendientes
+
+- Revalidar el diagnóstico de overflow, alto del hero, texto pequeño y destinos del informe de auditoría del 28-10-2026 contra el código de la base elegida; no asumir que esas medidas siguen vigentes.
+- Confirmar qué proyectos y credenciales pueden exponerse, enlaces públicos, derechos sobre imágenes/capturas y contacto.
+- Inspeccionar configuración real de Vercel para saber si un push a esta rama publica una preview, su audiencia y si genera efectos externos.
+- Resolver coherencia entre AGENTS/README y package.json antes de tocar código; el package actual declara React 18.3, Vite 8.3, Tailwind 4.3 y React Router DOM 7.18, mientras algunas guías antiguas nombran versiones anteriores.
+- El plan de implementación se añade después de la aprobación explícita de esta especificación, siguiendo el flujo acordado de Superpowers.

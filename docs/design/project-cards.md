@@ -1,0 +1,33 @@
+# Tarjetas y casos de proyecto EGO v2
+
+## Portada y archivo
+
+Los proyectos seleccionados forman una cuadrícula editorial tipo bento: jerarquía por tamaño y composición, no por puntuaciones. Un enlace «Ver todos mis proyectos» lleva al archivo completo; ningún carrusel es el único acceso. Los casos individuales deben poder abrirse, leerse y cerrarse con teclado.
+
+## Contenido mínimo de cada caso
+
+- nombre publicable y estado (personal, académico, práctica formativa o trabajo profesional);
+- problema o contexto permitido;
+- rol y contribución individual;
+- decisiones o integración relevante;
+- resultado respaldado por fuente;
+- tecnologías que se puedan defender;
+- fecha y enlace comprobado, si corresponde;
+- aviso de privacidad o permisos cuando limite el detalle.
+
+## Medios
+
+1. Preferir capturas auténticas de proyecto propio y autorizadas, con tamaño y texto legibles.
+2. Para trabajo profesional de terceros, no capturar ni recrear paneles, tickets, pantallas, datos o infraestructura del cliente. Usar arte abstracto editorial o una imagen autorizada.
+3. Si no existe un medio apropiado, usar fotografía profesional de un banco con licencia verificada o una composición neutral; no simular un producto.
+4. Optimizar formato, dimensiones, carga diferida y texto alternativo; evitar movimiento automático.
+
+## Casos candidatos por verificar
+
+- WMS: trabajo evolutivo sobre sistema ajeno, siempre anonimizado.
+- NixNexo: práctica formativa finalizada; validar permiso y nombre público.
+- GameVision y MatchVision: TFM; validar demos, repositorios y permisos de imágenes.
+- Sync App: en desarrollo; comunicar estado sin afirmar lanzamiento.
+- Leasba: decidir si se trata como experiencia o proyecto tras contrastar fechas, rol y fuente canónica.
+
+La selección y el orden de portada quedan pendientes de contenido y material comprobados.
