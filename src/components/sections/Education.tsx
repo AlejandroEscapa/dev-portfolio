@@ -3,6 +3,7 @@ import { Reveal } from "@/components/fx/Reveal";
 import { RevealStagger } from "@/components/fx/RevealStagger";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSpecular } from "@/hooks/useSpecular";
 
 
 interface EducationProps {
@@ -11,6 +12,8 @@ interface EducationProps {
 
 export const Education = ({ motionStyle }: EducationProps) => {
   const { t } = useLanguage();
+  // Un handler para las dos tarjetas: escribe --mx/--my una vez por frame.
+  const specular = useSpecular();
   const items = [
     {
       institution: "Tokio School",
@@ -34,7 +37,7 @@ export const Education = ({ motionStyle }: EducationProps) => {
 
   return (
     // F1.5 sin min-h sistemático en bloque CV.
-    <SectionContainer maxWidth="md" motionStyle={motionStyle}>
+    <SectionContainer maxWidth="md" motionStyle={motionStyle} className="px-6 md:px-8 lg:px-10">
       {/* Reveal moment 1 — the section header: one whileInView, staggered children. */}
       <RevealStagger className="mb-8">
         <Reveal variant="fadeUpSm" className="mb-4 flex items-center gap-3 font-mono text-sm uppercase tracking-label text-muted-foreground">
@@ -60,11 +63,7 @@ export const Education = ({ motionStyle }: EducationProps) => {
               <Reveal
                 key={it.institution}
                 variant="fadeUp"
-                onPointerMove={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-                  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
-                }}
+                onPointerMove={specular.onPointerMove}
                 className="specular group relative flex flex-col overflow-hidden rounded-lg glass p-8 hover-glow"
               >
                 {/* Editorial eyebrow: a single accent hairline + the period in

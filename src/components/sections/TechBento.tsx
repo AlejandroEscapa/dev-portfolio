@@ -1,6 +1,7 @@
 import { Code2, Brain, Layout, Cloud } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSpecular } from "@/hooks/useSpecular";
 
 interface TechItem {
   name: string;
@@ -45,12 +46,13 @@ const CATEGORIES: TechCategory[] = [
       { name: "HTML", svg: "/icons/html5.svg", iconLucide: null },
       { name: "CSS", svg: "/icons/css.svg", iconLucide: null },
       { name: "React", svg: "/icons/react.svg", iconLucide: null },
-      { name: "Vue", svg: "/icons/vue.svg", iconLucide: null },
+      { name: "Angular", svg: "/icons/angular.svg", iconLucide: null },
+      { name: "Kotlin", svg: "/icons/kotlin.svg", iconLucide: null },
+      { name: "Swift", svg: "/icons/swift.svg", iconLucide: null },
       { name: "Next.js", svg: "/icons/nextjs.svg", iconLucide: null },
       { name: "Tailwind CSS", svg: "/icons/tailwindcss.svg", iconLucide: null },
       { name: "GSAP", svg: "/icons/gsap.svg", iconLucide: null },
       { name: "Three.js", svg: "/icons/three.svg", iconLucide: null },
-      { name: "Flutter", svg: "/icons/flutter.svg", iconLucide: null },
     ],
   },
   {
@@ -60,7 +62,7 @@ const CATEGORIES: TechCategory[] = [
     items: [
       { name: "Node.js", svg: "/icons/nodejs.svg", iconLucide: null },
       { name: "Laravel", svg: "/icons/laravel.svg", iconLucide: null },
-      { name: "NestJS", svg: "/icons/nestjs.svg", iconLucide: null },
+      { name: "SQL Server", svg: null, iconLucide: Code2 },
       { name: "MySQL", svg: "/icons/mysql.svg", iconLucide: null },
       { name: "PostgreSQL", svg: "/icons/postgre.svg", iconLucide: null },
       { name: "Firebase", svg: "/icons/firebase.svg", iconLucide: null },
@@ -92,6 +94,8 @@ function TechIcon({ item }: { item: TechItem }) {
 
 export function TechBento() {
   const { t } = useLanguage();
+  // Un handler para las tres superficies: escribe --mx/--my una vez por frame.
+  const specular = useSpecular();
 
   return (
     <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -101,11 +105,7 @@ export function TechBento() {
         return (
           <div
             key={cat.titleKey}
-            onPointerMove={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-              e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
-            }}
+            onPointerMove={specular.onPointerMove}
             className={`specular glass rounded-lg border-t-2 p-6 hover-glow hover:-translate-y-0.5 ${accentBorder[cat.accent]} ${cat.featured ? "sm:col-span-2" : ""}`}
           >
             {/* Header */}

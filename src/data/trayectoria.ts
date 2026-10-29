@@ -157,7 +157,6 @@ export const trayectoriaItems: TrayectoriaItem[] = [
     titleKey: "trayectoria.item_creators_title",
     orgKey: "trayectoria.item_creators_org",
     locationKey: "trayectoria.item_creators_location",
-    modalityKey: "trayectoria.item_creators_modality",
     variant: "experience",
     bulletKeys: [
       "trayectoria.item_creators_bullet_1",

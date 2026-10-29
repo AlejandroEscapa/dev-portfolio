@@ -26,6 +26,8 @@ dist-ssr
 # === Testing ===
 coverage
 *.lcov
+test-results/
+playwright-report/
 
 # === Build caches ===
 .cache
@@ -70,3 +72,6 @@ src/styles/generated/
 
 # Artefactos de tooling
 repomix-output.xml
+
+# === Scratch del método (superpowers) ===
+.superpowers/

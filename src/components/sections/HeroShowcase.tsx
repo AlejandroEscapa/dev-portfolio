@@ -1,14 +1,14 @@
 /**
- * HeroShowcase — 40/60 split layout with three windows that measure
+ * HeroShowcase — 40/60 split layout with three sheet blocks that measure
  * the SAME height (`.viewport-content` = 100vh − --nav-height):
  *
  *   ┌────────────────────────┬──────────────────────────────────┐
- *   │  3D window             │  Welcome window (Hero)           │
+ *   │  3D figure             │  Welcome (Hero)                  │
  *   │  viewport-content       │  viewport-content                │
  *   │  ─ sticky top-0        │                                  │
  *   │                        ├──────────────────────────────────┤
- *   │                        │  About window                    │
- *   │                        │  viewport-content + fullHeight   │
+ *   │                        │  About                           │
+ *   │                        │  viewport-content                │
  *   └────────────────────────┴──────────────────────────────────┘
  *
  * All three panels share the exact same height. The 3D stays pinned
@@ -25,21 +25,36 @@
  * content scrolls below normally (no sticky).
  */
 
-import { type ReactNode, lazy, Suspense } from 'react';
-import { WindowChrome } from '@/components/window/WindowChrome';
+import { type ReactNode, lazy, Suspense, useEffect, useState } from 'react';
+import { HeroSceneBoundary } from './HeroSceneBoundary';
+import { useDeviceTier } from '@/hooks/useDeviceTier';
 
 // The whole R3F tree (fiber + drei + postprocessing + GLB) is code-split
 // out of the initial bundle; the mono "loading" line covers the fetch.
 const HeroScene = lazy(() => import('@/components/three/HeroScene'));
 
 interface HeroShowcaseProps {
-  /** Right-column content. Typically:
-   *    <WindowChrome className="viewport-content" fullHeight><Hero /></WindowChrome>
-   *    <WindowChrome className="viewport-content" fullHeight><About /></WindowChrome> */
+  /** Right-column content. Typically plain sheet sections:
+   *    <section id="hero" className="viewport-content">…
+   *    <section id="about" className="viewport-content">… */
   children: ReactNode;
 }
 
 export function HeroShowcase({ children }: HeroShowcaseProps) {
+  const { isMobile, prefersReducedMotion } = useDeviceTier();
+  const [sceneEnabled, setSceneEnabled] = useState(false);
+  const shouldRenderScene = !isMobile && !prefersReducedMotion;
+
+  useEffect(() => {
+    if (!shouldRenderScene) {
+      setSceneEnabled(false);
+      return;
+    }
+
+    const timeout = window.setTimeout(() => setSceneEnabled(true), 900);
+    return () => window.clearTimeout(timeout);
+  }, [shouldRenderScene]);
+
   return (
     <div className="hero-showcase relative mb-8 w-full section-px">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[2fr_3fr]">
@@ -49,43 +64,45 @@ export function HeroShowcase({ children }: HeroShowcaseProps) {
             `lg:self-start` is required for `position: sticky` to work
             on a CSS grid item. */}
         <div className="relative max-lg:h-[55vh] lg:viewport-content lg:sticky lg:top-[var(--hero-pad-top)] lg:self-start">
-          <WindowChrome
-            title="~/object.glb"
-            id="hero-3d"
-            // h-full fills the sticky left column; overrides WindowChrome's
-            // max-w-5xl / mx-auto defaults.
-            className="h-full max-w-none mx-0"
-            fullHeight
-          >
-            <div className="relative h-full min-h-[360px]">
-              {/* Soft primary glow behind the 3D figure */}
-              <div className="pointer-events-none absolute inset-0 -z-10 scale-90 rounded-full bg-primary/15 blur-3xl" />
-              <Suspense
-                fallback={
-                  <div className="absolute inset-0 grid place-items-center">
-                    <span className="animate-pulse font-mono text-xs text-muted-foreground">
-                      loading ~/object.glb …
-                    </span>
-                  </div>
-                }
-              >
-                <HeroScene />
+          {/* Hoja continua: la figura va sin marco de ventana. El sticky y la
+              altura viewport-content se conservan en este contenedor. */}
+          <div className="relative h-full min-h-[360px]">
+            {/* Soft primary glow behind the 3D figure */}
+            <div className="pointer-events-none absolute inset-0 -z-10 scale-90 rounded-full bg-primary/15 blur-3xl" />
+            {sceneEnabled ? (
+              <Suspense fallback={<HeroSceneFallback />}>
+                <HeroSceneBoundary fallback={<HeroSceneFallback />}>
+                  <HeroScene />
+                </HeroSceneBoundary>
               </Suspense>
-            </div>
-          </WindowChrome>
+            ) : (
+              <HeroSceneFallback />
+            )}
+          </div>
         </div>
 
-        {/* Right: Welcome (Hero) + About stacked. `gap-8` (32px) gives a
-            touch more breathing room than the default `gap-6` so the
-            rounded bottom border of the Welcome window doesn't read
-            as touching the rounded top border of the About window.
-            Both windows measure viewport-content (set by the parent's
-            fullHeight prop on WindowChrome). The 3D stays pinned for
-            the full height of this column, so visual alignment is
-            preserved. */}
+        {/* Right: Welcome (Hero) + About stacked as plain sheet blocks.
+            Both keep viewport-content so the sticky 3D column stays aligned
+            for the full height of this column. */}
         <div className="relative flex flex-col gap-8">
           {children}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function HeroSceneFallback() {
+  return (
+    <div
+      className="absolute inset-0 grid place-items-center overflow-hidden"
+      aria-hidden="true"
+    >
+      <div className="absolute h-2/3 w-2/3 rounded-full bg-primary/15 blur-3xl" />
+      <div className="relative flex flex-col items-center">
+        <div className="h-36 w-28 rounded-[48%] border border-primary/30 bg-gradient-to-b from-primary/20 via-accent/10 to-transparent shadow-[0_0_56px_hsl(var(--primary)/0.18)]" />
+        <div className="-mt-1 h-3 w-36 rounded-full border border-accent/40 bg-accent/15 shadow-[0_0_24px_hsl(var(--accent)/0.3)]" />
+        <div className="h-6 w-28 rounded-b-full border-x border-b border-neutral-tint/15 bg-background/40" />
       </div>
     </div>
   );

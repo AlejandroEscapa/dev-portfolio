@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react";
 import { Github, ArrowRight } from "lucide-react";
+import { safePlay } from "@/lib/video-playback";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,6 +14,11 @@ interface ProjectCardProps {
   isActive: boolean;
   onSelect: (project: Project) => void;
   enableSharedLayout?: boolean;
+  /** Dossier editorial: "01 / 03" — lo pasa el carousel, no la posición 3D. */
+  dossierNo?: string;
+  /** Reproducir el vídeo. La sección lo apaga cuando sale del viewport
+      (los mp4 son 1080p y decodificar fuera de pantalla no aporta nada). */
+  play?: boolean;
 }
 
 export const ProjectCard = ({
@@ -20,11 +27,32 @@ export const ProjectCard = ({
   isActive,
   onSelect,
   enableSharedLayout = false,
+  dossierNo,
+  play = true,
 }: ProjectCardProps) => {
   const { t } = useLanguage();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const article = articleRef.current;
+    if (!article) return;
+    if (isActive) article.removeAttribute("inert");
+    else article.setAttribute("inert", "");
+  }, [isActive]);
+
+  // play()/pause() en vez de montar y desmontar el <video>: no se recarga el
+  // medio ni se pierde el fotograma que está mostrando la tarjeta.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (play) safePlay(video);
+    else video.pause();
+  }, [play]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!isActive) return;
+    if ((e.target as HTMLElement).closest("a, button, input, textarea, select")) return;
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       onSelect(project);
@@ -33,6 +61,7 @@ export const ProjectCard = ({
 
   return (
     <article
+      ref={articleRef}
       className={cn(styles.card)}
       data-position={position}
       data-active={isActive}
@@ -50,8 +79,8 @@ export const ProjectCard = ({
       >
         {project.media.type === "video" ? (
           <video
+            ref={videoRef}
             src={project.media.src}
-            autoPlay
             muted
             loop
             playsInline
@@ -63,6 +92,15 @@ export const ProjectCard = ({
       </motion.div>
 
       <div className={styles.cardBody}>
+        {dossierNo && (
+          <p className={cn(styles.dossierMeta, "folio")} aria-hidden={!isActive}>
+            <span>{dossierNo}</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.media.type === "video" ? "motion" : "still"}</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.techTags.length} tech</span>
+          </p>
+        )}
         <span className={styles.tabBar}>
           <span className={styles.cardBadge}>{t(project.badgeKey)}</span>
           <span className={styles.tabRail} aria-hidden="true" />
@@ -94,6 +132,7 @@ export const ProjectCard = ({
               {t("projects.view_details")}
               <ArrowRight className="h-4 w-4" />
             </Button>
+            {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
@@ -106,14 +145,15 @@ export const ProjectCard = ({
                   than the filled sibling. Chip-recipe edge + interior keep the
                   secondary variant but make its footprint legible. */}
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
-                className="w-full border-neutral-tint/25 bg-neutral-tint/[0.04] hover:bg-neutral-tint/[0.08]"
+                className="w-full justify-start px-1 font-mono text-[0.72rem] tracking-wide text-muted-foreground hover:text-foreground"
               >
                 <Github className="h-4 w-4" />
                 {t("projects.view_repo")}
               </Button>
             </a>
+            )}
           </div>
         </div>
       </div>
