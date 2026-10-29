@@ -228,7 +228,7 @@ export const ProjectDetail = ({
                 <span className={styles.bentoActionLabel}>{t("projects.view_site")}</span>
               </a>
             )}
-            <a
+            {project.githubUrl && <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -246,7 +246,7 @@ export const ProjectDetail = ({
             >
               <GitHubSvg />
               <span className={styles.bentoActionLabel}>{t("projects.view_repo")}</span>
-            </a>
+            </a>}
           </div>
         </div>
       </div>

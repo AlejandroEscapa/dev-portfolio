@@ -251,6 +251,14 @@ export function Dock({ onOpenSpotlight, terminalOpen, onToggleTerminal }: DockPr
               {it.node}
             </button>
           ))}
+        <button
+          type="button"
+          onClick={toggleLang}
+          aria-label={lang === "en" ? t("nav.lang_switch_to_es") : t("nav.lang_switch_to_en")}
+          className="flex h-10 w-10 items-center justify-center rounded-md border border-neutral-tint/[0.06] bg-neutral-tint/[0.03] transition-all duration-200 hover:bg-neutral-tint/[0.08] hover:border-neutral-tint/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+        >
+          <LanguageIcon />
+        </button>
       </div>
     </>
   );

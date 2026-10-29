@@ -32,6 +32,14 @@ export const ProjectCard = ({
 }: ProjectCardProps) => {
   const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const article = articleRef.current;
+    if (!article) return;
+    if (isActive) article.removeAttribute("inert");
+    else article.setAttribute("inert", "");
+  }, [isActive]);
 
   // play()/pause() en vez de montar y desmontar el <video>: no se recarga el
   // medio ni se pierde el fotograma que está mostrando la tarjeta.
@@ -44,6 +52,7 @@ export const ProjectCard = ({
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!isActive) return;
+    if ((e.target as HTMLElement).closest("a, button, input, textarea, select")) return;
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       onSelect(project);
@@ -52,6 +61,7 @@ export const ProjectCard = ({
 
   return (
     <article
+      ref={articleRef}
       className={cn(styles.card)}
       data-position={position}
       data-active={isActive}
@@ -122,6 +132,7 @@ export const ProjectCard = ({
               {t("projects.view_details")}
               <ArrowRight className="h-4 w-4" />
             </Button>
+            {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
@@ -142,6 +153,7 @@ export const ProjectCard = ({
                 {t("projects.view_repo")}
               </Button>
             </a>
+            )}
           </div>
         </div>
       </div>

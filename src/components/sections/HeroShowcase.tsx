@@ -25,7 +25,9 @@
  * content scrolls below normally (no sticky).
  */
 
-import { type ReactNode, lazy, Suspense } from 'react';
+import { type ReactNode, lazy, Suspense, useEffect, useState } from 'react';
+import { HeroSceneBoundary } from './HeroSceneBoundary';
+import { useDeviceTier } from '@/hooks/useDeviceTier';
 
 // The whole R3F tree (fiber + drei + postprocessing + GLB) is code-split
 // out of the initial bundle; the mono "loading" line covers the fetch.
@@ -39,6 +41,20 @@ interface HeroShowcaseProps {
 }
 
 export function HeroShowcase({ children }: HeroShowcaseProps) {
+  const { isMobile, prefersReducedMotion } = useDeviceTier();
+  const [sceneEnabled, setSceneEnabled] = useState(false);
+  const shouldRenderScene = !isMobile && !prefersReducedMotion;
+
+  useEffect(() => {
+    if (!shouldRenderScene) {
+      setSceneEnabled(false);
+      return;
+    }
+
+    const timeout = window.setTimeout(() => setSceneEnabled(true), 900);
+    return () => window.clearTimeout(timeout);
+  }, [shouldRenderScene]);
+
   return (
     <div className="hero-showcase relative mb-8 w-full section-px">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[2fr_3fr]">
@@ -53,17 +69,15 @@ export function HeroShowcase({ children }: HeroShowcaseProps) {
           <div className="relative h-full min-h-[360px]">
             {/* Soft primary glow behind the 3D figure */}
             <div className="pointer-events-none absolute inset-0 -z-10 scale-90 rounded-full bg-primary/15 blur-3xl" />
-            <Suspense
-              fallback={
-                <div className="absolute inset-0 grid place-items-center">
-                  <span className="animate-pulse font-mono text-xs text-muted-foreground">
-                    loading ~/object.glb …
-                  </span>
-                </div>
-              }
-            >
-              <HeroScene />
-            </Suspense>
+            {sceneEnabled ? (
+              <Suspense fallback={<HeroSceneFallback />}>
+                <HeroSceneBoundary fallback={<HeroSceneFallback />}>
+                  <HeroScene />
+                </HeroSceneBoundary>
+              </Suspense>
+            ) : (
+              <HeroSceneFallback />
+            )}
           </div>
         </div>
 
@@ -73,6 +87,22 @@ export function HeroShowcase({ children }: HeroShowcaseProps) {
         <div className="relative flex flex-col gap-8">
           {children}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function HeroSceneFallback() {
+  return (
+    <div
+      className="absolute inset-0 grid place-items-center overflow-hidden"
+      aria-hidden="true"
+    >
+      <div className="absolute h-2/3 w-2/3 rounded-full bg-primary/15 blur-3xl" />
+      <div className="relative flex flex-col items-center">
+        <div className="h-36 w-28 rounded-[48%] border border-primary/30 bg-gradient-to-b from-primary/20 via-accent/10 to-transparent shadow-[0_0_56px_hsl(var(--primary)/0.18)]" />
+        <div className="-mt-1 h-3 w-36 rounded-full border border-accent/40 bg-accent/15 shadow-[0_0_24px_hsl(var(--accent)/0.3)]" />
+        <div className="h-6 w-28 rounded-b-full border-x border-b border-neutral-tint/15 bg-background/40" />
       </div>
     </div>
   );

@@ -18,5 +18,6 @@ describe("Contact", () => {
     expect(await screen.findByLabelText(/^name$/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^email$/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/project/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /send message/i })).toBeInTheDocument();
   });
 });

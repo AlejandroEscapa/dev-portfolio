@@ -17,6 +17,20 @@ vi.mock("@/hooks/useLenis", () => ({
 import Index from "./Index";
 
 describe("Index anchors", () => {
+  it("offers a bilingual keyboard skip link to the hero content", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <LanguageProvider>
+          <Index />
+        </LanguageProvider>
+      </MemoryRouter>,
+    );
+
+    const link = container.querySelector('a[href="#hero"]');
+    expect(link?.textContent).toBe("Skip to main content");
+    expect(container.querySelector("#hero")).toHaveAttribute("tabindex", "-1");
+  });
+
   it("exposes each navigation anchor exactly once (un chrome = un anchor)", () => {
     const { container } = render(
       <MemoryRouter>

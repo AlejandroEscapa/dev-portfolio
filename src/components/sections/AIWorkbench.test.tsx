@@ -15,7 +15,7 @@ describe("AIWorkbench", () => {
 
     // The #ai-workbench anchor lives on the sheet section in
     // Index.tsx (hoja continua); the section itself carries no id.
-    expect(screen.getByRole("heading", { level: 2, name: "AI in the process, with verifiable credentials." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Applied agentic AI, grounded in software engineering." })).toBeInTheDocument();
     expect(screen.getByText(/Cursor with MCP integrations/)).toBeInTheDocument();
     expect(screen.getByText(/inspect the diff/)).toBeInTheDocument();
   });
@@ -29,8 +29,8 @@ describe("AIWorkbench", () => {
       </LanguageProvider>,
     );
 
-    expect(screen.getByRole("heading", { level: 2, name: "IA en el proceso, con credenciales verificables." })).toBeInTheDocument();
-    expect(screen.getByText(/integraciones MCP/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "IA agéntica aplicada, con base de ingeniería de software." })).toBeInTheDocument();
+    expect(screen.getByText("Uso Cursor con integraciones MCP, frameworks externos como GSD y skills propias para tareas recurrentes. Busco un proceso repetible, no una lista de herramientas.")).toBeInTheDocument();
     expect(screen.getByText(/inspecciono el diff/)).toBeInTheDocument();
   });
 });

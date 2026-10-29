@@ -16,17 +16,25 @@ import { Stats } from "@/components/sections/Stats";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/Footer";
 import { useLenis } from "@/hooks/useLenis";
+import { useLanguage } from "@/context/LanguageContext";
 
 // Hoja continua: 9 secciones seguidas sin ventanas. El único ritmo es el
 // divisor (filete sencillo, sin folio ni texto); los anchors de navegación
 // viven en cada <section>, cuya propia etiqueta da contexto.
 const Index = () => {
   useLenis();
+  const { t } = useLanguage();
   return (
     // md:pl-16 reserves the permanent left gutter the dock rail occupies
     // (collapsed width); the fixed Nav stays full-width above it. The rail
     // expands by floating over this gutter — the layout never re-flows.
     <main className="relative min-h-screen md:pl-16">
+      <a
+        href="#hero"
+        className="sr-only rounded-md bg-background px-4 py-3 text-foreground shadow-lg focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        {t("aria.skip_to_main")}
+      </a>
       <ImageBackground
         src="/pexels-1920.webp"
         srcSet="/pexels-640.webp 640w, /pexels-1280.webp 1280w, /pexels-1920.webp 1920w, /pexels-2560.webp 2560w"
@@ -39,7 +47,7 @@ const Index = () => {
       <Nav />
       <div className="relative z-10">
         <HeroShowcase>
-          <section id="hero" className="max-w-none w-full mx-0 viewport-content section-y">
+          <section id="hero" tabIndex={-1} className="max-w-none w-full mx-0 viewport-content section-y focus-visible:outline-none">
             <Hero />
           </section>
           <section id="about" className="max-w-none w-full mx-0 viewport-content section-y">
