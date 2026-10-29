@@ -115,15 +115,24 @@ export const Contributions = ({ motionStyle }: ContributionsProps) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <SectionContainer maxWidth="md" motionStyle={motionStyle}>
-      {/* Header del ledger: eyebrow mono + h2 sr-only — un git log no lleva display
-          heading visible; la jerarquía para lectores de pantalla la da el h2 oculto. */}
-      <RevealStagger className="mb-2">
+    // F2a ledger ancho: lg rompe la repetición grid-3 sin tocar el accordion.
+    <SectionContainer maxWidth="lg" motionStyle={motionStyle} className="px-6 md:px-8 lg:px-10">
+      {/* Header del ledger con la receta del resto de secciones: label numerada
+          + display heading + sub. El filete lo pone el SectionDivider de Index;
+          dentro de la sección no se repite (un solo separador por corte). */}
+      <RevealStagger className="mb-8">
         <Reveal variant="fadeUpSm" className="mb-4 flex items-center gap-3 font-mono text-sm uppercase tracking-label text-muted-foreground">
           <span className="h-px w-12 bg-gradient-to-r from-primary to-transparent" />
-          <span aria-hidden="true">{t("contributions.section_label")}</span>
+          <span>{t("contributions.section_label")}</span>
         </Reveal>
-        <h2 className="sr-only">{t("contributions.section_label")}</h2>
+        <Reveal variant="fadeUp">
+          <h2 className="text-h1 font-bold leading-tight tracking-heading">
+            {t("contributions.heading")}
+          </h2>
+        </Reveal>
+        <Reveal variant="fadeUpSm" className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {t("contributions.subheading")}
+        </Reveal>
       </RevealStagger>
 
       {/* Accordion: una sola fila abierta; click en la fila abierta la cierra.

@@ -46,7 +46,7 @@ function watchTokensPlugin(): Plugin {
 
 export default defineConfig(({ mode }) => ({
   server: {
-    host: "::",
+    host: "localhost",
     port: 8080,
     hmr: { overlay: false },
   },

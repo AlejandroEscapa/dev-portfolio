@@ -13,6 +13,23 @@ describe("projects data", () => {
     expect(unique.size).toBe(ids.length);
   });
 
+  it("includes the professional WMS case and the private Sync product without exposing private repositories", () => {
+    const wms = projects.find((project) => project.id === "warehouse-system");
+    const sync = projects.find((project) => project.id === "sync-app");
+    const movieCatalog = projects.find((project) => project.id === "bd-peliculas");
+
+    expect(wms).toBeTruthy();
+    expect(sync).toBeTruthy();
+    expect(wms?.githubUrl).toBeUndefined();
+    expect(sync?.githubUrl).toBeUndefined();
+    expect(sync?.liveUrl).toBeUndefined();
+    expect(movieCatalog?.githubUrl).toBeUndefined();
+    expect(projects.slice(0, 2).map((project) => project.id)).toEqual([
+      "warehouse-system",
+      "sync-app",
+    ]);
+  });
+
   it("every project has at least one category", () => {
     for (const p of projects) {
       expect(p.categories.length).toBeGreaterThan(0);
@@ -40,10 +57,14 @@ describe("projects data", () => {
     }
   });
 
-  it("every githubUrl points to github.com", () => {
+  it("every public githubUrl points to github.com", () => {
     for (const p of projects) {
-      expect(p.githubUrl.startsWith("https://github.com/")).toBe(true);
+      if (p.githubUrl) expect(p.githubUrl.startsWith("https://github.com/")).toBe(true);
     }
+  });
+
+  it("does not expose the account homepage as a project repository", () => {
+    expect(projects.find((project) => project.id === "casahumedo")?.githubUrl).toBeUndefined();
   });
 
   it("image media has a non-empty alt", () => {

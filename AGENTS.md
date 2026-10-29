@@ -71,6 +71,7 @@ All run via `npm` (a `bun.lockb` also exists; the lockfile story is in §11).
 | `npm run tokens:test`           | Vitest for the token pipeline (core + AA contrast tests)             |
 | `npm run lint`                  | `eslint .` (flat config; ignores `dist`)                            |
 | `npm run onboard`               | Interactive wizard that rewrites `portfolio.config.json`            |
+| `npm run perf:budget`           | Gzip de `dist/assets` contra los topes de `scripts/bundle-budget.mjs` |
 | `npm test`                      | Vitest single run                                                   |
 | `npm run test:watch`            | Vitest watch                                                        |
 
@@ -212,8 +213,13 @@ voice). Section h2 headings keep Fraunces at `text-h1` — Contact was
 downsized from `text-display` to `text-h1` for coherence. Eyebrows
 (`section_label`), pills, window titles and stats bars are `font-mono`;
 Plex Mono tops at 500, so mono text never uses 600+ (synthetic bold).
-Stats/Contributions expose sr-only h2 for a11y (no visible display
-heading by design). Do not extend the sans override without asking.
+The nine sheet sections carry the same header recipe: mono
+`section_label` with its page-order numerator (`01`–`09`), visible
+`text-h1` h2 and a `mt-2` muted subline. Hero is the cover (no numeral)
+and `Certifications` is the proof inside `03 - AI workflow`, so neither
+gets a header of its own; `Trayectoria` keeps its pinned display title
+but adds the label + subline. Do not extend the sans override without
+asking.
 
 ### `prefers-reduced-motion`
 
@@ -316,14 +322,14 @@ Real order top → bottom:
    `index.html` primes the LCP fetch.
 2. `Nav` — fixed top, hidden until scroll past `#projects`,
    active-section tracking via rAF-light scroll listener.
-3. `HeroShowcase` — left: sticky 3D window (lazy `HeroScene`, GLB
-   figure on a holo pedestal — see 3D components below); right:
-   stacked `WindowChrome` Welcome (`<Hero>`) + About
-   (`<TechBento>`). Both right-side windows are `viewport-content`
+3. `HeroShowcase` — left: sticky 3D figure (lazy `HeroScene`, GLB
+   figure on a holo pedestal — see 3D components below), no window
+   frame; right: stacked sheet blocks Welcome (`<Hero>`) + About
+   (`<TechBento>`). Both right-side blocks are `viewport-content`
    (i.e. `100vh − --nav-height`) so they line up with the sticky
    3D column. Mobile falls back to a vertical stack with the 3D at
    `55vh` non-sticky.
-4. `Projects` — `<WindowChrome title="~/projects — ls -la">`. Two
+4. `Projects` — sheet section (id `projects`). Two
    view modes (`carousel` | `detail`) with a 420ms cross-fade via
    `isExiting` + `viewFlip/entering/exiting` CSS animation. Filter
    chips sit visually below the cards thanks to DOM order swap
@@ -340,29 +346,44 @@ Real order top → bottom:
    spec cells pair up, half when sharing a row; repo CTA carries the
    real GitHub mark); a one-line additive fact strip (APIs, features)
    sits at the bottom of the window, capped to a single row.
-5. `Trayectoria` — desktop = GSAP horizontal-scrolling timeline
+4b. Bloque IA único — sección llana (id `ai-workbench` en `Index.tsx`):
+   método (`AIWorkbench`) + prueba (`Certifications`, ancla interna
+   `certifications` para Spotlight). `Formacion` queda solo con `Education`.
+   Ningún `SectionContainer` interior lleva el id de su sección.
+
+   **Hoja continua (edición nocturna):** las ventanas murieron — 9 secciones
+   seguidas sin `WindowChrome` (borrado con su test), separadas solo por
+   `<SectionDivider>` (filete sencillo, sin folio numérico ni texto; cada sección aporta su propia etiqueta de contexto).
+   El único ritmo es `.section-y`. Stats va subordinado
+   (`mx-auto max-w-5xl`): infografía dentro del ejemplar, no gemela.
+   Guiños editoriales (`.rule-double`, `.folio`, `.photo-credit`,
+   `.dropcap` en `src/index.css`). `Trayectoria` y `Projects` conservan
+   su lógica interna (pin GSAP, carousel 3D) sin marco.
+5. `Trayectoria` — estructura especial con horizontal-scroll pineado por
+   GSAP (sin marco, como todo lo demás). Desktop = GSAP horizontal-scrolling timeline
    (pin + scrub, alt cards above/below the axis, axes + connector
    dots, scroll progress `current / total`); mobile = vertical
    timeline. `<a>` CTA card at the rightmost end of the desktop
    track.
-6. `Contributions` — `<WindowChrome title="~/contributions — git log">`
-   (id `contributions`). Ledger of open-source contributions rendered as
+6. `Contributions` — sheet section (id `contributions`).
+   Ledger of open-source contributions rendered as
    git-log lines; each row is an expandable accordion revealing the full
    war story in a single column (mobile-safe).
-7. `Education` — `<WindowChrome title="~/education.txt">`. Formal
+7. `Education` — dentro de la sección `formacion` (ancla interna
+   `education`; `certifications` vive en el bloque IA). Formal
    education only (the standalone IBM credential card was removed), in
    a 2-col grid; credentials live in Certifications now.
-8. `Certifications` — `<WindowChrome title="~/certifications — credentials --verify">`
-   (id `certifications`). Credential cards pulled out of the
+8. `Certifications` — dentro del bloque IA (id `certifications`).
+   Credential cards pulled out of the
    Trayectoria/Education timelines into their own window, 2-col grid.
-9. `SideQuests` — `<WindowChrome title="~/side-quests — ls ~/hobbies">`
-   (id `sidequests`). Sober mono list of out-of-building projects.
-10. `Stats` — `<WindowChrome title="~/stats — uptime">` (id `stats`).
-    neofetch-style window compacta with ASCII bars (`statBar`) instead
+9. `SideQuests` — sheet section (id `sidequests`).
+   Sober mono list of out-of-building projects.
+10. `Stats` — sheet section (id `stats`), subordinada `max-w-5xl`.
+    neofetch-style compacta with ASCII bars (`statBar`) instead
     of invented metrics.
-11. `Contact` — `<WindowChrome title="~/contact — mail">` — form is
+11. `Contact` — sheet section (id `contact`) — form is
     a `mailto:` launcher (no backend). The personal data rows (location,
-    email, social marks) moved OUT of this window.
+    email, social marks) moved OUT into the footer.
 12. `Footer` (`src/components/Footer.tsx`) — editorial 3-zone footer,
     no window chrome: identity block + quick nav + social marks, then a
     hairline with © line, signature and the site's single status dot
@@ -419,7 +440,11 @@ Third-party effects copied from shadcn registries and adapted:
 `DecryptedText` (hero h1), `ShimmerButton` (hero CTAs — the luminous
 spark/indicator was removed at the user's request; the buttons keep
 only highlight + backdrop), `Noise` (film-grain overlay on the
-background image, mounted in `Index.tsx`).
+background image, mounted in `Index.tsx`). El grano NO se genera por
+frame: `lib/grain.ts` pinta dos frames de 1024×1024 una sola vez al
+montar y el bucle de rAF (cadencia en `grainIntervalMs`) solo alterna
+`drawImage`. Generarlo por frame costaba 12,7 ms de CPU y 4,19 MB de
+basura cada ~100 ms (auditoría 2026-10-17).
 In-repo primitives (no registry origin): `Reveal` + `RevealStagger`
 (the shared below-the-fold reveals; `amount: "some"`, never a
 proportional threshold, or a container taller than the viewport would
@@ -480,14 +505,11 @@ materials silently fall back to white if you change this).
 (`frameloop="demand"`), no postprocessing, no float/materialisation.
 Mid/high tiers get the full experience.
 
-### Window chrome (`src/components/window/`)
+### Window chrome — ELIMINADO (hoja continua)
 
-`WindowChrome` exposes `title`, `id`, `defaultOpen`, `fullHeight`,
-and a `className`. Three traffic-light buttons: **close** removes the
-window entirely (clicking a small "open" pill restores it),
-**minimize** collapses height to 0 (or fades children when
-`fullHeight`), **maximize** un-minimizes. Used as the wrapping shell
-around every major window.
+`src/components/window/` se borró con su test: la página ya no tiene
+ventanas. Si algún día vuelve un marco, se reintroduce desde git,
+no se reinventa.
 
 ### Shell chrome
 
@@ -498,8 +520,16 @@ around every major window.
 | `spotlight/Spotlight.tsx`         | `⌘K` / `Ctrl+K`              | `useSpotlightToggle` + `getSpotlightItems({ setTheme })` |
 | `dock/Dock.tsx`                   | Always (LEFT vertical rail, collapsed 52px by default; chevron expands to 184px) | `useDockHover("y")` (glyph magnify-on-hover, 3px nudge — never the button) |
 | `crt/CrtOverlay.tsx`+`CRTToggle`  | Top-right toggle              | Body class `crt-on` (scanlines + vignette)              |
-| `Nav.tsx`                         | Always (top-fixed)            | Scroll + resize listeners, hides itself before `#projects` |
+| `Nav.tsx`                         | Always (top-fixed)            | Scroll + resize listeners, hides itself before `#projects`; one link per numbered section (`#formacion`, not the inner `#education`) |
 | `background/ImageBackground.tsx`  | Mounted once                  | Responsive `<img>` w/ srcSet/sizes                      |
+
+**Política de handlers de scroll/pointer (auditoría 2026-10-17):** un solo
+listener por superficie, pasivo cuando toca, coalescido a una rAF por ráfaga,
+y medidas cacheadas. `Nav` mide sus 9 anchors al montar y solo remide en
+`resize` y en `ScrollTrigger` `"refresh"`; `Dock`, `TerminalCursor`,
+`Magnetic` y `useSpecular` leen la posición del elemento en la rAF, no en cada
+evento. Cualquier handler nuevo sigue esa forma: nada de
+`getBoundingClientRect()` dentro del listener de `scroll`/`pointermove`.
 
 CLI commands are a single switch in `src/lib/cli-commands.ts`
 (`help`, `whoami`, `projects`, `skills`, `experience`, `education`,
@@ -602,7 +632,7 @@ iteration; surface tightening as a separate refactor change.
   - stubs `window.matchMedia` with a full `MediaQueryList` shape
   - stubs `window.IntersectionObserver` (no-op)
 - Co-located tests exist for:
-  `WindowChrome`, `useTerminalHistory`, `useTheme`, `cli-commands`,
+  `section/SectionDivider`, `useTerminalHistory`, `useTheme`, `cli-commands`,
   `spotlight-items`, `data/projects` (`projects.test.ts`),
   `data/trayectoria` (`trayectoria.test.ts`),
   `fx/Reveal` (+ `Reveal.viewport.test.tsx`), `fx/TerminalCursor`,
@@ -614,7 +644,10 @@ iteration; surface tightening as a separate refactor change.
   (every referenced public asset exists),
   `src/scripts/build-tokens.test.ts`,
   `src/scripts/token-contrast.test.ts` (WCAG AA guard for muted text,
-  covering the five themes including the hidden one).
+  covering the five themes including the hidden one),
+  `src/scripts/bundle-budget.test.ts` (política del presupuesto de gzip),
+  `lib/grain`, `lib/nav-scroll`, `lib/dock-hover`, `lib/specular`,
+  `lib/video-playback`, `sections/Contact`, `hooks/useInViewport`.
 - Coverage guidance: any new data-shaping helper (`groupTechByCategory`,
   command dispatch, theme overlay, spotlight filter) gets a co-located
   `.test.ts` BEFORE the implementation lands.

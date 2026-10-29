@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Terminal as TerminalIcon } from "lucide-react";
 import { executeCommand } from "@/lib/cli-commands";
+import { scrollToSection } from "@/lib/scroll";
 import { useTheme } from "@/hooks/useTheme";
 import { useTerminalHistory } from "@/hooks/useTerminalHistory";
 import { cn } from "@/lib/utils";
-import { EASE_OUT_EXPO } from "@/lib/motion";
 
 interface CliTerminalProps {
   open: boolean;
@@ -18,17 +18,7 @@ export function CliTerminal({ open, onOpenChange }: CliTerminalProps) {
   const { entries, push, pushCommand, prev, next, clear } = useTerminalHistory();
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (open) inputRef.current?.focus();
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, [open]);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
@@ -49,41 +39,49 @@ export function CliTerminal({ open, onOpenChange }: CliTerminalProps) {
     if (!input.trim()) return;
     push("user", `alejandro@dev:~$ ${input}`);
     pushCommand(input);
-    const out = executeCommand(input, { setTheme, clear });
+    const out = executeCommand(input, { setTheme, clear, navigate: scrollToSection });
     if (out) push("bot", out);
     setInput("");
   }
 
   return (
-    <AnimatePresence>
-        {open && (
-          <motion.div
-            key="terminal-fog"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.14, ease: EASE_OUT_EXPO } }}
-            exit={{ opacity: 0, transition: { duration: 0.22, ease: EASE_OUT_EXPO } }}
-            className="terminal-fog"
-            aria-hidden="true"
+    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+      {open && (
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay asChild>
+            <div className="terminal-fog" aria-hidden="true">
+              <div className="terminal-fog-blur" />
+            </div>
+          </DialogPrimitive.Overlay>
+          <DialogPrimitive.Content
+            onOpenAutoFocus={(event) => {
+              previousFocusRef.current = document.activeElement instanceof HTMLElement
+                ? document.activeElement
+                : null;
+              event.preventDefault();
+              inputRef.current?.focus();
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              previousFocusRef.current?.focus();
+              previousFocusRef.current = null;
+            }}
+            aria-label="CLI terminal"
+            aria-modal="true"
+            className="fixed top-1/2 left-1/2 z-40 w-[92vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg border border-neutral-tint/10 bg-background/95 shadow-2xl backdrop-blur-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95"
           >
-            <div className="terminal-fog-blur" />
-          </motion.div>
-        )}
-        {open && (
-          <motion.div
-            key="terminal-panel"
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.16, ease: EASE_OUT_EXPO, delay: 0.16 } }}
-            exit={{ opacity: 0, scale: 0.94, y: 12, transition: { duration: 0.20, ease: EASE_OUT_EXPO } }}
-          className="fixed top-1/2 left-1/2 z-40 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-2xl overflow-hidden rounded-lg border border-neutral-tint/10 bg-background/95 shadow-2xl backdrop-blur-xl"
-          role="dialog"
-          aria-label="CLI terminal"
-        >
+          <DialogPrimitive.Title className="sr-only">CLI terminal</DialogPrimitive.Title>
+          <DialogPrimitive.Description className="sr-only">
+            Interactive command line for navigating the portfolio and changing its theme.
+          </DialogPrimitive.Description>
           <div className="flex items-center gap-2 border-b border-neutral-tint/5 bg-neutral-tint/[0.02] px-3 py-2">
-            <button
-              onClick={() => onOpenChange(false)}
-              className="h-3 w-3 rounded-full bg-[#ff5f57] transition-transform hover:scale-110"
-              aria-label="Close terminal"
-            />
+            <DialogPrimitive.Close asChild>
+              <button
+                type="button"
+                className="h-3 w-3 rounded-full bg-[#ff5f57] transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                aria-label="Close terminal"
+              />
+            </DialogPrimitive.Close>
             {/* macOS traffic lights: intentionally literal — they must stay Apple red/amber in every theme. */}
             <span className="h-3 w-3 rounded-full bg-[#febc2e]/40" aria-hidden="true" />
             <span className="flex-1 text-center text-xs text-muted-foreground font-mono">
@@ -121,8 +119,9 @@ export function CliTerminal({ open, onOpenChange }: CliTerminalProps) {
               aria-label="Terminal input"
             />
           </form>
-        </motion.div>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
       )}
-    </AnimatePresence>
+    </DialogPrimitive.Root>
   );
 }

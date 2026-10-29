@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { LayoutGroup, motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useInViewport } from "@/hooks/useInViewport";
 import { RevealStagger } from "@/components/fx/RevealStagger";
 import { Reveal } from "@/components/fx/Reveal";
 import type { MotionStyle } from "framer-motion";
@@ -34,6 +35,25 @@ export const Projects = ({ motionStyle }: ProjectsProps) => {
   const [viewMode, setViewMode] = useState<"carousel" | "detail">("carousel");
   const [isExiting, setIsExiting] = useState(false);
 
+  // Los mp4 son 1080p y siguen decodificando fuera de pantalla: la visibilidad
+  // del stage decide si se reproducen (auditoría 2026-10-17).
+  const stageRef = useRef<HTMLDivElement>(null);
+  const sectionVisible = useInViewport(stageRef);
+
+  // Un solo timer para el cross-fade: cambiar de ruta a mitad del flip dejaba
+  // un setState programado sobre un componente desmontado (auditoria 2026-10-17).
+  const swapTimer = useRef<number | null>(null);
+  const scheduleSwap = (fn: () => void) => {
+    if (swapTimer.current !== null) window.clearTimeout(swapTimer.current);
+    swapTimer.current = window.setTimeout(() => {
+      swapTimer.current = null;
+      fn();
+    }, SWAP_MS);
+  };
+  useEffect(() => () => {
+    if (swapTimer.current !== null) window.clearTimeout(swapTimer.current);
+  }, []);
+
   const filteredProjects = useMemo(() => {
     if (activeCategories.length === 0) return allProjects;
     return allProjects.filter((p) => p.categories.some((c) => activeCategories.includes(c)));
@@ -57,10 +77,10 @@ export const Projects = ({ motionStyle }: ProjectsProps) => {
       return;
     }
     setIsExiting(true);
-    window.setTimeout(() => {
+    scheduleSwap(() => {
       setViewMode("detail");
       setIsExiting(false);
-    }, SWAP_MS);
+    });
   };
 
   const handleBack = () => {
@@ -71,11 +91,11 @@ export const Projects = ({ motionStyle }: ProjectsProps) => {
       return;
     }
     setIsExiting(true);
-    window.setTimeout(() => {
+    scheduleSwap(() => {
       setSelectedProject(null);
       setViewMode("carousel");
       setIsExiting(false);
-    }, SWAP_MS);
+    });
   };
 
   const handleCategoriesChange = (next: ProjectCategoryId[]) => {
@@ -103,9 +123,9 @@ export const Projects = ({ motionStyle }: ProjectsProps) => {
 
   return (
     <motion.section
-      // No id here: the WindowChrome wrapper in Index owns the "projects" anchor.
+      // No id here: the sheet section in Index owns the "projects" anchor.
       style={motionStyle}
-      className={cn("relative flex flex-col justify-center")}
+      className={cn("relative flex flex-col justify-center px-6 md:px-8 lg:px-10")}
     >
       <LayoutGroup id="projects-shared">
       <div className="container mx-auto max-w-6xl">
@@ -134,7 +154,7 @@ export const Projects = ({ motionStyle }: ProjectsProps) => {
           </Reveal>
         </RevealStagger>
 
-        <div className={styles.stage}>
+        <div ref={stageRef} className={styles.stage}>
           {viewMode === "carousel" ? (
             <div className={cn(styles.viewFlip, isExiting ? styles.exiting : !enableSharedLayout && styles.entering)}>
               <ProjectCategoryChips
@@ -152,6 +172,7 @@ export const Projects = ({ motionStyle }: ProjectsProps) => {
                   setCurrentIndex={setCurrentIndex}
                   onSelect={handleSelect}
                   enableSharedLayout={enableSharedLayout}
+                  videoPlayback={sectionVisible}
                 />
               )}
             </div>
@@ -162,6 +183,7 @@ export const Projects = ({ motionStyle }: ProjectsProps) => {
                 isExiting={isExiting}
                 onBack={handleBack}
                 enableSharedLayout={enableSharedLayout}
+                sectionVisible={sectionVisible}
               />
             )
           )}
