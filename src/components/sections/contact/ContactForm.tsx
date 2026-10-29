@@ -61,7 +61,6 @@ export function ContactForm() {
     const mailto = `mailto:${portfolioConfig.email}?subject=${subject}&body=${body}`;
     toast(t("contact.form_sending"));
     window.location.href = mailto;
-    form.reset();
   }
 
   return (
@@ -136,6 +135,7 @@ export function ContactForm() {
           <Button
             type="submit"
             disabled={form.formState.isSubmitting}
+            aria-label={t("contact.form_submit")}
             className="group h-auto min-h-[80px] py-2 px-5 w-full sm:w-44 rounded-lg bg-gradient-to-r from-primary to-primary-glow text-primary-foreground hover:shadow-[0_0_40px_var(--shadow-glow)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2"
           >
             <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />

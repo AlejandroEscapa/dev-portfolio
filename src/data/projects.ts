@@ -35,7 +35,7 @@ export type Project = {
   longDescKey: string;
   badgeKey: string;
   media: ProjectMedia;
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
   techTags: string[];
   categories: ProjectCategoryId[];
@@ -69,11 +69,15 @@ const TECH_CATEGORY: Record<string, StackCategoryId> = {
   SwiftUI: "framework",
   "Jetpack Compose": "framework",
   "Next.js 14": "framework",
+  Laravel: "framework",
+  Android: "framework",
+  PHP: "language",
   MVVM: "architecture",
   "Clean Architecture": "architecture",
   Firebase: "backend",
   Supabase: "backend",
   SQLite: "backend",
+  "SQL Server": "backend",
   "API-Football": "backend",
   TFM: "context",
   "Tailwind CSS": "styling",
@@ -82,6 +86,7 @@ const TECH_CATEGORY: Record<string, StackCategoryId> = {
   n8n: "integration",
   TMDB: "integration",
   OMDb: "integration",
+  "Health Connect": "integration",
   unittest: "context",
 };
 
@@ -165,7 +170,6 @@ export const projects: Project[] = [
       src: "/bd-peliculas-preview.png",
       alt: "Panel del catálogo personal de películas",
     },
-    githubUrl: "https://github.com/AlejandroEscapa/bd-peliculas",
     liveUrl: "https://bd-peliculas-weld.vercel.app",
     apis: ["TMDB", "OMDb"],
     features: ["Importación delta", "Enriquecido por huecos", "Panel estático"],
@@ -186,7 +190,6 @@ export const projects: Project[] = [
     longDescKey: "projects.casahumedo_long",
     badgeKey: "projects.casahumedo_badge",
     media: { type: "image", src: "/casahumedo-preview.png", alt: "Casa Húmedo website preview" },
-    githubUrl: "https://github.com/AlejandroEscapa",
     liveUrl: "https://casa-humedo-demo.vercel.app",
     features: ["Reservas sin comisiones"],
     threadKey: "projects.thread_casahumedo",
@@ -199,4 +202,52 @@ export const projects: Project[] = [
       { icon: "Workflow", label: "projects.highlight_integration", value: "n8n" },
     ],
   },
+  {
+    id: "warehouse-system",
+    nameKey: "projects.wms_name",
+    descKey: "projects.wms_desc",
+    longDescKey: "projects.wms_long",
+    badgeKey: "projects.wms_badge",
+    media: { type: "image", src: "/wms-case.svg", alt: "Diagrama conceptual de un sistema de gestión de almacenes" },
+    apis: ["Laravel", "SQL Server"],
+    features: ["Stock", "Ubicaciones", "Pedidos"],
+    threadKey: "projects.thread_wms",
+    techTags: ["PHP", "Laravel", "SQL Server"],
+    categories: ["web"],
+    highlights: [
+      { icon: "Globe", label: "projects.highlight_platform", value: "Web" },
+      { icon: "Database", label: "projects.highlight_backend", value: "SQL Server" },
+      { icon: "Workflow", label: "projects.highlight_integration", value: "Warehouse workflows" },
+    ],
+  },
+  {
+    id: "sync-app",
+    nameKey: "projects.sync_name",
+    descKey: "projects.sync_desc",
+    longDescKey: "projects.sync_long",
+    badgeKey: "projects.sync_badge",
+    media: { type: "image", src: "/sync-concept.svg", alt: "Mockup conceptual de una aplicación de bienestar con datos ficticios" },
+    threadKey: "projects.thread_sync",
+    techTags: ["Kotlin", "Android", "Health Connect"],
+    categories: ["mobile"],
+    highlights: [
+      { icon: "Smartphone", label: "projects.highlight_platform", value: "Android" },
+      { icon: "Workflow", label: "projects.highlight_integration", value: "Health Connect" },
+      { icon: "GraduationCap", label: "projects.highlight_context", value: "Personal product · MVP" },
+    ],
+  },
 ];
+
+// Lead with current production systems and active product work; academic
+// mobile projects remain visible but no longer dominate the first impression.
+const PROJECT_DISPLAY_ORDER = [
+  "warehouse-system",
+  "sync-app",
+  "gamevision",
+  "matchvision",
+  "casahumedo",
+  "bd-peliculas",
+];
+projects.sort(
+  (a, b) => PROJECT_DISPLAY_ORDER.indexOf(a.id) - PROJECT_DISPLAY_ORDER.indexOf(b.id),
+);

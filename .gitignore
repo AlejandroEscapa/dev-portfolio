@@ -26,6 +26,8 @@ dist-ssr
 # === Testing ===
 coverage
 *.lcov
+test-results/
+playwright-report/
 
 # === Build caches ===
 .cache

@@ -16,15 +16,11 @@ describe("translations", () => {
     }
   });
 
-  it("positions the profile without overstating Angular experience", () => {
-    expect(translations.en["hero.description"]).toMatch(/full[- ]stack/i);
-    expect(translations.en["hero.description"]).toMatch(/mobile/i);
-    expect(translations.en["hero.description"]).toMatch(/React/i);
-    expect(translations.en["hero.description"]).not.toMatch(/tech lead|production angular/i);
-    expect(translations.es["hero.description"]).toMatch(/full stack/i);
-    expect(translations.es["hero.description"]).toMatch(/móvil/i);
-    expect(translations.es["hero.description"]).toMatch(/React/i);
-    expect(translations.es["hero.description"]).not.toMatch(/tech lead|angular en producción/i);
+  it("positions agentic AI as an applied specialty grounded in professional systems work", () => {
+    expect(translations.en["hero.description"]).toMatch(/agentic AI/i);
+    expect(translations.en["hero.description"]).toMatch(/systems and integrations/i);
+    expect(translations.es["hero.description"]).toMatch(/IA agéntica/i);
+    expect(translations.es["hero.description"]).toMatch(/sistemas e integraciones/i);
     expect(translations.en["trayectoria.item_mas_title"]).toMatch(/intern/i);
     expect(translations.en["trayectoria.item_mas_title"]).not.toMatch(/lead/i);
     expect(translations.es["trayectoria.item_mas_title"]).toMatch(/prácticas/i);
@@ -34,6 +30,13 @@ describe("translations", () => {
   it("uses the confirmed Tokio School dates in both locales", () => {
     expect(translations.en["education.tokio_period"]).toBe("Jan 2024 – Mar 2026");
     expect(translations.es["education.tokio_period"]).toBe("Ene 2024 – Mar 2026");
+  });
+
+  it("keeps health platform attribution on Sync instead of the master's thesis", () => {
+    for (const lang of ["en", "es"] as const) {
+      expect(translations[lang]["trayectoria.item_master_bullet_3"]).not.toMatch(/HealthKit|Google Fit/i);
+      expect(translations[lang]["projects.sync_long"]).toMatch(/Health Connect/);
+    }
   });
 
   it("keeps the Workbench workflow bilingual and explicit about verification", () => {
@@ -67,10 +70,13 @@ describe("translations", () => {
     }
   });
 
-  it("keeps the profile title consistent in public metadata", () => {
-    // This tests the runtime profile copy; index.html is checked by diff review.
-    expect(translations.en["hero.description"]).toContain("Full-Stack Developer focused on mobile");
-    expect(translations.es["hero.description"]).toContain("Desarrollador Full Stack con foco en móvil");
+  it("does not describe the profile as mobile-first in hero copy", () => {
+    expect(translations.en["hero.description"]).not.toMatch(/focused on mobile/i);
+    expect(translations.es["hero.description"]).not.toMatch(/foco en móvil/i);
+    expect(translations.en["about.bio_p1"]).not.toMatch(/internship/i);
+    expect(translations.es["about.bio_p1"]).not.toMatch(/prácticas/i);
+    expect(translations.en["about.bio_p2_tech"]).not.toMatch(/Spring Boot|FastAPI/i);
+    expect(translations.es["about.bio_p2_tech"]).not.toMatch(/FastAPI|Retrofit/i);
   });
 
 

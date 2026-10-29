@@ -42,7 +42,7 @@ const keepCli = await askChoice('Keep terminal CLI?', ['yes', 'no'], existing.ke
 const keepBoot = await askChoice('Keep boot sequence?', ['yes', 'no'], existing.keepBoot ?? 'yes');
 const aiCoderSection = await askChoice('Enable AI-Coder section?', ['yes', 'no'], existing.aiCoderSection ?? 'yes');
 
-const config = { name, tagline, email, linkedin, github, primaryColor, accentColor, displayFont, keepCli, keepBoot, aiCoderSection };
+const config = { ...existing, name, tagline, email, linkedin, github, primaryColor, accentColor, displayFont, keepCli, keepBoot, aiCoderSection };
 writeFileSync('portfolio.config.json', JSON.stringify(config, null, 2) + '\n');
 console.log('\nSaved to portfolio.config.json');
 rl.close();
