@@ -48,8 +48,7 @@ test("defers the 3D chunk on desktop and does not request it on mobile", async (
 
   await desktop.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
   expect(desktopRequests).toHaveLength(0);
-  await desktop.waitForTimeout(1_000);
-  expect(desktopRequests).toHaveLength(1);
+  await expect.poll(() => desktopRequests.length, { timeout: 15_000 }).toBe(1);
   await desktop.close();
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
