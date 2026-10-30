@@ -1,6 +1,6 @@
 # EGO v2: especificación de diseño
 
-**Estado:** especificación para revisión del usuario. La dirección visual y el alcance están elegidos; el copy y la selección final de pruebas públicas requieren validación. No autoriza implementación.
+**Estado:** dirección visual y ejecución autónoma autorizadas en el encargo del 30-10-2026. El plan técnico requiere revisión conforme a writing-plans; la publicación de datos exige respetar el protocolo de privacidad y los permisos conocidos.
 **Base revisada:** `main` en `1d2a38cd56dd8089412b0d0a7e35c3a6859d4ef6` (29 de octubre de 2026).
 **Objetivo:** rediseñar el portfolio para que presente con claridad ingeniería de software, IA agéntica aplicada, sistemas e integraciones, con pruebas reales y una experiencia editorial legible.
 
@@ -88,4 +88,4 @@ La documentación interna de EGO registra IBM AI Fundamentals y Elev8 School com
 - Confirmar qué proyectos y credenciales pueden exponerse, enlaces públicos, derechos sobre imágenes/capturas y contacto.
 - Inspeccionar configuración real de Vercel para saber si un push a esta rama publica una preview, su audiencia y si genera efectos externos.
 - Resolver coherencia entre AGENTS/README y package.json antes de tocar código; el package actual declara React 18.3, Vite 8.3, Tailwind 4.3 y React Router DOM 7.18, mientras algunas guías antiguas nombran versiones anteriores.
-- El plan de implementación se añade después de la aprobación explícita de esta especificación, siguiendo el flujo acordado de Superpowers.
+- El plan se documenta antes de implementar; la revisión del plan sigue la puerta explícita de writing-plans.
