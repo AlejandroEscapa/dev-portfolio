@@ -26,6 +26,8 @@ Ratios calculados con luminancia relativa WCAG:
 
 La combinación final de texto, fondo, estado hover, borde e indicador de foco debe comprobarse en contexto. Un borde decorativo no sustituye al contraste de controles y foco.
 
+El cálculo adicional `#57625E` sobre `#DCE3DD` da **4,85:1**; `#FAF9F6` sobre `#0E766E`, **5,20:1**. Las superficies `#DCE3DD` y `#F0F2EF` sobre `#FAF9F6` dan **1,24:1** y **1,07:1**: no bastan por sí solas como límite de controles necesarios. `#07635C` es una alternativa a evaluar, no un cambio aprobado: da **5,45:1** sobre `#DCE3DD` y **7,12:1** con texto blanco.
+
 ## Reglas
 
 - Un solo acento dominante; no añadir el morado típico de IA ni múltiples temas cromáticos.

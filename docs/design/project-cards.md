@@ -22,7 +22,9 @@ Los proyectos seleccionados forman una cuadrícula editorial tipo bento: jerarqu
 3. Si no existe un medio apropiado, usar fotografía profesional de un banco con licencia verificada o una composición neutral; no simular un producto.
 4. Optimizar formato, dimensiones, carga diferida y texto alternativo; evitar movimiento automático.
 
-## Casos candidatos por verificar
+## Casos candidatos históricos — no son la selección vigente
+
+La selección pública cerrada es GameVision, MatchVision, BD Películas, Casa Húmedo y Sync App (en desarrollo). WMS, NixNexo y Leasba están excluidos; la lista siguiente es un antecedente histórico y no autoriza su publicación.
 
 - WMS: trabajo evolutivo sobre sistema ajeno, siempre anonimizado.
 - NixNexo: práctica formativa finalizada; validar permiso y nombre público.
@@ -30,4 +32,4 @@ Los proyectos seleccionados forman una cuadrícula editorial tipo bento: jerarqu
 - Sync App: en desarrollo; comunicar estado sin afirmar lanzamiento.
 - Leasba: decidir si se trata como experiencia o proyecto tras contrastar fechas, rol y fuente canónica.
 
-La selección y el orden de portada quedan pendientes de contenido y material comprobados.
+El orden de portada y los medios dependen del contenido y material comprobados; la selección de cinco casos está cerrada.

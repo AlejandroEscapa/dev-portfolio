@@ -1,6 +1,6 @@
 # EGO v2: especificación de diseño
 
-**Estado:** dirección visual y ejecución autónoma autorizadas en el encargo del 30-10-2026. El plan técnico requiere revisión conforme a writing-plans; la publicación de datos exige respetar el protocolo de privacidad y los permisos conocidos.
+**Estado:** dirección visual acordada; la implementación queda pendiente de autorización expresa del propietario tras revisar el plan. El plan técnico requiere revisión conforme a writing-plans; la publicación de datos exige respetar el protocolo de privacidad y los permisos conocidos.
 **Base revisada:** `main` en `1d2a38cd56dd8089412b0d0a7e35c3a6859d4ef6` (29 de octubre de 2026).
 **Objetivo:** rediseñar el portfolio para que presente con claridad ingeniería de software, IA agéntica aplicada, sistemas e integraciones, con pruebas reales y una experiencia editorial legible.
 
@@ -8,7 +8,7 @@
 
 Portfolio editorial luminoso, compacto y centrado en evidencia: personalidad visual por composición, tipografía y medios reales, manteniendo una identidad propia. Se elige la dirección **B, hero con mini panel de señales**, y la composición **B1, abstracta y minimalista**. Evoca conexiones entre agentes, herramientas, datos y sistemas; es una metáfora visual, nunca un diagrama de arquitectura real.
 
-La referencia Apple se limita a claridad, jerarquía y atención al detalle. TasteSkill aporta reglas anti-plantilla, auditoría antes del rediseño, disciplina del hero, consistencia visual y control de movimiento. No se replica una web o marca ajena.
+La referencia Apple se limita a claridad, jerarquía y atención al detalle. Impeccable guía la evaluación de diseño dentro de la dirección acordada; TasteSkill complementa la auditoría sin imponer reglas genéricas que alteren las decisiones aprobadas. No se replica una web o marca ajena.
 
 ## Alternativas consideradas
 
@@ -21,7 +21,7 @@ La referencia Apple se limita a claridad, jerarquía y atención al detalle. Tas
 - Hacer comprensible en el primer viewport móvil quién es el profesional, qué problemas de software aborda y cómo ver pruebas o contactar.
 - Dar protagonismo demostrable a ingeniería de software, IA agéntica aplicada y sistemas/integraciones.
 - Presentar proyectos elegidos y permitir llegar a un archivo completo con casos individuales.
-- Contar experiencia profesional con precisión, separar trabajo sobre un WMS ajeno de proyectos propios y preservar confidencialidad.
+- Presentar únicamente una mención genérica de experiencia profesional y preservar la confidencialidad.
 - Dar al sistema una base visual accesible, adaptable a móvil y escritorio, y compatible con el stack existente.
 
 ## No objetivos
@@ -40,11 +40,18 @@ Orden propuesto:
 2. **Proyectos seleccionados:** mosaico bento editorial con jerarquía asimétrica; casos diversos por tipo de evidencia. Enlace claro «Ver todos mis proyectos».
 3. **Archivo de proyectos:** listado completo y filtrable solo si las fuentes y el número de casos justifican filtros; cada proyecto abre detalle accesible con contexto, aportación, evidencia, estado y enlaces.
 4. **Stack:** categorías comprensibles, sin barras ni puntuaciones subjetivas. Incluir solo tecnologías defendibles con evidencia actual.
-5. **Experiencia:** puestos reales, fechas y alcance. WMS existente de un tercero: mantenimiento, desarrollo evolutivo, mejoras, incidencias e integraciones. Nunca describirlo como producto propio ni atribuir la creación del sistema.
+5. **Experiencia:** una mención genérica y breve de experiencia profesional en software, sin empresa, WMS, cifras ni detalles internos.
 6. **Sobre mí:** trayectoria y forma de trabajar, sin biografía inflada ni frases genéricas.
 7. **Contacto:** canales públicos verificados y alternativa clara.
 
 La navegación, traducciones ES/EN, rutas actuales, SEO y enlaces existentes se auditan antes de decidir qué preservar o modificar.
+
+### Contenido aprobado para la primera versión
+
+- Casos: GameVision y MatchVision (TFM), BD Películas y Casa Húmedo (personales), y Sync App (personal, en desarrollo). Casa Húmedo queda clasificado como proyecto personal por decisión del propietario.
+- No incluir WMS, Leasba ni NixNexo como casos. No publicar métricas internas de EGO.
+- Mantener una mención breve de experiencia profesional, sin empresa, WMS, cifras ni detalles internos.
+- Verificar estado, enlaces y permisos de demos/medios al auditar cada ficha; Sync debe identificarse como trabajo en desarrollo.
 
 ## Dirección visual
 
@@ -56,8 +63,8 @@ La navegación, traducciones ES/EN, rutas actuales, SEO y enlaces existentes se 
 
 ## Hero y responsive
 
-- En escritorio: composición dividida, titular a la izquierda y arte B1 a la derecha. H1 en no más de dos líneas como guía. Navegación en una línea si existe.
-- En móvil: H1, propuesta y CTA aparecen primero; arte debajo o en columna secundaria. Contenido esencial y acción primaria caben en el primer viewport típico sin sacrificar tamaño legible.
+- En escritorio: composición dividida, titular a la izquierda y arte B1 a la derecha. H1 preferiblemente breve; las dos líneas son una guía flexible, subordinada a la legibilidad, traducción y zoom. Navegación en una línea si existe.
+- En móvil: H1, propuesta y CTA aparecen primero; arte debajo o en columna secundaria. Procurar que el contenido esencial y la acción principal aparezcan en el primer viewport de referencia, sin comprometer legibilidad, traducción, reflow ni zoom.
 - Texto del hero breve: objetivo de hasta 20 palabras y no más de cuatro líneas para el subtítulo.
 - No añadir flecha o texto «scroll», folios decorativos, tiras técnicas, estados falsos ni etiquetas sobre imágenes.
 - No reutilizar directamente el hero 3D existente; inspeccionar dependencias y rutas antes de retirarlo o conservar alternativas.
@@ -66,15 +73,15 @@ La navegación, traducciones ES/EN, rutas actuales, SEO y enlaces existentes se 
 
 La fuente EGO es privada: `AlejandroEscapa/ego-data`, rama predeterminada `master`. Fuentes consultadas: `data/proyectos.md`, `evidencia/kpis.md`, `data/verificaciones.md`, `docs/PROTOCOLO.md`, `data/skills.md`, `estrategia/posicionamiento.md`. La fuente define filtros PRIV-1..7. Este documento no sustituye el purge humano descrito por EGO.
 
-Datos de trabajo verificados en EGO: 210 issues creados o asignados, 138 cierres formales (65,7%), 44 incidencias con método documentado y 12 historias. Usar el lenguaje exacto y explicar que 65,7% es cierre formal sobre los issues atendidos, no una tasa de resolución del equipo. Verificar de nuevo antes de publicar por si cambian los datos.
+Los datos agregados de trabajo registrados en EGO no forman parte del contenido público aprobado para esta versión. No trasladar métricas ni historias internas al portfolio.
 
-Proyectos a evaluar, no todos aprobados para portada: NixNexo, Leasba, TFM (GameVision y MatchVision), Sync App en desarrollo, más el caso profesional del WMS anonimizado. EGO marca GameVision y MatchVision como TFM con 9/10; Sync App como MVP activo/en iteración. No presentar Sync App como lanzada. NixNexo fue una práctica formativa completada, no un puesto posterior ni un rol de liderazgo. Enlaces, activos y permisos de cada proyecto requieren revisión al preparar contenido final.
+El contenido aprobado para casos figura arriba: GameVision y MatchVision (TFM), BD Películas y Casa Húmedo (personales), y Sync App (personal, en desarrollo). La selección está cerrada; enlaces, disponibilidad de demos, derechos de medios y copy final se comprueban antes de publicar. No presentar Sync App como lanzada.
 
 La documentación interna de EGO registra IBM AI Fundamentals y Elev8 School como verificados, y un enlace del certificado de BIG School roto. No usar el enlace roto como prueba pública hasta corregirlo. Validar la disponibilidad de cada credencial en el momento de publicarla.
 
 ## Criterios de aceptación para la futura implementación
 
-- El primer viewport de móvil muestra H1, descripción breve y CTA principal con contraste y tamaño cómodos.
+- En móvil, priorizar H1, descripción y CTA principal en el primer viewport de referencia cuando sea compatible con contraste, legibilidad, traducción y zoom; no recortar ni reducir el contenido para forzarlo.
 - No hay desbordamiento horizontal ni destinos rotos; el archivo permite alcanzar todos los casos aprobados.
 - Teclado, foco visible, estructura semántica, nombres accesibles, contraste WCAG AA para texto normal (4,5:1) y movimiento reducido funcionan en el recorrido completo.
 - Cada afirmación pública tiene fuente y aprobación de privacidad; rol, fechas, estado y contribución son exactos.
@@ -85,7 +92,7 @@ La documentación interna de EGO registra IBM AI Fundamentals y Elev8 School com
 ## Riesgos y decisiones pendientes
 
 - Revalidar el diagnóstico de overflow, alto del hero, texto pequeño y destinos del informe de auditoría del 28-10-2026 contra el código de la base elegida; no asumir que esas medidas siguen vigentes.
-- Confirmar qué proyectos y credenciales pueden exponerse, enlaces públicos, derechos sobre imágenes/capturas y contacto.
+- Confirmar en la auditoría los enlaces, disponibilidad de demos, derechos sobre imágenes/capturas y canales de contacto; la selección de casos y la exclusión de datos laborales ya están decididas.
 - Inspeccionar configuración real de Vercel para saber si un push a esta rama publica una preview, su audiencia y si genera efectos externos.
 - Resolver coherencia entre AGENTS/README y package.json antes de tocar código; el package actual declara React 18.3, Vite 8.3, Tailwind 4.3 y React Router DOM 7.18, mientras algunas guías antiguas nombran versiones anteriores.
 - El plan se documenta antes de implementar; la revisión del plan sigue la puerta explícita de writing-plans.

@@ -1,6 +1,6 @@
 # Perfil profesional publicable: borrador para revisión
 
-**Estado:** extracto de trabajo, no publicación automática. Derivado de EGO privado el 30-10-2026; revisar tono, exactitud y permisos antes de copiarlo a la web.
+**Estado:** antecedente privado de trabajo, no contenido aprobado para publicación. Prevalecen la spec y el plan actuales: quedan excluidos WMS, Leasba, NixNexo y métricas internas; la experiencia profesional se limita a una mención genérica. Derivado de EGO privado el 30-10-2026; revisar tono, exactitud y permisos antes de copiarlo a la web.
 
 ## Posicionamiento
 
