@@ -8,9 +8,9 @@
 
 **Rutas propuestas:** `/` conserva la portada, `/projects` presenta el archivo y `/projects/:id` abre cada caso publicable. Estas rutas son una decisión técnica de este plan para cumplir el archivo independiente del briefing; las etiquetas visibles se traducen, las rutas permanecen estables entre idiomas. Un ID inexistente muestra NotFound. Los enlaces del navegador son enlaces reales; atrás/adelante y recarga funcionan. Verificar el fallback de Vercel para rutas SPA antes de publicar.
 
-**Compatibilidad de navegación:** conservar `#hero`, `#projects`, `#about` (stack), `#trayectoria` y `#contact` en la portada. Los demás fragmentos actuales se conservan en el bloque al que se integre su contenido: `#ai-workbench`, `#certifications`, `#education`, `#formacion`, `#contributions`, `#sidequests` y `#stats`; si un contenido no puede publicarse, su fragmento apunta al bloque semántico relacionado, sin duplicar IDs. Los enlaces de páginas internas usan `/#fragmento`; probar carga directa y scroll tras el montaje. El selector conserva `portfolio-lang` y actualiza `document.documentElement.lang`.
+**Compatibilidad de navegación:** conservar `#hero` → presentación, `#projects` → proyectos seleccionados, `#about` → stack, `#trayectoria` → experiencia genérica y `#contact` → contacto. `#ai-workbench` → IA aplicada dentro del stack; `#certifications` → credenciales y `#education` / `#formacion` → formación solo si esos contenidos se publican; en caso contrario, retirar y documentar esos fragmentos sin crear destinos engañosos. `#contributions`, `#sidequests` y `#stats` se conservan únicamente si existe contenido correspondiente publicable; de lo contrario se retiran y documentan. No duplicar IDs. Los enlaces internos de páginas de caso usan `/#fragmento`; probar carga directa y scroll tras el montaje. El selector conserva `portfolio-lang` y actualiza `document.documentElement.lang`.
 
-**Stack:** React 18, Vite 8, Tailwind 4, React Router 7, Vitest y Playwright; versiones exactas y scripts en `package.json` y `package-lock.json`.
+**Tech Stack:** React 18, Vite 8, Tailwind 4, React Router 7, Vitest y Playwright. En la base `887d153`, `package.json` declara React 18.3.1, Vite 8.3.5, Tailwind 4.3.2 y React Router DOM 7.18.5. `AGENTS.md` está desactualizado y se sincronizará con `package.json` durante la auditoría.
 
 **Especificación:** `docs/superpowers/specs/2026-10-30-ego-v2-design.md`; leer también `docs/design/*.md`, `docs/content/professional-profile.md` y `docs/superpowers/ego-v2-briefing.md`.
 
@@ -23,7 +23,11 @@
 - No exponer información interna de EGO ni del WMS. El WMS es un sistema de terceros mantenido y evolucionado, nunca creación propia. Sync está en desarrollo. No inventar cifras ni resultados.
 - Paleta `#FAF9F6`, `#F0F2EF`, `#DCE3DD`, `#57625E`, `#162522`, `#0E766E`; Space Grotesk, Geist Sans y Geist Mono. Los valores viven en tokens fuente; no editar archivos generados a mano.
 - ES/EN equivalentes, navegación con teclado, foco visible, contraste AA, `prefers-reduced-motion`, semántica y ausencia de desbordamiento. No retrasar contenido esencial ni introducir reproducción continua o scroll secuestrado.
-- La dirección aprobada prevalece sobre las reglas genéricas de TasteSkill: no sortear una nueva identidad, ni exigir animaciones continuas o eliminar la tercera fuente acordada. Documentar excepciones del inspector.
+- La dirección aprobada prevalece sobre las skills. Impeccable guía la evaluación de diseño; TasteSkill complementa sin sortear otra identidad, exigir animaciones continuas ni eliminar la tercera fuente. Si Impeccable no está disponible, registrar la limitación sin instalarlo ni sustituirlo por reglas genéricas.
+- Retirar boot, dock, terminal, Spotlight, CRT, cursor y hero 3D; conservar cambio de idioma ES/EN y navegación útil. Auditar consumidores antes de quitar dependencias.
+- Casos públicos aprobados: GameVision y MatchVision (TFM), BD Películas y Casa Húmedo (personales), Sync App (personal, en desarrollo). Excluir WMS, Leasba y NixNexo; no publicar métricas ni detalles de EGO.
+- Mantener una mención genérica de experiencia profesional sin empresa, WMS, cifras ni detalles internos.
+- Usar `/projects` para el archivo y `/projects/:id` para cada caso; rutas estables entre idiomas.
 - Reutilizar capacidades existentes; retirar dependencias solo tras comprobar todos sus consumidores. No cambiar primitivas shadcn directamente.
 
 ## Diagnóstico y mapa
@@ -50,23 +54,32 @@ La compilación de producción también terminó correctamente; `npm run perf:bu
 2. Idiomas y copy largos: no aparecen claves literales, solapamientos ni recortes a 320 px y con zoom de texto.
 3. Medios sin permiso o enlace roto: se omiten o usan composición neutral, sin fingir captura ni prueba.
 4. Interacción sin ratón o con movimiento reducido: navegación, archivo, detalle y formulario funcionan y el contenido permanece visible.
-5. Carga fallida de fuentes, vídeo o JavaScript: fallback legible; ninguna acción depende de un vídeo o una animación.
+5. Fuentes o vídeo fallidos: fallback legible y ninguna acción dependiente de vídeo o animación. Sin JavaScript, la SPA no promete contenido completo: presentar un mensaje útil mediante `<noscript>` con una vía de contacto público verificada.
+
+## Review Focus
+
+1. Una ruta de caso cargada directamente, recargada o con ID inexistente debe mostrar el caso o NotFound; cubrir en Playwright.
+2. Un medio o enlace ausente no debe producir una captura falsa, un enlace roto ni un error de render; cubrir en pruebas de datos/componentes.
+3. Las anclas antiguas y enlaces ES/EN deben seguir llevando a contenido visible; cubrir en Playwright y pruebas de idioma.
+4. Retirar el shell no debe dejar consumidores, accesos muertos ni dependencias de ejecución sin uso; comprobar imports y navegación con teclado.
+5. En 320 px, zoom de texto y `prefers-reduced-motion`, el contenido y las acciones deben seguir disponibles; comprobar con capturas y recorrido manual.
 
 ## Tarea 1 — Línea de base y contrato de contenido
 
 **Archivos:** leer `src/data/{projects,trayectoria,certifications,contributions,sidequests}.ts`, `src/i18n/translations.ts`, `portfolio.config.json`, `index.html`, `src/lib/{spotlight-items,cli-commands,scroll}.ts`, `tests/` y configuración de Vercel disponible.
 
-- [ ] Registrar commit, estado Git, versión Node/npm, instalación y scripts efectivos; ejecutar `npm run build`, `npm test`, `npm run lint`, `npm run perf:budget` y `npm run test:e2e` sobre el build. Registrar fallos preexistentes sin atribuirlos al rediseño.
+- [ ] Registrar commit, estado Git, versiones Node/npm, instalación y scripts efectivos. Confirmar versiones desde `package.json`/lockfile y sincronizar las referencias obsoletas de `AGENTS.md`; no inferir el stack desde documentación antigua.
+- [ ] Ejecutar `npm run build`, `npm test`, `npm run lint`, `npm run perf:budget` y `npm run test:e2e` sobre la base; registrar resultados/fallos preexistentes. Un E2E sin navegador instalado queda como no ejecutado, no como fallo funcional.
 - [ ] Capturar producción local en 1440×900, 768×1024 y 390×844, y revisar 320 px, teclado y movimiento reducido. Anotar desbordamientos, navegación, destinos, primer viewport y pesos reales; no reutilizar cifras históricas como mediciones actuales.
-- [ ] Inventariar enlaces, anclas, medios y permisos por proyecto, credenciales y canales. Preparar matriz privada fuente → afirmación → permiso → destino; no copiar datos internos al repositorio. Contrastar el perfil con EGO sin modificarlo.
-- [ ] Seleccionar para portada únicamente casos verificables y autorizados, con variedad real; mantener el resto en archivo si son publicables. Si no hay medios autorizados, usar arte neutral. Preguntar al propietario por permisos y datos que realmente bloqueen la publicación; no tratarlos como concedidos por el plan.
+- [ ] Elaborar una matriz para cada caso con copy ES/EN, atribución y contribución, estado, fuentes, URLs, disponibilidad y permisos de cada medio; registrar qué se ha verificado y omitir lo no verificable. Auditar los cinco casos aprobados: GameVision, MatchVision, BD Películas, Casa Húmedo y Sync App. Verificar copy, estado, enlaces y medios; Sync se identifica como «en desarrollo». Si un activo no está autorizado o disponible, usar composición editorial neutral o excluir ese activo.
+- [ ] Mantener fuera del contenido público WMS, Leasba, NixNexo, métricas y datos internos de EGO. Validar canales de contacto y cualquier credencial por enlace antes de mostrarla; no asumir permiso a partir de que exista en el repositorio.
 - [ ] Registrar Vercel preview y audiencia solo si hay acceso; sin verificación no hacer push. Resultado: inventario y capturas de referencia, con incertidumbres explícitas.
 
 ## Tarea 2 — Tokens, tipografía y estructura base
 
 **Archivos:** `src/styles/tokens/semantic/{colors,layout,typography,motion}.json`, `src/styles/tokens/themes/*.json`, `src/styles/tokens/tokens.index.json`, `src/index.css`, `index.html`, pruebas de tokens.
 
-- [ ] Definir roles de fondo, superficies, texto, acento, foco y estados en HSL conforme a la paleta; mantener texto normal ≥4,5:1 y controles/foco distinguibles. No usar petróleo sobre salvia para texto normal: 4,19:1.
+- [ ] Definir roles de fondo, superficies, texto, acento, foco y estados en HSL conforme a la paleta; probar los pares efectivos de texto/superficie, CTA, hover, borde de control y foco contra sus fondos adyacentes. Texto normal ≥4,5:1; controles e indicadores necesarios ≥3:1 cuando corresponda, con foco visible y geometría suficiente. Acento #0E766E sobre #DCE3DD da 4,19:1: no usarlo para texto normal. #07635C es solo una alternativa a evaluar, no un cambio de paleta aprobado.
 - [ ] Incorporar las tres fuentes acordadas con origen/licencia, pesos necesarios, `font-display` y fallbacks; definir escala fluida cercana a 16/26/42/68 px, sin forzar saltos que dañen lectura. Retirar preload fotográfico cuando deje de utilizarse.
 - [ ] Rehacer marco, anchura y ritmo con tokens; revisar consumidores de temas y persistencia antes de retirar sus variantes. No dejar controles de tema que ya no tengan efecto.
 - [ ] Actualizar pruebas de contraste para combinaciones reales, hover y foco; ejecutar `npm run tokens:test`, `npm run build` y comprobar que regenerar tokens no produce diferencias inesperadas. Capturar ejemplos en ambas lenguas y tamaños.
@@ -77,18 +90,18 @@ La compilación de producción también terminó correctamente; `npm run perf:bu
 
 - [ ] Crear navegación visible desde el inicio con enlaces a proyectos, stack, experiencia y contacto, selector ES/EN y menú móvil con nombre, estado expandido, cierre y foco operables por teclado. Mantener skip link y destino enfocable.
 - [ ] Sustituir el hero actual por nombre/rol, propuesta concreta y CTA «Ver proyectos» y «Contactar»; la composición abstracta de nodos y conexiones es decorativa, accesible como tal, sin texto falso ni representación de arquitectura. El texto es prioritario en móvil; no debe ocultarse durante la carga.
-- [ ] Retirar del montaje fondo, ruido, boot, CRT, dock, terminal y cursor si dejan de servir a la dirección; mantener cambio de idioma accesible. Auditar todas sus funciones y enlaces antes de borrar archivos. Decidir y documentar el destino de Spotlight y de cada ancla antigua; nunca dejar accesos muertos.
-- [ ] Probar primer viewport en 390×844 y 320×568 en ES/EN; comprobar CTA, foco, fallback de fuentes y reducción de movimiento. Actualizar pruebas que exigían secuencia de boot o carga de `HeroScene` para comprobar ahora que no se solicita el chunk 3D.
+- [ ] Retirar del montaje boot, CRT, dock, terminal, Spotlight, cursor y HeroScene/3D. Conservar el cambio de idioma y navegación útil; eliminar componentes/dependencias solo tras revisar todos sus consumidores. Mantener anclas antiguas con destino visible o redirección explícita.
+- [ ] Revisar el primer viewport en 390×844 y 320×568 en ES/EN; las líneas del H1 y el encaje inicial son objetivos flexibles subordinados a legibilidad, traducción, reflow y zoom. Comprobar CTA, foco, fallback de fuentes y reducción de movimiento. Actualizar pruebas que exigían secuencia de boot o carga de `HeroScene` para comprobar ahora que no se solicita el chunk 3D.
 
 ## Tarea 4 — Proyectos, archivo y casos
 
 **Archivos:** `src/data/projects.ts`, `src/App.tsx`, `src/pages/ProjectsArchive.tsx` y `src/pages/ProjectCase.tsx` (crear), `src/components/sections/Projects.tsx`, `src/components/sections/projects/**`, `src/i18n/translations.ts`, `src/data/projects.test.ts`, pruebas de componentes y Playwright.
 
-**Contrato:** el catálogo es la única fuente de casos; cada entrada publicable identifica nombre, categoría/estado, resumen y detalle traducibles, medio autorizado o composición neutral y enlaces opcionales comprobados. Nunca renderizar campos o enlaces inexistentes como si fueran pruebas.
+**Contrato:** el catálogo es la única fuente de casos; el archivo solo incluye GameVision, MatchVision, BD Películas, Casa Húmedo y Sync App. Cada entrada identifica nombre, categoría/estado, resumen y detalle traducibles, medio autorizado o composición neutral y enlaces opcionales comprobados. Nunca renderizar campos o enlaces inexistentes como pruebas.
 
-- [ ] Preparar datos por caso: contexto, aportación individual, decisión técnica, resultado respaldado, tecnologías y estado. WMS aparece como experiencia, no como producto propio; preservar acceso al caso anonimizado solo si su texto está autorizado. Sync se etiqueta «en desarrollo».
+- [ ] Preparar datos por caso: contexto, aportación individual, decisión técnica, resultado respaldado, tecnologías y estado. No crear ficha WMS ni incorporar métricas de EGO. Sync se etiqueta «en desarrollo»; los medios conceptuales se identifican como tales o se sustituyen por arte neutral.
 - [ ] Mantener una lista explícita de IDs destacados separada del catálogo; derivar ambas vistas del mismo registro. Añadir al modelo campos traducibles opcionales para contexto, aportación, decisiones, resultados y evidencia; cada sección opcional se omite si carece de fuente aprobada. Una prueba comprueba IDs únicos, que los destacados existen, y que todas las claves visibles resuelven en ES y EN.
-- [ ] Sustituir el carrusel por mosaico editorial asimétrico de casos seleccionados y enlace real a `/projects`; el archivo distingue personal, profesional, académico y en desarrollo mediante texto, sin filtros innecesarios. Los seis casos actuales se evalúan individualmente; retirar uno de portada no implica ocultarlo del archivo si es publicable.
+- [ ] Sustituir el carrusel por mosaico editorial asimétrico de destacados y enlace real a `/projects`; el archivo distingue personal, académico y en desarrollo mediante texto, sin filtros innecesarios. Solo aparecen los cinco casos aprobados; no hay categoría ni ficha profesional.
 - [ ] Implementar `/projects/:id` como página con H1, contexto, contribución, evidencia disponible y enlace de vuelta al archivo. Los enlaces a cada caso usan su ID estable; si no existe o no es publicable, renderizar NotFound. Preferir imagen estática o vídeo bajo demanda, sin autoplay ni bucles.
 - [ ] Probar catálogo vacío, medio y enlace ausentes, acceso con teclado, ruta directa, recarga, ID desconocido y navegación atrás/adelante; verificar traducciones y ausencia de estado falso. Actualizar pruebas del carrusel y assets según el comportamiento nuevo.
 
@@ -97,8 +110,9 @@ La compilación de producción también terminó correctamente; `npm run perf:bu
 **Archivos:** `sections/{About,TechBento,Trayectoria,AIWorkbench,Education,Certifications,Contributions,SideQuests,Stats,Contact}.tsx`, `sections/contact/ContactForm.tsx`, `Footer.tsx`, datos e i18n correspondientes.
 
 - [ ] Presentar stack en seis disciplinas: backend, frontend, mobile, datos, IA agéntica y automatización, y herramientas e infraestructura; incluir solo tecnologías defendibles, sin puntuaciones subjetivas. Integrar IA aplicada con evidencia verificable, no como promesa ni catálogo de etiquetas. Separar experiencia de proyectos y sustituir el pin horizontal por recorrido vertical normal.
-- [ ] Integrar formación y credenciales verificadas donde apoyen el relato; no publicar Elev8 hasta resolver discrepancia ni BIG School con enlace roto. Eliminar o integrar contribuciones, side quests y stats según evidencia, sin métricas inventadas ni secciones vacías. Preservar o redirigir anclas públicas útiles.
-- [ ] Crear sobre mí y cierre a partir del perfil revisado; conservar un enlace visible a `/cv.pdf`, previa comprobación de su contenido y disponibilidad. Conservar contacto funcional y enlaces reales; el formulario sigue siendo `mailto:`, con etiquetas visibles, errores accesibles y explicación clara de que abre el cliente de correo. No indicar que el mensaje ha sido enviado.
+- [ ] Mantener una mención genérica de experiencia profesional sin empresa, sistema, cifras ni detalles internos. Integrar formación y credenciales solo si el enlace está verificado; no publicar Elev8 hasta resolver discrepancia ni BIG School con enlace roto. No trasladar métricas internas de EGO.
+- [ ] Eliminar o integrar contribuciones, side quests y stats según evidencia, sin métricas inventadas ni secciones vacías. Preservar o redirigir anclas públicas útiles.
+- [ ] Crear sobre mí y cierre a partir del perfil revisado; revisar contenido, actualidad, privacidad y disponibilidad de `/cv.pdf`; mostrar el enlace solo si supera esa revisión. Conservar contacto funcional y enlaces reales; el formulario sigue siendo `mailto:`, con etiquetas visibles, errores accesibles y explicación clara de que abre el cliente de correo. No indicar que el mensaje ha sido enviado.
 - [ ] Probar navegación por teclado, validación, contenido traducido y construcción del `mailto:`; comprobar foco, accesibilidad y ausencia de overflow a 320 px y zoom 200%.
 
 ## Tarea 6 — Limpieza, SEO y regresiones
@@ -115,6 +129,10 @@ La compilación de producción también terminó correctamente; `npm run perf:bu
 **Archivos:** pruebas Playwright y registro de revisión en `docs/superpowers/` sin datos privados.
 
 - [ ] Inspeccionar el build de producción local en 1440, 768 y 390 px y a 320 px; comparar con la línea de base. Revisar todas las secciones, ambos idiomas, estados de foco, menú, archivo, detalle, formulario y fallback de fuentes; corregir las tres debilidades visuales principales y volver a capturar. En proyectos, revisar hover y foco equivalentes y transiciones breves sin reproducción ni movimiento permanente; reduced motion elimina desplazamientos.
-- [ ] Usar TasteSkill para inspección y crítica cuando sus requisitos de ejecución estén disponibles. Registrar advertencias justificadas por decisiones EGO; sus prohibiciones genéricas de mono y su mínimo de animaciones no sustituyen la especificación. No declarar una inspección aprobada si no se ha ejecutado.
+- [ ] Evaluar el diseño con Impeccable dentro de la dirección aprobada, y usar TasteSkill como complemento cuando esté disponible. Registrar las limitaciones de herramientas y las excepciones justificadas; no instalar Impeccable como parte de esta revisión ni declarar una inspección aprobada si no se ha ejecutado.
 - [ ] Revisar contraste, movimiento reducido, enlaces y privacidad con el propietario; informar de fuentes y licencias de medios. Entregar lista de cambios, pruebas, límites, riesgos y capturas. La revisión humana y la comprobación de privacidad son necesarias antes de publicar.
 - [ ] Guardar checkpoints locales por tarea cuando proceda. No hacer push hasta conocer el comportamiento de las previews; no abrir PR, fusionar ni desplegar sin autorización.
+
+### Contrato de rutas y comprobación en hosting
+
+`/`, `/projects` y `/projects/:id` usan enlaces reales y rutas estables entre idiomas. Un ID desconocido muestra NotFound sin contenido de otro caso. Comprobar navegación directa, recarga, atrás/adelante y enlaces desde cada ficha; validar el fallback SPA en la configuración y entorno efectivos de Vercel antes de publicar, sin presuponer que ya existe. Revisar visualmente portada, archivo y fichas en móvil y escritorio, en ES/EN, con teclado y movimiento reducido.

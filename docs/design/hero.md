@@ -10,7 +10,7 @@
 
 ## Primer viewport móvil
 
-El titular, la descripción y el CTA principal aparecen sin scroll en un móvil de referencia. El arte va después o se reduce para dar prioridad al contenido. Verificar a alturas de pantalla reales y con zoom de texto.
+Se procura que el titular, la descripción y el CTA principal aparezcan sin scroll en un móvil de referencia; es un objetivo flexible subordinado a legibilidad, traducción, reflow y zoom. El arte va después o se reduce para dar prioridad al contenido. Verificar a alturas de pantalla reales y con zoom de texto.
 
 ## Límites de diseño
 
