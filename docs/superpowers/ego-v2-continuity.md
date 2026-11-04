@@ -92,3 +92,30 @@ Top three problems (most visible first), each with the screenshot it shows in an
 ## Remaining gate
 
 The local branch is ready for preview review. Vercel's preview protection is team SSO (`all_except_custom_domains`), which means a push can create a team-visible preview. Recheck Vercel settings immediately before pushing. Do not push until the owner approves that audience/effect; no merge, PR, or production deploy is authorized.
+
+## 2026-11-04 — owner-authorized push and preview follow-up
+
+- The owner explicitly authorized the push after being told that Vercel may
+  create a team-SSO-protected preview. `redesign/ego-v2` is pushed and the
+  remote SHA is `24e08171c90844231e7e2f271b44b61812c46ff4`; `main` is unchanged.
+- Vercel project protection was rechecked immediately before the push:
+  SSO is enabled for all non-custom-domain deployments; password and trusted-IP
+  protection are disabled.
+- Vercel created preview `dpl_2XhhNeSv8Ppw1TAUoZHzqYxmpcbL` for that SHA, but
+  its state is `BLOCKED` and its error link points to account configuration.
+  Reading build events returned 403 because this connector lacks the team's
+  access grant; no access boundary was bypassed.
+- The five pushed commits use the local `creatorsco.com` author identity,
+  unlike the preceding READY deployment's owner-linked GitHub email. Vercel's
+  current collaboration docs require private-repo commit authors to be linked
+  to GitHub and members of the Vercel team. This makes attribution the leading
+  hypothesis, not a confirmed root cause. A small follow-up commit will use the
+  previously accepted owner identity; no prior commit will be rewritten.
+- The retired `src/data/projects.ts` catalog is referenced only by the old,
+  unmounted projects subsystem; active routes use `src/data/case-studies.ts`.
+  Its stale records are absent from the current production bundle. The module
+  was retained with its dependents rather than deleting a larger dormant tree.
+- The local `/demo` and root preview inspection found personal catalog data on
+  the separate BD Películas deployment. Neither URL nor its repository is
+  linked from the portfolio. This separate project and repository were not
+  modified; no Vercel access or deployment settings were changed.
