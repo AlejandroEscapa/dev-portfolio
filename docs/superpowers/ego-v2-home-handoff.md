@@ -1,29 +1,69 @@
-# Prompt handoff — continuar EGO v2 en casa
+# EGO v2 — current handoff
 
-Copia este prompt en la siguiente sesión de Codex desde el checkout del repositorio:
+This file supersedes the earlier home handoff and is the current continuation
+note for `redesign/ego-v2`. Historical briefs remain useful as source context;
+the approved specification, plan, owner decisions and current implementation
+take precedence when they differ.
 
-```text
-Continúa el trabajo de EGO v2 en AlejandroEscapa/dev-portfolio, rama redesign/ego-v2. Primero inspecciona `git status --short --branch` y lee completos, antes de decidir o editar:
+## State on 4 November 2026
 
-- AGENTS.md
-- docs/superpowers/ego-v2-briefing.md
-- docs/superpowers/ego-v2-handoff.md
-- docs/superpowers/specs/2026-10-30-ego-v2-design.md
-- docs/design/visual-direction.md, typography.md, colors.md, hero.md, project-cards.md, motion.md y design-system.md
-- docs/content/professional-profile.md
-- docs/superpowers/plans/2026-10-30-ego-v2-implementacion.md
+- Local branch: `redesign/ego-v2`; local commits are based on `f2d406a` and are
+  two commits ahead of `origin/redesign/ego-v2`.
+- Implementation commit: `211dfd2 feat: implement EGO v2 portfolio`.
+- The owner authorized autonomous implementation and local commits. A push has
+  not been authorized because it can create a Vercel preview.
+- Vercel project `spark-portfolio` previously showed team SSO protection for
+  previews (`all_except_custom_domains`). Verify this again before any push; if
+  confirmed, explain the audience and get explicit approval. Do not merge, open
+  a PR, or deploy to production.
+- `main` remains unchanged. No backup ZIP or `ego-data` repository was modified.
 
-La spec, el briefing y las decisiones expresas del propietario SIEMPRE prevalecen sobre sugerencias o reglas genéricas de las skills. No repitas decisiones visuales ya aprobadas ni cambies de dirección. Usa Ponytail full para simplificar; Impeccable dirige la evaluación visual dentro de la identidad acordada y TasteSkill aporta apoyo complementario. No dejes que TasteSkill cambie la paleta, las tres familias tipográficas ni el motion aprobado.
+## What is implemented
 
-Estado al 4 nov 2026: base `redesign/ego-v2` en `f2d406a`. El propietario autorizó implementación autónoma en esa rama. Decisiones cerradas: retirar el shell OS y el hero 3D; usar archivo `/projects` y casos `/projects/:id`; incluir GameVision, MatchVision, BD Películas, Casa Húmedo y Sync App (en desarrollo); excluir WMS, Leasba, NixNexo y métricas EGO; mantener una mención genérica de experiencia de software e incluir que trabajó tres años en hostelería mientras financiaba su educación. No hacer push, PR, merge ni despliegue sin la autorización indicada.
+- Bilingual editorial home page, `/projects` archive, `/projects/:id` case
+  pages, stable routes across language changes, direct navigation, reload,
+  back/forward and localized not-found behavior.
+- Approved cases only: GameVision, MatchVision, BD Películas, Casa Húmedo and
+  Sync App (in development). External project links are limited to public
+  repositories verified during implementation. Unverified demos and media are
+  omitted; project art is abstract CSS, not product screenshots.
+- Brief software experience, the approved three-year hospitality background,
+  verified public profile links, and truthful `mailto:` contact copy.
+- Retired the old desktop-shell experience and removed its public assets,
+  including the unreviewed CV. Updated design tokens and project docs.
 
-TasteSkill v2 está instalada en `.agents/skills/design-taste-frontend/` y registrada en `skills-lock.json`. El último intento de instalar Chromium de Playwright se interrumpió al 10%; comprueba si terminó posteriormente. Línea base ejecutada: `npm ci` OK (scripts postinstall de SWC/esbuild bloqueados por configuración local); `npm test` 40 archivos/165 tests OK con avisos de APIs no implementadas en jsdom; `npm run lint` 0 errores/10 warnings; `npm run build` OK; `npm run perf:budget` OK (JS principal 225,4 KiB gzip, HeroScene 281,1 KiB, CSS 24,9 KiB). `npm run test:e2e` no llegó a abrir navegador porque no existía el Chromium requerido. No presentes ese resultado como fallo funcional ni como prueba pasada.
+## Verification recorded
 
-Continúa la implementación autorizada de principio a fin. Verifica copy, enlaces, disponibilidad de demos y derechos de los medios, omitiendo cualquier activo no verificable. Conserva todas las restricciones de privacidad del briefing: no exponer información interna de EGO ni del WMS; Sync sigue en desarrollo.
+- `npm test`: 123 tests pass; `npm run test:e2e`: 7/7 pass.
+- `npm run build`, `npm run typecheck`, `npm run tokens:test`, and
+  `npm run perf:budget` pass. ESLint has 0 errors and 10 existing warnings.
+- Production screenshots reviewed at desktop, tablet and mobile, including
+  320px E2E reflow, English/Spanish, keyboard skip navigation and reduced
+  motion. The mobile CTA stays on one line and the desktop project grid now
+  balances as three cards plus two wider cards.
+- GameVision, MatchVision and BD Películas have bilingual details attributed
+  to their public READMEs. Casa Húmedo and Sync remain sparse because no
+  additional details were verified.
+- Impeccable critique is recorded in the continuity log and its snapshot.
+  The detector is clean; live overlay injection was unavailable in the
+  read-only browser. TasteSkill reports style findings that conflict with
+  locked B1 editorial decisions, so they were reviewed without reopening the
+  direction.
 
-Trabaja exclusivamente en `redesign/ego-v2`. No implementes hasta que el propietario revise el plan actualizado y autorice expresamente la ejecución. No hagas merge, despliegue, automerge ni publiques información. Antes de futuros push, verifica si la rama produce una preview pública/protegida. Deja un resumen claro de verificaciones y próximos pasos.
-```
+## Local working files
 
-> **Prioridad vigente:** dirección acordada e implementación pendiente de autorización expresa. Impeccable guía la evaluación visual; TasteSkill es complementaria. No instalar herramientas durante la revisión si no están disponibles.
+Do not stage `.claude/settings.local.json`, `.agents/skills/impeccable/`,
+`.claude/agents/`, `.claude/skills/`, `.codex/`, `.github/agents/`,
+`.github/hooks/`, `.github/skills/`, `.impeccable/`, or generated
+`.taste-skill/` screenshots unless the owner explicitly asks. `PRODUCT.md` was
+updated and is included in the implementation commit.
 
-> **Comprobación Vercel, 4 nov 2026:** la rama ha generado previews; el proyecto `spark-portfolio` declara autenticación SSO para despliegues salvo dominios personalizados. El despliegue de `887d153` figura BLOCKED; no se verificó su causa. La protección puede cambiar: comprobar la audiencia efectiva antes de publicar contenido y no dar por validada una preview por existir.
+## Current local follow-up
+
+- Uncommitted local follow-up changes refine the exact approved palette,
+  canonical/OG metadata, 44px language/menu targets, CTA wrapping, project-grid
+  rhythm and source-backed case details. Build, unit, E2E, token, lint and
+  bundle-budget checks pass. Commit these tracked changes before any push.
+- Current Vercel project inspection still reports SSO protection enabled for
+  deployments except custom domains. A branch push can create a preview visible
+  to team SSO members; obtain explicit owner approval before pushing.

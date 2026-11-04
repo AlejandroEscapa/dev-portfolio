@@ -22,6 +22,20 @@ describe("public project catalog", () => {
     }
   });
 
+  it("has bilingual detail copy only where public source material supports it", () => {
+    for (const project of caseStudies) {
+      if (!project.detailKey) continue;
+      for (const locale of ["es", "en"] as const) {
+        expect(translations[locale][project.detailKey]).toBeTruthy();
+      }
+    }
+    expect(caseStudies.filter(({ detailKey }) => detailKey).map(({ id }) => id)).toEqual([
+      "gamevision",
+      "matchvision",
+      "bd-peliculas",
+    ]);
+  });
+
   it("does not attach unverified media, grades, or project links", () => {
     for (const project of caseStudies) {
       if (!project.githubUrl) {

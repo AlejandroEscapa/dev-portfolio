@@ -22,6 +22,13 @@ describe("project routes", () => {
   it("opens a project by stable ID", () => {
     renderRoute("/projects/gamevision");
     expect(screen.getByRole("heading", { name: "GameVision" })).toBeInTheDocument();
+    expect(screen.getByText(/public README describes RAWG-powered game search/i)).toBeInTheDocument();
+  });
+
+  it("keeps a sparse case sparse when verified detail is unavailable", () => {
+    renderRoute("/projects/casahumedo");
+    expect(screen.getByRole("heading", { name: "Casa Húmedo" })).toBeInTheDocument();
+    expect(screen.queryByText(/README/i)).not.toBeInTheDocument();
   });
 
   it("shows NotFound for an unknown project ID", () => {

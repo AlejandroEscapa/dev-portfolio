@@ -2,6 +2,7 @@ export type CaseStudy = {
   id: string;
   nameKey: string;
   summaryKey: string;
+  detailKey?: string;
   category: "academic" | "personal";
   status?: "in-development";
   technologies: string[];
@@ -13,6 +14,7 @@ export const caseStudies: CaseStudy[] = [
     id: "gamevision",
     nameKey: "case.gamevision.name",
     summaryKey: "case.gamevision.summary",
+    detailKey: "case.gamevision.detail",
     category: "academic",
     technologies: ["Kotlin", "Jetpack Compose", "MVVM"],
     githubUrl: "https://github.com/AlejandroEscapa/GameVisionTFM",
@@ -21,6 +23,7 @@ export const caseStudies: CaseStudy[] = [
     id: "matchvision",
     nameKey: "case.matchvision.name",
     summaryKey: "case.matchvision.summary",
+    detailKey: "case.matchvision.detail",
     category: "academic",
     technologies: ["Swift", "SwiftUI", "Firebase"],
     githubUrl: "https://github.com/AlejandroEscapa/MatchVisionTFM",
@@ -29,6 +32,7 @@ export const caseStudies: CaseStudy[] = [
     id: "bd-peliculas",
     nameKey: "case.bdpeliculas.name",
     summaryKey: "case.bdpeliculas.summary",
+    detailKey: "case.bdpeliculas.detail",
     category: "personal",
     technologies: ["Python", "SQLite"],
     githubUrl: "https://github.com/AlejandroEscapa/bd-peliculas",
