@@ -41,8 +41,11 @@ take precedence when they differ.
   `npm run perf:budget` pass. ESLint has 0 errors and 10 existing warnings.
 - Production screenshots reviewed at desktop, tablet and mobile, including
   320px E2E reflow, English/Spanish, keyboard skip navigation and reduced
-  motion. The mobile CTA stays on one line and the desktop project grid now
-  balances as three cards plus two wider cards.
+  motion. A 640 CSS-pixel layout viewport proxy for 200% zoom was also checked
+  on home, archive and GameVision case routes with no horizontal overflow or
+  offscreen main links. Native browser zoom at 200% remains unverified. The
+  mobile CTA stays on one line and the desktop project grid now balances as
+  three cards plus two wider cards.
 - GameVision, MatchVision and BD Películas have bilingual details attributed
   to their public READMEs. Casa Húmedo and Sync remain sparse because no
   additional details were verified.

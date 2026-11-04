@@ -75,6 +75,8 @@ La compilación de producción también terminó correctamente; `npm run perf:bu
 - [x] Verificación local registrada: build, pruebas, lint, presupuesto,
   tokens, E2E y revisión visual; consultar
   `docs/superpowers/ego-v2-home-handoff.md` y el registro de continuidad.
+- [x] Reflow comprobado a 640 px CSS (ancho equivalente al 200% sobre una
+  ventana de 1280 px) en portada, archivo y ficha GameVision.
 - [ ] Comprobar zoom de texto al 200%.
 - [ ] Revisión final de privacidad por el propietario antes de publicar.
 - [ ] Push: preview con SSO verificado, pero el propietario aún no ha
