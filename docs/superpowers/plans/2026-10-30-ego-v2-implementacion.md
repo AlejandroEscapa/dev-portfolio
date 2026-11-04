@@ -68,6 +68,18 @@ La compilación de producción también terminó correctamente; `npm run perf:bu
 4. Retirar el shell no debe dejar consumidores, accesos muertos ni dependencias de ejecución sin uso; comprobar imports y navegación con teclado.
 5. En 320 px, zoom de texto y `prefers-reduced-motion`, el contenido y las acciones deben seguir disponibles; comprobar con capturas y recorrido manual.
 
+### Seguimiento de cierre — 4 nov 2026
+
+- [x] Matriz de fuentes, copy, enlaces y medios para los cinco casos:
+  `docs/content/ego-v2-case-audit.md`.
+- [x] Verificación local registrada: build, pruebas, lint, presupuesto,
+  tokens, E2E y revisión visual; consultar
+  `docs/superpowers/ego-v2-home-handoff.md` y el registro de continuidad.
+- [ ] Comprobar zoom de texto al 200%.
+- [ ] Revisión final de privacidad por el propietario antes de publicar.
+- [ ] Push: preview con SSO verificado, pero el propietario aún no ha
+  autorizado el push que puede crearla.
+
 ## Tarea 1 — Línea de base y contrato de contenido
 
 **Archivos:** leer `src/data/{projects,trayectoria,certifications,contributions,sidequests}.ts`, `src/i18n/translations.ts`, `portfolio.config.json`, `index.html`, `src/lib/{spotlight-items,cli-commands,scroll}.ts`, `tests/` y configuración de Vercel disponible.

@@ -39,10 +39,11 @@ describe("public project catalog", () => {
   it("does not attach unverified media, grades, or project links", () => {
     for (const project of caseStudies) {
       if (!project.githubUrl) {
-        expect(["casahumedo", "sync-app"]).toContain(project.id);
+        expect(["bd-peliculas", "casahumedo", "sync-app"]).toContain(project.id);
       } else {
         expect(project.githubUrl).toMatch(/^https:\/\/github\.com\/AlejandroEscapa\//);
       }
     }
+    expect(caseStudies.find(({ id }) => id === "bd-peliculas")?.githubUrl).toBeUndefined();
   });
 });
