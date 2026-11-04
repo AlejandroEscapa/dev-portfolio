@@ -1,6 +1,6 @@
 # EGO v2 — Plan de implementación
 
-> **Para quien implemente:** usar `superpowers:executing-plans` o `superpowers:subagent-driven-development`, según se acuerde antes de ejecutar. Completar y verificar cada tarea antes de pasar a la siguiente.
+> **Para quien implemente:** el propietario autorizó ejecución autónoma en `redesign/ego-v2` el 4 nov 2026. Completar y verificar cada tarea antes de pasar a la siguiente; no hacer push sin autorización de preview.
 
 **Objetivo:** transformar el portfolio en una experiencia editorial luminosa que demuestre ingeniería, IA aplicada e integraciones mediante trabajos reales.
 
@@ -26,6 +26,10 @@
 - La dirección aprobada prevalece sobre las skills. Impeccable guía la evaluación de diseño; TasteSkill complementa sin sortear otra identidad, exigir animaciones continuas ni eliminar la tercera fuente. Si Impeccable no está disponible, registrar la limitación sin instalarlo ni sustituirlo por reglas genéricas.
 - Retirar boot, dock, terminal, Spotlight, CRT, cursor y hero 3D; conservar cambio de idioma ES/EN y navegación útil. Auditar consumidores antes de quitar dependencias.
 - Casos públicos aprobados: GameVision y MatchVision (TFM), BD Películas y Casa Húmedo (personales), Sync App (personal, en desarrollo). Excluir WMS, Leasba y NixNexo; no publicar métricas ni detalles de EGO.
+- Copy público: nombre Alejandro Olivares Escapa; incluir mención sobria a tres años en hostelería financiando su educación y una mención general al desarrollo y mantenimiento de software, sin atribuciones no verificadas.
+- Mostrar León, correo, GitHub y LinkedIn solo tras comprobar sus destinos; ofrecer CV únicamente si se confirma contenido, vigencia y privacidad.
+- No reutilizar medios hasta comprobar fuente, destino, derechos y correspondencia con el proyecto. Omitir notas de TFM y afirmaciones del texto no verificadas.
+- No publicar WMS, NixNexo, Leasba, información interna de EGO, sistemas de terceros, clientes, capturas, tickets ni identificadores.
 - Mantener una mención genérica de experiencia profesional sin empresa, WMS, cifras ni detalles internos.
 - Usar `/projects` para el archivo y `/projects/:id` para cada caso; rutas estables entre idiomas.
 - Reutilizar capacidades existentes; retirar dependencias solo tras comprobar todos sus consumidores. No cambiar primitivas shadcn directamente.
@@ -34,7 +38,7 @@
 
 Base local observada: `b115e56`, rama limpia antes de instalar TasteSkill. `App.tsx` monta boot, dock, terminal, Spotlight, CRT y cursor; `Index.tsx` reúne fondo fotográfico, ruido, hero 3D, secciones y Lenis. `Projects.tsx` usa carrusel y detalle en estado local; `Trayectoria.tsx` usa pin horizontal. La navegación aparece tras proyectos y depende de anclas; el formulario abre `mailto:`. El catálogo actual contiene GameVision, MatchVision, BD Películas, Casa Húmedo, WMS y Sync. La documentación general de `AGENTS.md` no refleja todas las versiones y cambios actuales: comprobar código y lockfile, no reproducir sus cifras antiguas.
 
-Línea base parcial del 30-10-2026: `npm ci` completó, con scripts de instalación de SWC y esbuild bloqueados por la configuración local de npm; `npm test` terminó con 40 archivos y 165 pruebas aprobadas, pero emitió mensajes de APIs no implementadas por jsdom. `npm run lint` terminó con 0 errores y 10 advertencias. Estas comprobaciones no demuestran comportamiento en navegador ni despliegue.
+Línea base local del 4-11-2026 sobre `f2d406a`: Node 24.19.0, npm 12.0.2; `npm run build` pasa con advertencias de Vite/configuración y chunks; `npm run perf:budget` pasa (JS principal 232.95 KiB gzip, HeroScene 290.03 KiB, CSS 25.64 KiB); `npm run lint` termina sin errores y con 10 advertencias; `npm test` 164/165 pasa (falla el test existente de Contact porque el formulario diferido no monta; jsdom informa APIs de Canvas/scroll/media ausentes); `npm run test:e2e` no ejecuta pruebas porque falta Chromium `chromium_headless_shell-1248`. No inferir resultados visuales de esta línea de base.
 
 La compilación de producción también terminó correctamente; `npm run perf:budget` pasó con JS principal 225,4 KiB gzip, `HeroScene` 281,1 KiB y CSS 24,9 KiB. El primer `npm run test:e2e` no llegó a probar la página: faltaba el ejecutable Chromium de Playwright. Estas cifras son de la base anterior al rediseño.
 
