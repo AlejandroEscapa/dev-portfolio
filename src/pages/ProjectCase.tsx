@@ -20,6 +20,7 @@ export default function ProjectCase() {
       <div className="case-content">
         <div className="case-art" aria-hidden="true"><span>{project.id.split("-").map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</span><i></i><b></b></div>
         <div className="case-info">
+          {project.detailKey && <p className="case-detail">{t(project.detailKey)}</p>}
           {project.technologies.length > 0 && <><h2>{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></>}
           {project.githubUrl && <a className="button button-primary" href={project.githubUrl} target="_blank" rel="noreferrer">{t("case.repository")}<ExternalLink size={16} /></a>}
         </div>

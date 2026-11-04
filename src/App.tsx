@@ -18,11 +18,18 @@ function RouteMetadata() {
       : pathname === "/projects" ? `${t("section.projects")} — Alejandro Olivares Escapa`
       : pathname === "/" ? "Alejandro Olivares Escapa — Software Engineer"
       : `404 — Alejandro Olivares Escapa`;
+    const description = project ? t(project.summaryKey)
+      : pathname === "/projects" ? t("archive.intro")
+      : pathname === "/" ? t("home.lede") : t("not_found.message");
+    const canonical = `https://aoe-dev.vercel.app${pathname}`;
     document.title = title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", project ? t(project.summaryKey) : t("home.lede"));
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute("content", project ? t(project.summaryKey) : t("home.lede"));
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://aoe-dev.vercel.app${pathname}`);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
   }, [pathname, t]);
   return null;
 }

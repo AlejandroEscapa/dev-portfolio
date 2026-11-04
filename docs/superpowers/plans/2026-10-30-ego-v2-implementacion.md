@@ -19,7 +19,7 @@
 ## Restricciones globales
 
 - Trabajar en `redesign/ego-v2`; no fusionar, desplegar ni activar automerge. Antes de cualquier push comprobar exposición de previews en Vercel; si no puede comprobarse, mantener cambios locales.
-- Este plan no autoriza implementación ni publicación. La selección, textos, enlaces y medios sujetos a permisos requieren revisión del propietario; ante dudas de privacidad, omitirlos hasta disponer de autorización.
+- El propietario autorizó expresamente la implementación autónoma en `redesign/ego-v2` el 4 nov 2026. Esa autorización cubre cambios y commits locales recuperables; no cubre push, PR, merge, preview ni despliegue. La selección de casos está aprobada; copy, enlaces y medios se verifican y se omite cualquier evidencia no disponible o no autorizada.
 - No exponer información interna de EGO ni del WMS. El WMS es un sistema de terceros mantenido y evolucionado, nunca creación propia. Sync está en desarrollo. No inventar cifras ni resultados.
 - Paleta `#FAF9F6`, `#F0F2EF`, `#DCE3DD`, `#57625E`, `#162522`, `#0E766E`; Space Grotesk, Geist Sans y Geist Mono. Los valores viven en tokens fuente; no editar archivos generados a mano.
 - ES/EN equivalentes, navegación con teclado, foco visible, contraste AA, `prefers-reduced-motion`, semántica y ausencia de desbordamiento. No retrasar contenido esencial ni introducir reproducción continua o scroll secuestrado.

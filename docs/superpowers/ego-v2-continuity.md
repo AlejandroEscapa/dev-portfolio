@@ -21,8 +21,52 @@
 - `npm test`: 121 tests / 33 files pass. A WebGL error-boundary test intentionally logs jsdom's simulated `WebGL unavailable`, and one hook test logs an existing React `act()` warning.
 - `npm run test:e2e`: 6/6 pass, including route/reload/history, 320px layout, reduced motion, language persistence and keyboard skip link.
 - `npm run build`, `npm run typecheck`, `npm run tokens:test`, and `npm run perf:budget` pass. Bundle: 64.39 KiB gzip JS and 21.75 KiB gzip CSS. `npm run lint` passes with 10 existing React Fast Refresh warnings.
-- TasteSkill production inspection at 1440/768/390 reports 11 FAIL and 7 WARN. Empty desktop screens and font fallback were fixed. Remaining flags are deliberate parts of the approved editorial direction (kickers/folios, geometric B1 art, shadows/rules, restrained motion, and no unapproved photos) plus small typography. Visual screenshots for all three viewports were opened and reviewed. The page is clear and responsive; the aesthetic score remains capped by the inspector findings.
+- TasteSkill production inspection at 1440/768/390 reports 11 FAIL and 8 WARN. Empty desktop screens and font fallback were fixed. Remaining flags are deliberate parts of the approved editorial direction (kickers/folios, geometric B1 art, shadows/rules, restrained motion, and no unapproved photos) plus small typography. Visual screenshots for all three viewports were opened and reviewed. The page is clear and responsive; the aesthetic score remains capped by the inspector findings.
 - Local preview was visually reviewed at desktop, tablet and mobile. E2E confirmed no horizontal overflow at 320px. No preview push was made.
+
+## 2026-11-04 — final audit and critique follow-up
+
+- Follow-up refinements are local and uncommitted: exact Porcelana/Petróleo
+  token values, valid Google Fonts family name, dynamic canonical/OG/Twitter
+  metadata, bilingual `noscript` email path, 44px language/menu targets,
+  single-line buttons, balanced 3+2 project grid, and sourced bilingual detail
+  paragraphs for GameVision, MatchVision and BD Películas. Casa Húmedo and Sync
+  stay sparse without source-backed detail. No project media or CV was added.
+- Checks after those changes: `npm run build` (including typecheck),
+  `npm test` (123/123), `npm run test:e2e` (7/7), `npm run tokens:test`
+  (14/14), `npm run lint` (0 errors, 10 Fast Refresh warnings), and
+  `npm run perf:budget` pass. Bundle budget: 62.6 KB gzip JS and 21.3 KB gzip
+  CSS. Sensitive/retired WMS, client, employer and private-metric strings were
+  absent from the generated JavaScript bundle.
+- Browser/E2E review covered desktop, tablet, 390px and 320px; language change,
+  keyboard skip/focus, reduced motion, JavaScript-off contact, canonical route
+  metadata and project navigation/history. CTA text remains one line at 320px;
+  project cards form a balanced three-plus-two desktop layout. The GameVision
+  case page visibly renders README-attributed detail copy.
+- Impeccable dual-agent review: Assessment A (`/root/ego_visual_review`) scored
+  25/32 Good (heuristics 7 and 10 n/a), moderate product specificity, low
+  cognitive load and zero checklist failures. It found the hero clear and
+  cohesive; the grid and CTA concerns are resolved. Remaining P1 concern:
+  project pages do not establish Alejandro's individual contribution or a
+  verified outcome. Remaining P2 concern: repeated abstract ordinal art does
+  not distinguish projects. The three README-backed cases now have useful
+  specifics; Casa Húmedo and Sync are appropriately sparse. Assessment B
+  (`/root/ego_detector_review`) was isolated; it could not inspect the page in
+  its sub-agent browser. Root follow-up ran the deterministic Impeccable
+  detector on the homepage/archive/case/nav source and got `[]`, then reviewed
+  the production preview screenshot and case page in the in-app browser.
+- Impeccable browser overlay injection was unavailable: the browser's page
+  evaluation was read-only and rejected mutation of `document.title`. Its
+  temporary live server was stopped. TasteSkill final report: 11 FAIL / 8 WARN;
+  most flags (editorial eyebrows, numbering/mono labels, geometric art, no
+  unapproved photos, static page and hairlines) conflict with the locked B1
+  brief. Its measured body contrast is 6.3:1, above WCAG AA. Desktop, tablet,
+  mobile, 320px and case-page screenshots were opened and reviewed.
+- Current Vercel read-only project lookup (`spark-portfolio`) confirms
+  `ssoProtection.enabled=true`, `deploymentType=all_except_custom_domains`;
+  password and trusted-IP protection are off. A push may create a team-SSO
+  protected preview. No push or deployment occurred. Ask for explicit push
+  authorization; keep `main`, PRs, merge and production untouched.
 
 ## Critique — final visual round
 
