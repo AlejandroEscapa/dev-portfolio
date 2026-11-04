@@ -1,6 +1,6 @@
 # EGO v2: especificación de diseño
 
-**Estado:** dirección visual acordada; la implementación queda pendiente de autorización expresa del propietario tras revisar el plan. El plan técnico requiere revisión conforme a writing-plans; la publicación de datos exige respetar el protocolo de privacidad y los permisos conocidos.
+**Estado:** dirección visual acordada; el propietario autorizó la implementación autónoma en `redesign/ego-v2` el 4 de noviembre de 2026. No implica autorización para push, PR, merge, preview pública ni despliegue de producción. La publicación de datos exige respetar las fuentes, privacidad y permisos comprobados.
 **Base revisada:** `main` en `1d2a38cd56dd8089412b0d0a7e35c3a6859d4ef6` (29 de octubre de 2026).
 **Objetivo:** rediseñar el portfolio para que presente con claridad ingeniería de software, IA agéntica aplicada, sistemas e integraciones, con pruebas reales y una experiencia editorial legible.
 
@@ -22,6 +22,7 @@ La referencia Apple se limita a claridad, jerarquía y atención al detalle. Imp
 - Dar protagonismo demostrable a ingeniería de software, IA agéntica aplicada y sistemas/integraciones.
 - Presentar proyectos elegidos y permitir llegar a un archivo completo con casos individuales.
 - Presentar únicamente una mención genérica de experiencia profesional y preservar la confidencialidad.
+- Incluir que trabajó tres años en hostelería mientras financiaba su educación, en una frase breve y sin atribuir resultados no comprobados.
 - Dar al sistema una base visual accesible, adaptable a móvil y escritorio, y compatible con el stack existente.
 
 ## No objetivos
@@ -87,12 +88,12 @@ La documentación interna de EGO registra IBM AI Fundamentals y Elev8 School com
 - Cada afirmación pública tiene fuente y aprobación de privacidad; rol, fechas, estado y contribución son exactos.
 - No se presentan diagramas conceptuales como arquitectura real ni UI inventada como captura de producto.
 - Se revisan idiomas existentes en igualdad de calidad y se conserva el SEO que siga siendo válido.
-- Antes de dar por terminado: verificaciones técnicas según scripts existentes, capturas de escritorio/móvil y revisión visual humana. No realizar verificaciones ahora: esta rama solo documenta el trabajo.
+- Antes de dar por terminado: verificaciones técnicas según scripts existentes, revisión de rutas y metadatos, capturas de escritorio/tablet/móvil (incluidos 320 px), idiomas, teclado y movimiento reducido. Registrar toda comprobación no ejecutada como pendiente; no confundir fallo de entorno con fallo funcional.
 
 ## Riesgos y decisiones pendientes
 
 - Revalidar el diagnóstico de overflow, alto del hero, texto pequeño y destinos del informe de auditoría del 28-10-2026 contra el código de la base elegida; no asumir que esas medidas siguen vigentes.
-- Confirmar en la auditoría los enlaces, disponibilidad de demos, derechos sobre imágenes/capturas y canales de contacto; la selección de casos y la exclusión de datos laborales ya están decididas.
-- Inspeccionar configuración real de Vercel para saber si un push a esta rama publica una preview, su audiencia y si genera efectos externos.
+- Confirmar en la implementación los enlaces, disponibilidad de demos, derechos sobre imágenes/capturas, correo y perfiles sociales; omitir activos o copy factual que no se puedan verificar.
+- Antes del primer push, volver a comprobar configuración de Vercel y audiencia efectiva de previews; el propietario debe autorizar expresamente ese efecto si sigue existiendo.
 - Resolver coherencia entre AGENTS/README y package.json antes de tocar código; el package actual declara React 18.3, Vite 8.3, Tailwind 4.3 y React Router DOM 7.18, mientras algunas guías antiguas nombran versiones anteriores.
 - El plan se documenta antes de implementar; la revisión del plan sigue la puerta explícita de writing-plans.
