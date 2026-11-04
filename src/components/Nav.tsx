@@ -22,7 +22,9 @@ export function Nav() {
         <button className="language-toggle" type="button" onClick={toggleLang} aria-label={t("nav.switch_language")}>
           {lang === "en" ? "ES" : "EN"}
         </button>
-        <details className="mobile-nav">
+        <details className="mobile-nav" onClick={(event) => {
+          if ((event.target as HTMLElement).closest("nav a")) event.currentTarget.open = false;
+        }}>
           <summary aria-label={t("nav.open_menu")}><span></span><span></span></summary>
           <nav aria-label={t("nav.primary")}>
             {links.map(([label, href]) => href.startsWith("/#")

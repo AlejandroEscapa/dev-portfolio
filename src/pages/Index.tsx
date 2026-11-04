@@ -28,7 +28,7 @@ const Index = () => {
     <Nav />
     <main id="main" tabIndex={-1}>
       <section className="hero section-wrap" id="home">
-        <div className="hero-copy">
+        <div className="hero-copy" id="hero">
           <p className="eyebrow">{t("home.identity")} · {t("home.location")}</p>
           <h1>{t("home.title")}</h1>
           <p className="hero-lede">{t("home.lede")}</p>
@@ -56,6 +56,7 @@ const Index = () => {
       </section>
 
       <section className="section-wrap story-section" id="experience">
+        <span id="trayectoria" />
         <p className="eyebrow">03 / {t("section.path")}</p>
         <h2>{t("story.heading")}</h2>
         <div className="story-copy"><p>{t("story.software")}</p><p>{t("story.hospitality")}</p></div>

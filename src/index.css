@@ -108,6 +108,7 @@ h2 { margin-top: .6rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; le
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.project-card-1, .project-card-2, .project-card-3, .project-card-4, .project-card-5 { grid-column: span 1; }
   .project-card { min-height: 19rem; }.project-card-1, .project-card-4 { grid-column: span 2; }
   .split-section, .case-content { grid-template-columns: 1fr; gap: 1.5rem; }
+  .case-art { min-height: 14rem; }
   .contact-section { align-items: start; flex-direction: column; }
 }
 @media (max-width: 420px) {

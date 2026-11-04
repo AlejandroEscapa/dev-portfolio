@@ -1,4 +1,67 @@
 import { expect, test } from "@playwright/test";
+import { caseStudies } from "../src/data/case-studies";
+import { getRouteMetadata } from "../src/lib/route-metadata";
+
+test("each public route returns its own metadata without JavaScript", async ({ request }) => {
+  for (const path of ["/", "/projects", ...caseStudies.map(({ id }) => `/projects/${id}`)]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBeTruthy();
+    const html = await response.text();
+    const { title, description, canonical } = getRouteMetadata(path, "en");
+    expect(html).toContain(`<title>${title}</title>`);
+    expect(html).toContain(`href="${canonical}"`);
+    expect(html).toContain(`property="og:url" content="${canonical}"`);
+    expect(html).toContain(`property="og:title" content="${title}"`);
+    expect(html).toContain(`name="twitter:title" content="${title}"`);
+    expect(html).toContain(`name="description" content="${description}"`);
+    expect(html).toContain(`property="og:description" content="${description}"`);
+    expect(html).toContain(`name="twitter:description" content="${description}"`);
+  }
+});
+
+test("mobile menu closes after navigating to a home section", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  await page.locator(".mobile-nav summary").click();
+  await page.locator(".mobile-nav").getByRole("link", { name: "Contact" }).click();
+  await expect(page.locator(".mobile-nav")).not.toHaveAttribute("open", "");
+  await expect(page).toHaveURL(/#contact$/);
+});
+
+test("trailing slashes keep the metadata of known routes", async ({ page }) => {
+  for (const [path, title] of [["/projects/", "Projects"], ["/projects/gamevision/", "GameVision"]]) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(`${title} — Alejandro Olivares Escapa`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://aoe-dev.vercel.app${path.slice(0, -1)}`);
+  }
+});
+
+test("the hero alias preserves the desktop composition", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#hero");
+  const copy = await page.locator(".hero-copy").boundingBox();
+  const art = await page.locator(".hero-art").boundingBox();
+  expect(copy!.x).toBeLessThan(art!.x);
+  expect(Math.abs(copy!.y - art!.y)).toBeLessThan(art!.height);
+});
+
+test("public pages reflow in both languages at supported widths", async ({ page }) => {
+  test.setTimeout(120_000);
+  const paths = ["/", "/projects", ...caseStudies.map(({ id }) => `/projects/${id}`), "/missing"];
+  for (const lang of ["en", "es"]) {
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of paths) {
+        await page.goto(path);
+        await page.evaluate((value) => localStorage.setItem("portfolio-lang", value), lang);
+        await page.reload();
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
+        await expect(page.locator("h1")).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang} ${width}px ${path}`).toBe(true);
+      }
+    }
+  }
+});
 
 test("home exposes the approved identity, content and contact path", async ({ page }) => {
   await page.goto("/");
