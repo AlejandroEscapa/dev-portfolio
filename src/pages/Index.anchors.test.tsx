@@ -18,6 +18,8 @@ describe("home page navigation", () => {
     expect(container.querySelector("#experience")).toBeInTheDocument();
     expect(container.querySelector("#contact")).toBeInTheDocument();
     expect(container.querySelector('a[href="/projects"]')).toBeInTheDocument();
+    expect(container.querySelector("#hero")).toBeInTheDocument();
+    expect(container.querySelector("#trayectoria")).toBeInTheDocument();
   });
 
   it("includes the public name and the approved three-year hospitality mention", () => {

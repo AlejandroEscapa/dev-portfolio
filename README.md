@@ -9,6 +9,10 @@ Portfolio personal de Alejandro Olivares Escapa, en inglés y español.
 - `/projects/:id` — detalle de un proyecto aprobado.
 - Cualquier otra ruta muestra una página 404.
 
+Las anclas antiguas `#hero` y `#trayectoria` apuntan al inicio y a la
+experiencia. Las demás anclas de secciones retiradas no tienen equivalente y
+no se redirigen a contenido diferente.
+
 El formulario de contacto es un enlace `mailto:`. Abre el cliente de correo y
 no envía mensajes automáticamente. Las ilustraciones de proyectos son CSS;
 no se muestran capturas o demos sin verificar.

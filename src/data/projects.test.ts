@@ -32,7 +32,6 @@ describe("public project catalog", () => {
     expect(caseStudies.filter(({ detailKey }) => detailKey).map(({ id }) => id)).toEqual([
       "gamevision",
       "matchvision",
-      "bd-peliculas",
     ]);
   });
 

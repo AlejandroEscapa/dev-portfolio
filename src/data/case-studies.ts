@@ -32,7 +32,6 @@ export const caseStudies: CaseStudy[] = [
     id: "bd-peliculas",
     nameKey: "case.bdpeliculas.name",
     summaryKey: "case.bdpeliculas.summary",
-    detailKey: "case.bdpeliculas.detail",
     category: "personal",
     technologies: ["Python", "SQLite"],
   },

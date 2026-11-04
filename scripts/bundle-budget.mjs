@@ -4,10 +4,7 @@
 // logging. El CLI (scripts/check-bundle-budget.mjs) lee `dist/assets/*`, lo
 // comprime y le pasa las entradas; los tests importan ESTE fichero.
 //
-// Los topes salen de la auditoría de rendimiento de 2026-10-17 (baseline
-// 278,67 KB gzip en el JS principal) y están puestos justo por encima de lo
-// medido, no holgados: si una tarea vuelve a inflar el bundle, el comando
-// falla y se ve.
+// Línea base EGO v2: aproximadamente 63 KiB de JS y 21 KiB de CSS gzip.
 
 /**
  * @typedef {{ pattern: string, maxGzipBytes: number }} Budget
@@ -17,11 +14,7 @@
 
 /** Presupuestos por artefacto. */
 export const BUDGETS = [
-  // JS principal (index-*.js): medido 228,8 KB gzip tras T5+T6.
-  { pattern: "index-", maxGzipBytes: 240 * 1024 },
-  // Chunk del hero 3D (three + drei + postprocessing + GLB): medido 300,2 KB.
-  { pattern: "HeroScene-", maxGzipBytes: 320 * 1024 },
-  // CSS generado por Tailwind + tokens: medido 26,1 KB gzip.
+  { pattern: ".js", maxGzipBytes: 80 * 1024 },
   { pattern: ".css", maxGzipBytes: 30 * 1024 },
 ];
 
