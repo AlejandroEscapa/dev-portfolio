@@ -1,45 +1,37 @@
-import { useState } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import { BootSequence } from "@/components/boot/BootSequence";
-import { Dock } from "@/components/dock/Dock";
-import { CliTerminal } from "@/components/cli/CliTerminal";
-import { Spotlight, useSpotlightToggle } from "@/components/spotlight/Spotlight";
-import { CrtOverlay } from "@/components/crt/CrtOverlay";
-import { CRTToggle } from "@/components/crt/CRTToggle";
-import { TerminalCursor } from "@/components/fx/TerminalCursor";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import Index from "./pages/Index";
+import ProjectsArchive from "./pages/ProjectsArchive";
+import ProjectCase from "./pages/ProjectCase";
+import NotFound from "./pages/NotFound";
+import { caseStudies } from "@/data/case-studies";
+import { useLanguage } from "@/context/LanguageContext";
 
-// Sin QueryClientProvider (no hay un solo consumidor de datos remotos), sin el
-// Toaster de Radix (el toast real es Sonner) y sin TooltipProvider (ningún
-// Tooltip fuera de src/components/ui): los tres solo metían bytes y trabajo de
-// montaje en el bundle inicial. Ver auditoría de rendimiento 2026-10-17.
-const App = () => {
-  const { open, setOpen } = useSpotlightToggle();
-  const [terminalOpen, setTerminalOpen] = useState(false);
-  return (
-    <>
-      <Sonner />
-      <BootSequence />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-      <Spotlight open={open} onOpenChange={setOpen} />
-      <CliTerminal open={terminalOpen} onOpenChange={setTerminalOpen} />
-      <Dock
-        onOpenSpotlight={() => setOpen(true)}
-        terminalOpen={terminalOpen}
-        onToggleTerminal={() => setTerminalOpen((o) => !o)}
-      />
-      <CrtOverlay />
-      <CRTToggle />
-      <TerminalCursor />
-    </>
-  );
-};
+function RouteMetadata() {
+  const { pathname } = useLocation();
+  const { t } = useLanguage();
+  useEffect(() => {
+    const project = pathname.startsWith("/projects/")
+      ? caseStudies.find(({ id }) => id === pathname.split("/").at(-1))
+      : undefined;
+    const title = project ? `${t(project.nameKey)} — Alejandro Olivares Escapa`
+      : pathname === "/projects" ? `${t("section.projects")} — Alejandro Olivares Escapa`
+      : pathname === "/" ? "Alejandro Olivares Escapa — Software Engineer"
+      : `404 — Alejandro Olivares Escapa`;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", project ? t(project.summaryKey) : t("home.lede"));
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", project ? t(project.summaryKey) : t("home.lede"));
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://aoe-dev.vercel.app${pathname}`);
+  }, [pathname, t]);
+  return null;
+}
 
-export default App;
+export default function App() {
+  return <BrowserRouter><RouteMetadata /><Routes>
+    <Route path="/" element={<Index />} />
+    <Route path="/projects" element={<ProjectsArchive />} />
+    <Route path="/projects/:id" element={<ProjectCase />} />
+    <Route path="*" element={<NotFound />} />
+  </Routes></BrowserRouter>;
+}
