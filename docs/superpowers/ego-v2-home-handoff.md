@@ -7,15 +7,19 @@ take precedence when they differ.
 
 ## State on 4 November 2026
 
-- Local branch: `redesign/ego-v2`; three local commits are ahead of
-  `origin/redesign/ego-v2` before this final audit checkpoint.
+- Local and remote `redesign/ego-v2` are at `24e0817` before the Vercel
+  attribution follow-up below.
 - Implementation commit: `211dfd2 feat: implement EGO v2 portfolio`.
-- The owner authorized autonomous implementation and local commits. A push has
-  not been authorized because it can create a Vercel preview.
-- Vercel project `spark-portfolio` previously showed team SSO protection for
-  previews (`all_except_custom_domains`). Verify this again before any push; if
-  confirmed, explain the audience and get explicit approval. Do not merge, open
-  a PR, or deploy to production.
+- The owner authorized the push after reviewing its preview effect. The five
+  commits are now on `origin/redesign/ego-v2`; `main`, PRs and production are
+  untouched.
+- Vercel still reports team SSO protection for previews
+  (`all_except_custom_domains`). The pushed commit's preview record is
+  `BLOCKED` and points to account configuration. Build logs were not available
+  to this connector (403 scope authorization). Local commits used a different
+  author email than the prior READY commit, so attribution is a likely cause,
+  not a confirmed diagnosis. Follow up with the owner-linked author identity;
+  do not change Vercel access settings without separate approval.
 - `main` remains unchanged. No backup ZIP or `ego-data` repository was modified.
 
 ## What is implemented
@@ -51,8 +55,13 @@ take precedence when they differ.
   additional details were verified.
 - The BD Películas root demo was found to expose a personal catalog. The
   separate `/demo` path did not visibly label its content as synthetic, so
-  neither URL is linked. Zoom at 200% and the owner's final privacy review
-  remain outstanding before publication.
+  neither URL is linked. The repository and demo are outside this portfolio
+  branch and were not modified. Owner privacy review remains outstanding before
+  any public launch.
+- A 640 CSS-pixel effective layout viewport was checked as the 200% reflow
+  equivalent. Native browser zoom could not be invoked in the available
+  headless browser; the CUA Windows browser check was stopped because it could
+  not establish the active browser URL.
 - Impeccable critique is recorded in the continuity log and its snapshot.
   The detector is clean; live overlay injection was unavailable in the
   read-only browser. TasteSkill reports style findings that conflict with
@@ -67,14 +76,13 @@ Do not stage `.claude/settings.local.json`, `.agents/skills/impeccable/`,
 `.taste-skill/` screenshots unless the owner explicitly asks. `PRODUCT.md` was
 updated and is included in the implementation commit.
 
-## Current local follow-up
+## Current remote follow-up
 
-- Local follow-up changes refine the exact approved palette, canonical/OG
-  metadata, 44px language/menu targets, CTA wrapping, project-grid rhythm and
-  source-backed case details. The current audit also withholds the BD Películas
-  repo link and documents why. The focused catalog test (4/4) and production
-  build pass after this change; full unit, E2E, token, lint and bundle-budget
-  checks passed immediately before it. Commit tracked changes before any push.
-- Current Vercel project inspection still reports SSO protection enabled for
-  deployments except custom domains. A branch push can create a preview visible
-  to team SSO members; obtain explicit owner approval before pushing.
+- The preview created from `24e0817` is `BLOCKED` before a usable deployment.
+  Vercel's current troubleshooting guidance says private-repo deploys require
+  a connected Git identity and team membership; commit attribution is the
+  leading hypothesis because the last READY deployment used a different
+  author identity. A documentation checkpoint using that previously accepted
+  owner identity will test this without rewriting pushed commits.
+- No Vercel project settings, deployment protection, branch protection, or
+  production aliases were changed.

@@ -79,8 +79,9 @@ La compilación de producción también terminó correctamente; `npm run perf:bu
   ventana de 1280 px) en portada, archivo y ficha GameVision.
 - [ ] Comprobar zoom de texto al 200%.
 - [ ] Revisión final de privacidad por el propietario antes de publicar.
-- [ ] Push: preview con SSO verificado, pero el propietario aún no ha
-  autorizado el push que puede crearla.
+- [x] Push autorizado y realizado a `redesign/ego-v2`; remoto confirmado en
+  `24e0817`, sin merge ni producción. La preview se creó en estado `BLOCKED`;
+  causa y seguimiento documentados en `ego-v2-home-handoff.md`.
 
 ## Tarea 1 — Línea de base y contrato de contenido
 
