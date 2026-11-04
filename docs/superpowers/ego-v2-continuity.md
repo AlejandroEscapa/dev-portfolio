@@ -89,9 +89,12 @@ Top three problems (most visible first), each with the screenshot it shows in an
 2. The hero motif is static and the site has no distinct live feature (`desktop-fold.jpg`, `mobile-fold.jpg`). The brief keeps the B1 treatment static/minimal and does not authorize a product demo; leave motion out.
 3. Small uppercase folios and thin section rules are deliberate but contribute to the inspector's false-positive-prone editorial flags (`tablet-page-01.jpg`, `mobile-page-01.jpg`). Keep the locked visual direction; revisit only if the owner wants a different direction.
 
-## Remaining gate
+## Release status before owner approval
 
-The local branch is ready for preview review. Vercel's preview protection is team SSO (`all_except_custom_domains`), which means a push can create a team-visible preview. Recheck Vercel settings immediately before pushing. Do not push until the owner approves that audience/effect; no merge, PR, or production deploy is authorized.
+This was the pre-push gate: preview protection was team SSO, and the owner had
+not yet authorized a push. The later addendum below records the owner's
+approval, the push, and the current deployment state. No merge, PR, or
+production deploy is authorized.
 
 ## 2026-11-04 — owner-authorized push and preview follow-up
 
@@ -105,16 +108,20 @@ The local branch is ready for preview review. Vercel's preview protection is tea
   its state is `BLOCKED` and its error link points to account configuration.
   Reading build events returned 403 because this connector lacks the team's
   access grant; no access boundary was bypassed.
-- The five pushed commits use the local `creatorsco.com` author identity,
-  unlike the preceding READY deployment's owner-linked GitHub email. Vercel's
-  current collaboration docs require private-repo commit authors to be linked
-  to GitHub and members of the Vercel team. This makes attribution the leading
-  hypothesis, not a confirmed root cause. A small follow-up commit will use the
-  previously accepted owner identity; no prior commit will be rewritten.
+- The five original pushed commits use the local author identity, unlike the
+  preceding READY deployment's owner-linked GitHub identity. Vercel's current
+  collaboration docs require private-repo commit authors to be linked to
+  GitHub and members of the Vercel team. A documentation follow-up at
+  `832a9f672f0a55e0016850d4c8cd7f537cfe7375` used the previously accepted
+  author identity and its preview reached `READY`; this supports but does not
+  prove the attribution hypothesis. No prior commit was rewritten.
+- The branch preview at `832a9f6` is team-SSO protected and ready. No Vercel
+  access settings or production aliases were changed.
 - The retired `src/data/projects.ts` catalog is referenced only by the old,
   unmounted projects subsystem; active routes use `src/data/case-studies.ts`.
   Its stale records are absent from the current production bundle. The module
-  was retained with its dependents rather than deleting a larger dormant tree.
+  was retained with its mutually dependent legacy components rather than
+  deleting a larger dormant tree.
 - The local `/demo` and root preview inspection found personal catalog data on
   the separate BD Películas deployment. Neither URL nor its repository is
   linked from the portfolio. This separate project and repository were not

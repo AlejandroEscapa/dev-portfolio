@@ -7,19 +7,19 @@ take precedence when they differ.
 
 ## State on 4 November 2026
 
-- Local and remote `redesign/ego-v2` are at `24e0817` before the Vercel
-  attribution follow-up below.
+- The owner-authorized code push is complete. The reviewed code checkpoint is
+  `832a9f6`; the branch also has a documentation-only release-status follow-up.
 - Implementation commit: `211dfd2 feat: implement EGO v2 portfolio`.
 - The owner authorized the push after reviewing its preview effect. The five
   commits are now on `origin/redesign/ego-v2`; `main`, PRs and production are
   untouched.
 - Vercel still reports team SSO protection for previews
-  (`all_except_custom_domains`). The pushed commit's preview record is
-  `BLOCKED` and points to account configuration. Build logs were not available
-  to this connector (403 scope authorization). Local commits used a different
-  author email than the prior READY commit, so attribution is a likely cause,
-  not a confirmed diagnosis. Follow up with the owner-linked author identity;
-  do not change Vercel access settings without separate approval.
+  (`all_except_custom_domains`). The deployment for `24e0817` remains
+  `BLOCKED`; the follow-up deployment for `832a9f6` is `READY`. Using the
+  author identity from the preceding READY commit is consistent with an
+  attribution issue, though the exact cause remains unconfirmed because the
+  log endpoint requires a team access grant. No Vercel access settings were
+  changed.
 - `main` remains unchanged. No backup ZIP or `ego-data` repository was modified.
 
 ## What is implemented
@@ -78,11 +78,22 @@ updated and is included in the implementation commit.
 
 ## Current remote follow-up
 
-- The preview created from `24e0817` is `BLOCKED` before a usable deployment.
-  Vercel's current troubleshooting guidance says private-repo deploys require
-  a connected Git identity and team membership; commit attribution is the
-  leading hypothesis because the last READY deployment used a different
-  author identity. A documentation checkpoint using that previously accepted
-  owner identity will test this without rewriting pushed commits.
+- The preview for `24e0817` is `BLOCKED`; the follow-up preview for `832a9f6`
+  is `READY` at
+  `https://spark-portfolio-bhrcvm7k3-alejandrooliesc97-8676s-projects.vercel.app`.
+  Vercel's collaboration guidance requires a connected Git identity and team
+  membership for private-repo deploys. The READY follow-up used the author
+  identity from the prior successful deployment; this supports, but does not
+  conclusively prove, an attribution problem. The active preview remains
+  protected by team SSO.
+- Source search found the retired `src/data/projects.ts` only in old project
+  components, not in active routes; its old records are absent from `dist`.
+  Those components still import one another, so the dormant module was kept
+  instead of deleting a larger legacy tree. No WMS, Leasba or NixNexo entries
+  ship in the current bundle.
+- A 640 CSS-pixel effective viewport passed reflow checks on the home, archive
+  and GameVision routes. Native browser zoom was not verified: the available
+  headless browser ignored the zoom shortcut, and Windows CUA could not
+  establish the active browser URL. Keep this limitation explicit.
 - No Vercel project settings, deployment protection, branch protection, or
   production aliases were changed.
