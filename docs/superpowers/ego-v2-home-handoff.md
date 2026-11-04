@@ -7,8 +7,8 @@ take precedence when they differ.
 
 ## State on 4 November 2026
 
-- Local branch: `redesign/ego-v2`; local commits are based on `f2d406a` and are
-  two commits ahead of `origin/redesign/ego-v2`.
+- Local branch: `redesign/ego-v2`; three local commits are ahead of
+  `origin/redesign/ego-v2` before this final audit checkpoint.
 - Implementation commit: `211dfd2 feat: implement EGO v2 portfolio`.
 - The owner authorized autonomous implementation and local commits. A push has
   not been authorized because it can create a Vercel preview.
@@ -24,9 +24,11 @@ take precedence when they differ.
   pages, stable routes across language changes, direct navigation, reload,
   back/forward and localized not-found behavior.
 - Approved cases only: GameVision, MatchVision, BD Películas, Casa Húmedo and
-  Sync App (in development). External project links are limited to public
-  repositories verified during implementation. Unverified demos and media are
-  omitted; project art is abstract CSS, not product screenshots.
+  Sync App (in development). GameVision and MatchVision link to verified public
+  repositories. The BD Películas repository link is withheld because its
+  README screenshot exposes personal catalog data; its demos and media are
+  also omitted. Project art is abstract CSS, not product screenshots. See
+  `docs/content/ego-v2-case-audit.md` for source and media decisions.
 - Brief software experience, the approved three-year hospitality background,
   verified public profile links, and truthful `mailto:` contact copy.
 - Retired the old desktop-shell experience and removed its public assets,
@@ -44,6 +46,10 @@ take precedence when they differ.
 - GameVision, MatchVision and BD Películas have bilingual details attributed
   to their public READMEs. Casa Húmedo and Sync remain sparse because no
   additional details were verified.
+- The BD Películas root demo was found to expose a personal catalog. The
+  separate `/demo` path did not visibly label its content as synthetic, so
+  neither URL is linked. Zoom at 200% and the owner's final privacy review
+  remain outstanding before publication.
 - Impeccable critique is recorded in the continuity log and its snapshot.
   The detector is clean; live overlay injection was unavailable in the
   read-only browser. TasteSkill reports style findings that conflict with
@@ -60,10 +66,12 @@ updated and is included in the implementation commit.
 
 ## Current local follow-up
 
-- Uncommitted local follow-up changes refine the exact approved palette,
-  canonical/OG metadata, 44px language/menu targets, CTA wrapping, project-grid
-  rhythm and source-backed case details. Build, unit, E2E, token, lint and
-  bundle-budget checks pass. Commit these tracked changes before any push.
+- Local follow-up changes refine the exact approved palette, canonical/OG
+  metadata, 44px language/menu targets, CTA wrapping, project-grid rhythm and
+  source-backed case details. The current audit also withholds the BD Películas
+  repo link and documents why. The focused catalog test (4/4) and production
+  build pass after this change; full unit, E2E, token, lint and bundle-budget
+  checks passed immediately before it. Commit tracked changes before any push.
 - Current Vercel project inspection still reports SSO protection enabled for
   deployments except custom domains. A branch push can create a preview visible
   to team SSO members; obtain explicit owner approval before pushing.

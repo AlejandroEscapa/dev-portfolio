@@ -35,7 +35,6 @@ export const caseStudies: CaseStudy[] = [
     detailKey: "case.bdpeliculas.detail",
     category: "personal",
     technologies: ["Python", "SQLite"],
-    githubUrl: "https://github.com/AlejandroEscapa/bd-peliculas",
   },
   {
     id: "casahumedo",
