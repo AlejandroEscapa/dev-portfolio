@@ -80,8 +80,9 @@ La compilación de producción también terminó correctamente; `npm run perf:bu
 - [ ] Comprobar zoom de texto al 200%.
 - [ ] Revisión final de privacidad por el propietario antes de publicar.
 - [x] Push autorizado y realizado a `redesign/ego-v2`; remoto confirmado en
-  `24e0817`, sin merge ni producción. La preview se creó en estado `BLOCKED`;
-  causa y seguimiento documentados en `ego-v2-home-handoff.md`.
+  `832a9f6`, sin merge ni producción. La preview de `24e0817` quedó `BLOCKED`;
+  el seguimiento `832a9f6` llegó a `READY` bajo SSO. Causa probable y límites
+  documentados en `ego-v2-home-handoff.md`.
 
 ## Tarea 1 — Línea de base y contrato de contenido
 
