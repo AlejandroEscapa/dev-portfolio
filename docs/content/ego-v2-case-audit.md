@@ -1,5 +1,23 @@
 # EGO v2 — auditoría de contenido por caso
 
+## Actualización aprobada el 5 de noviembre de 2026
+
+El propietario autorizó expresamente reutilizar la información pública de
+https://aoe-dev.vercel.app/ y aprobó los resúmenes de experiencia y proyectos en
+`2026-11-05-public-content-review.md`. Esta autorización actualiza las restricciones
+de copy/autoría de la revisión anterior: los cinco casos pueden mostrar autoría
+personal, descripción y tecnologías publicadas. Casa Húmedo puede enlazar su demo
+como concepto personal, sin atribuir clientes ni un lanzamiento comercial.
+La experiencia pública de Creators Co., MAS Ingeniería, Leasba, UDON, PEZ TOMILLO
+y Alsea también está aprobada. WMS se menciona en experiencia, no se añade al catálogo.
+
+Los medios de proyectos se mantienen como ilustración hasta nueva entrega del propietario.
+No se recuperan capturas ni vídeos antiguos. BD Películas mantiene fuera su demo por el
+hallazgo de datos personales; Sync sigue en desarrollo y con código privado.
+El retrato ilustrado adjunto por el propietario está aprobado y se usa en el hero.
+
+## Revisión anterior (4 de noviembre)
+
 Revisado el 4 de noviembre de 2026 para el portfolio público. Se conserva solo
 copy respaldado por fuentes accesibles y no se reutilizan capturas sin
 autorización clara. La selección de cinco casos está aprobada; eso no acredita

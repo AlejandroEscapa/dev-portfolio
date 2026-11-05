@@ -6,6 +6,7 @@ import ProjectCase from "./pages/ProjectCase";
 import NotFound from "./pages/NotFound";
 import { getRouteMetadata } from "@/lib/route-metadata";
 import { useLanguage } from "@/context/LanguageContext";
+import { RouteScroll } from "@/components/RouteScroll";
 
 function RouteMetadata() {
   const { pathname } = useLocation();
@@ -25,7 +26,7 @@ function RouteMetadata() {
 }
 
 export default function App() {
-  return <BrowserRouter><RouteMetadata /><Routes>
+  return <BrowserRouter><RouteScroll /><RouteMetadata /><Routes>
     <Route path="/" element={<Index />} />
     <Route path="/projects" element={<ProjectsArchive />} />
     <Route path="/projects/:id" element={<ProjectCase />} />

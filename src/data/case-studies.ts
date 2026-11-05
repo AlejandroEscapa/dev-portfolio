@@ -1,4 +1,8 @@
+export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number };
 export type CaseStudy = {
+  platform: "Android" | "iOS" | "Web";
+  media?: ProjectMedia;
+  demoUrl?: string;
   id: string;
   nameKey: string;
   summaryKey: string;
@@ -12,6 +16,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "gamevision",
+    platform: "Android",
     nameKey: "case.gamevision.name",
     summaryKey: "case.gamevision.summary",
     detailKey: "case.gamevision.detail",
@@ -21,6 +26,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "matchvision",
+    platform: "iOS",
     nameKey: "case.matchvision.name",
     summaryKey: "case.matchvision.summary",
     detailKey: "case.matchvision.detail",
@@ -30,20 +36,27 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "bd-peliculas",
+    platform: "Web",
+    detailKey: "case.bdpeliculas.detail",
     nameKey: "case.bdpeliculas.name",
     summaryKey: "case.bdpeliculas.summary",
     category: "personal",
-    technologies: ["Python", "SQLite"],
+    technologies: ["Python", "SQLite", "HTML/CSS/JavaScript", "TMDB", "OMDb", "unittest"],
   },
   {
     id: "casahumedo",
+    platform: "Web",
+    detailKey: "case.casahumedo.detail",
+    demoUrl: "https://casa-humedo-demo.vercel.app",
     nameKey: "case.casahumedo.name",
     summaryKey: "case.casahumedo.summary",
     category: "personal",
-    technologies: [],
+    technologies: ["Next.js 14", "TypeScript", "Tailwind CSS", "Supabase", "n8n", "Framer Motion"],
   },
   {
     id: "sync-app",
+    platform: "Android",
+    detailKey: "case.sync.detail",
     nameKey: "case.sync.name",
     summaryKey: "case.sync.summary",
     category: "personal",
@@ -51,3 +64,5 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["Kotlin", "Health Connect"],
   },
 ];
+
+export const featuredCaseStudies = caseStudies.slice(0, 3);

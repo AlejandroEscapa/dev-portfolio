@@ -9,8 +9,8 @@
   "radius-full": { "$value": "9999px", "$type": "dimension", "$description": "Pill. Owned so `rounded-full` and raw CSS blocks (chips, dots, CTAs) share one value instead of each spelling 9999px." },
 
 
-  "section-gap":    { "$value": "6rem", "$type": "dimension", "$description": "Vertical rhythm owner, consumed by .section-y (sections + SectionDivider). Raised to 5.5rem for the continuous sheet so the page breathes wide; retune HERE from now on. Sections must NOT add their own my-* on top of it." },
-  "section-gap-sm": { "$value": "0.875rem", "$type": "dimension", "$description": "Dense blocks / intra-section spacing (also the terminal-fog anti-FOUC headroom p-4 in Index.tsx, whose sum with section-gap is 28px = the old p-4)." },
+  "section-gap":    { "$value": "clamp(6rem, 9vw, 10rem)", "$type": "dimension", "$description": "Vertical rhythm owner, consumed by .section-y (sections + SectionDivider). Raised to 5.5rem for the continuous sheet so the page breathes wide; retune HERE from now on. Sections must NOT add their own my-* on top of it." },
+  "section-gap-sm": { "$value": "clamp(4rem, 8vw, 6rem)", "$type": "dimension", "$description": "Section padding / intra-section spacing (also the terminal-fog anti-FOUC headroom p-4 in Index.tsx, whose sum with section-gap is 28px = the old p-4)." },
 
 
   "nav-height":      { "$value": "80px",  "$type": "dimension", "$description": "Height of the editorial sticky header." },

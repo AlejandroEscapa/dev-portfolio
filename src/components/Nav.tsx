@@ -15,7 +15,7 @@ export function Nav() {
       <Link className="wordmark" to="/" aria-label={t("nav.home")}>AO<span>.</span></Link>
       <nav aria-label={t("nav.primary")} className="desktop-nav">
         {links.map(([label, href]) => href.startsWith("/#")
-          ? <a key={href} href={href}>{t(label)}</a>
+          ? <Link key={href} to={href}>{t(label)}</Link>
           : <NavLink key={href} to={href}>{t(label)}</NavLink>)}
       </nav>
       <div className="header-actions">
@@ -28,7 +28,7 @@ export function Nav() {
           <summary aria-label={t("nav.open_menu")}><span></span><span></span></summary>
           <nav aria-label={t("nav.primary")}>
             {links.map(([label, href]) => href.startsWith("/#")
-              ? <a key={href} href={href}>{t(label)}</a>
+              ? <Link key={href} to={href}>{t(label)}</Link>
               : <Link key={href} to={href}>{t(label)}</Link>)}
           </nav>
         </details>
