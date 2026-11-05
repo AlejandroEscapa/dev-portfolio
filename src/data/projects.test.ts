@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { caseStudies } from "./case-studies";
+import { caseStudies, featuredCaseStudies } from "./case-studies";
 import { translations } from "../i18n/translations";
 
 describe("public project catalog", () => {
@@ -32,7 +32,17 @@ describe("public project catalog", () => {
     expect(caseStudies.filter(({ detailKey }) => detailKey).map(({ id }) => id)).toEqual([
       "gamevision",
       "matchvision",
+      "bd-peliculas",
+      "casahumedo",
+      "sync-app",
     ]);
+  });
+
+  it("curates three featured projects while keeping the full catalog and platforms", () => {
+    expect(featuredCaseStudies.map(project => project.id)).toEqual(["gamevision", "matchvision", "bd-peliculas"]);
+    expect(caseStudies.map(project => project.platform)).toEqual(["Android", "iOS", "Web", "Web", "Android"]);
+    expect(caseStudies.every(project => project.technologies.length > 0)).toBe(true);
+    expect(caseStudies.every(project => project.media === undefined)).toBe(true);
   });
 
   it("does not attach unverified media, grades, or project links", () => {

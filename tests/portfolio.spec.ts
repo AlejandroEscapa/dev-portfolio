@@ -40,7 +40,7 @@ test("the hero alias preserves the desktop composition", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#hero");
   const copy = await page.locator(".hero-copy").boundingBox();
-  const art = await page.locator(".hero-art").boundingBox();
+  const art = await page.locator(".hero-portrait").boundingBox();
   expect(copy!.x).toBeLessThan(art!.x);
   expect(Math.abs(copy!.y - art!.y)).toBeLessThan(art!.height);
 });
@@ -58,6 +58,10 @@ test("public pages reflow in both languages at supported widths", async ({ page 
         await expect(page.locator("html")).toHaveAttribute("lang", lang);
         await expect(page.locator("h1")).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang} ${width}px ${path}`).toBe(true);
+        if (path === "/") {
+          await page.screenshot({ path: `.taste-skill/polish-final/${lang}-${width}.png`, fullPage: true });
+          if (lang === "es" && width === 1440) await page.screenshot({ path: ".taste-skill/polish-final/es-hero.png" });
+        }
       }
     }
   }
@@ -65,12 +69,14 @@ test("public pages reflow in both languages at supported widths", async ({ page 
 
 test("home exposes the approved identity, content and contact path", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Software, made useful.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alejandro Olivares Escapa");
   await expect(page.getByText("Alejandro Olivares Escapa").first()).toBeVisible();
   await expect(page.getByText(/three years working in hospitality/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Email Alejandro" })).toHaveAttribute("href", /^mailto:/);
+  await expect(page.getByRole("link", { name: "Contact me", exact: true })).toHaveAttribute("href", /^mailto:/);
   await expect(page.getByText(/opens your email app/)).toBeVisible();
-  await expect(page.locator("body")).not.toContainText(/warehouse management|Creators Co|Leasba|NixNexo|210 issues/i);
+  await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9\/10/i);
+  await page.getByRole("button", { name: "View full experience" }).click();
+  await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
 });
 
 test("project routes survive direct navigation, reload and browser history", async ({ page }) => {
@@ -141,4 +147,90 @@ test("keyboard users can skip navigation and focus the main content", async ({ p
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main#main")).toBeFocused();
+});
+
+test("archive navigation starts at the top and Back restores the project section", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore projects" }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+  const previousScroll = await page.evaluate(() => window.scrollY);
+  await page.getByRole("link", { name: "All projects", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator("main")).toBeFocused();
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(previousScroll - 20);
+  const beforeLanguage = await page.evaluate(() => window.scrollY);
+  const toggle = await page.getByRole("button", { name: "Switch language" }).boundingBox();
+  await page.mouse.click(toggle!.x + toggle!.width / 2, toggle!.y + toggle!.height / 2);
+  await expect.poll(async () => Math.abs(await page.evaluate(() => window.scrollY) - beforeLanguage)).toBeLessThan(5);
+});
+
+test("all cases have authorship, technology chips and a valid action", async ({ page }) => {
+  for (const project of caseStudies) {
+    await page.goto(`/projects/${project.id}`);
+    await expect(page.getByText("Project developed by me.", { exact: true })).toBeVisible();
+    await expect(page.locator(".technology-list li").first()).toBeVisible();
+    await expect(page.locator(".case-info .button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
+    await expect(page.locator(".project-media")).toBeVisible();
+  }
+});
+
+test("Back restores an archive entry that was never scrolled", async ({ page }) => {
+  await page.goto("/projects");
+  await page.getByRole("link", { name: /GameVision/ }).click();
+  await expect(page.locator("main")).toBeFocused();
+  await page.evaluate(() => window.scrollTo(0, 120));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(120);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("reduced motion keeps the portrait static and the experience readable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#experience");
+  await page.getByRole("button", { name: "View full experience" }).click();
+  await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
+  expect(await page.locator(".hero-portrait").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+  await expect(page.locator(".experience-list > li")).toHaveCount(6);
+});
+
+test("Back preserves manual scrolling after arriving at a home anchor", async ({ page }) => {
+  await page.goto("/#projects");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+  await page.evaluate(() => window.scrollBy(0, 300));
+  const previous = await page.evaluate(() => window.scrollY);
+  const nav = await page.locator(".desktop-nav").getByRole("link", { name: "Projects", exact: true }).boundingBox();
+  await page.mouse.click(nav!.x + nav!.width / 2, nav!.y + nav!.height / 2);
+  await expect(page).toHaveURL(/\/projects$/);
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(Math.round(previous));
+});
+
+test("experience categories and complete list work with keyboard on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/#experience");
+  const development = page.getByRole("button", { name: /Development.*Software/i });
+  await development.focus();
+  await page.keyboard.press("Enter");
+  await expect(development).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByText("MAS Ingeniería", { exact: true })).toBeVisible();
+  const panelBox = await page.locator("#experience-development").boundingBox();
+  const kitchenBox = await page.getByRole("button", { name: /Kitchen.*hospitality/i }).boundingBox();
+  expect(panelBox!.y + panelBox!.height).toBeLessThanOrEqual(kitchenBox!.y);
+  const logistics = page.getByRole("button", { name: /Logistics.*warehouse/i });
+  await logistics.focus();
+  await page.keyboard.press("Enter");
+  await expect(development).toHaveAttribute("aria-expanded", "false");
+  await expect(logistics).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
+  const full = page.getByRole("button", { name: "View full experience" });
+  await full.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Back to categories" })).toBeFocused();
+  await expect(page.getByRole("list", { name: "Full experience" }).locator(":scope > li")).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "View full experience" })).toBeFocused();
 });
