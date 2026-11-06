@@ -16,18 +16,14 @@ export function Education() {
       <p className="experience-period">{t(`education.${id}.period`)}</p>
       <h3>{t(`education.${id}.title`)}</h3><p className="education-institution">{t(`education.${id}.institution`)}</p>
       <p>{t(`education.${id}.description`)}</p>
-    </article>)}<article className="education-card education-card--secondary">
-      <p className="experience-period">2017–2019</p>
-      <h3>{t("education.bachillerato.title")}</h3>
-      <p className="education-institution">IES Juan de la Enzina</p>
-    </article></div>
+    </article>)}</div>
     <div className="certification-header"><h3>{t("education.certifications")}</h3></div>
     <div className="credential-grid">{credentials.map(item => <article className="credential-card" key={item.id}>
       <p className="credential-issuer">{item.issuer}</p><h4>{t(`credential.${item.id}.title`)}</h4>
       <p className="experience-period">{t(`credential.${item.id}.date`)}</p>
-      {item.url && <a href={item.url} className="credential-link" target="_blank" rel="noreferrer" aria-label={`${t("credential.view")}: ${t(`credential.${item.id}.title`)}`}>
+      {item.url ? <a href={item.url} className="credential-link" target="_blank" rel="noreferrer" aria-label={`${t("credential.view")}: ${t(`credential.${item.id}.title`)}`}>
         {t("credential.view")}<ExternalLink size={15} aria-hidden="true" />
-      </a>}
+      </a> : <span className="credential-link credential-link--disabled" role="note" aria-label={t("credential.unavailable")}>{t("credential.view")}<ExternalLink size={15} aria-hidden="true" /></span>}
     </article>)}</div>
   </>;
 }

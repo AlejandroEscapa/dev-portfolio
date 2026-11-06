@@ -71,7 +71,7 @@ test("home exposes the approved identity, content and contact path", async ({ pa
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alejandro Olivares Escapa");
   await expect(page.getByText("Alejandro Olivares Escapa").first()).toBeVisible();
-  await expect(page.getByText(/three years in hospitality funding my studies/i)).toBeVisible();
+  await expect(page.getByText(/three years alongside my studies/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Contact me", exact: true })).toHaveAttribute("href", /^mailto:/);
   await expect(page.getByText(/opens your email app/)).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9\/10/i);
