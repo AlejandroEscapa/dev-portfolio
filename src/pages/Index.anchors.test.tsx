@@ -25,6 +25,6 @@ describe("home page navigation", () => {
   it("includes the public name and the approved three-year hospitality mention", () => {
     render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
     expect(screen.getAllByText(/Alejandro Olivares Escapa/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/three years working in hospitality while funding my education/)).toBeInTheDocument();
+    expect(screen.getByText(/three years in hospitality funding my studies/i)).toBeInTheDocument();
   });
 });

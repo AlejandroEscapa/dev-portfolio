@@ -4,7 +4,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { Experience } from "./Experience";
 
 describe("experience navigation", () => {
-  it("opens one category at a time and preserves the actual developer role in logistics", () => {
+  it("opens one category at a time and shows the warehouse role in logistics", () => {
     render(<LanguageProvider><Experience /></LanguageProvider>);
     const development = screen.getByRole("button", { name: /development/i });
     const logistics = screen.getByRole("button", { name: /logistics/i });
@@ -16,8 +16,8 @@ describe("experience navigation", () => {
     expect(development).toHaveAttribute("aria-expanded", "false");
     expect(logistics).toHaveAttribute("aria-expanded", "true");
     expect(screen.queryByText("MAS Ingeniería")).not.toBeInTheDocument();
-    expect(screen.getByText("Creators Co.")).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Software Developer" })).toBeVisible();
+    expect(screen.getByText("Hilton Foods")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Warehouse worker" })).toBeVisible();
     fireEvent.click(logistics);
     expect(logistics).toHaveAttribute("aria-expanded", "false");
   });
@@ -29,8 +29,9 @@ describe("experience navigation", () => {
     fireEvent.click(toggle);
     expect(screen.getByRole("button", { name: "Back to categories" })).toHaveFocus();
     const list = screen.getByRole("list", { name: "Full experience" });
-    expect(within(list).getAllByRole("article")).toHaveLength(6);
+    expect(within(list).getAllByRole("article")).toHaveLength(7);
     expect(within(list).getAllByText("Creators Co.")).toHaveLength(1);
+    expect(within(list).getByText("Hilton Foods")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Back to categories" }));
     expect(screen.getByRole("button", { name: "View full experience" })).toHaveFocus();
     expect(screen.getByRole("button", { name: /development/i })).toBeVisible();
