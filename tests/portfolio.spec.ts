@@ -71,7 +71,7 @@ test("home exposes the approved identity, content and contact path", async ({ pa
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alejandro Olivares Escapa");
   await expect(page.getByText("Alejandro Olivares Escapa").first()).toBeVisible();
-  await expect(page.getByText(/three years working in hospitality/)).toBeVisible();
+  await expect(page.getByText(/three years in hospitality funding my studies/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Contact me", exact: true })).toHaveAttribute("href", /^mailto:/);
   await expect(page.getByText(/opens your email app/)).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9\/10/i);
@@ -115,7 +115,7 @@ test("unknown project IDs render the localized NotFound page", async ({ page }) 
 
 test("language switch keeps project URLs stable", async ({ page }) => {
   await page.goto("/projects");
-  await page.getByRole("button", { name: "Switch language" }).click();
+  await page.getByRole("button", { name: "Switch to Spanish" }).click();
   await expect(page.getByRole("heading", { name: "Proyectos" })).toBeVisible();
   await page.getByRole("link", { name: /GameVision/ }).click();
   await expect(page).toHaveURL(/\/projects\/gamevision$/);
@@ -134,7 +134,7 @@ test("mobile reflows at 320px and reduced motion disables smooth scrolling", asy
   const primaryBox = await primaryAction.boundingBox();
   expect(primaryBox?.height).toBeLessThan(60);
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
-  for (const locator of [page.getByRole("button", { name: "Switch language" }), page.locator(".mobile-nav summary")]) {
+  for (const locator of [page.getByRole("button", { name: "Switch to Spanish" }), page.locator(".mobile-nav summary")]) {
     const box = await locator.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
@@ -161,7 +161,7 @@ test("archive navigation starts at the top and Back restores the project section
   await page.goBack();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(previousScroll - 20);
   const beforeLanguage = await page.evaluate(() => window.scrollY);
-  const toggle = await page.getByRole("button", { name: "Switch language" }).boundingBox();
+  const toggle = await page.getByRole("button", { name: "Switch to Spanish" }).boundingBox();
   await page.mouse.click(toggle!.x + toggle!.width / 2, toggle!.y + toggle!.height / 2);
   await expect.poll(async () => Math.abs(await page.evaluate(() => window.scrollY) - beforeLanguage)).toBeLessThan(5);
 });

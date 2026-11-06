@@ -1,6 +1,6 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { Fragment, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Code2, CookingPot, Package } from "lucide-react";
 
 const experience = [
   { id: "creators", organization: "Creators Co.", technologies: ["Laravel", "Slim 3", "SQL Server", "Android", "Magento", "Odoo"], software: true },
@@ -8,13 +8,14 @@ const experience = [
   { id: "udon", organization: "UDON Asian Food", technologies: [], software: false },
   { id: "pez", organization: "PEZ TOMILLO SL", technologies: [], software: false },
   { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL"], software: true },
+  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false },
   { id: "alsea", organization: "Alsea", technologies: [], software: false },
 ];
 
 const categories = [
-  { id: "development", items: ["creators", "mas", "leasba"] },
-  { id: "kitchen", items: ["udon", "pez", "alsea"] },
-  { id: "logistics", items: ["creators"] },
+  { id: "development", items: ["creators", "mas", "leasba"], icon: Code2 },
+  { id: "kitchen", items: ["udon", "pez", "alsea"], icon: CookingPot },
+  { id: "logistics", items: ["hilton"], icon: Package },
 ] as const;
 
 function ExperienceList({ items, label }: { items: typeof experience; label: string }) {
@@ -34,6 +35,7 @@ export function Experience() {
   return <>
     <p className="section-intro">{t("experience.intro")}</p>
     {!showAll && <div className="experience-categories">{categories.map(category => <Fragment key={category.id}><button type="button" className="experience-category" aria-expanded={openCategory === category.id} aria-controls={`experience-${category.id}`} onClick={() => setOpenCategory(current => current === category.id ? null : category.id)}>
+      <category.icon className="experience-category-mark" aria-hidden="true" size={22} />
       <span className="experience-category-title">{t(`experience.category.${category.id}`)}</span>
       <span className="experience-category-summary">{t(`experience.category.${category.id}.summary`)}</span>
       <ChevronDown className="experience-category-icon" aria-hidden="true" size={22} />

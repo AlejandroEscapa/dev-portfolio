@@ -3,7 +3,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const groups = [
   { id: "mobile", tools: [["Kotlin", "kotlin"], ["Swift", "swift"], ["Android", "android"]] },
-  { id: "web", tools: [["React", "react"], ["TypeScript", "typescript"], ["Angular", "angular"], ["Vite", "vite"], ["Tailwind CSS", "tailwindcss"]] },
+  { id: "web", tools: [["React", "react"], ["TypeScript", "typescript"], ["Angular", "angular"], ["Tailwind CSS", "tailwindcss"]] },
   { id: "data", tools: [["PHP", "php"], ["Laravel", "laravel"], ["SQL Server", ""], ["Python", "python"], ["SQLite", "sqlite"]] },
   { id: "ai", tools: [["Claude", "claude"], ["Cursor", "cursor"], ["MCP", ""], ["Skills", ""], ["Git", "git"]] },
 ];
