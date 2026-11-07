@@ -34,7 +34,7 @@ export function Experience() {
   const [showAll, setShowAll] = useState(false);
   return <>
     <p className="section-intro">{t("experience.intro")}</p>
-    {!showAll && <div className="experience-categories">{categories.map(category => <Fragment key={category.id}><button type="button" className="experience-category" aria-expanded={openCategory === category.id} aria-controls={`experience-${category.id}`} onClick={() => setOpenCategory(current => current === category.id ? null : category.id)}>
+    {!showAll && <div className="experience-categories">{categories.map(category => <Fragment key={category.id}><button type="button" className={`experience-category experience-category--${category.id}`} aria-expanded={openCategory === category.id} aria-controls={`experience-${category.id}`} onClick={() => setOpenCategory(current => current === category.id ? null : category.id)}>
       <category.icon className="experience-category-mark" aria-hidden="true" size={22} />
       <span className="experience-category-title">{t(`experience.category.${category.id}`)}</span>
       <span className="experience-category-summary">{t(`experience.category.${category.id}.summary`)}</span>
