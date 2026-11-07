@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Coffee, Heart, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
 import { featuredCaseStudies } from "@/data/case-studies";
@@ -12,7 +12,7 @@ import { portfolioConfig } from "@/lib/config";
 function ProjectGrid() {
   const { t } = useLanguage();
   return <div className="project-grid">
-    {featuredCaseStudies.map((project, index) => <Link className={`project-card project-card-${index + 1}`} key={project.id} to={`/projects/${project.id}`}>
+    {featuredCaseStudies.map((project, index) => <Link className={`project-card project-card-${index + 1}`} key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: "home" }}>
       <ProjectMedia project={project} preview />
       <div className="project-card-copy">
         <p className="project-meta">{project.platform} · {t(project.category === "academic" ? "case.category.academic" : "case.category.personal")}{project.status && <span> · {t("case.status.development")}</span>}</p>
@@ -73,7 +73,7 @@ const Index = () => {
         </div>
       </section>
     </main>
-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolioConfig.name}</span><a href="#home">{t("footer.top")}</a></footer>
+    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolioConfig.name}</span><span className="footer-made" role="img" aria-label={t("footer.made")}><span aria-hidden="true">{t("footer.made_prefix")}</span><Coffee size={16} aria-hidden="true" /><span aria-hidden="true">{t("footer.and")}</span><Heart size={16} aria-hidden="true" /></span><a href="#home">{t("footer.top")}</a></footer>
   </>;
 };
 

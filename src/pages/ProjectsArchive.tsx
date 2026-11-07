@@ -12,7 +12,7 @@ export default function ProjectsArchive() {
       <Link className="back-link" to="/"><ArrowLeft size={17} />{t("case.home")}</Link>
       <h1>{t("section.projects")}</h1>
       <p className="archive-intro">{t("archive.intro")}</p>
-      <div className="archive-list">{caseStudies.map((project, index) => <Link className="archive-row" key={project.id} to={`/projects/${project.id}`}>
+      <div className="archive-list">{caseStudies.map((project, index) => <Link className="archive-row" key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: "archive" }}>
         <span className="archive-number">{String(index + 1).padStart(2, "0")}</span>
         <span className="archive-copy"><span className="eyebrow">{t(project.category === "academic" ? "case.category.academic" : "case.category.personal")}{project.status && ` · ${t("case.status.development")}`}</span><strong>{t(project.nameKey)}</strong><span>{t(project.summaryKey)}</span></span>
         <ArrowRight className="archive-arrow" size={18} />

@@ -1,4 +1,5 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import type { MouseEvent } from "react";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { caseStudies } from "@/data/case-studies";
@@ -10,13 +11,23 @@ import { ProjectMedia } from "@/components/ProjectMedia";
 export default function ProjectCase() {
   const { id } = useParams();
   const { t } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const origin = location.state?.projectOrigin;
+  const backTo = origin === "home" ? "/#projects" : "/projects";
+  const backLabel = t(origin === "home" ? "case.home" : "case.back");
+  const goBack = (event: MouseEvent<HTMLAnchorElement>) => {
+    if ((origin === "home" || origin === "archive") && window.history.state?.idx > 0 && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      navigate(-1);
+    }
+  };
   const project = caseStudies.find((item) => item.id === id);
   if (!project) return <NotFound />;
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
     <main id="main" tabIndex={-1} className="section-wrap case-page">
-      <Link className="back-link" to="/projects"><ArrowLeft size={17} />{t("case.back")}</Link>
-      <p className="project-meta">{project.platform} · {t(project.category === "academic" ? "case.category.academic" : "case.category.personal")}{project.status && ` · ${t("case.status.development")}`}</p>
+      <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
       <h1>{t(project.nameKey)}</h1>
       <p className="case-summary">{t(project.summaryKey)}</p>
       <div className="case-content">
@@ -29,6 +40,6 @@ export default function ProjectCase() {
         </div>
       </div>
     </main>
-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to="/projects">{t("case.back")}</Link></footer>
+    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to={backTo} onClick={goBack}>{backLabel}</Link></footer>
   </>;
 }

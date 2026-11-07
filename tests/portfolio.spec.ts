@@ -169,7 +169,7 @@ test("archive navigation starts at the top and Back restores the project section
 test("all cases have authorship, technology chips and a valid action", async ({ page }) => {
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
-    await expect(page.getByText("Project developed by me.", { exact: true })).toBeVisible();
+    await expect(page.getByText("Personal project.", { exact: true })).toBeVisible();
     await expect(page.locator(".technology-list li").first()).toBeVisible();
     await expect(page.locator(".case-info .button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
     await expect(page.locator(".project-media")).toBeVisible();
@@ -193,7 +193,7 @@ test("reduced motion keeps the portrait static and the experience readable", asy
   await page.getByRole("button", { name: "View full experience" }).click();
   await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
   expect(await page.locator(".hero-portrait").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  await expect(page.locator(".experience-list > li")).toHaveCount(6);
+  await expect(page.locator(".experience-list > li")).toHaveCount(7);
 });
 
 test("Back preserves manual scrolling after arriving at a home anchor", async ({ page }) => {
@@ -217,20 +217,36 @@ test("experience categories and complete list work with keyboard on a narrow scr
   await expect(development).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText("MAS Ingeniería", { exact: true })).toBeVisible();
   const panelBox = await page.locator("#experience-development").boundingBox();
-  const kitchenBox = await page.getByRole("button", { name: /Kitchen.*hospitality/i }).boundingBox();
+  const kitchenBox = await page.getByRole("button", { name: /Kitchen.*studies/i }).boundingBox();
   expect(panelBox!.y + panelBox!.height).toBeLessThanOrEqual(kitchenBox!.y);
   const logistics = page.getByRole("button", { name: /Logistics.*warehouse/i });
   await logistics.focus();
   await page.keyboard.press("Enter");
   await expect(development).toHaveAttribute("aria-expanded", "false");
   await expect(logistics).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Hilton Foods", { exact: true })).toBeVisible();
   const full = page.getByRole("button", { name: "View full experience" });
   await full.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Back to categories" })).toBeFocused();
-  await expect(page.getByRole("list", { name: "Full experience" }).locator(":scope > li")).toHaveCount(6);
+  await expect(page.getByRole("list", { name: "Full experience" }).locator(":scope > li")).toHaveCount(7);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "View full experience" })).toBeFocused();
+});
+
+
+test("detail return follows its origin and direct links fall back to the archive", async ({ page }) => {
+  await page.goto("/#projects");
+  await page.locator(".project-grid").getByRole("link", { name: /GameVision/ }).click();
+  await expect(page.locator(".case-page .project-meta")).toHaveCount(0);
+  await page.locator(".case-page .back-link").click();
+  await expect(page).toHaveURL(/\/#projects$/);
+  await expect(page.locator("#projects")).toBeInViewport();
+  await page.goto("/projects");
+  await page.locator(".archive-list").getByRole("link", { name: /GameVision/ }).click();
+  await page.locator(".case-page .back-link").click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await page.goto("/projects/gamevision");
+  await expect(page.locator(".case-page .back-link")).toHaveAttribute("href", "/projects");
 });
