@@ -1,20 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-test("certification arrows navigate and reflect the ends", async ({ page }) => {
+test("certifications use the full width and are keyboard scrollable", async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 800 });
   await page.goto("/#education");
-  const previous = page.getByRole("button", { name: "Previous certifications" });
-  const next = page.getByRole("button", { name: "Next certifications" });
   const rail = page.locator("#credential-rail");
-  await expect(previous).toBeDisabled();
-  await expect(next).toBeEnabled();
-  await next.click();
+  await expect(page.locator(".credential-arrow")).toHaveCount(0);
+  const widths = await page.locator(".education-block").evaluate((el) => el.getBoundingClientRect().width);
+  expect(await rail.evaluate((el) => el.getBoundingClientRect().width)).toBeCloseTo(widths, 0);
+  await rail.focus();
+  await page.keyboard.press("ArrowRight");
   await expect.poll(() => rail.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
-  await expect(previous).toBeEnabled();
-  await rail.evaluate(el => { el.scrollLeft = el.scrollWidth; });
-  await expect(next).toBeDisabled();
-  await previous.click();
-  await expect(next).toBeEnabled();
 });
 
 test("mobile rail keeps all credentials reachable with reduced motion", async ({ page }) => {
@@ -23,14 +18,10 @@ test("mobile rail keeps all credentials reachable with reduced motion", async ({
   await page.goto("/#education");
   const rail = page.locator("#credential-rail");
   await expect(rail.locator("article")).toHaveCount(4);
-  await page.getByRole("button", { name: "Next certifications" }).click();
-  await expect.poll(() => rail.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
   await rail.evaluate(el => { el.scrollLeft = el.scrollWidth; });
   await expect(page.getByRole("note", { name: "Credential unavailable" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
 });
-
-
 test("credential logos and backgrounds load", async ({ page }) => {
   await page.goto("/#education");
   const images = page.locator(".credential-card img");

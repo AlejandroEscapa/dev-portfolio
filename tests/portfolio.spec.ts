@@ -154,7 +154,7 @@ test("archive navigation starts at the top and Back restores the project section
   await page.getByRole("link", { name: "Explore projects" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
   const previousScroll = await page.evaluate(() => window.scrollY);
-  await page.getByRole("link", { name: "All projects", exact: true }).click();
+  await page.getByRole("link", { name: /See all \d+ projects/ }).click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("main")).toBeFocused();
@@ -177,9 +177,11 @@ test("all cases have authorship, technology chips and a valid action", async ({ 
 });
 
 test("Back restores an archive entry that was never scrolled", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1400 });
   await page.goto("/projects");
   await page.getByRole("link", { name: /GameVision/ }).click();
   await expect(page.locator("main")).toBeFocused();
+  await page.setViewportSize({ width: 1280, height: 700 });
   await page.evaluate(() => window.scrollTo(0, 120));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(120);
   await page.goBack();
