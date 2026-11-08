@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowRight, Coffee, Heart, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
-import { featuredCaseStudies } from "@/data/case-studies";
+import { caseStudies, featuredCaseStudies } from "@/data/case-studies";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
@@ -45,7 +45,7 @@ const Index = () => {
       </section>
 
       <section className="section-wrap section-block" id="projects">
-        <div className="section-heading"><h2>{t("section.projects")}</h2><Link className="text-link" to="/projects">{t("section.all_projects")}<ArrowRight size={17} /></Link></div>
+        <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects">{t("section.all_projects").replace("{count}", String(caseStudies.length))}<ArrowRight size={17} /></Link></div>
         <ProjectGrid />
       </section>
 
@@ -65,11 +65,14 @@ const Index = () => {
       </section>
 
       <section className="section-wrap contact-section" id="contact">
-        <div><h2>{t("home.contact_heading")}</h2><p>{t("contact.note")}</p></div>
-        <div className="contact-links">
+        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p></div>
+        <div className="contact-actions">
           <a className="button button-primary" href={`mailto:${portfolioConfig.email}`}><Mail size={17} />{t("contact.email")}</a>
-          <a className="button button-quiet" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={18} />GitHub</a>
-          <a className="button button-quiet" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} />LinkedIn</a>
+          <p className="contact-note">{t("contact.note")}</p>
+          <div className="contact-links">
+            <a className="text-link" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={18} />GitHub<ArrowRight size={15} aria-hidden="true" /></a>
+            <a className="text-link" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} />LinkedIn<ArrowRight size={15} aria-hidden="true" /></a>
+          </div>
         </div>
       </section>
     </main>

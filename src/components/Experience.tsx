@@ -1,5 +1,6 @@
 import { useLanguage } from "@/context/LanguageContext";
-import { Fragment, useState } from "react";
+import { useState } from "react";
+import * as Accordion from "@radix-ui/react-accordion";
 import { ArrowRight, ChevronDown, Code2, CookingPot, Package } from "lucide-react";
 
 const experience = [
@@ -30,19 +31,19 @@ function ExperienceList({ items, label }: { items: typeof experience; label: str
 
 export function Experience() {
   const { t } = useLanguage();
-  const [openCategory, setOpenCategory] = useState<string | null>(null);
+  const [openCategory, setOpenCategory] = useState("");
   const [showAll, setShowAll] = useState(false);
   return <>
     <p className="section-intro">{t("experience.intro")}</p>
-    {!showAll && <div className="experience-categories">{categories.map(category => <Fragment key={category.id}><button type="button" className={`experience-category experience-category--${category.id}`} aria-expanded={openCategory === category.id} aria-controls={`experience-${category.id}`} onClick={() => setOpenCategory(current => current === category.id ? null : category.id)}>
+    {!showAll && <Accordion.Root type="single" collapsible value={openCategory} onValueChange={setOpenCategory} className="experience-categories">{categories.map(category => <Accordion.Item value={category.id} key={category.id} className="experience-category-item"><Accordion.Header><Accordion.Trigger className={`experience-category experience-category--${category.id}`}>
       <category.icon className="experience-category-mark" aria-hidden="true" size={22} />
       <span className="experience-category-title">{t(`experience.category.${category.id}`)}</span>
       <span className="experience-category-summary">{t(`experience.category.${category.id}.summary`)}</span>
       <ChevronDown className="experience-category-icon" aria-hidden="true" size={22} />
-    </button><div className="experience-category-panel" id={`experience-${category.id}`} hidden={openCategory !== category.id}>
-      {openCategory === category.id && <ExperienceList items={experience.filter(item => (category.items as readonly string[]).includes(item.id))} label={t(`experience.category.${category.id}`)} />}
-    </div></Fragment>)}</div>}
-    <button type="button" className="experience-view-toggle text-link" aria-expanded={showAll} aria-controls="experience-full" onClick={() => { setShowAll(current => !current); setOpenCategory(null); }}>
+    </Accordion.Trigger></Accordion.Header><Accordion.Content className="experience-category-panel" id={`experience-${category.id}`}>
+      <ExperienceList items={experience.filter(item => (category.items as readonly string[]).includes(item.id))} label={t(`experience.category.${category.id}`)} />
+    </Accordion.Content></Accordion.Item>)}</Accordion.Root>}
+    <button type="button" className="experience-view-toggle text-link" aria-expanded={showAll} aria-controls="experience-full" onClick={() => { setShowAll(current => !current); setOpenCategory(""); }}>
       {t(showAll ? "experience.categories" : "experience.full")}<ArrowRight aria-hidden="true" size={17} />
     </button>
     <div id="experience-full" hidden={!showAll}>{showAll && <ExperienceList items={experience} label={t("experience.full_label")} />}</div>
