@@ -4,8 +4,8 @@ Portfolio personal de Alejandro Olivares Escapa, en inglés y español.
 
 ## Páginas
 
-- `/` — perfil, proyectos destacados, tecnologías, experiencia y contacto.
-- `/projects` — archivo completo de proyectos.
+- `/` — perfil, proyectos destacados, tecnologías, experiencia, formación y contacto.
+- `/projects` — archivo completo de proyectos en un mosaico editorial adaptable.
 - `/projects/:id` — detalle de un proyecto aprobado.
 - Cualquier otra ruta muestra una página 404.
 
@@ -13,9 +13,12 @@ Las anclas antiguas `#hero` y `#trayectoria` apuntan al inicio y a la
 experiencia. Las demás anclas de secciones retiradas no tienen equivalente y
 no se redirigen a contenido diferente.
 
-El formulario de contacto es un enlace `mailto:`. Abre el cliente de correo y
+El contacto es un enlace `mailto:`. Abre el cliente de correo y
 no envía mensajes automáticamente. Las ilustraciones de proyectos son CSS;
 no se muestran capturas o demos sin verificar.
+
+La experiencia ofrece categorías desplegables y una cronología completa. Las
+certificaciones se desplazan horizontalmente con teclado, ratón o gesto táctil.
 
 ## Desarrollo
 
@@ -24,6 +27,7 @@ Requisitos: Node.js y npm. Versiones de dependencias: `package.json`.
 ```sh
 npm install
 npm run dev
+npm run dev -- --port 8081 # puerto alternativo
 npm run build
 npm run preview
 ```
@@ -35,6 +39,8 @@ El contenido de los casos vive en `src/data/case-studies.ts`; el texto está en
 `src/i18n/translations.ts`. Mantén ambas traducciones en sincronía. Los tokens
 fuente están en `src/styles/tokens/`; `npm run tokens` genera los archivos de
 `src/styles/generated/`.
+
+Consulta [el mapa del código](docs/CODEBASE-MAP.md) y [el handoff vigente](docs/superpowers/2026-11-08-ego-v2-handoff.md) antes de continuar en otro equipo. Los planes y handoffs anteriores son históricos.
 
 ## Publicación
 

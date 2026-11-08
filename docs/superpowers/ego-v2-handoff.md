@@ -1,6 +1,10 @@
 # EGO v2: handoff de repositorio y estado
 
-> **Histórico:** este handoff refleja un momento anterior. Para el estado y decisiones vigentes, consultar `ego-v2-home-handoff.md`, la spec y el plan actuales. La dirección está acordada; la implementación requiere autorización expresa posterior del propietario. Las afirmaciones inferiores sobre ausencia de plan o selección pendiente son históricas.
+> **Histórico:** este handoff refleja un momento anterior. Para el estado y las
+> decisiones vigentes, consultar `2026-11-08-ego-v2-handoff.md`,
+> `../CODEBASE-MAP.md`, `AGENTS.md` y la implementación actual. Las
+> afirmaciones inferiores sobre ausencia de plan o selección pendiente son
+> históricas.
 
 ## Fuente de verdad
 

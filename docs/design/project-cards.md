@@ -1,8 +1,12 @@
 # Tarjetas y casos de proyecto EGO v2
 
+> Nota de continuidad: esta guía conserva decisiones y candidatos históricos.
+> Para la implementación vigente consulta `docs/CODEBASE-MAP.md` y
+> `docs/superpowers/2026-11-08-ego-v2-handoff.md`.
+
 ## Portada y archivo
 
-Los proyectos seleccionados forman una cuadrícula editorial tipo bento: jerarquía por tamaño y composición, no por puntuaciones. Un enlace «Ver todos mis proyectos» lleva al archivo completo; ningún carrusel es el único acceso. Los casos individuales deben poder abrirse, leerse y cerrarse con teclado.
+Los proyectos seleccionados forman una cuadrícula editorial tipo bento: jerarquía por tamaño y composición, no por puntuaciones. El archivo completo también utiliza un mosaico asimétrico que repite un patrón de cinco elementos y se adapta a grupos incompletos. Un enlace con el total del catálogo lleva al archivo; ningún carrusel es el único acceso. Los casos individuales deben poder abrirse, leerse y cerrarse con teclado.
 
 ## Contenido mínimo de cada caso
 

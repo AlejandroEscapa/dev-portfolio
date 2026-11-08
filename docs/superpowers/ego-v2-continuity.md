@@ -1,5 +1,8 @@
 # EGO v2 continuity log
 
+> Historical log. For the latest handoff and code map, see
+> `2026-11-08-ego-v2-handoff.md` and `../CODEBASE-MAP.md`.
+
 ## 2026-11-04 — implementation started
 
 - Branch: `redesign/ego-v2`; base: `f2d406a92c80625cc3452d1d06d5727721164e0d`; `origin/redesign/ego-v2` matched after fetch. `main` untouched.
