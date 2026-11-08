@@ -24,7 +24,7 @@ export function RouteScroll() {
         try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* Invalid URL escapes have no anchor target. */ }
       }
       if (navigationType === "POP" && saved) window.scrollTo({ left: saved.x, top: saved.y, behavior: "instant" });
-      else if (target) target.scrollIntoView({ behavior: "instant" });
+      else if (target) target.scrollIntoView({ behavior: "instant", block: target.id === "projects" ? "center" : "start" });
       else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       if (navigationType !== "POP" && !location.hash) document.getElementById("main")?.focus({ preventScroll: true });
       remember();

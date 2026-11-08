@@ -81,7 +81,7 @@ test("home exposes the approved identity, content and contact path", async ({ pa
 
 test("project routes survive direct navigation, reload and browser history", async ({ page }) => {
   await page.goto("/projects");
-  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("link", { name: /GameVision/ })).toHaveAttribute("href", "/projects/gamevision");
   await page.goto("/projects/gamevision");
