@@ -6,7 +6,7 @@ import { caseStudies } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
 import NotFound from "./NotFound";
 import { portfolioConfig } from "@/lib/config";
-import { ProjectMedia } from "@/components/ProjectMedia";
+import { ProjectGallery } from "@/components/ProjectGallery";
 
 export default function ProjectCase() {
   const { id } = useParams();
@@ -19,7 +19,8 @@ export default function ProjectCase() {
   const goBack = (event: MouseEvent<HTMLAnchorElement>) => {
     if ((origin === "home" || origin === "archive") && window.history.state?.idx > 0 && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      navigate(-1);
+      if (origin === "home") navigate("/#projects");
+      else navigate(-1);
     }
   };
   const project = caseStudies.find((item) => item.id === id);
@@ -31,7 +32,7 @@ export default function ProjectCase() {
       <h1>{t(project.nameKey)}</h1>
       <p className="case-summary">{t(project.summaryKey)}</p>
       <div className="case-content">
-        <ProjectMedia project={project} />
+        <ProjectGallery key={project.id} project={project} />
         <div className="case-info">
           {project.detailKey && <p className="case-detail">{t(project.detailKey)}</p>}
           <p className="case-detail">{t("case.authorship")}</p>

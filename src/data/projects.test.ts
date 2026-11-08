@@ -42,7 +42,7 @@ describe("public project catalog", () => {
     expect(featuredCaseStudies.map(project => project.id)).toEqual(["gamevision", "matchvision", "bd-peliculas"]);
     expect(caseStudies.map(project => project.platform)).toEqual(["Android", "iOS", "Web", "Web", "Android"]);
     expect(caseStudies.every(project => project.technologies.length > 0)).toBe(true);
-    expect(caseStudies.every(project => project.media === undefined)).toBe(true);
+    expect(caseStudies.filter(project => project.media).map(project => project.id)).toEqual(["bd-peliculas", "casahumedo"]);
   });
 
   it("does not attach unverified media, grades, or project links", () => {

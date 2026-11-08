@@ -27,7 +27,7 @@ describe("project routes", () => {
 
   it("keeps a sparse case sparse when verified detail is unavailable", () => {
     renderRoute("/projects/casahumedo");
-    expect(screen.getByRole("heading", { name: "Casa Húmedo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Casa Húmedo (Concept)" })).toBeInTheDocument();
     expect(screen.queryByText(/README/i)).not.toBeInTheDocument();
   });
 

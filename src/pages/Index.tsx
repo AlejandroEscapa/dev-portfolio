@@ -44,7 +44,7 @@ const Index = () => {
         <img className="hero-portrait" src="/images/alejandro-hero-960.webp" srcSet="/images/alejandro-hero-640.webp 640w, /images/alejandro-hero-960.webp 960w, /images/alejandro-hero-1280.webp 1254w" sizes="(max-width: 760px) 90vw, 45vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />
       </section>
 
-      <section className="section-wrap section-block" id="projects">
+      <section className="section-wrap section-block projects-section" id="projects">
         <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects">{t("section.all_projects").replace("{count}", String(caseStudies.length))}<ArrowRight size={17} /></Link></div>
         <ProjectGrid />
       </section>

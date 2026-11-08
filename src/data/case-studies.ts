@@ -2,6 +2,7 @@ export type ProjectMedia = { type: "image"; src: string; altKey: string; width: 
 export type CaseStudy = {
   platform: "Android" | "iOS" | "Web";
   media?: ProjectMedia;
+  gallery?: ProjectMedia[];
   demoUrl?: string;
   id: string;
   nameKey: string;
@@ -37,6 +38,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "bd-peliculas",
     platform: "Web",
+    media: { type: "image", src: "/images/projects/bd-peliculas.jpg", altKey: "case.bdpeliculas.image_alt", width: 1265, height: 712 },
+    gallery: [
+      { type: "image", src: "/images/projects/bd-peliculas.jpg", altKey: "case.bdpeliculas.image_alt", width: 1265, height: 712 },
+      { type: "image", src: "/images/projects/bd-peliculas-ficha.jpg", altKey: "case.bdpeliculas.detail_image_alt", width: 1280, height: 720 },
+      { type: "image", src: "/images/projects/bd-peliculas-perfil.jpg", altKey: "case.bdpeliculas.profile_image_alt", width: 1265, height: 712 },
+    ],
+    demoUrl: "https://bd-peliculas-weld.vercel.app/",
     detailKey: "case.bdpeliculas.detail",
     nameKey: "case.bdpeliculas.name",
     summaryKey: "case.bdpeliculas.summary",
@@ -46,6 +54,11 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "casahumedo",
     platform: "Web",
+    gallery: [
+      { type: "video", src: "/videos/casa-humedo-portfolio.mp4", poster: "/images/projects/casa-humedo.jpg", altKey: "case.casahumedo.video_alt", width: 1920, height: 1080 },
+      { type: "image", src: "/images/projects/casa-humedo.jpg", altKey: "case.casahumedo.image_alt", width: 1265, height: 712 },
+    ],
+    media: { type: "image", src: "/images/projects/casa-humedo.jpg", altKey: "case.casahumedo.image_alt", width: 1265, height: 712 },
     detailKey: "case.casahumedo.detail",
     demoUrl: "https://casa-humedo-demo.vercel.app",
     nameKey: "case.casahumedo.name",
