@@ -11,8 +11,13 @@ editorial website. The public routes are `/`, `/projects`, and
 
 - Entry: `index.html` → `src/main.tsx` → `src/App.tsx`
 - Main page: `src/pages/Index.tsx`
+- Project archive and case pages: `src/pages/ProjectsArchive.tsx` and
+  `src/pages/ProjectCase.tsx`
 - Project catalog: `src/data/case-studies.ts`
 - Public copy: `src/i18n/translations.ts`
+- Current code map and handoff: `docs/CODEBASE-MAP.md` and
+  `docs/superpowers/2026-11-08-ego-v2-handoff.md`; older plans and handoffs
+  record historical decisions and may describe superseded states.
 - Contact is a `mailto:` link. There is no message backend.
 - Vercel project: `spark-portfolio`; canonical domain: `https://aoe-dev.vercel.app`.
   Update canonical, Open Graph, and JSON-LD values in `index.html` if the
@@ -56,6 +61,9 @@ portfolio owner asks to change that configuration.
   locales in `src/i18n/translations.ts`.
 - Contact links open the visitor's email client; never imply they send a message
   automatically.
+- Existing project links and experience entries are current implementation, not
+  blanket approval for new links or claims. Check source materials and obtain
+  explicit approval before adding new demos, client material, or media.
 
 ## Design and accessibility
 
@@ -66,6 +74,12 @@ portfolio owner asks to change that configuration.
   layouts down to 320px, and `prefers-reduced-motion` behavior.
 - Keep route and locale state usable on direct navigation, reload, and browser
   history.
+- The archive uses a repeating five-item editorial mosaic. Preserve catalog and
+  keyboard order, handle incomplete groups, and test the single-column layout.
+- Experience uses a single-open accordion and a separate complete timeline;
+  certifications use native horizontal scrolling, mouse drag and keyboard focus.
+- Project detail back navigation depends on its origin; preserve the direct-link
+  fallback to the archive and the scroll restoration in `RouteScroll`.
 - Do not reintroduce the former desktop-shell portfolio (dock, terminal,
   Spotlight, CRT overlay, 3D hero, or window chrome) unless the owner requests
   it.

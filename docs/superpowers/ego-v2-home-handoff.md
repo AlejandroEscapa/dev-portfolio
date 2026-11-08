@@ -1,9 +1,8 @@
-# EGO v2 — current handoff
+# EGO v2 — historical handoff
 
-This file supersedes the earlier home handoff and is the current continuation
-note for `redesign/ego-v2`. Historical briefs remain useful as source context;
-the approved specification, plan, owner decisions and current implementation
-take precedence when they differ.
+This file records the state on 4 November 2026. For current continuation, see
+`2026-11-08-ego-v2-handoff.md` and `../CODEBASE-MAP.md`; `AGENTS.md` and the
+current implementation take precedence when older notes differ.
 
 ## State on 4 November 2026
 

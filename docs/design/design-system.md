@@ -1,5 +1,9 @@
 # Sistema de diseño EGO v2
 
+> Documento de dirección histórica. Los tokens y el código actuales son la
+> autoridad para la implementación; consulta `docs/CODEBASE-MAP.md` y el
+> handoff de 2026-11-08 para el estado vigente.
+
 ## Principios
 
 1. **Evidencia antes que adorno:** cada bloque explica una capacidad o demuestra un trabajo.
