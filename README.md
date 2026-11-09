@@ -14,8 +14,9 @@ experiencia. Las demás anclas de secciones retiradas no tienen equivalente y
 no se redirigen a contenido diferente.
 
 El contacto es un enlace `mailto:`. Abre el cliente de correo y
-no envía mensajes automáticamente. Las ilustraciones de proyectos son CSS;
-no se muestran capturas o demos sin verificar.
+no envía mensajes automáticamente. Los proyectos combinan ilustraciones CSS
+con medios existentes; revisar la procedencia y autorización antes de añadir
+o publicar capturas, demos u otros recursos.
 
 La experiencia ofrece categorías desplegables y una cronología completa. Las
 certificaciones se desplazan horizontalmente con teclado, ratón o gesto táctil.
@@ -40,7 +41,7 @@ El contenido de los casos vive en `src/data/case-studies.ts`; el texto está en
 fuente están en `src/styles/tokens/`; `npm run tokens` genera los archivos de
 `src/styles/generated/`.
 
-Consulta [el mapa del código](docs/CODEBASE-MAP.md) y [el handoff vigente](docs/superpowers/2026-11-08-ego-v2-handoff.md) antes de continuar en otro equipo. Los planes y handoffs anteriores son históricos.
+Consulta [el estado, mapa del código y hoja de ruta vigentes](docs/CODEBASE-MAP.md) antes de continuar en otro equipo. Los demás planes y handoffs son históricos.
 
 ## Publicación
 

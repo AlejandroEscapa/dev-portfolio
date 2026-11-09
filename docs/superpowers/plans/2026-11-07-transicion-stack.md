@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # Plan: estabilizar la galería del stack
 
 - Mantener cuatro categorías, títulos horizontales en reposo y selección por ratón, toque y teclado.

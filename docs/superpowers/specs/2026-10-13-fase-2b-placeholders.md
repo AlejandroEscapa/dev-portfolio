@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # Fase 2b — Placeholders honestos (spec de diseño)
 
 > Aprobado por My G por secciones el 2026-10-13. La 2b sustituye los badges

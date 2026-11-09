@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # Perfil, casos demostrables y Workbench de IA
 
 Fecha: 2026-10-15  

@@ -35,9 +35,11 @@ export default function ProjectCase() {
         <ProjectGallery key={project.id} project={project} />
         <div className="case-info">
           {project.detailKey && <p className="case-detail">{t(project.detailKey)}</p>}
-          <p className="case-detail">{t("case.authorship")}</p>
+          {project.id === "sync-app" && <p className="case-detail">{t("case.sync.demo_note")}</p>}
+          {project.id === "ae-agent-harness" && <p className="case-detail">{t("case.harness.art_note")}</p>}
+          <p className="case-detail">{t(project.category === "academic" ? "case.category.academic" : "case.category.personal")}</p>
           {project.technologies.length > 0 && <><h2>{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></>}
-          {project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}
+          {project.privateRepository ? <><button className="button button-primary" type="button" disabled>{t("case.repository_unavailable")}</button> <a className="button button-quiet" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a></> : project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}
         </div>
       </div>
     </main>

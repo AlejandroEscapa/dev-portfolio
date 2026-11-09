@@ -1,6 +1,6 @@
 export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number };
 export type CaseStudy = {
-  platform: "Android" | "iOS" | "Web";
+  platform: "Android" | "iOS" | "Web" | "AI";
   media?: ProjectMedia;
   gallery?: ProjectMedia[];
   demoUrl?: string;
@@ -12,34 +12,39 @@ export type CaseStudy = {
   status?: "in-development";
   technologies: string[];
   githubUrl?: string;
+  privateRepository?: boolean;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
     id: "gamevision",
     platform: "Android",
+    media: { type: "image", src: "/images/projects/gamevision-bienvenida.webp", altKey: "case.gamevision.image_alt", width: 1080, height: 2424 },
     nameKey: "case.gamevision.name",
     summaryKey: "case.gamevision.summary",
     detailKey: "case.gamevision.detail",
     category: "academic",
-    technologies: ["Kotlin", "Jetpack Compose", "MVVM"],
+    technologies: ["Kotlin", "Jetpack Compose", "RAWG API", "MVVM", "Clean Architecture"],
     githubUrl: "https://github.com/AlejandroEscapa/GameVisionTFM",
   },
   {
     id: "matchvision",
     platform: "iOS",
+    media: { type: "image", src: "/images/projects/matchvision-logo.webp", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
     nameKey: "case.matchvision.name",
     summaryKey: "case.matchvision.summary",
     detailKey: "case.matchvision.detail",
     category: "academic",
-    technologies: ["Swift", "SwiftUI", "Firebase"],
+    technologies: ["Swift", "SwiftUI", "Firebase", "API-Football", "MVVM"],
     githubUrl: "https://github.com/AlejandroEscapa/MatchVisionTFM",
   },
   {
     id: "bd-peliculas",
     platform: "Web",
-    media: { type: "image", src: "/images/projects/bd-peliculas.jpg", altKey: "case.bdpeliculas.image_alt", width: 1265, height: 712 },
+    media: { type: "image", src: "/images/projects/bd-peliculas-demo.webp", altKey: "case.bdpeliculas.demo_image_alt", width: 1440, height: 900 },
     gallery: [
+      { type: "image", src: "/images/projects/bd-peliculas-demo.webp", altKey: "case.bdpeliculas.demo_image_alt", width: 1440, height: 900 },
+      { type: "image", src: "/images/projects/bd-peliculas-perfil-demo.webp", altKey: "case.bdpeliculas.demo_profile_alt", width: 1440, height: 900 },
       { type: "image", src: "/images/projects/bd-peliculas.jpg", altKey: "case.bdpeliculas.image_alt", width: 1265, height: 712 },
       { type: "image", src: "/images/projects/bd-peliculas-ficha.jpg", altKey: "case.bdpeliculas.detail_image_alt", width: 1280, height: 720 },
       { type: "image", src: "/images/projects/bd-peliculas-perfil.jpg", altKey: "case.bdpeliculas.profile_image_alt", width: 1265, height: 712 },
@@ -69,13 +74,37 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "sync-app",
     platform: "Android",
+    media: { type: "image", src: "/images/projects/sync-panel.webp", altKey: "case.sync.panel_alt", width: 1080, height: 2424 },
+    gallery: [
+      { type: "image", src: "/images/projects/sync-panel.webp", altKey: "case.sync.panel_alt", width: 1080, height: 2424 },
+      { type: "image", src: "/images/projects/sync-metricas.webp", altKey: "case.sync.metrics_alt", width: 1080, height: 2424 },
+      { type: "image", src: "/images/projects/sync-analisis.webp", altKey: "case.sync.insights_alt", width: 1080, height: 2424 },
+    ],
     detailKey: "case.sync.detail",
     nameKey: "case.sync.name",
     summaryKey: "case.sync.summary",
     category: "personal",
     status: "in-development",
-    technologies: ["Kotlin", "Health Connect"],
+    technologies: ["Kotlin", "Jetpack Compose", "Health Connect", "Hilt", "MVVM"],
+    privateRepository: true,
+  },
+  {
+    id: "ae-agent-harness",
+    platform: "AI",
+    media: { type: "image", src: "/images/projects/ae-harness-definicion.webp", altKey: "case.harness.definition_alt", width: 1672, height: 941 },
+    gallery: [
+      { type: "image", src: "/images/projects/ae-harness-definicion.webp", altKey: "case.harness.definition_alt", width: 1672, height: 941 },
+      { type: "image", src: "/images/projects/ae-harness-procedimientos.webp", altKey: "case.harness.process_alt", width: 1672, height: 941 },
+      { type: "image", src: "/images/projects/ae-harness-evaluacion.webp", altKey: "case.harness.evaluation_alt", width: 1672, height: 941 },
+    ],
+    nameKey: "case.harness.name",
+    summaryKey: "case.harness.summary",
+    detailKey: "case.harness.detail",
+    category: "personal",
+    status: "in-development",
+    technologies: ["Markdown", "AI agents"],
+    privateRepository: true,
   },
 ];
 
-export const featuredCaseStudies = caseStudies.slice(0, 3);
+export const featuredCaseStudies = [caseStudies[4], caseStudies[0], caseStudies[5]];

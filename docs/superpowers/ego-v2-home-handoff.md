@@ -1,7 +1,7 @@
 # EGO v2 — historical handoff
 
 This file records the state on 4 November 2026. For current continuation, see
-`2026-11-08-ego-v2-handoff.md` and `../CODEBASE-MAP.md`; `AGENTS.md` and the
+`../CODEBASE-MAP.md`; `AGENTS.md` and the
 current implementation take precedence when older notes differ.
 
 ## State on 4 November 2026

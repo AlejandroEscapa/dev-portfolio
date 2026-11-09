@@ -1,5 +1,9 @@
 # EGO v2 — continuidad al cambiar de equipo
 
+> **Histórico:** instantánea del 8 de noviembre. El único estado y plan vigente
+> está en [docs/CODEBASE-MAP.md](../CODEBASE-MAP.md); no asumir que las cifras,
+> autorizaciones o la implementación descritas abajo siguen vigentes.
+
 Fecha: 8 de noviembre de 2026. Rama de trabajo: `redesign/ego-v2` en
 `AlejandroEscapa/dev-portfolio`. Antes de continuar, comprobar `git status`, la
 rama y los commits locales y remotos; no asumir que dos checkouts son iguales.

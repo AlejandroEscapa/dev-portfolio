@@ -1,7 +1,6 @@
 # EGO v2 continuity log
 
-> Historical log. For the latest handoff and code map, see
-> `2026-11-08-ego-v2-handoff.md` and `../CODEBASE-MAP.md`.
+> Historical log. For the current state and roadmap, see `../CODEBASE-MAP.md`.
 
 ## 2026-11-04 — implementation started
 

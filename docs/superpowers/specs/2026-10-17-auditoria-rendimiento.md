@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # Auditoría de rendimiento — Portfolio (2026-10-17)
 
 **Objetivo:** medir y explicar los "tirones" reales de la web sin tocar el diseño,

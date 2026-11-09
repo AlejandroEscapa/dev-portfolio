@@ -7,16 +7,17 @@ import { ProjectMedia } from "@/components/ProjectMedia";
 export function ProjectGallery({ project }: { project: CaseStudy }) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
-  const media: (Media | undefined)[] = project.gallery ?? (project.media ? [project.media] : []);
-  const total = Math.max(3, media.length);
+  const media: Media[] = project.gallery ?? (project.media ? [project.media] : []);
+  const total = media.length;
   const current = media[index];
+  if (total <= 1) return <section className="case-gallery" aria-label={t("gallery.label")}><ProjectMedia project={{ ...project, media: current }} /></section>;
   return <section className="case-gallery" aria-label={t("gallery.label")} aria-roledescription="carousel" onKeyDown={event => {
     if (event.target instanceof HTMLVideoElement) return;
     if (event.key === "ArrowRight") { event.preventDefault(); setIndex(value => Math.min(total - 1, value + 1)); }
     if (event.key === "ArrowLeft") { event.preventDefault(); setIndex(value => Math.max(0, value - 1)); }
   }}>
     <div className="gallery-slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} / ${total}`}>
-      {current ? <ProjectMedia key={index} project={{ ...project, media: current }} /> : index === 0 && !project.media && !project.gallery ? <ProjectMedia project={project} /> : <div className="gallery-placeholder"><span>{t("gallery.coming_soon")}</span></div>}
+      <ProjectMedia key={index} project={{ ...project, media: current }} />
     </div>
     <div className="gallery-controls">
       <button type="button" onClick={() => setIndex(index - 1)} disabled={index === 0} aria-label={t("gallery.previous")}><ArrowLeft size={18} aria-hidden="true" /></button>

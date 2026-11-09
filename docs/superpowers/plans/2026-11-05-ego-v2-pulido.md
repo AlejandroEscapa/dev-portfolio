@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # EGO v2 — Implementation Plan
 
 **Estado de ejecución:** implementación local realizada el 5-11-2026. Resultados,
