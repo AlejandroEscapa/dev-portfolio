@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # Plan de refinamiento editorial de EGO v2
 
 Objetivo: conservar la identidad del portfolio y mejorar su ritmo, claridad y personalidad con cambios verificables.

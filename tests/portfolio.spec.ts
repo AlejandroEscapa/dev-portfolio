@@ -166,12 +166,13 @@ test("archive navigation starts at the top and Back restores the project section
   await expect.poll(async () => Math.abs(await page.evaluate(() => window.scrollY) - beforeLanguage)).toBeLessThan(5);
 });
 
-test("all cases have authorship, technology chips and a valid action", async ({ page }) => {
+test("all cases identify their category and offer available actions", async ({ page }) => {
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
-    await expect(page.getByText("Personal project.", { exact: true })).toBeVisible();
+    await expect(page.getByText(project.category === "academic" ? "Academic project" : "Personal project", { exact: true })).toBeVisible();
     await expect(page.locator(".technology-list li").first()).toBeVisible();
-    await expect(page.locator(".case-info .button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
+    if (project.privateRepository) await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toBeDisabled();
+    await expect(page.locator(".case-info a.button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
     await expect(page.locator(".project-media")).toBeVisible();
   }
 });

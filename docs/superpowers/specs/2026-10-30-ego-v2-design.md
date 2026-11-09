@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # EGO v2: especificación de diseño
 
 **Estado:** dirección visual acordada; el propietario autorizó la implementación autónoma en `redesign/ego-v2` el 4 de noviembre de 2026. No implica autorización para push, PR, merge, preview pública ni despliegue de producción. La publicación de datos exige respetar las fuentes, privacidad y permisos comprobados.

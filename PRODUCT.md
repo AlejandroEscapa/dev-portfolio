@@ -31,8 +31,8 @@ responsive layouts.
   `src/data/case-studies.ts`.
 - English and Spanish copy is maintained in `src/i18n/translations.ts`.
 - Contact uses a `mailto:` link; the site has no form backend.
-- Project art is CSS illustration. Do not imply that it is a product screenshot
-  or production demo.
+- Project visuals include CSS illustrations and existing project media. Label
+  illustrations and demos honestly; existing media does not authorize new media.
 - Do not publish unverified client names, titles, grades, metrics, private
   material, CV content, or project media.
 - The hospitality background is three years while funding education; no

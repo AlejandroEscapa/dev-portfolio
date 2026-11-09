@@ -36,8 +36,23 @@ describe("project routes", () => {
     expect(screen.getByRole("heading", { name: "404" })).toBeInTheDocument();
   });
 
-  it("lists exactly the approved five projects", () => {
+  it("includes the agent harness in the archive", () => {
     renderRoute("/projects");
-    expect(screen.getAllByRole("link").filter((link) => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(5);
+    expect(screen.getByRole("link", { name: /AE Agent Harness/i })).toHaveAttribute("href", "/projects/ae-agent-harness");
+  });
+
+  it("shows a disabled repository button for private projects", () => {
+    renderRoute("/projects/sync-app");
+    expect(screen.getByRole("button", { name: /repository unavailable/i })).toBeDisabled();
+  });
+
+  it("does not offer empty gallery slides", () => {
+    renderRoute("/projects/gamevision");
+    expect(screen.queryByRole("button", { name: /Go to slide/i })).not.toBeInTheDocument();
+  });
+
+  it("lists all six projects", () => {
+    renderRoute("/projects");
+    expect(screen.getAllByRole("link").filter((link) => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(6);
   });
 });

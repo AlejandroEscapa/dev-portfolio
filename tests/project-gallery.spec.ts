@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("project gallery exposes three slides and keyboard navigation", async ({ page }) => {
+test("project gallery shows only available slides and supports keyboard navigation", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/projects/gamevision");
   const gallery = page.getByRole("region", { name: "Project gallery" });
-  await expect(gallery.getByRole("button", { name: /Go to slide/ })).toHaveCount(3);
+  await expect(gallery.getByRole("button", { name: /Go to slide/ })).toHaveCount(0);
+  await page.goto("/projects/bd-peliculas");
+  await expect(gallery.getByRole("button", { name: /Go to slide/ })).toHaveCount(5);
   await gallery.getByRole("button", { name: "Next image or video" }).click();
-  await expect(gallery).toContainText("More project visuals coming soon");
+  await expect(gallery.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute("aria-current", "true");
   await gallery.getByRole("button", { name: "Go to slide 2" }).press("ArrowRight");
   await expect(gallery.getByRole("button", { name: "Go to slide 3" })).toHaveAttribute("aria-current", "true");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();

@@ -3,13 +3,14 @@ import { caseStudies, featuredCaseStudies } from "./case-studies";
 import { translations } from "../i18n/translations";
 
 describe("public project catalog", () => {
-  it("contains only the five approved stable project IDs", () => {
+  it("contains the six approved stable project IDs", () => {
     expect(caseStudies.map(({ id }) => id)).toEqual([
       "gamevision",
       "matchvision",
       "bd-peliculas",
       "casahumedo",
       "sync-app",
+      "ae-agent-harness",
     ]);
   });
 
@@ -35,20 +36,30 @@ describe("public project catalog", () => {
       "bd-peliculas",
       "casahumedo",
       "sync-app",
+      "ae-agent-harness",
     ]);
   });
 
   it("curates three featured projects while keeping the full catalog and platforms", () => {
-    expect(featuredCaseStudies.map(project => project.id)).toEqual(["gamevision", "matchvision", "bd-peliculas"]);
-    expect(caseStudies.map(project => project.platform)).toEqual(["Android", "iOS", "Web", "Web", "Android"]);
+    expect(featuredCaseStudies.map(project => project.id)).toEqual(["sync-app", "gamevision", "ae-agent-harness"]);
+    expect(caseStudies.map(project => project.platform)).toEqual(["Android", "iOS", "Web", "Web", "Android", "AI"]);
     expect(caseStudies.every(project => project.technologies.length > 0)).toBe(true);
-    expect(caseStudies.filter(project => project.media).map(project => project.id)).toEqual(["bd-peliculas", "casahumedo"]);
+    expect(caseStudies.filter(project => project.media).map(project => project.id)).toEqual(["gamevision", "matchvision", "bd-peliculas", "casahumedo", "sync-app", "ae-agent-harness"]);
+  });
+
+  it("includes the review images for Sync and AE Agent Harness", () => {
+    for (const id of ["sync-app", "ae-agent-harness"]) {
+      const project = caseStudies.find(item => item.id === id)!;
+      expect(project.gallery).toHaveLength(3);
+      expect(project.media?.src).toEqual(project.gallery?.[0].src);
+      for (const media of project.gallery!) for (const lang of ["en", "es"] as const) expect(translations[lang][media.altKey]).toBeTruthy();
+    }
   });
 
   it("does not attach unverified media, grades, or project links", () => {
     for (const project of caseStudies) {
       if (!project.githubUrl) {
-        expect(["bd-peliculas", "casahumedo", "sync-app"]).toContain(project.id);
+        expect(["bd-peliculas", "casahumedo", "sync-app", "ae-agent-harness"]).toContain(project.id);
       } else {
         expect(project.githubUrl).toMatch(/^https:\/\/github\.com\/AlejandroEscapa\//);
       }

@@ -15,9 +15,8 @@ editorial website. The public routes are `/`, `/projects`, and
   `src/pages/ProjectCase.tsx`
 - Project catalog: `src/data/case-studies.ts`
 - Public copy: `src/i18n/translations.ts`
-- Current code map and handoff: `docs/CODEBASE-MAP.md` and
-  `docs/superpowers/2026-11-08-ego-v2-handoff.md`; older plans and handoffs
-  record historical decisions and may describe superseded states.
+- Current state, code map and roadmap: `docs/CODEBASE-MAP.md`. Other plans and
+  handoffs are historical and may describe superseded states.
 - Contact is a `mailto:` link. There is no message backend.
 - Vercel project: `spark-portfolio`; canonical domain: `https://aoe-dev.vercel.app`.
   Update canonical, Open Graph, and JSON-LD values in `index.html` if the
@@ -53,8 +52,9 @@ portfolio owner asks to change that configuration.
 - Keep the public catalog to the approved cases in `src/data/case-studies.ts`.
   Include a repository link only when it is public and verified.
 - Do not publish a CV, private screenshots, demos, client materials, or media
-  without review and explicit approval. The current visual project art is CSS
-  illustration, not project screenshots.
+  without review and explicit approval. Current implementation includes CSS
+  illustration and existing project media; their presence is not approval for
+  additional media.
 - The hospitality background is described as three years while funding
   education. Do not invent employer names or dates.
 - Keep English and Spanish translation keys in sync. Add public copy to both

@@ -1,8 +1,8 @@
 # EGO v2: handoff de repositorio y estado
 
 > **Histórico:** este handoff refleja un momento anterior. Para el estado y las
-> decisiones vigentes, consultar `2026-11-08-ego-v2-handoff.md`,
-> `../CODEBASE-MAP.md`, `AGENTS.md` y la implementación actual. Las
+> decisiones vigentes, consultar `../CODEBASE-MAP.md`, `AGENTS.md` y la
+> implementación actual. Las
 > afirmaciones inferiores sobre ausencia de plan o selección pendiente son
 > históricas.
 

@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # EGO v2 — Plan de implementación
 
 > **Para quien implemente:** el propietario autorizó ejecución autónoma en `redesign/ego-v2` el 4 nov 2026. Completar y verificar cada tarea antes de pasar a la siguiente; no hacer push sin autorización de preview.

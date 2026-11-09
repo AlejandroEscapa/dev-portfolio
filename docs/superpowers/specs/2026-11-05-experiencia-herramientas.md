@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # Experiencia y herramientas — diseño propuesto
 
 Estado: diseño aprobado por el propietario e implementado localmente.

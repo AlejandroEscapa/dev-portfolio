@@ -1,8 +1,7 @@
 # Tarjetas y casos de proyecto EGO v2
 
 > Nota de continuidad: esta guía conserva decisiones y candidatos históricos.
-> Para la implementación vigente consulta `docs/CODEBASE-MAP.md` y
-> `docs/superpowers/2026-11-08-ego-v2-handoff.md`.
+> Para la implementación y hoja de ruta vigentes consulta `docs/CODEBASE-MAP.md`.
 
 ## Portada y archivo
 

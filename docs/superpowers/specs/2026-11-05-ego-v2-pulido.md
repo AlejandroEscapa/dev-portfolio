@@ -1,3 +1,5 @@
+> Histórico: este documento conserva un plan o diseño anterior. El estado y la hoja de ruta vigentes están en [docs/CODEBASE-MAP.md](../../CODEBASE-MAP.md).
+
 # EGO v2 — dirección y alcance del pulido
 
 Fecha: 5 de noviembre de 2026. Estado: aprobado por el propietario para ejecución local.
