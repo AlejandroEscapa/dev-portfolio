@@ -2,20 +2,20 @@ import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowRight, Coffee, Heart, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
-import { caseStudies, featuredCaseStudies } from "@/data/case-studies";
+import { projectCases, aiCases, type CaseStudy } from "@/data/case-studies";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 
-function ProjectGrid() {
+function ProjectGrid({ projects, origin }: { projects: CaseStudy[]; origin: "home" | "home-ai" }) {
   const { t } = useLanguage();
   return <div className="project-grid">
-    {featuredCaseStudies.map((project, index) => <Link className={`project-card project-card-${index + 1}`} key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: "home" }}>
+    {projects.map((project, index) => <Link className={`project-card project-card-${index + 1}`} key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: origin }}>
       <ProjectMedia project={project} preview />
       <div className="project-card-copy">
-        <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(project.category === "academic" ? "case.category.academic" : "case.category.personal")}{project.status && <span> · {t("case.status.development")}</span>}</p>
+        <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && <span> · {t("case.status.development")}</span>}</p>
         <h3>{t(project.nameKey)}<ArrowUpRight /></h3>
         <p>{t(project.summaryKey)}</p>
       </div>
@@ -34,19 +34,27 @@ const Index = () => {
       <section className="hero section-wrap" id="home">
         <div className="hero-copy" id="hero">
           <h1>{t("home.identity")}</h1>
-          <p className="hero-role">{t("home.role").split(" · ").map((part, index) => <span key={part}>{index > 0 && " "}{part}</span>)}</p>
+          <p className="hero-role">{t("home.role").split(" · ").map((part, index) => <span key={part}>{index > 0 && " "}{index === 0 ? part.split(/(software)/i).map((word, i) => i === 1 ? <span className="hero-role-accent" key={i}>{word}</span> : word) : part}</span>)}</p>
           <p className="hero-lede">{t("home.lede")}</p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} /></Link>
             <Link className="button button-quiet" to="/#contact">{t("home.contact")}<ArrowRight size={17} /></Link>
+            <div className="hero-socials">
+              <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={20} aria-hidden="true" /></a>
+              <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={20} aria-hidden="true" /></a>
+            </div>
           </div>
         </div>
         <img className="hero-portrait" src="/images/alejandro-hero-960.webp" srcSet="/images/alejandro-hero-640.webp 640w, /images/alejandro-hero-960.webp 960w, /images/alejandro-hero-1280.webp 1254w" sizes="(max-width: 760px) 90vw, 45vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />
       </section>
 
       <section className="section-wrap section-block projects-section" id="projects">
-        <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects">{t("section.all_projects").replace("{count}", String(caseStudies.length))}<ArrowRight size={17} /></Link></div>
-        <ProjectGrid />
+        <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects?area=projects">{t("section.view_projects")}<ArrowRight size={17} /></Link></div>
+        <ProjectGrid projects={projectCases} origin="home" />
+        <div className="ecosystem-section" id="ai-ecosystem">
+          <div className="section-heading"><h2>{t("section.ai_ecosystem")}</h2><Link className="text-link" to="/projects?area=ai">{t("section.view_ai")}<ArrowRight size={17} /></Link></div>
+          <ProjectGrid projects={aiCases} origin="home-ai" />
+        </div>
       </section>
 
       <section className="section-wrap split-section" id="stack">

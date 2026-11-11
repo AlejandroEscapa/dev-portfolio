@@ -14,12 +14,12 @@ export default function ProjectCase() {
   const location = useLocation();
   const navigate = useNavigate();
   const origin = location.state?.projectOrigin;
-  const backTo = origin === "home" ? "/#projects" : "/projects";
-  const backLabel = t(origin === "home" ? "case.home" : "case.back");
+  const backTo = origin === "home" ? "/#projects" : origin === "home-ai" ? "/#ai-ecosystem" : "/projects";
+  const backLabel = t(origin === "home" || origin === "home-ai" ? "case.home" : "case.back");
   const goBack = (event: MouseEvent<HTMLAnchorElement>) => {
-    if ((origin === "home" || origin === "archive") && window.history.state?.idx > 0 && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    if ((origin === "home" || origin === "home-ai" || origin === "archive") && window.history.state?.idx > 0 && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      if (origin === "home") navigate("/#projects");
+      if (origin === "home" || origin === "home-ai") navigate(backTo);
       else navigate(-1);
     }
   };
@@ -37,7 +37,7 @@ export default function ProjectCase() {
           {project.detailKey && <p className="case-detail">{t(project.detailKey)}</p>}
           {project.id === "sync-app" && <p className="case-detail">{t("case.sync.demo_note")}</p>}
           {project.id === "ae-agent-harness" && <p className="case-detail">{t("case.harness.art_note")}</p>}
-          <p className="case-detail">{t(project.category === "academic" ? "case.category.academic" : "case.category.personal")}</p>
+          <p className="case-detail">{t(`case.category.${project.category}`)}</p>
           {project.technologies.length > 0 && <><h2>{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></>}
           {project.privateRepository ? <><button className="button button-primary" type="button" disabled>{t("case.repository_unavailable")}</button> <a className="button button-quiet" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a></> : project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}
         </div>
