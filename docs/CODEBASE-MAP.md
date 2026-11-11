@@ -1,10 +1,21 @@
 # Portfolio — estado, mapa y hoja de ruta
 
-**Referencia única de continuidad**, actualizada el 9 de noviembre de 2026 para
+**Referencia única de continuidad**, actualizada el 11 de noviembre de 2026 para
 el estado local de `redesign/ego-v2`. El código y sus pruebas describen la
 implementación; `AGENTS.md` y las instrucciones del propietario establecen las
 restricciones. Ante una diferencia, comprobarlos antes de actuar. Los demás
 planes, handoffs y auditorías son históricos, no instrucciones vigentes.
+
+## Plan activo — proyectos y Ecosistema IA (11 de noviembre de 2026)
+
+**Ajuste visual:** hero con profesión destacada, subrayado de software, espaciado ajustado y accesos a GitHub y LinkedIn; alturas de imágenes coherentes en las filas del bento y mayor presencia para la tarjeta horizontal; se mantiene la adaptación móvil. Proyectos comparte el espaciado vertical de las demás secciones. Las tarjetas de portada y archivo comparten una superficie gris suave y un borde discreto del tema. Los resúmenes de portada tienen un ancho de lectura uniforme; GameVision, MatchVision y Sync cuentan con textos bilingües ajustados.
+
+- [x] Mostrar cinco proyectos en portada: GameVision, MatchVision, Casa Húmedo, BD Películas y Sync; mantener el bento y el orden de lectura.
+- [x] Añadir debajo Ecosistema IA con Copiloto + Cerebro y AE Agent Harness, utilizando el mismo bento y las fichas existentes.
+- [x] Incorporar el caso Copiloto + Cerebro con descripción bilingüe revisable, sin medios ni enlaces internos; distinguir ambos entornos y mantener el control humano.
+- [x] Ofrecer listas separadas mediante parámetros de la ruta existente `/projects`; sin parámetro conserva el catálogo completo y el mosaico de cinco elementos. Mantener navegación de vuelta, teclado y enlaces directos.
+- [x] Verificar compilación, pruebas relevantes, ambos idiomas y la composición en escritorio y móvil, incluido 320 px.
+- [ ] Revisar con el propietario la redacción y la autorización de publicación del nuevo caso antes de cualquier publicación.
 
 ## Estado y alcance
 
@@ -12,18 +23,17 @@ planes, handoffs y auditorías son históricos, no instrucciones vigentes.
   del propietario y archivos de herramientas. Consultar rama y `git status`
   antes de continuar; no descartar ni sobrescribir trabajo existente. Este mapa
   no garantiza que otro checkout, GitHub o producción tengan el mismo estado.
-- El propietario ha acotado el trabajo de este chat a **proyectos**. Datos
-  personales, experiencia, formación, tecnologías generales, contacto y
-  refinamiento general quedan para después, salvo nueva instrucción.
+- El trabajo reciente se ha centrado en **proyectos y el hero**. La revisión
+  de datos personales, experiencia, formación y contacto sigue pendiente.
 - Se han actualizado textos y tecnologías en ambos idiomas, se ha añadido AE
   Agent Harness y se han ajustado tarjetas, fichas y galerías. Aún falta revisar
   fuentes en profundidad, medios y contenido como se indica en la hoja de ruta.
 - El propietario pidió añadir las imágenes disponibles y posteriormente
   sustituirlas por las que facilite. En el siguiente equipo, conservar las
   imágenes actuales hasta recibir y revisar las nuevas.
-- No consta en esta etapa aprobación para merge, PR, despliegue o push de
-  preview. La aprobación del 8 de noviembre fue específica de aquella acción;
-  cumplir la frontera de publicación de `AGENTS.md` para acciones futuras.
+- El propietario autorizó el 11 de noviembre un push de esta rama para una
+  preview protegida. Merge, PR y publicación de producción siguen pendientes
+  de la aprobación exigida en `AGENTS.md`.
 
 ## Mapa de la aplicación
 
@@ -35,23 +45,15 @@ index.html → src/main.tsx → LanguageProvider → src/App.tsx
   resto / ID desconocido → src/pages/NotFound.tsx
 ```
 
-- `src/data/case-studies.ts`: seis casos, en orden GameVision, MatchVision,
-  BD Películas, Casa Húmedo, Sync y AE Agent Harness. Destacados en portada:
-  Sync, GameVision y AE Agent Harness, seleccionados explícitamente.
-- `src/i18n/translations.ts` y `src/context/LanguageContext.tsx`: textos ES/EN,
-  idioma del documento y persistencia de idioma. Mantener las claves en ambos.
-- `src/pages/ProjectsArchive.tsx`: grupos actuales de máster, web, Android e
-  IA. `src/index.css` define su composición; a 320 px se presenta una columna.
-  **Diferencia pendiente:** la agrupación actual anula las reglas del mosaico
-  repetitivo de cinco elementos exigido por `AGENTS.md`. No afirmar que ese
-  patrón esté implementado; reconciliarlo preservando orden visual y de teclado,
-  grupos incompletos y diseño móvil antes de dar por cerrada esta parte.
+- `src/data/case-studies.ts`: siete casos. Portada y lista de proyectos: GameVision, MatchVision, Casa Húmedo, BD Películas y Sync. Ecosistema IA: Copiloto + Cerebro y AE Agent Harness. El catálogo completo sigue disponible en `/projects`.
+- `src/i18n/translations.ts` y `src/context/LanguageContext.tsx`: textos ES/EN e idioma persistente.
+- `src/pages/ProjectsArchive.tsx`: `/projects` muestra el catálogo completo; `?area=projects` y `?area=ai` muestran las listas respectivas. Reutiliza el mosaico editorial de cinco elementos; comprobar grupos incompletos y orden en móvil.
 - `src/pages/ProjectCase.tsx`, `src/components/ProjectGallery.tsx` y
   `src/components/ProjectMedia.tsx`: fichas, medios y fallback geométrico.
   Con cero o un recurso no se muestran controles; con varios se recorren los
-  disponibles. Sync y AE Agent Harness muestran botón de GitHub desactivado y
+  disponibles. Sync, Copiloto + Cerebro y AE Agent Harness muestran botón de GitHub desactivado y
   contacto. GameVision y MatchVision tienen enlaces públicos configurados.
-- Los seis casos muestran imágenes en `public/images/projects/`; Casa Húmedo
+- Los seis casos anteriores muestran imágenes en `public/images/projects/`; Casa Húmedo
   también usa un vídeo en `public/videos/`. Sync muestra capturas con datos
   ficticios; AE Agent Harness usa ilustraciones conceptuales; MatchVision usa
   su logotipo. Estas imágenes se añadieron para revisión local a petición del
@@ -95,9 +97,9 @@ index.html → src/main.tsx → LanguageProvider → src/App.tsx
 3. Presentar al propietario una selección concreta de medios nuevos o privados
    para revisión y aprobación explícita antes de publicarlos. Optimizar los
    aprobados y proporcionar texto alternativo en ambos idiomas.
-4. Revisar el contenido y la composición de las seis fichas y tarjetas con esos
+4. Revisar el contenido y la composición de las siete fichas y tarjetas con esos
    recursos; conservar una indicación honesta cuando no exista material real.
-5. Resolver la diferencia del mosaico descrita arriba; comprobar seis casos y
+5. Verificar el mosaico descrito arriba; comprobar siete casos y
    grupos incompletos, teclado, móvil y orden. Mantener el regreso al origen.
 6. Verificar de nuevo visibilidad de repositorios, destinos de demos y textos
    personales antes de publicar. Los repositorios Sync y AE Agent Harness se
@@ -124,14 +126,14 @@ antes de incorporarlos o publicarlos.
 - Instalar dependencias con `npm ci` si hace falta y arrancar `npm run dev`.
   Vite suele elegir el puerto 8080; comprobar la dirección que imprima.
 - Próximo paso: recibir del propietario las imágenes que quiere utilizar y
-  reemplazar o complementar las actuales; revisar las seis fichas y galerías.
+  reemplazar o complementar las actuales; revisar las siete fichas y galerías.
   GameVision solo pudo capturarse en bienvenida con servicios de prueba;
   MatchVision dispone de su logotipo, no de capturas de la app iOS.
 - Sync se capturó en modo showcase con datos ficticios; sus imágenes mezclan
   idiomas y muestran una etiqueta de IA que no demuestra coaching con IA.
   AE Agent Harness usa ilustraciones conceptuales. BD Películas incluye
   portadas de terceros: revisar su uso antes de publicarlas.
-- Mantener la diferencia del mosaico y el fallo de la prueba de contacto
+- Mantener el fallo de la prueba de contacto
   documentados más abajo; no tratarlos como resueltos.
 - Los archivos locales de configuración de herramientas y capturas auxiliares
   no incluidos en el commit pueden existir solo en el equipo de origen. No
@@ -150,6 +152,16 @@ antes de incorporarlos o publicarlos.
    antes de push, integración o publicación. Verificar la versión publicada.
 
 ## Última verificación registrada
+
+El 11 de noviembre: compilación correcta; 139 pruebas unitarias aprobadas;
+lint sin errores y con 10 avisos; presupuesto de recursos aprobado con poco
+margen (77,3 de 80 KB de JavaScript comprimido). La suite de navegador obtuvo
+32/33: sigue fallando la comprobación conocida del texto de contacto «opens
+your email app». Las pruebas de proyectos, navegación y móvil pasaron. Revisar
+la redacción y autorización del caso de incidencias antes de publicar en
+producción.
+
+### Registro anterior
 
 El 9 de noviembre, tras añadir las imágenes: `npm run build` pasó; `npm test`
 pasó con 138 pruebas; `npm run lint` terminó sin errores y con 10 avisos de

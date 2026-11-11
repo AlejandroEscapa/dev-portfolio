@@ -8,7 +8,7 @@ export type CaseStudy = {
   nameKey: string;
   summaryKey: string;
   detailKey?: string;
-  category: "academic" | "personal";
+  category: "academic" | "personal" | "professional";
   status?: "in-development";
   technologies: string[];
   githubUrl?: string;
@@ -89,6 +89,16 @@ export const caseStudies: CaseStudy[] = [
     privateRepository: true,
   },
   {
+    id: "copiloto-cerebro",
+    platform: "AI",
+    nameKey: "case.copilot.name",
+    summaryKey: "case.copilot.summary",
+    detailKey: "case.copilot.detail",
+    category: "professional",
+    technologies: ["Cursor", "Markdown", "Redmine"],
+    privateRepository: true,
+  },
+  {
     id: "ae-agent-harness",
     platform: "AI",
     media: { type: "image", src: "/images/projects/ae-harness-definicion.webp", altKey: "case.harness.definition_alt", width: 1672, height: 941 },
@@ -107,4 +117,8 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const featuredCaseStudies = [caseStudies[4], caseStudies[0], caseStudies[5]];
+const projectOrder = ["gamevision", "matchvision", "casahumedo", "bd-peliculas", "sync-app"];
+const aiOrder = ["copiloto-cerebro", "ae-agent-harness"];
+export const projectCases = projectOrder.map(id => caseStudies.find(project => project.id === id)!);
+export const aiCases = aiOrder.map(id => caseStudies.find(project => project.id === id)!);
+export const featuredCaseStudies = [...projectCases, ...aiCases];

@@ -51,8 +51,19 @@ describe("project routes", () => {
     expect(screen.queryByRole("button", { name: /Go to slide/i })).not.toBeInTheDocument();
   });
 
-  it("lists all six projects", () => {
+  it("lists all seven projects", () => {
     renderRoute("/projects");
-    expect(screen.getAllByRole("link").filter((link) => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(6);
+    expect(screen.getAllByRole("link").filter((link) => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(7);
   });
+  it("separates the project and AI lists", () => {
+    const first = renderRoute("/projects?area=projects");
+    expect(screen.getByRole("link", { name: /GameVision/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /AE Agent Harness/i })).not.toBeInTheDocument();
+    first.unmount();
+    renderRoute("/projects?area=ai");
+    expect(screen.getByRole("link", { name: /AE Agent Harness/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Incident Copilot/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /GameVision/i })).not.toBeInTheDocument();
+  });
+
 });

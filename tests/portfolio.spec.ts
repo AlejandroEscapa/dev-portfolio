@@ -154,8 +154,8 @@ test("archive navigation starts at the top and Back restores the project section
   await page.getByRole("link", { name: "Explore projects" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
   const previousScroll = await page.evaluate(() => window.scrollY);
-  await page.getByRole("link", { name: /See all \d+ projects/ }).click();
-  await expect(page).toHaveURL(/\/projects$/);
+  await page.getByRole("link", { name: "View projects" }).click();
+  await expect(page).toHaveURL(/\/projects\?area=projects$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("main")).toBeFocused();
   await page.goBack();
@@ -169,7 +169,7 @@ test("archive navigation starts at the top and Back restores the project section
 test("all cases identify their category and offer available actions", async ({ page }) => {
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
-    await expect(page.getByText(project.category === "academic" ? "Academic project" : "Personal project", { exact: true })).toBeVisible();
+    await expect(page.getByText(project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project", { exact: true })).toBeVisible();
     await expect(page.locator(".technology-list li").first()).toBeVisible();
     if (project.privateRepository) await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toBeDisabled();
     await expect(page.locator(".case-info a.button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);

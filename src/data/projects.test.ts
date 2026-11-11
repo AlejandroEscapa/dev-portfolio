@@ -3,13 +3,14 @@ import { caseStudies, featuredCaseStudies } from "./case-studies";
 import { translations } from "../i18n/translations";
 
 describe("public project catalog", () => {
-  it("contains the six approved stable project IDs", () => {
+  it("contains the seven approved stable project IDs", () => {
     expect(caseStudies.map(({ id }) => id)).toEqual([
       "gamevision",
       "matchvision",
       "bd-peliculas",
       "casahumedo",
       "sync-app",
+      "copiloto-cerebro",
       "ae-agent-harness",
     ]);
   });
@@ -36,13 +37,14 @@ describe("public project catalog", () => {
       "bd-peliculas",
       "casahumedo",
       "sync-app",
+      "copiloto-cerebro",
       "ae-agent-harness",
     ]);
   });
 
-  it("curates three featured projects while keeping the full catalog and platforms", () => {
-    expect(featuredCaseStudies.map(project => project.id)).toEqual(["sync-app", "gamevision", "ae-agent-harness"]);
-    expect(caseStudies.map(project => project.platform)).toEqual(["Android", "iOS", "Web", "Web", "Android", "AI"]);
+  it("orders all projects and retains their platforms", () => {
+    expect(featuredCaseStudies.map(project => project.id)).toEqual(["gamevision", "matchvision", "casahumedo", "bd-peliculas", "sync-app", "copiloto-cerebro", "ae-agent-harness"]);
+    expect(caseStudies.map(project => project.platform)).toEqual(["Android", "iOS", "Web", "Web", "Android", "AI", "AI"]);
     expect(caseStudies.every(project => project.technologies.length > 0)).toBe(true);
     expect(caseStudies.filter(project => project.media).map(project => project.id)).toEqual(["gamevision", "matchvision", "bd-peliculas", "casahumedo", "sync-app", "ae-agent-harness"]);
   });
@@ -59,7 +61,7 @@ describe("public project catalog", () => {
   it("does not attach unverified media, grades, or project links", () => {
     for (const project of caseStudies) {
       if (!project.githubUrl) {
-        expect(["bd-peliculas", "casahumedo", "sync-app", "ae-agent-harness"]).toContain(project.id);
+        expect(["bd-peliculas", "casahumedo", "sync-app", "copiloto-cerebro", "ae-agent-harness"]).toContain(project.id);
       } else {
         expect(project.githubUrl).toMatch(/^https:\/\/github\.com\/AlejandroEscapa\//);
       }
