@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import NotFound from "./NotFound";
 import { portfolioConfig } from "@/lib/config";
 import { ProjectGallery } from "@/components/ProjectGallery";
+import { ProjectStory } from "@/components/ProjectStory";
 
 export default function ProjectCase() {
   const { id } = useParams();
@@ -42,6 +43,7 @@ export default function ProjectCase() {
           {project.privateRepository ? <><button className="button button-primary" type="button" disabled>{t("case.repository_unavailable")}</button> <a className="button button-quiet" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a></> : project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}
         </div>
       </div>
+      <ProjectStory key={project.id} project={project} />
     </main>
     <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to={backTo} onClick={goBack}>{backLabel}</Link></footer>
   </>;

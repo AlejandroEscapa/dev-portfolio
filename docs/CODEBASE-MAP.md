@@ -141,6 +141,12 @@ antes de incorporarlos o publicarlos.
 
 ## Etapas posteriores, fuera del alcance actual
 
+La auditoría editorial y visual del 11 de noviembre tiene su propio plan de
+ejecución por fases en
+[docs/design/2026-11-11-roadmap-anti-slop.md](design/2026-11-11-roadmap-anti-slop.md).
+Es una guía pendiente: no implica que sus fases estén implementadas ni cambia
+las aprobaciones de publicación descritas aquí.
+
 1. Revisar con el propietario perfil, experiencia, formación, certificaciones,
    tecnologías generales y contacto con fuentes verificadas.
 2. Refinar interfaz general, experiencia móvil, navegación y página 404;
