@@ -18,8 +18,11 @@ no envía mensajes automáticamente. Los proyectos combinan ilustraciones CSS
 con medios existentes; revisar la procedencia y autorización antes de añadir
 o publicar capturas, demos u otros recursos.
 
-La experiencia ofrece categorías desplegables y una cronología completa. Las
-certificaciones se desplazan horizontalmente con teclado, ratón o gesto táctil.
+La experiencia usa un acordeón editorial con Desarrollo abierto al entrar y
+una cronología completa alternativa. Las certificaciones forman una cuadrícula
+2 × 2 que se apila en móvil e incluye descripciones ES/EN. GameVision y
+MatchVision tienen galerías de tres capturas optimizadas. El fondo aurora
+compartido reacciona al scroll y respeta movimiento reducido.
 
 ## Desarrollo
 

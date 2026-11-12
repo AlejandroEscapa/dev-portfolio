@@ -1,39 +1,52 @@
 # Portfolio — estado, mapa y hoja de ruta
 
-**Referencia única de continuidad**, actualizada el 11 de noviembre de 2026 para
+**Referencia única de continuidad**, actualizada el 12 de noviembre de 2026 para
 el estado local de `redesign/ego-v2`. El código y sus pruebas describen la
 implementación; `AGENTS.md` y las instrucciones del propietario establecen las
 restricciones. Ante una diferencia, comprobarlos antes de actuar. Los demás
 planes, handoffs y auditorías son históricos, no instrucciones vigentes.
 
-## Plan activo — proyectos y Ecosistema IA (11 de noviembre de 2026)
+## Estado y alcance al 12 de noviembre de 2026
 
-**Ajuste visual:** hero con profesión destacada, subrayado de software, espaciado ajustado y accesos a GitHub y LinkedIn; alturas de imágenes coherentes en las filas del bento y mayor presencia para la tarjeta horizontal; se mantiene la adaptación móvil. Proyectos comparte el espaciado vertical de las demás secciones. Las tarjetas de portada y archivo comparten una superficie gris suave y un borde discreto del tema. Los resúmenes de portada tienen un ancho de lectura uniforme; GameVision, MatchVision y Sync cuentan con textos bilingües ajustados.
+Rama de trabajo: `redesign/ego-v2`. Comprobar siempre `git status` y remoto:
+este documento no garantiza que producción ni otro checkout estén sincronizados.
+El propietario ha autorizado el 12 de noviembre actualizar la documentación y
+hacer commit y push de todos los cambios pendientes, incluido el fondo aurora.
+Esta autorización no incluye merge a `main` ni un despliegue manual a producción.
 
-- [x] Mostrar cinco proyectos en portada: GameVision, MatchVision, Casa Húmedo, BD Películas y Sync; mantener el bento y el orden de lectura.
-- [x] Añadir debajo Ecosistema IA con Copiloto + Cerebro y AE Agent Harness, utilizando el mismo bento y las fichas existentes.
-- [x] Incorporar el caso Copiloto + Cerebro con descripción bilingüe revisable, sin medios ni enlaces internos; distinguir ambos entornos y mantener el control humano.
-- [x] Ofrecer listas separadas mediante parámetros de la ruta existente `/projects`; sin parámetro conserva el catálogo completo y el mosaico de cinco elementos. Mantener navegación de vuelta, teclado y enlaces directos.
-- [x] Verificar compilación, pruebas relevantes, ambos idiomas y la composición en escritorio y móvil, incluido 320 px.
-- [ ] Revisar con el propietario la redacción y la autorización de publicación del nuevo caso antes de cualquier publicación.
+### Cambios incorporados
 
-## Estado y alcance
+- Portada con cinco proyectos y bloque Ecosistema IA con otros dos casos.
+- GameVision: galería de búsqueda, ficha y noticias, en ese orden.
+- MatchVision: galería de inicio, partidos y ajustes. Partidos muestra un estado
+  vacío real. Se excluye la captura de perfil con correo personal visible.
+- Ambas galerías usan tres WebP proporcionados por el propietario, conservan
+  proporciones y tienen textos alternativos ES/EN. Sus tarjetas usan la primera
+  captura; bienvenida y logotipo anteriores permanecen como recursos históricos.
+- Certificaciones: cuadrícula 2 × 2 desde 640 px, una columna por debajo;
+  se retiró la lógica de arrastre. Cada tarjeta incluye descripción breve ES/EN.
+  BIG School tiene su marca de agua suavizada al 3,5 %; las demás al 10 %.
+- Experiencia: acordeón editorial con separadores, sin cajas ni fotos borrosas;
+  título y resumen juntos a la izquierda. Desarrollo empieza abierto y vuelve
+  a abrirse al regresar de la cronología completa. Se conservan puestos y fechas.
+- Fondo aurora compartido entre rutas, conectado desde App. Dos capas CSS con
+  el token `primary` reaccionan al scroll mediante un listener pasivo y rAF;
+  movimiento reducido desactiva sus transformaciones. El retrato usa máscara
+  radial. Véase [registro de aurora](superpowers/plans/2026-11-12-aurora-redesign.md).
+- Se incluyen las capturas auxiliares existentes en `.taste-skill/polish-final/`
+  y recursos locales de certificaciones y stack. No todos están referenciados
+  por la UI; conservar su distinción respecto a medios activos.
 
-- El trabajo local contiene cambios sin confirmar, incluidos cambios anteriores
-  del propietario y archivos de herramientas. Consultar rama y `git status`
-  antes de continuar; no descartar ni sobrescribir trabajo existente. Este mapa
-  no garantiza que otro checkout, GitHub o producción tengan el mismo estado.
-- El trabajo reciente se ha centrado en **proyectos y el hero**. La revisión
-  de datos personales, experiencia, formación y contacto sigue pendiente.
-- Se han actualizado textos y tecnologías en ambos idiomas, se ha añadido AE
-  Agent Harness y se han ajustado tarjetas, fichas y galerías. Aún falta revisar
-  fuentes en profundidad, medios y contenido como se indica en la hoja de ruta.
-- El propietario pidió añadir las imágenes disponibles y posteriormente
-  sustituirlas por las que facilite. En el siguiente equipo, conservar las
-  imágenes actuales hasta recibir y revisar las nuevas.
-- El propietario autorizó el 11 de noviembre un push de esta rama para una
-  preview protegida. Merge, PR y publicación de producción siguen pendientes
-  de la aprobación exigida en `AGENTS.md`.
+### Fuentes de las certificaciones
+
+- Elev8: credencial enlazada en Education y descripción pública de la formación
+  del propietario (Cursor y MCP). No se verificó el programa completo.
+- IBM: [Artificial Intelligence Fundamentals](https://www.ibm.com/training/badge/artificial-intelligence-fundamentals).
+- BIG School: [presentación del curso con agentes](https://es.linkedin.com/posts/big-school_5-razones-para-no-perderte-el-nuevo-curso-activity-7470769315475038208-_VQN).
+- Scrum: [temario de IBM en Coursera](https://www.coursera.org/learn/agile-development-and-scrum).
+
+Los enlaces individuales de Credly y Credsverse no fueron accesibles durante
+esta consulta. La descripción resume contenidos, no acredita dominio profesional.
 
 ## Mapa de la aplicación
 
@@ -55,8 +68,8 @@ index.html → src/main.tsx → LanguageProvider → src/App.tsx
   contacto. GameVision y MatchVision tienen enlaces públicos configurados.
 - Los seis casos anteriores muestran imágenes en `public/images/projects/`; Casa Húmedo
   también usa un vídeo en `public/videos/`. Sync muestra capturas con datos
-  ficticios; AE Agent Harness usa ilustraciones conceptuales; MatchVision usa
-  su logotipo. Estas imágenes se añadieron para revisión local a petición del
+  ficticios; AE Agent Harness usa ilustraciones conceptuales; GameVision y
+  MatchVision usan las galerías de capturas descritas arriba. Estas imágenes se añadieron para revisión local a petición del
   propietario, quien prevé aportar otras. Revisar procedencia y publicación de
   medios antes de cualquier despliegue según `AGENTS.md`.
 - `src/components/Nav.tsx` y `src/components/RouteScroll.tsx`: navegación,
@@ -65,7 +78,7 @@ index.html → src/main.tsx → LanguageProvider → src/App.tsx
 - `src/lib/route-metadata.ts`, `src/App.tsx`, `index.html` y `vite.config.ts`:
   metadatos y HTML de rutas generado durante la compilación.
 - `src/components/Tools.tsx`, `Experience.tsx` y `Education.tsx`: stack,
-  experiencia y formación. `src/pages/Index.tsx` y `src/lib/config.ts` usan
+  acordeón editorial y formación con cuadrícula de certificaciones. `src/pages/Index.tsx` y `src/lib/config.ts` usan
   `portfolio.config.json` para contacto `mailto:` y perfiles; no hay backend.
 - `src/styles/tokens/*.json` es la fuente de tokens; `npm run tokens` genera
   `src/styles/generated/`. No editar los generados manualmente. Componentes de
@@ -90,10 +103,11 @@ index.html → src/main.tsx → LanguageProvider → src/App.tsx
    revisión anterior fue principalmente documental, no una comprobación completa
    de funcionalidad. Revisar también descripciones, demos y medios existentes
    de BD Películas y Casa Húmedo antes de dar el contenido por cerrado.
-2. Inspeccionar imágenes de las carpetas de planificación de GameVision y
-   determinar si son capturas o propuestas; buscar material real para Sync y
-   MatchVision. Valorar un diagrama identificado para AE Agent Harness. Usar
-   datos ficticios para demostraciones y revisar privacidad, terceros y permisos.
+2. Preparar vídeos breves coherentes para GameVision y MatchVision a partir
+   de los originales. No están incorporados a sus fichas; las referencias
+   `/gamevision-demo.mp4` y `/matchvision-demo.mp4` en datos heredados no
+   corresponden a archivos presentes. Revisar grabaciones completas antes
+   de extraer nuevos medios. Buscar material real para Sync si procede.
 3. Presentar al propietario una selección concreta de medios nuevos o privados
    para revisión y aprobación explícita antes de publicarlos. Optimizar los
    aprobados y proporcionar texto alternativo en ambos idiomas.
@@ -109,8 +123,9 @@ index.html → src/main.tsx → LanguageProvider → src/App.tsx
 
 **Material preparado para revisión:** `docs/media-review/` contiene tres
 ilustraciones conceptuales de AE Agent Harness, capturas de las demos de BD
-Películas y Sync con datos sintéticos, la bienvenida de GameVision capturada en
-el emulador y el logotipo original de MatchVision. Sus versiones optimizadas
+Películas y Sync con datos sintéticos y los medios iniciales de los dos TFM.
+Las galerías actuales de GameVision y MatchVision usan nuevos WebP en
+`public/images/projects/`, procedentes de los originales del propietario. Sus versiones optimizadas
 están conectadas al desarrollo local para revisión.
 GameVision se ejecutó con configuración de prueba; su contenido dependiente de
 servicios no cargó. MatchVision no se ejecutó en iOS. Sync mezcla idiomas y
@@ -125,10 +140,9 @@ antes de incorporarlos o publicarlos.
   de traer o modificar nada. No asumir que este checkout es idéntico al otro.
 - Instalar dependencias con `npm ci` si hace falta y arrancar `npm run dev`.
   Vite suele elegir el puerto 8080; comprobar la dirección que imprima.
-- Próximo paso: recibir del propietario las imágenes que quiere utilizar y
-  reemplazar o complementar las actuales; revisar las siete fichas y galerías.
-  GameVision solo pudo capturarse en bienvenida con servicios de prueba;
-  MatchVision dispone de su logotipo, no de capturas de la app iOS.
+- Próximo paso: revisar las siete fichas y preparar la edición de los vídeos
+  de los TFM. Las capturas de GameVision y MatchVision ya están incorporadas.
+  No confundirlas con la captura inicial del emulador y el logotipo anteriores.
 - Sync se capturó en modo showcase con datos ficticios; sus imágenes mezclan
   idiomas y muestran una etiqueta de IA que no demuestra coaching con IA.
   AE Agent Harness usa ilustraciones conceptuales. BD Películas incluye
@@ -158,6 +172,17 @@ las aprobaciones de publicación descritas aquí.
    antes de push, integración o publicación. Verificar la versión publicada.
 
 ## Última verificación registrada
+
+El 12 de noviembre, antes de documentar y publicar: build y typecheck correctos;
+las tres pruebas de certificaciones pasaron. Se comprobó el acordeón de
+experiencia a 1440 y 320 px: Desarrollo abierto, apertura de otra categoría y
+sin desbordamiento horizontal. Estas comprobaciones no equivalen a una suite
+completa. El registro de aurora enlazado arriba documenta sus comprobaciones,
+fallos de pruebas por expectativas de contenido antiguas y el presupuesto de
+JS excedido; no tratarlos como resueltos por actualizar la documentación.
+
+### Registro del 11 de noviembre
+
 
 El 11 de noviembre: compilación correcta; 139 pruebas unitarias aprobadas;
 lint sin errores y con 10 avisos; presupuesto de recursos aprobado con poco
