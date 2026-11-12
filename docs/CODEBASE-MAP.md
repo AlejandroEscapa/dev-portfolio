@@ -1,12 +1,12 @@
 # Portfolio — estado, mapa y hoja de ruta
 
-**Referencia única de continuidad**, actualizada el 12 de noviembre de 2026 para
+**Referencia única de continuidad**, actualizada el 13 de noviembre de 2026 para
 el estado local de `redesign/ego-v2`. El código y sus pruebas describen la
 implementación; `AGENTS.md` y las instrucciones del propietario establecen las
 restricciones. Ante una diferencia, comprobarlos antes de actuar. Los demás
 planes, handoffs y auditorías son históricos, no instrucciones vigentes.
 
-## Estado y alcance al 12 de noviembre de 2026
+## Estado y alcance al 13 de noviembre de 2026
 
 Rama de trabajo: `redesign/ego-v2`. Comprobar siempre `git status` y remoto:
 este documento no garantiza que producción ni otro checkout estén sincronizados.
@@ -16,6 +16,19 @@ Esta autorización no incluye merge a `main` ni un despliegue manual a producci�
 
 ### Cambios incorporados
 
+- Hero: especialidades en una línea adaptable, separadas por un punto, con
+  menor peso visual y espaciado ajustado respecto al rol y la descripción.
+- Herramientas: cada tarjeta cerrada muestra dos tecnologías; la tarjeta abierta
+  conserva el inventario completo. Formación y herramientas usan el mismo borde
+  que certificaciones; formación añade logos de fondo centrados y tenues.
+- Certificaciones: tarjetas más compactas, con contenido y enlaces conservados.
+- Experiencia: índice editorial con categorías y resúmenes ES/EN en la misma
+  línea, fechas alineadas con el puesto y control de cronología junto al título.
+  Desarrollo abre por defecto; la vista completa conserva las siete entradas.
+- Contacto: texto y botones agrupados a la izquierda, con nombres visibles en
+  GitHub y LinkedIn, y firma AOE generada a la derecha. La imagen
+  `public/images/aoe-signature.png` está incorporada para revisión local; su
+  inclusión en el commit no sustituye la revisión de medios antes de publicar.
 - Portada con cinco proyectos y bloque Ecosistema IA con otros dos casos.
 - GameVision: galería de búsqueda, ficha y noticias, en ese orden.
 - MatchVision: galería de inicio, partidos y ajustes. Partidos muestra un estado
@@ -172,6 +185,15 @@ las aprobaciones de publicación descritas aquí.
    antes de push, integración o publicación. Verificar la versión publicada.
 
 ## Última verificación registrada
+
+El 13 de noviembre, `npm run build` y `git diff --check` pasaron; `npm test`
+obtuvo 137/139. Siguen fallando las dos expectativas documentadas en
+`ProjectsArchive.test.tsx` sobre texto y diapositivas de GameVision. Las pruebas
+de experiencia y herramientas pasaron durante la edición. Se revisaron en
+escritorio experiencia y contacto; queda pendiente la revisión visual en móvil,
+el presupuesto de recursos y la revisión completa de medios y contenido antes
+de publicar. Las comprobaciones históricas de abajo no acreditan los cambios
+posteriores.
 
 El 12 de noviembre, antes de documentar y publicar: build y typecheck correctos;
 las tres pruebas de certificaciones pasaron. Se comprobó el acordeón de

@@ -15,6 +15,7 @@ export function Education() {
   return <>
     <h2>{t("education.heading")}</h2>
     <div className="education-block">{["mobile", "dam"].map(id => <article className="education-card" key={id}>
+      <img className="education-logo-background" src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" />
       <div className="education-card-header"><p className="experience-period">{t(`education.${id}.period`)}</p><img className={`education-logo education-logo--${id}`} src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" /></div>
       <h3>{t(`education.${id}.title`)}</h3><p className="education-institution">{t(`education.${id}.institution`)}</p>
       <p>{t(`education.${id}.description`)}</p>

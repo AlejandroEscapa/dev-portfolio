@@ -8,8 +8,6 @@ describe("experience navigation", () => {
     render(<LanguageProvider><Experience /></LanguageProvider>);
     const development = screen.getByRole("button", { name: /development/i });
     const logistics = screen.getByRole("button", { name: /logistics/i });
-    expect(development).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(development);
     expect(development).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("MAS Ingeniería")).toBeVisible();
     fireEvent.click(logistics);
