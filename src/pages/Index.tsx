@@ -64,7 +64,6 @@ const Index = () => {
 
       <section className="section-wrap story-section" id="experience">
         <span id="trayectoria" />
-        <h2>{t("story.heading")}</h2>
         <Experience />
       </section>
 
@@ -73,12 +72,12 @@ const Index = () => {
       </section>
 
       <section className="section-wrap contact-section" id="contact">
-        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p></div>
-        <div className="contact-actions">
-          <a className="button button-quiet" href={`mailto:${portfolioConfig.email}`}><Mail size={18} />{t("contact.email")}</a>
-          <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={22} aria-hidden="true" /></a>
-          <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={22} aria-hidden="true" /></a>
-        </div>
+        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><div className="contact-actions">
+          <a className="button button-quiet" href={`mailto:${portfolioConfig.email}`}><Mail size={18} aria-hidden="true" />{t("contact.email")}</a>
+          <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={19} aria-hidden="true" />GitHub</a>
+          <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19} aria-hidden="true" />LinkedIn</a>
+        </div></div>
+        <img className="contact-signature" src="/images/aoe-signature.png" alt="" width="2172" height="724" />
       </section>
     </main>
     <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolioConfig.name}</span><span className="footer-made" role="img" aria-label={t("footer.made")}><span aria-hidden="true">{t("footer.made_prefix")}</span><Coffee size={16} aria-hidden="true" /><span aria-hidden="true">{t("footer.and")}</span><Heart size={16} aria-hidden="true" /></span></footer>
