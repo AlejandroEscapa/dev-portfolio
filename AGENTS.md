@@ -77,7 +77,7 @@ portfolio owner asks to change that configuration.
 - The archive uses a repeating five-item editorial mosaic. Preserve catalog and
   keyboard order, handle incomplete groups, and test the single-column layout.
 - Experience uses a single-open accordion and a separate complete timeline;
-  certifications use native horizontal scrolling, mouse drag and keyboard focus.
+  certifications use a two-column grid that stacks on narrow screens.
 - Project detail back navigation depends on its origin; preserve the direct-link
   fallback to the archive and the scroll restoration in `RouteScroll`.
 - Do not reintroduce the former desktop-shell portfolio (dock, terminal,
