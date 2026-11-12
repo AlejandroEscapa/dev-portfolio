@@ -19,7 +19,12 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "gamevision",
     platform: "Android",
-    media: { type: "image", src: "/images/projects/gamevision-bienvenida.webp", altKey: "case.gamevision.image_alt", width: 1080, height: 2424 },
+    media: { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 2400 },
+    gallery: [
+      { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 2400 },
+      { type: "image", src: "/images/projects/gamevision-detail.webp", altKey: "case.gamevision.game_detail_alt", width: 1080, height: 2167 },
+      { type: "image", src: "/images/projects/gamevision-news.webp", altKey: "case.gamevision.news_alt", width: 1080, height: 2400 },
+    ],
     nameKey: "case.gamevision.name",
     summaryKey: "case.gamevision.summary",
     detailKey: "case.gamevision.detail",
@@ -30,7 +35,12 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "matchvision",
     platform: "iOS",
-    media: { type: "image", src: "/images/projects/matchvision-logo.webp", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
+    media: { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 1946 },
+    gallery: [
+      { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 1946 },
+      { type: "image", src: "/images/projects/matchvision-matches.webp", altKey: "case.matchvision.matches_alt", width: 1080, height: 1941 },
+      { type: "image", src: "/images/projects/matchvision-settings.webp", altKey: "case.matchvision.settings_alt", width: 1080, height: 1941 },
+    ],
     nameKey: "case.matchvision.name",
     summaryKey: "case.matchvision.summary",
     detailKey: "case.matchvision.detail",

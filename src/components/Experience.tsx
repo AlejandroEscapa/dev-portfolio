@@ -31,7 +31,7 @@ function ExperienceList({ items, label }: { items: typeof experience; label: str
 
 export function Experience() {
   const { t } = useLanguage();
-  const [openCategory, setOpenCategory] = useState("");
+  const [openCategory, setOpenCategory] = useState("development");
   const [showAll, setShowAll] = useState(false);
   return <>
     <p className="section-intro">{t("experience.intro")}</p>
@@ -43,7 +43,7 @@ export function Experience() {
     </Accordion.Trigger></Accordion.Header><Accordion.Content className="experience-category-panel" id={`experience-${category.id}`}>
       <ExperienceList items={experience.filter(item => (category.items as readonly string[]).includes(item.id))} label={t(`experience.category.${category.id}`)} />
     </Accordion.Content></Accordion.Item>)}</Accordion.Root>}
-    <button type="button" className="experience-view-toggle text-link" aria-expanded={showAll} aria-controls="experience-full" onClick={() => { setShowAll(current => !current); setOpenCategory(""); }}>
+    <button type="button" className="experience-view-toggle text-link" aria-expanded={showAll} aria-controls="experience-full" onClick={() => { setShowAll(current => !current); setOpenCategory("development"); }}>
       {t(showAll ? "experience.categories" : "experience.full")}<ArrowRight aria-hidden="true" size={17} />
     </button>
     <div id="experience-full" hidden={!showAll}>{showAll && <ExperienceList items={experience} label={t("experience.full_label")} />}</div>
