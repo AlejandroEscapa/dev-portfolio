@@ -7,6 +7,7 @@ import NotFound from "./pages/NotFound";
 import { getRouteMetadata } from "@/lib/route-metadata";
 import { useLanguage } from "@/context/LanguageContext";
 import { RouteScroll } from "@/components/RouteScroll";
+import { AuroraBackground } from "@/components/background/AuroraBackground";
 
 function RouteMetadata() {
   const { pathname } = useLocation();
@@ -26,7 +27,7 @@ function RouteMetadata() {
 }
 
 export default function App() {
-  return <BrowserRouter><RouteScroll /><RouteMetadata /><Routes>
+  return <BrowserRouter><AuroraBackground /><RouteScroll /><RouteMetadata /><Routes>
     <Route path="/" element={<Index />} />
     <Route path="/projects" element={<ProjectsArchive />} />
     <Route path="/projects/:id" element={<ProjectCase />} />

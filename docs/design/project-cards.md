@@ -25,6 +25,13 @@ Los proyectos seleccionados forman una cuadrícula editorial tipo bento: jerarqu
 3. Si no existe un medio apropiado, usar fotografía profesional de un banco con licencia verificada o una composición neutral; no simular un producto.
 4. Optimizar formato, dimensiones, carga diferida y texto alternativo; evitar movimiento automático.
 
+## Galerías de los TFM (12 de noviembre de 2026)
+
+GameVision: búsqueda, detalle y noticias. MatchVision: inicio, partidos (estado
+vacío) y ajustes. Tres imágenes WebP por ficha, proporciones originales y alt
+bilingüe; la primera también sirve de portada. No se publica el perfil con correo
+personal. Los vídeos originales requieren edición y todavía no están conectados.
+
 ## Casos candidatos históricos — no son la selección vigente
 
 La selección pública cerrada es GameVision, MatchVision, BD Películas, Casa Húmedo y Sync App (en desarrollo). WMS, NixNexo y Leasba están excluidos; la lista siguiente es un antecedente histórico y no autoriza su publicación.

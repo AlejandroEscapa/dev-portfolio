@@ -76,7 +76,8 @@ portfolio owner asks to change that configuration.
   history.
 - The archive uses a repeating five-item editorial mosaic. Preserve catalog and
   keyboard order, handle incomplete groups, and test the single-column layout.
-- Experience uses a single-open accordion and a separate complete timeline;
+- Experience uses an editorial single-open accordion (Development initially open)
+  and a separate complete timeline;
   certifications use a two-column grid that stacks on narrow screens.
 - Project detail back navigation depends on its origin; preserve the direct-link
   fallback to the archive and the scroll restoration in `RouteScroll`.
@@ -89,3 +90,10 @@ portfolio owner asks to change that configuration.
 Work on the `redesign/ego-v2` branch. Do not merge, create a pull request,
 deploy to production, or push a preview until the owner approves the preview
 audience and the effect of the push.
+
+## Shared background
+
+`src/components/background/AuroraBackground.tsx` is mounted by App across routes.
+Its decorative layers use semantic primary colors, passive scroll coalesced via
+requestAnimationFrame, and respect reduced motion. Styles live in `src/index.css`.
+Current verification limits and media provenance are in `docs/CODEBASE-MAP.md`.

@@ -9,7 +9,7 @@ Portfolio personal para contratación de ingeniería: editorial, luminoso, técn
 - Aplicar la paleta Porcelana/Petróleo de [colors.md](colors.md) con un solo acento.
 - Mantener una composición editorial asimétrica; no convertir todo en cajas iguales.
 - Usar espacio, alineación y escala tipográfica antes de sumar decoración.
-- Arte del hero: abstracto geométrico, minimalista y ligero. Conexiones visuales pueden sugerir agentes y datos sin representar una arquitectura específica.
+- Hero actual: retrato con máscara radial. Fondo aurora editorial tenue compartido entre rutas, con el token petróleo y movimiento ligado al scroll; respetar movimiento reducido. El antiguo arte geométrico es un antecedente.
 - Proyecto: screenshots reales autorizados; fallback fotográfico profesional cuando sea más útil. No fabricar UI de herramientas o trabajo ajeno.
 - Un sistema coherente de radios y sombras en toda la página.
 - Evitar carruseles como única forma de descubrir proyectos, scroll hijacking, listas de etiquetas interminables, glassmorphism dominante, neones, blobs degradados, cubos 3D, decoraciones sin función y filas automáticas de tres tarjetas idénticas.
@@ -28,3 +28,10 @@ Registrar:
 6. principales pesos de recursos y mecanismos automáticos de Vercel.
 
 No tratar métricas del informe 2026-10-28 como actuales sin repetir la medición sobre el commit base elegido.
+
+## Ajustes del 12 de noviembre de 2026
+
+Experiencia emplea filas editoriales con divisores y Desarrollo abierto; las
+certificaciones usan una cuadrícula 2 × 2 adaptable. Estos cambios concretan
+la dirección actual; consultar [el mapa vigente](../CODEBASE-MAP.md) para medios
+y límites de verificación.
