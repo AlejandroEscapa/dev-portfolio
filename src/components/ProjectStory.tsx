@@ -1,4 +1,3 @@
-import { Plus, Minus } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { CaseStudy } from "@/data/case-studies";
 
@@ -17,14 +16,14 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
     </div>
     <h3 className="case-story-heading">{t("case.study.details")}</h3>
     <div className="case-story-disclosures">
-      {Array.from({ length: detailCount }, (_, index) => index + 1).map(number => <details key={number}>
-        <summary>{t(`${prefix}.detail${number}.title`)}<span aria-hidden="true"><Plus className="case-story-plus" size={20} /><Minus className="case-story-minus" size={20} /></span></summary>
+      {Array.from({ length: detailCount }, (_, index) => index + 1).map(number => <div key={number}>
+        <h4>{t(`${prefix}.detail${number}.title`)}</h4>
         <p>{t(`${prefix}.detail${number}.body`)}</p>
-      </details>)}
-      {detailCount < 2 && <details>
-        <summary>{t("case.study.more")}<span aria-hidden="true"><Plus className="case-story-plus" size={20} /><Minus className="case-story-minus" size={20} /></span></summary>
+      </div>)}
+      {detailCount < 2 && <div>
+        <h4>{t("case.study.more")}</h4>
         <p>{t("case.study.pending")}</p>
-      </details>}
+      </div>}
     </div>
   </section>;
 }

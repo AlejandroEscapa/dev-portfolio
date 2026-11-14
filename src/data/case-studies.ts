@@ -1,4 +1,5 @@
-export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number };
+export type ImageFraming = { fit: "contain" | "cover"; position: string; zoom: number };
+export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number; framing?: { card?: ImageFraming; detail?: ImageFraming } } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number };
 export type CaseStudy = {
   platform: "Android" | "iOS" | "Web" | "AI";
   media?: ProjectMedia;
@@ -19,11 +20,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "gamevision",
     platform: "Android",
-    media: { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 2400 },
+    media: { type: "image", src: "/images/projects/gamevision-logo.webp", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
     gallery: [
-      { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 2400 },
-      { type: "image", src: "/images/projects/gamevision-detail.webp", altKey: "case.gamevision.game_detail_alt", width: 1080, height: 2167 },
-      { type: "image", src: "/images/projects/gamevision-news.webp", altKey: "case.gamevision.news_alt", width: 1080, height: 2400 },
+      { type: "image", src: "/images/projects/gamevision-logo.webp", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
+      { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 796 },
+      { type: "image", src: "/images/projects/gamevision-detail.webp", altKey: "case.gamevision.game_detail_alt", width: 1080, height: 1528 },
+      { type: "image", src: "/images/projects/gamevision-news.webp", altKey: "case.gamevision.news_alt", width: 1080, height: 949 },
+      { type: "image", src: "/images/projects/gamevision-share.webp", altKey: "case.gamevision.share_alt", width: 1080, height: 706 },
     ],
     nameKey: "case.gamevision.name",
     summaryKey: "case.gamevision.summary",
@@ -35,11 +38,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "matchvision",
     platform: "iOS",
-    media: { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 1946 },
+    media: { type: "image", src: "/images/projects/matchvision-logo.webp", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
     gallery: [
-      { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 1946 },
-      { type: "image", src: "/images/projects/matchvision-matches.webp", altKey: "case.matchvision.matches_alt", width: 1080, height: 1941 },
-      { type: "image", src: "/images/projects/matchvision-settings.webp", altKey: "case.matchvision.settings_alt", width: 1080, height: 1941 },
+      { type: "image", src: "/images/projects/matchvision-logo.webp", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
+      { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 750 },
+      { type: "image", src: "/images/projects/matchvision-news.webp", altKey: "case.matchvision.news_alt", width: 1080, height: 1108 },
+      { type: "image", src: "/images/projects/matchvision-profile.webp", altKey: "case.matchvision.profile_alt", width: 1080, height: 1209 },
+      { type: "image", src: "/images/projects/matchvision-settings.webp", altKey: "case.matchvision.settings_alt", width: 1080, height: 1033 },
     ],
     nameKey: "case.matchvision.name",
     summaryKey: "case.matchvision.summary",
@@ -51,13 +56,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "bd-peliculas",
     platform: "Web",
-    media: { type: "image", src: "/images/projects/bd-peliculas-demo.webp", altKey: "case.bdpeliculas.demo_image_alt", width: 1440, height: 900 },
+    media: { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935 },
     gallery: [
-      { type: "image", src: "/images/projects/bd-peliculas-demo.webp", altKey: "case.bdpeliculas.demo_image_alt", width: 1440, height: 900 },
-      { type: "image", src: "/images/projects/bd-peliculas-perfil-demo.webp", altKey: "case.bdpeliculas.demo_profile_alt", width: 1440, height: 900 },
-      { type: "image", src: "/images/projects/bd-peliculas.jpg", altKey: "case.bdpeliculas.image_alt", width: 1265, height: 712 },
-      { type: "image", src: "/images/projects/bd-peliculas-ficha.jpg", altKey: "case.bdpeliculas.detail_image_alt", width: 1280, height: 720 },
-      { type: "image", src: "/images/projects/bd-peliculas-perfil.jpg", altKey: "case.bdpeliculas.profile_image_alt", width: 1265, height: 712 },
+      { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935 },
+      { type: "image", src: "/images/projects/bd-peliculas-recomendaciones.webp", altKey: "case.bdpeliculas.recommendations_alt", width: 1108, height: 583 },
+      { type: "image", src: "/images/projects/bd-peliculas-gustos.webp", altKey: "case.bdpeliculas.tastes_alt", width: 1157, height: 342 },
+      { type: "image", src: "/images/projects/bd-peliculas-valoraciones.webp", altKey: "case.bdpeliculas.ratings_alt", width: 1132, height: 461 },
+      { type: "image", src: "/images/projects/bd-peliculas-lista.webp", altKey: "case.bdpeliculas.list_alt", width: 1153, height: 567 },
     ],
     demoUrl: "https://bd-peliculas-weld.vercel.app/",
     detailKey: "case.bdpeliculas.detail",
@@ -69,11 +74,16 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "casahumedo",
     platform: "Web",
+    media: { type: "image", src: "/images/projects/casa-portada.webp", altKey: "case.casahumedo.cover_alt", width: 1506, height: 856 },
     gallery: [
-      { type: "video", src: "/videos/casa-humedo-portfolio.mp4", poster: "/images/projects/casa-humedo.jpg", altKey: "case.casahumedo.video_alt", width: 1920, height: 1080 },
-      { type: "image", src: "/images/projects/casa-humedo.jpg", altKey: "case.casahumedo.image_alt", width: 1265, height: 712 },
+      { type: "image", src: "/images/projects/casa-portada.webp", altKey: "case.casahumedo.cover_alt", width: 1506, height: 856 },
+      { type: "image", src: "/images/projects/casa-filosofia.webp", altKey: "case.casahumedo.philosophy_alt", width: 842, height: 491 },
+      { type: "video", src: "/videos/casa-filosofia-sin-audio.mp4", poster: "/images/projects/casa-filosofia-video.webp", altKey: "case.casahumedo.philosophy_video_alt", width: 1300, height: 734 },
+      { type: "video", src: "/videos/casa-carta-sin-audio.mp4", poster: "/images/projects/casa-carta-video.webp", altKey: "case.casahumedo.menu_video_alt", width: 1478, height: 770 },
+      { type: "image", src: "/images/projects/casa-ubicacion.webp", altKey: "case.casahumedo.location_alt", width: 1303, height: 582 },
+      { type: "image", src: "/images/projects/casa-resumen.webp", altKey: "case.casahumedo.summary_alt", width: 1313, height: 458 },
+      { type: "image", src: "/images/projects/casa-reserva.webp", altKey: "case.casahumedo.booking_alt", width: 1139, height: 672 },
     ],
-    media: { type: "image", src: "/images/projects/casa-humedo.jpg", altKey: "case.casahumedo.image_alt", width: 1265, height: 712 },
     detailKey: "case.casahumedo.detail",
     demoUrl: "https://casa-humedo-demo.vercel.app",
     nameKey: "case.casahumedo.name",
@@ -84,11 +94,15 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "sync-app",
     platform: "Android",
-    media: { type: "image", src: "/images/projects/sync-panel.webp", altKey: "case.sync.panel_alt", width: 1080, height: 2424 },
+    media: { type: "image", src: "/images/projects/sync-logo.png", altKey: "case.sync.logo_alt", width: 500, height: 500 },
     gallery: [
-      { type: "image", src: "/images/projects/sync-panel.webp", altKey: "case.sync.panel_alt", width: 1080, height: 2424 },
-      { type: "image", src: "/images/projects/sync-metricas.webp", altKey: "case.sync.metrics_alt", width: 1080, height: 2424 },
-      { type: "image", src: "/images/projects/sync-analisis.webp", altKey: "case.sync.insights_alt", width: 1080, height: 2424 },
+      { type: "image", src: "/images/projects/sync-logo.png", altKey: "case.sync.logo_alt", width: 500, height: 500 },
+      { type: "image", src: "/images/projects/sync-panel1.webp", altKey: "case.sync.panel1_alt", width: 713, height: 643 },
+      { type: "image", src: "/images/projects/sync-panel2.webp", altKey: "case.sync.panel2_alt", width: 713, height: 606 },
+      { type: "image", src: "/images/projects/sync-metricas1.webp", altKey: "case.sync.metrics1_alt", width: 713, height: 540 },
+      { type: "image", src: "/images/projects/sync-metricas2.webp", altKey: "case.sync.metrics2_alt", width: 713, height: 827 },
+      { type: "image", src: "/images/projects/sync-analisis1-png.webp", altKey: "case.sync.insight1_alt", width: 713, height: 530 },
+      { type: "image", src: "/images/projects/sync-patrones.webp", altKey: "case.sync.patterns_alt", width: 713, height: 577 },
     ],
     detailKey: "case.sync.detail",
     nameKey: "case.sync.name",
