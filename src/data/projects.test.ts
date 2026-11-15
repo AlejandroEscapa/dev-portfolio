@@ -52,7 +52,7 @@ describe("public project catalog", () => {
   it("includes the review images for Sync and AE Agent Harness", () => {
     for (const id of ["sync-app", "ae-agent-harness"]) {
       const project = caseStudies.find(item => item.id === id)!;
-      expect(project.gallery).toHaveLength(3);
+      expect(project.gallery).toHaveLength(id === "sync-app" ? 7 : 3);
       expect(project.media?.src).toEqual(project.gallery?.[0].src);
       for (const media of project.gallery!) for (const lang of ["en", "es"] as const) expect(translations[lang][media.altKey]).toBeTruthy();
     }

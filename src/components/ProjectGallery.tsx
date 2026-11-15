@@ -10,8 +10,8 @@ export function ProjectGallery({ project }: { project: CaseStudy }) {
   const media: Media[] = project.gallery ?? (project.media ? [project.media] : []);
   const total = media.length;
   const current = media[index];
-  if (total <= 1) return <section className="case-gallery" aria-label={t("gallery.label")}><ProjectMedia project={{ ...project, media: current }} /></section>;
-  return <section className="case-gallery" aria-label={t("gallery.label")} aria-roledescription="carousel" onKeyDown={event => {
+  if (total <= 1) return <section className={`case-gallery case-gallery--${project.id}`} aria-label={t("gallery.label")}><ProjectMedia project={{ ...project, media: current }} /></section>;
+  return <section className={`case-gallery case-gallery--${project.id}`} aria-label={t("gallery.label")} aria-roledescription="carousel" onKeyDown={event => {
     if (event.target instanceof HTMLVideoElement) return;
     if (event.key === "ArrowRight") { event.preventDefault(); setIndex(value => Math.min(total - 1, value + 1)); }
     if (event.key === "ArrowLeft") { event.preventDefault(); setIndex(value => Math.max(0, value - 1)); }

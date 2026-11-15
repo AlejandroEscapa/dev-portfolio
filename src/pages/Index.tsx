@@ -11,7 +11,7 @@ import { portfolioConfig } from "@/lib/config";
 
 function ProjectGrid({ projects, origin }: { projects: CaseStudy[]; origin: "home" | "home-ai" }) {
   const { t } = useLanguage();
-  return <div className="project-grid">
+  return <div className="project-grid editorial-projects">
     {projects.map((project, index) => <Link className={`project-card project-card-${index + 1}`} key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: origin }}>
       <ProjectMedia project={project} preview />
       <div className="project-card-copy">
@@ -50,9 +50,16 @@ const Index = () => {
 
       <section className="section-wrap section-block projects-section" id="projects">
         <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects?area=projects">{t("section.view_projects")}<ArrowRight size={17} /></Link></div>
-        <ProjectGrid projects={projectCases} origin="home" />
-        <div className="ecosystem-section" id="ai-ecosystem">
-          <div className="section-heading"><h2>{t("section.ai_ecosystem")}</h2><Link className="text-link" to="/projects?area=ai">{t("section.view_ai")}<ArrowRight size={17} /></Link></div>
+        <div className="project-group">
+          <h3>{t("projects.group.mobile")}</h3>
+          <ProjectGrid projects={projectCases.filter(project => ["gamevision", "matchvision"].includes(project.id))} origin="home" />
+        </div>
+        <div className="project-group">
+          <h3>{t("projects.group.personal")}</h3>
+          <ProjectGrid projects={projectCases.filter(project => !["gamevision", "matchvision"].includes(project.id))} origin="home" />
+        </div>
+        <div className="project-group" id="ai-ecosystem">
+          <h3>{t("section.ai_ecosystem")}</h3>
           <ProjectGrid projects={aiCases} origin="home-ai" />
         </div>
       </section>

@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import type { MouseEvent } from "react";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowLeft, ExternalLink } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { caseStudies } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
@@ -29,19 +29,25 @@ export default function ProjectCase() {
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
     <main id="main" tabIndex={-1} className="section-wrap case-page">
+      <div className="case-intro">
       <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
+      <div className="case-intro-main">
       <h1>{t(project.nameKey)}</h1>
       <p className="case-summary">{t(project.summaryKey)}</p>
       <div className="case-content">
         <ProjectGallery key={project.id} project={project} />
         <div className="case-info">
           {project.detailKey && <p className="case-detail">{t(project.detailKey)}</p>}
+          {project.id === "casahumedo" && <p className="case-detail">{t("case.casahumedo.demo_note")}</p>}
           {project.id === "sync-app" && <p className="case-detail">{t("case.sync.demo_note")}</p>}
           {project.id === "ae-agent-harness" && <p className="case-detail">{t("case.harness.art_note")}</p>}
           <p className="case-detail">{t(`case.category.${project.category}`)}</p>
           {project.technologies.length > 0 && <><h2>{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></>}
           {project.privateRepository ? <><button className="button button-primary" type="button" disabled>{t("case.repository_unavailable")}</button> <a className="button button-quiet" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a></> : project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}
         </div>
+      </div>
+      </div>
+      <a className="case-scroll-cue" href="#case-story-title">{t("case.study.title")}<ArrowDown size={18} aria-hidden="true" /></a>
       </div>
       <ProjectStory key={project.id} project={project} />
     </main>

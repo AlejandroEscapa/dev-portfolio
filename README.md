@@ -5,7 +5,7 @@ Portfolio personal de Alejandro Olivares Escapa, en inglés y español.
 ## Páginas
 
 - `/` — perfil, proyectos destacados, tecnologías, experiencia, formación y contacto.
-- `/projects` — archivo completo de proyectos en un mosaico editorial adaptable.
+- `/projects` — archivo completo de proyectos en filas editoriales adaptables.
 - `/projects/:id` — detalle de un proyecto aprobado.
 - Cualquier otra ruta muestra una página 404.
 
@@ -21,7 +21,7 @@ o publicar capturas, demos u otros recursos.
 La experiencia usa un acordeón editorial con Desarrollo abierto al entrar y
 una cronología completa alternativa. Las certificaciones forman una cuadrícula
 2 × 2 que se apila en móvil e incluye descripciones ES/EN. GameVision y
-MatchVision tienen galerías de tres capturas optimizadas. El fondo aurora
+MatchVision tienen galerías de cinco medios, incluidos sus logos. El fondo aurora
 compartido reacciona al scroll y respeta movimiento reducido.
 
 ## Desarrollo
@@ -44,10 +44,17 @@ El contenido de los casos vive en `src/data/case-studies.ts`; el texto está en
 fuente están en `src/styles/tokens/`; `npm run tokens` genera los archivos de
 `src/styles/generated/`.
 
-Consulta [el estado, mapa del código y hoja de ruta vigentes](docs/CODEBASE-MAP.md) antes de continuar en otro equipo. Los demás planes y handoffs son históricos.
+Consulta [el estado y mapa del código](docs/CODEBASE-MAP.md) y el
+[roadmap consolidado de cierre](docs/design/2026-11-11-roadmap-anti-slop.md).
+Este último integra la auditoría pendiente y las propuestas del 14 de noviembre.
+Los demás planes y handoffs son referencias históricas.
+
+La dirección visual está en [DESIGN.md](DESIGN.md) y la procedencia de contenido
+en [CONTENT.md](docs/content/CONTENT.md). Consultarlos según la fase que se trabaje.
 
 ## Publicación
 
-El proyecto Vercel es `spark-portfolio`. El dominio canónico actual es
+La rama vigente es `main`; el rediseño y sus cambios pendientes se integraron
+en `5ef1685`. El proyecto Vercel es `spark-portfolio`. El dominio canónico actual es
 [aoe-dev.vercel.app](https://aoe-dev.vercel.app). El push de la rama de preview
 requiere revisar y aprobar primero su audiencia de acceso.
