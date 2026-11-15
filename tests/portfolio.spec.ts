@@ -45,7 +45,7 @@ test("the hero alias preserves the desktop composition", async ({ page }) => {
   expect(Math.abs(copy!.y - art!.y)).toBeLessThan(art!.height);
 });
 
-test("public pages reflow in both languages at supported widths", async ({ page }) => {
+test("public pages reflow in both languages at supported widths", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
   const paths = ["/", "/projects", ...caseStudies.map(({ id }) => `/projects/${id}`), "/missing"];
   for (const lang of ["en", "es"]) {
@@ -59,8 +59,8 @@ test("public pages reflow in both languages at supported widths", async ({ page 
         await expect(page.locator("h1")).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang} ${width}px ${path}`).toBe(true);
         if (path === "/") {
-          await page.screenshot({ path: `.taste-skill/polish-final/${lang}-${width}.png`, fullPage: true });
-          if (lang === "es" && width === 1440) await page.screenshot({ path: ".taste-skill/polish-final/es-hero.png" });
+          await page.screenshot({ path: testInfo.outputPath(`${lang}-${width}.png`), fullPage: true });
+          if (lang === "es" && width === 1440) await page.screenshot({ path: testInfo.outputPath("es-hero.png") });
         }
       }
     }
@@ -71,7 +71,7 @@ test("home exposes the approved identity, content and contact path", async ({ pa
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alejandro Olivares Escapa");
   await expect(page.getByText("Alejandro Olivares Escapa").first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Earlier experience" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Before software" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Send email" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Send email" })).toHaveAttribute("aria-describedby", "contact-email-behavior");
   await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9\/10/i);
@@ -115,7 +115,7 @@ test("unknown project IDs render the localized NotFound page", async ({ page }) 
 test("language switch keeps project URLs stable", async ({ page }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: "Switch to Spanish" }).click();
-  await expect(page.getByRole("heading", { name: "Proyectos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mis proyectos en detalle", exact: true })).toBeVisible();
   await page.getByRole("link", { name: /GameVision/ }).click();
   await expect(page).toHaveURL(/\/projects\/gamevision$/);
   await expect(page.getByRole("heading", { name: "GameVision" })).toBeVisible();
@@ -129,7 +129,7 @@ test("mobile reflows at 320px and reduced motion disables smooth scrolling", asy
   await page.goto("/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  const primaryAction = page.getByRole("link", { name: "Explore projects" });
+  const primaryAction = page.getByRole("link", { name: "Explore projects", exact: true });
   const primaryBox = await primaryAction.boundingBox();
   expect(primaryBox?.height).toBeLessThan(60);
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
@@ -150,10 +150,10 @@ test("keyboard users can skip navigation and focus the main content", async ({ p
 
 test("archive navigation starts at the top and Back restores the project section", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Explore projects" }).click();
+  await page.getByRole("link", { name: "Explore projects", exact: true }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
   const previousScroll = await page.evaluate(() => window.scrollY);
-  await page.getByRole("link", { name: "View projects" }).click();
+  await page.getByRole("link", { name: "Explore projects in detail" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("main")).toBeFocused();
@@ -194,7 +194,7 @@ test("reduced motion keeps the portrait static and the experience readable", asy
   await page.goto("/#experience");
   await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
   expect(await page.locator(".hero-portrait").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  await expect(page.locator(".experience-list > li")).toHaveCount(3);
+  await expect(page.getByRole("list", { name: "Experience in software development" }).locator(":scope > li")).toHaveCount(3);
 });
 
 test("Back preserves manual scrolling after arriving at a home anchor", async ({ page }) => {
@@ -213,9 +213,13 @@ test("experience remains readable on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/#experience");
   await expect(page.getByRole("list", { name: "Software development" }).locator(":scope > li")).toHaveCount(3);
-  await page.getByRole("button", { name: "Earlier experience" }).focus();
+  const previous = page.getByRole("button", { name: "Before software" });
+  await expect(previous).toHaveAttribute("aria-expanded", "true");
+  await previous.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("list", { name: "Earlier experience" }).locator(":scope > li")).toHaveCount(4);
+  await expect(previous).toHaveAttribute("aria-expanded", "false");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("list", { name: "Before software" }).locator(":scope > li")).toHaveCount(4);
   await expect(page.getByText("Hilton Foods", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

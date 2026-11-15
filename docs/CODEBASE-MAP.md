@@ -1,14 +1,24 @@
 # Mapa y estado del portfolio
 
-Actualizado el 14 de noviembre de 2026. Describe implementación y localización; el único plan pendiente es el [roadmap de cierre](design/2026-11-11-roadmap-anti-slop.md).
+Actualizado el 15 de noviembre de 2026. Describe implementación y localización; el único plan pendiente es el [roadmap de cierre](design/2026-11-11-roadmap-anti-slop.md).
 
 ## Estado y entrada al trabajo
 
-Base comprobada main/origin/main en 5ef1685: integración del rediseño y medios pendientes. Esta reorganización documental permanece local hasta commit/push. Verificar git status al retomar.
+Checkout inspeccionado: `main`, HEAD `e79169c`. Antes de esta revisión ya había
+cambios locales en Education, Experience y sus pruebas, catálogo y sus pruebas,
+traducciones, CSS y la prueba de anclas de Index. Se conservan; este documento
+incluye su comportamiento actual sin atribuirles un commit todavía.
 
-Solo queda main como rama local/remota. archive/next-level-fase-2 es una etiqueta local de recuperación. La carpeta anterior de estructura tiene HEAD sin rama y modificaciones locales: no usarla como copia vigente.
+Hitos: `5ef1685` integró el rediseño; `e868504` consolidó flujo de proyectos,
+contacto y tipografía; `a6a2dfb` refinó experiencia; `e79169c` ajustó galerías/copy.
+Comprobar `git status` al retomar. No asumir sincronización remota ni estado de
+otras carpetas a partir de informes históricos.
 
-La base 5ef1685 pasó build/typecheck y 144 pruebas en 38 archivos. No acredita suite e2e, accesibilidad integral, presupuesto ni commit servido por Vercel. La revisión posterior fue de fuente y contenido accesible de portada; no una matriz visual completa.
+Verificación local del 15-11-2026: build/typecheck correctos, 145 pruebas en 39
+archivos correctas, lint sin errores y con 10 avisos. Presupuesto JS incumplido
+(88.760 B gzip / 81.920 B). E2E: el 16-11-2026 se instaló Chromium de Playwright, se actualizaron
+expectativas anteriores al rediseño y pasaron 34 pruebas en Chromium. No acredita revisión visual,
+accesibilidad completa ni commit servido por Vercel. Detalles en el roadmap.
 
 ## Rutas y composición
 
@@ -16,8 +26,8 @@ index.html → src/main.tsx → LanguageProvider → App.tsx.
 
 | Ruta | Página | Función |
 | --- | --- | --- |
-| / | pages/Index.tsx | Hero, proyectos móviles/personales/IA, herramientas, experiencia, formación y contacto. |
-| /projects | pages/ProjectsArchive.tsx | Catálogo completo en filas, agrupado por móvil, personales e IA; los filtros por plataforma están en portada. |
+| / | pages/Index.tsx | Hero, catálogo único con filtros por plataforma en URL, herramientas, experiencia, formación y contacto. |
+| /projects | pages/ProjectsArchive.tsx | Filas comparativas por móvil, personales e IA, con resumen ampliado, dos aspectos y hasta tres tecnologías; filtros solo en portada. |
 | /projects/:id | pages/ProjectCase.tsx | Galería, resumen, tecnología, acción y relato inferior estático. |
 | Resto / ID desconocido | pages/NotFound.tsx | Estado no encontrado. |
 
@@ -29,13 +39,13 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - i18n/translations.ts y context/LanguageContext.tsx: ES/EN y persistencia.
 - ProjectMedia.tsx: imagen/vídeo, preview, encuadre y fallback si falla el recurso.
 - ProjectGallery.tsx: selección de diapositiva, flechas/puntos y teclado; sin controles con cero/un medio.
-- ProjectStory.tsx: relato inferior; todavía fuerza tres funcionalidades y tiene bloque de documentación pendiente. Corregir según fase 1, no reintroducir contracción.
-- Tools.tsx: grupos móvil/frontend/backend/IA; inicialmente cerrados.
-- Experience.tsx: siete empleos en dos bloques desplegables; desarrollo abierto inicialmente y trayectoria anterior compacta.
+- ProjectStory.tsx: relato inferior estático; las listas story.features y story.details de cada caso determinan sus entradas. Los grupos vacíos y el enlace al relato ausente se omiten. Añadir las claves de título y cuerpo en ambos idiomas; no reintroducir contracción.
+- Tools.tsx: grupos móvil/frontend/backend/IA; inicialmente cerrados, con dos tecnologías anticipadas por grupo.
+- Experience.tsx: siete empleos en dos bloques desplegables independientes, ambos abiertos inicialmente; desarrollo destacado y trayectoria anterior compacta. Sin cronología alternativa.
 - Education.tsx: dos titulaciones y cuatro credenciales en bento adaptable.
 - index.css y styles/tokens/: presentación y valores fuente. scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.
 - lib/route-metadata.ts, App.tsx, index.html y vite.config.ts: metadatos y HTML por ruta generado en build.
-- portfolio.config.json/lib/config.ts: identidad y destinos de contacto/redes. Contacto mailto, sin backend.
+- portfolio.config.json/lib/config.ts: identidad y destinos de contacto/redes. Formulario en Index prepara un borrador mailto mediante lib/contact-mailto.ts, sin backend; no envía mensajes automáticamente.
 - Componentes heredados pueden seguir en src sin montarse en App/Index. Comprobar consumidores antes de reutilizar o retirar.
 
 ## Inventario de medios activos
@@ -60,7 +70,9 @@ docs/media-review es material auxiliar separado de las referencias activas. La p
 
 package.json y lockfile son autoridad de versiones/comandos. npm run dev genera tokens y arranca Vite; comprobar puerto impreso. npm run build incluye tokens y typecheck. npm test, lint, test:e2e, tokens:test y perf:budget cubren áreas diferentes. No ejecutar onboard salvo petición: reescribe configuración.
 
-El fallo histórico e2e de contacto y el presupuesto JS deben repetirse antes de cerrarlos. El build de base informó 84,77 kB gzip de JS; comparar con método/límite del script. La consola local avisó de fetchPriority; config de Vite tiene advertencias. Ver fase 7 del roadmap para matriz completa.
+La verificación actual sustituye las cifras antiguas de `5ef1685`. No convertir
+avisos de tooling ni bloqueos por navegador ausente en defectos confirmados de UI.
+El presupuesto gzip usa el método de scripts/check-bundle-budget.mjs.
 
 ## Documentación que debe consultar Codex
 
@@ -69,8 +81,28 @@ El fallo histórico e2e de contacto y el presupuesto JS deben repetirse antes de
 3. Roadmap: fase pendiente, dependencias y decisiones.
 4. PRODUCT.md: propósito/audiencia; DESIGN.md: lenguaje visual.
 5. docs/content/CONTENT.md: procedencia y límites del contenido.
-6. Auditoría y alternativas de experiencia: consultar solo si la fase lo requiere.
+6. Matriz de evidencia: consulta histórica de fuentes del 13 de noviembre, con límites vigentes.
 
 No cargar documentación histórica ni skills enteras por defecto. Las decisiones implementadas se reflejan aquí y en la guía correspondiente; las tareas pendientes solo en el roadmap.
 
 Existe una [matriz de evidencia local](design/2026-11-13-matriz-evidencia-casos.md) del 13 de noviembre. Registra dudas sobre Copiloto + Cerebro y medios pendientes de aprobación; contrastarla con la revisión posterior antes de cerrar la fase 0.
+
+## Mapa Graphify y alcance de la revisión
+
+El mapa generado vive en `graphify-out/graph.html`, `graph.json` y
+`GRAPH_REPORT.md`. Es un índice derivado; código y documentación fuente conservan
+la autoridad. La extracción omitió tokens.index.json por el filtro sensible;
+los cuatro vídeos están inventariados pero no transcritos por falta de faster-whisper.
+El diagnóstico detectó 34 conexiones con extremos ausentes y 47 agrupadas; los
+nombres de comunidades son provisionales. Excluye skills de terceros y herramientas locales, dependencias,
+builds y capturas de verificación. Los medios del producto se mantienen en el
+inventario; el informe explicita la cobertura y limitaciones de extracción.
+
+Se revisaron los Markdown propios del portfolio. Las instrucciones y referencias
+vendorizadas de `.agents/skills/` se conservan sin reescribirlas como documentación
+del producto. Se retiraron cinco referencias redundantes; sus decisiones y
+pendientes están consolidados en este mapa, DESIGN.md y el único roadmap.
+
+Para editar: catálogo/medios en case-studies.ts, copy en translations.ts en ambos
+idiomas, credenciales en Education.tsx y tokens en styles/tokens/. Regenerar tokens
+y ejecutar comprobaciones pertinentes. No usar onboard para mantenimiento normal.

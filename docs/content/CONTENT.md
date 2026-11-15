@@ -1,6 +1,6 @@
 # Contenido y evidencia del portfolio
 
-Actualizado el 14 de noviembre de 2026. Referencia editorial interna; no es copy para publicar automáticamente ni una nueva verificación de los proyectos. El texto servido vive en src/i18n/translations.ts y el catálogo en src/data/case-studies.ts.
+Actualizado el 15 de noviembre de 2026. Referencia editorial interna; no es copy para publicar automáticamente ni una nueva verificación de los proyectos. El texto servido vive en src/i18n/translations.ts y el catálogo en src/data/case-studies.ts.
 
 ## Procedencia y alcance
 
@@ -18,7 +18,7 @@ No recuperar métricas internas, notas académicas, CV, nombres de clientes o ma
 | UDON, PEZ TOMILLO SL y Alsea | Puestos y periodos del copy aprobado el 5 de noviembre, hoy en traducciones. | No inferir duración total sumando periodos parciales. |
 | Hilton Foods | Entrada actual de logística en Zaandam, septiembre 2020–enero 2021. | El registro del 5 de noviembre no la incluye; localizar procedencia específica antes de ampliar su relato. |
 
-Tres años de hostelería mientras financiaba estudios es contexto previamente aprobado, no una métrica a recalcular con meses incompletos. El relato de transición y la jerarquía visual siguen pendientes.
+Tres años de hostelería mientras financiaba estudios es contexto previamente aprobado, no una métrica a recalcular con meses incompletos. La jerarquía visual está implementada; la revisión editorial del relato de transición sigue pendiente.
 
 Formación actual: Tokio School, máster móvil enero 2024–marzo 2026; DAM, IES San Andrés, noviembre 2021–mayo 2023. Las credenciales activas están en Education.tsx: Elev8, IBM AI Fundamentals, BIG School y Scrum. Revisar destinos/fechas antes del cierre; una descripción de curso no acredita dominio profesional. BIG School no tiene enlace activo.
 
@@ -45,3 +45,11 @@ No recuperar capturas antiguas por su apariencia. Comprobar datos personales y a
 ## Mantenimiento
 
 La fase 0 del roadmap completa esta matriz. Registrar aquí fuentes y decisiones de publicación; guardar los textos definitivos ES/EN en traducciones. No duplicar resúmenes enteros ni mantener varias versiones del perfil como instrucciones simultáneas.
+
+## Revisión documental del 15 de noviembre
+
+La [matriz del 13 de noviembre](../design/2026-11-13-matriz-evidencia-casos.md)
+conserva las fuentes y límites de aquella consulta; no es una comprobación externa
+nueva. Los medios actuales ya están conectados a la web. Su incorporación anterior
+no concede autorización para nuevos medios ni cierra revisiones de privacidad.
+No se han añadido afirmaciones públicas, enlaces ni recursos durante esta revisión.

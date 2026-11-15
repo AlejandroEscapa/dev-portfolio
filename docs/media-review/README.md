@@ -1,5 +1,8 @@
 # Imágenes para revisión
 
+Revisado el 15 de noviembre de 2026. Inventario auxiliar; los recursos activos
+y su orden están en src/data/case-studies.ts y docs/CODEBASE-MAP.md.
+
 Material preparado para valorar su uso en el portfolio. Esta carpeta no está
 conectada al sitio público; las capturas y recursos nuevos o privados requieren
 revisión y aprobación explícita antes de publicarlos.

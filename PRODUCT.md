@@ -30,7 +30,7 @@ responsive layouts.
 - Public project details are limited to the approved catalog in
   `src/data/case-studies.ts`.
 - English and Spanish copy is maintained in `src/i18n/translations.ts`.
-- Contact uses a `mailto:` link; the site has no form backend.
+- Contact uses a form that prepares a `mailto:` draft; the site has no form backend and does not send messages automatically.
 - Project visuals include CSS illustrations and existing project media. Label
   illustrations and demos honestly; existing media does not authorize new media.
 - Do not publish unverified client names, titles, grades, metrics, private

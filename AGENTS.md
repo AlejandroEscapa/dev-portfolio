@@ -17,10 +17,10 @@ editorial website. The public routes are `/`, `/projects`, and
 - Public copy: `src/i18n/translations.ts`
 - Current state and code map: `docs/CODEBASE-MAP.md`.
 - Active completion roadmap: `docs/design/2026-11-11-roadmap-anti-slop.md`,
-  consolidated on 2026-11-14. Other plans and handoffs are historical.
+  consolidated on 2026-11-15. Completed proposals were removed; remaining work lives there.
 - Visual direction: `DESIGN.md`; content provenance: `docs/content/CONTENT.md`.
   Read the map and current roadmap phase first; load other references as needed.
-- Contact is a `mailto:` link. There is no message backend.
+- Contact is a form that prepares a `mailto:` draft via `src/lib/contact-mailto.ts`. There is no message backend or automatic sending.
 - Vercel project: `spark-portfolio`; canonical domain: `https://aoe-dev.vercel.app`.
   Update canonical, Open Graph, and JSON-LD values in `index.html` if the
   production domain changes.
@@ -79,8 +79,8 @@ portfolio owner asks to change that configuration.
   history.
 - The archive uses rectangular editorial rows. Preserve catalog and keyboard
   order, filters, incomplete groups, and the responsive layout.
-- Experience uses an editorial single-open accordion (Development initially open)
-  and a separate complete timeline;
+- Experience uses two independent editorial accordion chapters, both initially open,
+  with featured development and compact previous experience; there is no alternate timeline;
   certifications use a two-column grid that stacks on narrow screens.
 - Project detail back navigation depends on its origin; preserve the direct-link
   fallback to the archive and the scroll restoration in `RouteScroll`.

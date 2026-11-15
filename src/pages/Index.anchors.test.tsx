@@ -33,10 +33,9 @@ describe("home page navigation", () => {
     expect(screen.getByRole("link", { name: /MatchVision/i })).toBeInTheDocument();
   });
 
-  it("includes the public name and the approved three-year hospitality mention", () => {
+  it("includes the public name and previous experience", () => {
     render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
     expect(screen.getAllByText(/Alejandro Olivares Escapa/).length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole("button", { name: "Earlier experience" }));
-    expect(screen.getByText(/three years alongside my studies/i)).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Before software" })).toBeInTheDocument();
   });
 });
