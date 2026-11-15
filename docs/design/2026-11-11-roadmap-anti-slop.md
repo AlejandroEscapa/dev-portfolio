@@ -258,3 +258,5 @@ Revalidar el fallo histórico e2e del contacto y el presupuesto JS: las 144 prue
 | 8 · Publicación/entrega | Pendiente | — |
 
 Al ejecutar cada fase, registrar fecha, commit, decisión y evidencia. Registrar también tareas descartadas y motivo; no mantenerlas como pendientes perpetuos.
+
+La [matriz de evidencia local](2026-11-13-matriz-evidencia-casos.md) del 13 de noviembre documenta la fase 0 y mantiene pendientes las dudas sobre Copiloto + Cerebro y la aprobación de medios. Contrastar con los cambios posteriores antes de darla por cerrada.

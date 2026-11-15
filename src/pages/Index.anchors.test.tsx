@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -22,9 +22,21 @@ describe("home page navigation", () => {
     expect(container.querySelector("#trayectoria")).toBeInTheDocument();
   });
 
+  it("filters homepage projects by platform", () => {
+    render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+    fireEvent.click(screen.getByRole("button", { name: "Android" }));
+    expect(screen.getByRole("button", { name: "Android" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("link", { name: /GameVision/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Sync App/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /MatchVision/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "All" }));
+    expect(screen.getByRole("link", { name: /MatchVision/i })).toBeInTheDocument();
+  });
+
   it("includes the public name and the approved three-year hospitality mention", () => {
     render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
     expect(screen.getAllByText(/Alejandro Olivares Escapa/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Earlier experience" }));
     expect(screen.getByText(/three years alongside my studies/i)).toBeInTheDocument();
   });
 });

@@ -17,9 +17,9 @@ Un acento petróleo; texto claro en CTA de fondo acento. Los ratios históricos 
 ## Composición actual
 
 - Portada: identidad y acciones con retrato; proyectos móviles, personales y Ecosistema IA; herramientas; experiencia; formación/certificaciones; contacto.
-- Archivo: filas rectangulares con medio y texto; filtros por área. El mosaico antiguo de cinco elementos no es una restricción vigente.
+- Proyectos: la portada filtra el catálogo por plataforma; el archivo organiza los casos en grupos de móvil, personales e IA. Ambas vistas usan filas horizontales uniformes que se apilan en móvil.
 - Fichas: introducción, galería e información; indicador de scroll hacia el relato inferior, siempre abierto y sin controles de contracción.
-- Experiencia: acordeón de categoría única con Desarrollo abierto y vista completa alternativa. Su sustitución está pendiente de decisión, no debe considerarse diseño final aprobado.
+- Experiencia: dos bloques editoriales desplegables: desarrollo abierto inicialmente, con Creators destacado, y trayectoria anterior compacta. Las alternativas y la decisión están en docs/design/2026-11-15-brainstorm-experiencia.md.
 - Certificaciones: bento 2×2 adaptable; una columna en tamaños estrechos.
 
 ## Medios y encuadres
@@ -43,3 +43,13 @@ Preservar teclado, foco visible, controles semánticos, textos alternativos y ta
 ## Cambios de diseño pendientes
 
 Consultar fases 1–6 del roadmap. Las alternativas de experiencia permanecen en su documento hasta elegir una. Consolidar aquí la decisión implementada, sin copiar el backlog ni marcar propuestas como realizadas.
+
+## Escala tipográfica compartida — 15 de noviembre de 2026
+
+Roles en src/styles/tokens/semantic/typography.json: page-title (36–80 px), section-title (32–48 px), chapter-title (24–32 px), item-title (21–28 px), detail-title (19–22 px) e intro (17–18 px). Space Grotesk conserva títulos; Geist, lectura e interfaz. No añadir clamps locales para estos mismos roles.
+
+Proyectos, stack y experiencia comparten introducción de 65ch como límite, interlineado 1.65 y margen superior de 1.25rem. El ancho efectivo se limita al contenedor en móvil. Contacto aprovecha su columna; el hero y el resumen de ficha mantienen sus funciones particulares. No añadir introducciones de relleno a formación.
+
+Títulos balanceados y párrafos con ajuste pretty. Tracking de display -0.03em y títulos pequeños -0.025em. El puesto actual destaca por peso dentro de la escala de puestos. Formación comparte escala con los títulos de proyecto y certificaciones usa detail-title.
+
+Verificación de esta pasada: build y 145 pruebas unitarias correctas; 14 comprobaciones de tokens correctas; detector de tipografía sin hallazgos. Portada EN medida a 1440, 902, 768, 390 y 320 px; revisión ES móvil en experiencia y ficha, archivo sin desbordamiento. Esta pasada no acredita una auditoría completa de zoom ni todos los proyectos en ambos idiomas.

@@ -5,6 +5,7 @@ export function RouteScroll() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const positions = useRef(new Map<string, { x: number; y: number }>());
+  const previousLocation = useRef(location);
 
   useLayoutEffect(() => {
     const previous = history.scrollRestoration;
@@ -13,6 +14,9 @@ export function RouteScroll() {
   }, []);
 
   useLayoutEffect(() => {
+    const previousLocationValue = previousLocation.current;
+    previousLocation.current = location;
+    const filterChange = previousLocationValue.pathname === location.pathname && previousLocationValue.search !== location.search && previousLocationValue.hash === location.hash;
     const remember = () => {
       positions.current.set(location.key, { x: window.scrollX, y: window.scrollY });
       if (positions.current.size > 100) positions.current.delete(positions.current.keys().next().value!);
@@ -24,9 +28,10 @@ export function RouteScroll() {
         try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* Invalid URL escapes have no anchor target. */ }
       }
       if (navigationType === "POP" && saved) window.scrollTo({ left: saved.x, top: saved.y, behavior: "instant" });
+      else if (filterChange) { /* Keep the filter and its keyboard focus in place. */ }
       else if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
       else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      if (navigationType !== "POP" && !location.hash) document.getElementById("main")?.focus({ preventScroll: true });
+      if (navigationType !== "POP" && !location.hash && !filterChange) document.getElementById("main")?.focus({ preventScroll: true });
       remember();
       window.addEventListener("scroll", remember, { passive: true });
     });
@@ -34,6 +39,6 @@ export function RouteScroll() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", remember);
     };
-  }, [location.key, location.hash, navigationType]);
+  }, [location, navigationType]);
   return null;
 }

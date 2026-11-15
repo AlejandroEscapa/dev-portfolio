@@ -1,7 +1,6 @@
-import { useLanguage } from "@/context/LanguageContext";
-import { useState } from "react";
 import * as Accordion from "@radix-ui/react-accordion";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const experience = [
   { id: "creators", organization: "Creators Co.", technologies: ["Laravel", "Slim 3", "SQL Server", "Android", "Magento", "Odoo"], software: true },
@@ -13,39 +12,38 @@ const experience = [
   { id: "alsea", organization: "Alsea", technologies: [], software: false },
 ];
 
-const categories = [
-  { id: "development", items: ["creators", "mas", "leasba"] },
-  { id: "kitchen", items: ["udon", "pez", "alsea"] },
-  { id: "logistics", items: ["hilton"] },
-] as const;
-
-function ExperienceList({ items, label }: { items: typeof experience; label: string }) {
+function ExperienceList({ items, label, compact = false }: { items: typeof experience; label: string; compact?: boolean }) {
   const { t } = useLanguage();
-  return <ol className="experience-list" aria-label={label}>{items.map(item => <li key={item.id} className={item.software ? "experience-entry experience-entry--software" : "experience-entry"}>
-    <p className="experience-period">{t(`experience.${item.id}.period`)}</p>
-    <article><h3>{t(`experience.${item.id}.role`)}</h3><p className="experience-organization">{item.organization}</p><p>{t(`experience.${item.id}.detail`)}</p>
-      {item.technologies.length > 0 && <ul className="technology-list">{item.technologies.map(technology => <li key={technology}>{technology}</li>)}</ul>}
+  return <ol className={compact ? "experience-list experience-list--previous" : "experience-list"} aria-label={label}>{items.map(item => <li key={item.id} className={`experience-entry${item.id === "creators" ? " experience-entry--featured" : ""}`}>
+    <article><div className="experience-entry-header"><h4>{t(`experience.${item.id}.role`)}</h4><div className="experience-entry-meta"><p className="experience-organization">{item.organization}</p><p className="experience-period">{t(`experience.${item.id}.period`)}</p></div></div>{!compact && <><p>{t(`experience.${item.id}.detail`)}</p>
+      {item.technologies.length > 0 && <ul className="technology-list">{item.technologies.map(technology => <li key={technology}>{technology}</li>)}</ul>}</>}
     </article>
   </li>)}</ol>;
 }
 
 export function Experience() {
   const { t } = useLanguage();
-  const [openCategory, setOpenCategory] = useState("development");
-  const [showAll, setShowAll] = useState(false);
   return <>
-    <div className="section-heading experience-heading"><h2>{t("story.heading")}</h2>
-      <button type="button" className="experience-view-toggle text-link" aria-expanded={showAll} aria-controls="experience-full" onClick={() => { setShowAll(current => !current); setOpenCategory("development"); }}>
-        {t(showAll ? "experience.categories" : "experience.full")}<ArrowRight aria-hidden="true" size={17} />
-      </button>
-    </div>
+    <div className="section-heading experience-heading"><h2>{t("story.heading")}</h2></div>
     <p className="section-intro">{t("experience.intro")}</p>
-    {!showAll && <Accordion.Root type="single" collapsible value={openCategory} onValueChange={setOpenCategory} className="experience-categories">{categories.map(category => <Accordion.Item value={category.id} key={category.id} className="experience-category-item"><Accordion.Header><Accordion.Trigger className={`experience-category experience-category--${category.id}`}>
-      <ChevronDown className="experience-category-icon" aria-hidden="true" size={22} />
-      <span className="experience-category-title">{t(`experience.category.${category.id}`)}<span className="experience-category-summary"><span className="experience-category-separator" aria-hidden="true">—</span>{t(`experience.category.${category.id}.summary`)}</span></span>
-    </Accordion.Trigger></Accordion.Header><Accordion.Content className="experience-category-panel" id={`experience-${category.id}`}>
-      <ExperienceList items={experience.filter(item => (category.items as readonly string[]).includes(item.id))} label={t(`experience.category.${category.id}`)} />
-    </Accordion.Content></Accordion.Item>)}</Accordion.Root>}
-    <div id="experience-full" hidden={!showAll}>{showAll && <ExperienceList items={experience} label={t("experience.full_label")} />}</div>
+    <Accordion.Root className="experience-chapters" type="single" collapsible defaultValue="development">
+      <Accordion.Item value="development" className="experience-chapter">
+        <Accordion.Header asChild><h3><Accordion.Trigger className="experience-chapter-trigger">
+          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.development")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.development.summary")}</span><span className="experience-chapter-preview" aria-hidden="true">Creators Co. · MAS Ingeniería · Leasba</span></span><ChevronDown size={22} aria-hidden="true" />
+        </Accordion.Trigger></h3></Accordion.Header>
+        <Accordion.Content className="experience-chapter-content">
+          <ExperienceList items={experience.filter(item => item.software)} label={t("experience.development")} />
+        </Accordion.Content>
+      </Accordion.Item>
+      <Accordion.Item value="previous" className="experience-chapter">
+        <Accordion.Header asChild><h3><Accordion.Trigger className="experience-chapter-trigger">
+          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">UDON · PEZ TOMILLO · Hilton Foods · Alsea</span></span><ChevronDown size={22} aria-hidden="true" />
+        </Accordion.Trigger></h3></Accordion.Header>
+        <Accordion.Content className="experience-chapter-content experience-chapter-content--previous">
+          <p>{t("experience.category.kitchen")}: {t("experience.category.kitchen.summary")}</p>
+          <ExperienceList items={experience.filter(item => !item.software)} label={t("experience.previous")} compact />
+        </Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
   </>;
 }
