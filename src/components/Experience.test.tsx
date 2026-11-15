@@ -6,10 +6,10 @@ import { Experience } from "./Experience";
 describe("experience", () => {
   it("opens development initially and switches to the complete earlier experience", () => {
     render(<LanguageProvider><Experience /></LanguageProvider>);
-    const development = screen.getByRole("button", { name: "Software development" });
+    const development = screen.getByRole("button", { name: "Career in technology" });
     const previous = screen.getByRole("button", { name: "Earlier experience" });
     expect(development).toHaveAttribute("aria-expanded", "true");
-    expect(within(screen.getByRole("list", { name: "Software development" })).getAllByRole("article")).toHaveLength(3);
+    expect(within(screen.getByRole("list", { name: "Career in technology" })).getAllByRole("article")).toHaveLength(3);
     expect(previous).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(previous);
     expect(development).toHaveAttribute("aria-expanded", "false");
