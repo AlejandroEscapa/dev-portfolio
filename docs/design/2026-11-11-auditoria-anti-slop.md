@@ -1,5 +1,11 @@
 # Auditoría de diseño y textos · 11 de noviembre de 2026
 
+> Evidencia histórica del 11 de noviembre. El estado actualizado de A1–A12,
+> las decisiones posteriores del propietario y el plan de ejecución están en
+> el [roadmap consolidado de cierre](2026-11-11-roadmap-anti-slop.md), actualizado
+> el 14 de noviembre sobre main 5ef1685. No ejecutar recomendaciones antiguas
+> sobre acordeones, mosaico o medios sin consultar esa reconciliación.
+
 ## Alcance y criterio
 
 Auditoría de la implementación local en `redesign/ego-v2`, incluidos los cambios sin commit. Inspección de las páginas, catálogo, traducciones EN/ES, componentes compartidos, CSS y tokens. Comprobación visual de portada y archivo en escritorio (1265 px), y ficha MatchVision y herramientas a 320 px. Las siete fichas comparten componente y se revisaron sus textos en fuente; no se comprobó visualmente cada combinación de ruta, idioma, tamaño y estado. No es una auditoría exhaustiva WCAG ni de rendimiento.

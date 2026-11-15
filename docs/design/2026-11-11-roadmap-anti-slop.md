@@ -1,234 +1,260 @@
-# Roadmap editorial y visual · 11 de noviembre de 2026
+# Roadmap de cierre del portfolio
 
-Documento de ejecución futura basado en la [auditoría anti-slop](2026-11-11-auditoria-anti-slop.md). La meta no es aplicar una estética de moda ni hacer que la web parezca «menos IA» mediante decoración. Es que cada frase, interacción y elemento visual aporte información concreta sobre Alejandro o sus proyectos.
+**Actualización:** 14 de noviembre de 2026.
+**Base:** main, commit 5ef1685, sincronizado con origin/main.
+**Estado:** documento consolidado pendiente de ejecución; escribir el plan no implementa sus propuestas.
 
-## Resultado que buscamos
+Este es el único roadmap de ejecución hasta terminar la web. Integra la [auditoría del 11 de noviembre](2026-11-11-auditoria-anti-slop.md), la revisión del 14 y las [alternativas de experiencia](../superpowers/specs/2026-11-14-experiencia-proximo-nivel.md). Conserva su ruta original para no romper enlaces. El [mapa del código](../CODEBASE-MAP.md) registra arquitectura e historia; no mantiene otro backlog.
 
-- Las siete fichas explican solo lo que el material aprobado permite afirmar; el contenido de cada una tiene la longitud y los bloques que necesita.
-- La sección inferior añade contexto al resumen superior en vez de repetirlo, y no muestra controles que solo contienen un aviso de contenido pendiente.
-- Los textos ES y EN suenan naturales en cada idioma y describen la misma realidad.
-- El visitante puede descubrir las tecnologías y entender qué partes son demo, concepto o trabajo en desarrollo sin tener que adivinarlo.
-- La presentación visual conserva el lenguaje editorial existente y da prioridad a contenido real aprobado.
-- La navegación, el orden del catálogo, el teclado, los enlaces directos, la adaptación a 320 px y el movimiento reducido siguen funcionando.
+## Objetivo y criterio de diseño
 
-## Cómo usar este documento
+Portfolio en modo Experience: proyectos y trayectoria llevan el peso; la interfaz permite comprenderlos, recorrerlos y evaluar el trabajo. Mantener la identidad editorial, la paleta, el retrato y el fondo aurora como base. La mejora principal es contenido específico y jerarquía; efectos nuevos requieren una función concreta.
 
-Ejecutar una fase cada vez, en el orden indicado. Cada fase termina en una revisión local antes de empezar la siguiente. Las propuestas de texto de la auditoría son borradores para discutir, no autorización para publicarlas. Antes de trabajar, comprobar `git status`, la rama `redesign/ego-v2`, los cambios del propietario y el mapa vigente en `docs/CODEBASE-MAP.md`; no restaurar ni sobrescribir cambios existentes.
+La web estará terminada cuando el contenido esté revisado, los recorridos funcionen, el diseño se haya comprobado en tamaños e idiomas relevantes y se haya identificado el commit realmente publicado. Las mejoras opcionales no deben prolongar indefinidamente el cierre.
 
-La auditoría cubrió el código actual, escritorio a 1265 px y partes de la experiencia a 320 px. No revisó visualmente todas las fichas en todos los idiomas y estados, ni fue una auditoría WCAG o de rendimiento completa. La verificación integrada de la fase 6 cubre esas combinaciones relevantes para este alcance.
+## Estado comprobado y límites
 
-## Restricciones que aplican a todas las fases
+- El 14 de noviembre main recibió los 26 commits de redesign y 5ef1685 con 51 archivos: imágenes, vídeos, galerías, tarjetas, textos y documentación pendientes.
+- Solo queda main como rama local y remota. La etiqueta local archive/next-level-fase-2 conserva commits de una línea antigua. La carpeta anterior de estructura permanece en HEAD sin rama y con cambios locales: no es la copia vigente.
+- En 5ef1685 pasaron build con typecheck y 144 pruebas en 38 archivos. Se actualizó la expectativa antigua de tres imágenes de Sync a siete.
+- Eso no certifica accesibilidad, rendimiento, navegación e2e ni publicación. No se ha confirmado que Vercel sirva ese commit.
+- La revisión del 14 inspeccionó fuente y contenido accesible de la portada local. No comprobó visualmente cada ruta/tamaño/idioma. La evidencia visual del 11 es histórica y parcial.
+- La consola local avisó de fetchPriority en React 18; también existen avisos de configuración de Vite. Investigar su efecto antes de modificar dependencias.
+- Galerías activas: GameVision 5, MatchVision 5, BD Películas 5, Casa Húmedo 7 y Sync 7. Casa contiene dos vídeos sin audio.
+- Los detalles inferiores de proyecto ya son estáticos y abiertos. El propietario pidió que no pudieran contraerse.
+- La portada agrupa móvil, personales y Ecosistema IA. El mosaico antiguo de cinco deja de ser una restricción del nuevo diseño.
 
-- Publicar solo hechos y descripciones comprobados en las fuentes aprobadas. No inferir empleadores, cargos, fechas, notas, métricas, impacto ni estado de proyecto.
-- Mantener el catálogo aprobado de `src/data/case-studies.ts`. Añadir enlaces a repositorios solo cuando sean públicos y estén verificados. Una lectura de repositorio privado puede orientar la investigación, pero no autoriza a divulgar su contenido.
-- No añadir CV, capturas privadas, demos, materiales de clientes ni medios sin revisión y aprobación explícita. Los medios actuales tampoco autorizan por sí solos medios nuevos.
-- Describir los tres años en hostelería como etapa mientras financiaba la formación solo cuando ayude al contexto. No inventar nombres de empleadores ni fechas.
-- Añadir y revisar cada clave pública tanto en inglés como en español, en `src/i18n/translations.ts`.
-- El contacto sigue siendo `mailto:`: el texto no debe sugerir que la web envía mensajes automáticamente.
-- Usar `src/styles/tokens/*.json` como origen de tokens compartidos; generar CSS/TS con `npm run tokens`, sin editar `src/styles/generated/*` manualmente.
-- Preservar acceso por teclado, foco visible, enlaces y botones semánticos, diseños desde 320 px, `prefers-reduced-motion`, estado de ruta/idioma, mosaico de cinco elementos, orden de catálogo/teclado, casos incompletos, retorno contextual y fallback a `/projects`.
-- Mantener el alcance de lanzamiento de `AGENTS.md`: no merge, PR, deploy de producción ni push de preview hasta que el propietario apruebe la audiencia y el efecto del push.
+## Reconciliación de la auditoría A1–A12
 
-## Mapa de archivos
+| Hallazgo | Estado actual | Cierre previsto |
+| --- | --- | --- |
+| A1: tres funciones obligatorias | Pendiente; ProjectStory conserva [1,2,3]. | Fase 1: cantidad según contenido. |
+| A2: repetición de resumen/tecnologías | Pendiente en varios casos. | Fase 1: decisiones o comportamientos propios. |
+| A3: contenido pendiente público | Parcial: ya no es desplegable, pero persiste el texto de pendiente. | Fase 1: completar u omitir bloque. |
+| A4: hero repetitivo | Pendiente de edición. | Fase 2. |
+| A5: contacto y firma genéricos | Pendiente de preferencia personal. | Fase 2. |
+| A6: relato de trayectoria | Pendiente de voz y jerarquía. | Fases 2 y 3. |
+| A7: decoración | Parcial: experiencia ya no tiene fotos borrosas. Revalidar resto. | Fase 5 sobre medios actuales. |
+| A8: herramientas ocultas | Pendiente; todos los grupos empiezan cerrados. | Fase 4. |
+| A9: jerarquía por posición | Replanteado tras cambiar disposición y medios. | Fase 5; no restaurar el mosaico anterior. |
+| A10: aire acumulado | Revalidar: intro e indicador de scroll cambiaron. | Fase 6. |
+| A11: títulos y tono | Parcial: Ecosistema IA es preferencia expresa y se conserva. Otros títulos por revisar. | Fases 1 y 2. |
+| A12: valores locales | Pendiente de inventario. | Fase 6: consolidar repeticiones reales. |
 
-| Archivo | Responsabilidad en este roadmap |
+## Reglas comunes y decisiones ya tomadas
+
+### Orden de ejecución acordado
+
+Primero se implementan los cambios estructurales y de diseño; después se revisan
+los textos sobre la web resultante. Se conservan los identificadores de fase
+para mantener sus referencias, con este orden de ejecución:
+**0 → 1 → 3 → 4 → 5 → 6 → 2 → 7 → 8**.
+
+Durante el diseño se trabaja con contenido real existente y solo se ajustan
+los textos imprescindibles para entender controles o nuevos bloques. Los hechos,
+permisos y estados dudosos se resuelven cuando afecten a una implementación;
+la revisión editorial completa se realiza en la fase 2, al final.
+
+- Comprobar main y cambios locales antes de cada fase; conservar trabajo previo. No volver a usar instrucciones de ramas eliminadas.
+- Mantener siete casos aprobados y ES/EN completos. Un proyecto nuevo requiere decisión separada.
+- No inventar resultados, métricas, cargos, fechas ni hechos para completar una composición.
+- Separar implementado, demo con datos ficticios, concepto, previsto y por comprobar. Leer un repositorio privado no autoriza publicar detalles.
+- Mantener navegación contextual, entrada directa, foco, textos alternativos y movimiento reducido.
+- Partir de medios y encuadres aprobados; no aplicar zoom global ni recortes automáticos para rellenar todas las cajas.
+- Mantener relato inferior estático; no reintroducir acordeones en las fichas.
+- Mantener Ecosistema IA salvo nueva decisión. La variante de experiencia sigue pendiente; su acordeón actual no obliga al diseño futuro.
+- Editar tokens fuente bajo src/styles/tokens y regenerar artefactos. Reutilizar componentes y evitar dependencias innecesarias.
+- La autorización de integración/publicación de 5ef1685 ya se ejecutó; no equivale a permiso indefinido para futuras publicaciones.
+- El propietario revisa nuevos hechos personales y decisiones sustanciales de voz/diseño; los detalles menores se resuelven dentro de la dirección aprobada.
+
+## Fase 0 · Evidencia, contexto y publicación
+
+**Prioridad alta. Dependencias:** ninguna. **Estado:** pendiente.
+**Entregable:** matriz interna por caso con afirmación, fuente concreta, estado funcional, confianza y condición de publicación.
+
+1. Inventariar README, código relevante, demos y medios de los siete casos. Una captura o un README no acreditan por sí solos un flujo completo.
+2. Contrastar GameVision/MatchVision; registrar qué se ha ejecutado realmente y qué se conoce solo por documentación.
+3. Revisar BD Películas: importaciones, enriquecimiento, recomendaciones y alcance de su demo.
+4. Mantener Casa Húmedo como concepto; diferenciar propuesta de reserva y servicio operativo.
+5. Mantener en Sync la diferencia entre análisis por reglas, demo visual y coaching con IA previsto.
+6. Precisar lo que hace hoy Copiloto + Cerebro y el alcance profesional publicable.
+7. Mantener AE Agent Harness como marco documental en desarrollo; no afirmar portabilidad práctica sin comprobación.
+8. PRODUCT.md ya remite a la aprobación pública registrada el 5 de noviembre; la contradicción genérica se corrigió documentalmente. Completar en docs/content/CONTENT.md las dudas específicas, incluida la procedencia de Hilton Foods, antes de ampliar hechos.
+9. Revisar datos personales en capturas, incluido el perfil de MatchVision; acordar cualquier sustitución necesaria.
+10. Verificar repositorios, demos y credenciales. Registrar destinos inaccesibles sin asumir que son inválidos.
+
+**Archivos:** PRODUCT.md, case-studies.ts, translations.ts, docs/content/CONTENT.md. Esta última referencia consolida las fuentes y restricciones de los borradores anteriores.
+**Cierre:** cada afirmación retenida o ampliada tiene fuente y alcance; dudas y permisos concretos documentados; sin rellenar vacíos por inferencia.
+
+## Fase 1 · Fichas específicas de proyecto
+
+**Prioridad alta. Dependencias:** fase 0 para afirmaciones afectadas. **Estado:** pendiente.
+**Entregable:** siete fichas con contenido proporcional y sin relleno.
+
+1. Permitir listas variables de funcionalidades y detalles en el modelo mínimo del catálogo.
+2. Retirar la excepción por ID que decide cuántos detalles mostrar. El contenido define la cantidad.
+3. Completar con evidencia u omitir el bloque público de documentación pendiente.
+4. Mantener todos los detalles visibles y estáticos.
+5. Separar resumen, funcionalidades y explicación técnica. El bloque inferior debe aportar algo nuevo.
+6. Proponer una o dos decisiones documentadas cuando existan. BD Películas puede explicar cómo conserva enriquecimiento al importar; no extrapolar decisiones ficticias a otros casos.
+7. Sustituir títulos vagos por el tema real. Evitar repetir Tecnologías y la nota de estado arriba y abajo.
+8. No dejar encabezados o huecos sin contenido en fichas breves. Mantener notas honestas de demo/concepto/desarrollo.
+9. Revisar el texto completo ES/EN antes de publicar afirmaciones nuevas.
+
+**Archivos:** ProjectStory.tsx, case-studies.ts, translations.ts, index.css y comprobaciones existentes.
+**Verificación:** ficha corta/larga, bloques variables, traducciones, encabezados y lectura móvil.
+**Cierre:** cada apartado aporta información propia verificable; no quedan placeholders públicos ni cantidad forzada.
+
+## Fase 2 · Relato profesional y copy ES/EN
+
+**Prioridad alta. Dependencias:** fases estructurales y visuales 1, 3, 4, 5 y 6 terminadas; fuentes necesarias de fase 0 disponibles. Ejecutar después de fase 6 y antes de fase 7. **Estado:** pendiente.
+**Entregable:** propuesta completa de textos de portada, experiencia y cierre.
+
+1. Revisar hero como unidad: rol, áreas, párrafo y CTA. Reducir la enumeración duplicada.
+2. Conectar móvil, web, sistemas e integraciones con ejemplos visibles. Decidir si ese equilibrio sigue siendo el posicionamiento profesional buscado.
+3. Revisar la transición De trabajar con personas a construir software; no implicar que el software no requiere trabajar con personas.
+4. Mantener Ecosistema IA. Revisar Herramientas en las que trabajo y títulos de fichas poco específicos.
+5. Revisar contacto y firma café/cariño con el propietario; conservarla si es una elección personal deliberada.
+6. Explicar correctamente mailto; resolver la discrepancia histórica de su prueba según comportamiento y texto aprobados.
+7. Redactar EN de forma natural y equivalente en hechos, no como traducción mecánica.
+8. Hacer la revisión completa sobre la web implementada: hero, títulos de sección,
+   experiencia, stack, tarjetas, siete fichas, notas de estado, contacto y footer.
+   Quitar repeticiones, textos provisionales y fórmulas genéricas; mantener nombres
+   oficiales y las preferencias expresas del propietario.
+9. Comprobar que los textos finales encajan en ambas versiones: saltos de línea,
+   longitud de botones, alturas, márgenes y lectura móvil. Ajustar el reflujo local
+   que produzca el copy sin reabrir el diseño completo.
+
+**Archivos:** translations.ts, Index.tsx, experiencia y footer según su ubicación.
+**Cierre:** texto revisado, sin promesas nuevas ni repeticiones; CTA coherentes con la acción real.
+
+## Fase 3 · Trayectoria con jerarquía
+
+**Prioridad alta. Dependencias:** fase 0 para los hechos necesarios. Usar el contenido real actual; la edición definitiva del relato se hace después en fase 2. **Estado:** decisión pendiente.
+**Entregable:** propuesta de escritorio y móvil integrada en la portada y posterior implementación de la elegida.
+
+Se conservan cuatro alternativas en el [brainstorm de experiencia](../superpowers/specs/2026-11-14-experiencia-proximo-nivel.md): dos capítulos, cronología única ponderada, lista de desarrollo más nota previa y acordeón jerarquizado.
+
+**Recomendación:** tres puestos de software visibles, fechas en eje estrecho y contenido amplio; experiencia previa compacta después. Creators Co. puede recibir más espacio si aporta información adicional real.
+
+**Decidir:** peso de Creators; transición explícita o implícita; una fila por empleador previo o agrupación; vigencia de fechas; utilidad real de Ver experiencia completa; orden cronológico. La experiencia previa contiene cuatro empleadores: UDON, PEZ TOMILLO SL, Alsea e Hilton Foods.
+
+**Trabajo:** conservar la brevedad de las entradas, evitar duplicación con Formación/Proyectos, retirar modos redundantes si muestran el mismo contenido y usar eje/filetes solo cuando ayuden a leer. No crear una página adicional para siete entradas sin necesidad.
+
+**Archivos:** Experience.tsx, index.css, translations.ts y pruebas de experiencia.
+**Verificación:** comparación de puestos sin abrir controles, lectura móvil, fechas, idiomas y teclado si queda interacción.
+**Cierre:** desarrollo se reconoce primero; experiencia anterior sigue identificable con menor peso visual.
+
+## Fase 4 · Stack esencial visible
+
+**Prioridad media. Dependencias:** inventario de tecnologías existente y verificado. La revisión definitiva de títulos y descripciones se hace después en fase 2. **Estado:** pendiente.
+**Entregable:** herramientas comprensibles antes de interactuar.
+
+- Comparar selección siempre visible frente a tarjetas que anticipen tecnologías, dentro de la composición real.
+- Mantener inventario verificado; no añadir porcentajes de dominio.
+- Revisar ratón, tacto, teclado, apertura, foco y desplazamiento automático.
+- Revisar paneles estrechos y categorías fuera del viewport a 320 px.
+- Mantener aria-expanded/controls y movimiento reducido cuando haya expansión. Si una presentación estática basta, retirar complejidad.
+
+**Archivos:** Tools.tsx, index.css, translations.ts y comprobaciones existentes.
+**Cierre:** stack principal reconocible sin exploración obligatoria; inventario completo accesible.
+
+## Fase 5 · Selección de proyectos, medios e identidad
+
+**Prioridad media. Dependencias:** fases 0–1 y decisión sobre destacados. **Estado:** pendiente.
+**Entregable:** portada con intención editorial y galerías legibles.
+
+1. Decidir si los siete casos mantienen peso equivalente o se destacan dos/tres. GameVision, BD Películas y un caso de sistemas/integraciones son candidatos según evidencia publicable, no selección aprobada.
+2. Mantener grupos actuales salvo nueva decisión. Conservar orden lógico de lectura y teclado al cambiar pesos.
+3. Revisar portada, archivo, detalles y grupos incompletos. No recuperar automáticamente el mosaico antiguo.
+4. Evaluar retrato, aurora, ilustraciones y medios reales por función; proponer simplificación donde compitan con contenido.
+5. Conservar logos completos cuando sean portadas elegidas. Evaluar capturas complementarias sin sustituir medios automáticamente.
+6. Ajustar por imagen y contexto con el mecanismo selectivo existente. Evitar zoom general y relleno obligatorio.
+7. Considerar pies de galería solo si explican el contenido.
+8. Vídeos de TFM opcionales: revisar originales completos, seleccionar fragmentos, póster y coste de carga. No bloquean cierre si las capturas bastan.
+9. Verificar controles, foco, vídeo sin audio, duplicados y datos sensibles.
+
+**Archivos:** Index.tsx, ProjectsArchive.tsx, ProjectMedia.tsx, ProjectGallery.tsx, catálogo, CSS y medios autorizados.
+**Cierre:** cada medio tiene propósito/encuadre legible; jerarquía justificada por contenido; navegación preservada.
+
+## Fase 6 · Ritmo, formación y calidad visual
+
+**Prioridad media. Dependencias:** estructura, medios y composición estables. Usar textos reales; comprobar de nuevo su reflujo al terminar la fase 2. **Estado:** pendiente.
+**Entregable:** recorrido coherente entre portada, archivo y detalle.
+
+1. Medir propietarios de márgenes/padding antes de corregir acumulaciones.
+2. Conservar la intención de primer viewport de detalle con indicador visible. En pantallas bajas o contenido largo, permitir crecimiento sin recortar controles.
+3. Revisar títulos largos, idiomas, longitud de línea, galerías y footer.
+4. Revisar Formación y bento 2×2: contraste, logos, descripciones, fechas y enlaces.
+5. Definir presentación de BIG School sin credencial enlazada para no sugerir una acción operativa.
+6. Consolidar escalas repetidas en tokens; mantener valores singulares cuando tienen una razón real.
+7. Revisar fetchPriority y avisos de Vite según impacto; no iniciar migraciones por rutina.
+8. Revisar recursos/componentes heredados sin consumidores comprobando referencias dinámicas, scripts y pruebas antes de eliminar.
+
+**Archivos:** index.css, Education.tsx, ProjectCase.tsx, tokens y documentación visual.
+**Cierre:** reglas compartidas claras, sin recortes ni saltos; estados y enlaces comprensibles.
+
+## Fase 7 · Verificación integral
+
+**Obligatoria para cerrar. Dependencias:** fases anteriores ejecutadas o descartadas con motivo. **Estado:** pendiente.
+
+| Área | Evidencia requerida |
 | --- | --- |
-| `docs/design/2026-11-11-auditoria-anti-slop.md` | Evidencia A1–A12, diagnóstico y propuestas iniciales. No duplicar el informe en este roadmap. |
-| `src/components/ProjectStory.tsx` | Presentación de funcionalidades y detalles desplegables en cada ficha. Hoy fuerza tres funcionalidades y crea un placeholder por defecto. |
-| `src/data/case-studies.ts` | Catálogo e información estructural de los siete casos. No expandir el catálogo como parte del rediseño editorial. |
-| `src/i18n/translations.ts` | Copy público EN/ES, incluidos resúmenes, funcionalidades, detalles, hero, stack, experiencia, contacto y footer. |
-| `src/pages/ProjectCase.tsx` | Orden de galería, resumen, nota de estado, tecnologías, enlaces y sección narrativa. Preservar el comportamiento de retorno. |
-| `src/components/Tools.tsx` | Descubrimiento de grupos y tecnologías; interacción actual expansible y desplazable. |
-| `src/components/Experience.tsx` | Experiencia agrupada y cronología completa; mantener acordeón de una sola sección abierta y timeline. |
-| `src/pages/Index.tsx` | Composición de portada, secciones y orden del contenido. |
-| `src/pages/ProjectsArchive.tsx` y componentes de tarjetas | Archivo y mosaico editorial. Mantener orden de catálogo y teclado. |
-| `src/index.css` | Estilos de hero, herramientas, experiencia, tarjetas, fichas, espaciado y media queries. |
-| `src/styles/tokens/*.json` y `src/styles/generated/*` | Valores compartidos y sus artefactos generados; solo los JSON son editables a mano. |
-| Pruebas de componentes, i18n, rutas y e2e existentes | Pruebas a localizar en cada fase; añadir casos donde una condición nueva carezca de cobertura. |
-
-Los números de línea de la auditoría son evidencia del estado del 11 de noviembre y pueden cambiar antes de ejecutar una fase. Volver a localizar los selectores por nombre y confirmar el estado antes de editar.
-
-## Fase 0 · Preparar evidencia y estado de publicación
-
-**Problemas:** prerrequisito para A1–A6 y A9; evita convertir un texto provisional en una afirmación pública.
-
-**Entregable:** una matriz interna por caso con cada afirmación prevista, fuente, estado (implementado / demo / concepto / previsto / por comprobar) y visibilidad permitida. No se muestra en la web.
-
-**Trabajo:**
-
-1. Confirmar rama y estado del árbol; separar los cambios previos de esta intervención y no incluirlos accidentalmente en una revisión.
-2. Tomar los siete IDs de `src/data/case-studies.ts`: `gamevision`, `matchvision`, `bd-peliculas`, `casahumedo`, `sync-app`, `copiloto-cerebro` y `ae-agent-harness` (verificar los IDs exactos en el catálogo antes de usar la lista).
-3. Revisar para cada caso el material fuente aprobado disponible: README, código relevante, demo accesible, nota de estado y texto actual. Registrar archivo o URL concreta y qué afirma realmente.
-4. Distinguir la función comprobada de la anunciada. En particular: las capturas ficticias de Sync, el coaching con IA previsto, el carácter conceptual de Casa Húmedo, las ilustraciones conceptuales de AE Agent Harness y las funciones de Copiloto + Cerebro que requieren revisión de publicación.
-5. Marcar información de repositorios privados como interna. No copiar fragmentos, arquitectura sensible ni detalles laborales privados al copy público sin una autorización explícita.
-6. Señalar vacíos de evidencia como preguntas para el propietario, no rellenarlos con texto verosímil.
-
-**Criterio de salida:** toda afirmación que se quiera conservar, añadir o ampliar tiene una fuente y una condición de publicación; los puntos dudosos quedan identificados. Si no puede verificarse, no pasa a copy público.
-
-**Revisión del propietario:** confirmar redacción y autorización de publicación del caso Copiloto + Cerebro y de cualquier afirmación no claramente cubierta por fuentes públicas aprobadas. No detener mejoras de copy que sí estén respaldadas.
-
-## Fase 1 · Hacer que las fichas expliquen proyectos distintos
-
-**Problemas:** A1, A2, A3 y A11. Depende de la matriz de evidencia de la fase 0.
-
-**Entregable:** `ProjectStory` presenta una estructura común, pero cada ficha tiene solo las funcionalidades y los apartados que aportan información distinta y comprobada.
-
-**Decisiones de diseño:**
-
-- Mantener la jerarquía actual de título de sección, contenido visible y detalles progresivos.
-- No imponer tres funcionalidades ni tres desplegables. Un caso puede tener una, dos, cuatro o ninguna funcionalidad separable si eso refleja mejor sus fuentes.
-- Evitar campos vacíos, tarjetas fantasma y controles «Más detalles» que abren una frase de pendiente. El contenido incompleto permanece en la matriz hasta que se documente; no se publica como relleno.
-- Los detalles se nombran por el tema real (por ejemplo, importación y conservación de datos) en vez de etiquetas que repiten «tecnologías» o «una decisión del proyecto».
-- Mantener `<details>/<summary>` nativos salvo que haya un problema verificado que justifique otro control; comprobar foco, indicador de abierto, lectura del nombre y posibilidad de abrir con teclado.
-- La sección inferior explica relaciones o decisiones. La lista de tecnologías se queda en la ficha superior y no se vuelve a copiar debajo.
-
-**Pasos de implementación:**
-
-1. Diseñar el modelo mínimo de contenido en TypeScript, preferiblemente junto al catálogo, con listas opcionales de funcionalidades y detalles localizables. Evitar acoplar la estructura al ID del caso o a contadores especiales dentro del JSX.
-2. Migrar los siete casos con contenido que pase la matriz de evidencia. Cambiar simultáneamente las claves EN/ES; quitar claves públicas que no se usen cuando sea seguro hacerlo.
-3. En los casos con poca información, conservar la jerarquía visual sin inventar una sección vacía ni una promesa de contenido futuro. Definir expresamente si el título general se oculta cuando no hay contenido.
-4. Revisar el caso BD Películas como referencia de especificidad: mantener la actualización incremental y explicar qué preserva, sin presentar el mismo comportamiento en dos bloques.
-5. Reescribir los casos de MatchVision y AE Agent Harness donde las tres columnas actuales repiten el resumen o entre sí. Los títulos y cantidad de funciones deben derivarse de la evidencia, no de simetría visual.
-6. Comprobar la estructura de ambos idiomas con una comprobación de claves requerida/localizada o la utilidad de traducciones existente; no permitir que falte la traducción de un bloque presente.
-
-**Archivos principales:** `src/components/ProjectStory.tsx`, `src/data/case-studies.ts` (si adopta estructura de contenido), `src/i18n/translations.ts`, `src/index.css` y pruebas de `ProjectStory`/casos.
-
-**Verificación:** pruebas de render para cantidad variable y ausencia de contenido; correspondencia bilingüe; navegación por teclado de cada `<summary>`; visual local de una ficha breve, BD Películas con varios detalles y una ruta con estado/demo. Verificar que título, summary y bloque de tecnologías no se duplican.
-
-**Criterio de salida:** cada pieza inferior aporta un dato nuevo y rastreable; no aparece un control sin contenido; no hay claves ES/EN asimétricas; la ficha sigue leyéndose bien si solo hay un bloque.
-
-## Fase 2 · Editar el copy general sin sustituirlo por frases de plantilla nuevas
-
-**Problemas:** A4, A5, A6 y la parte de A11 relacionada con nombres y tono. Depende de confirmar el contenido factual de la fase 0; puede ejecutarse en paralelo técnico con fase 1, pero requiere revisión editorial separada.
-
-**Entregable:** texto de portada y cierre breve, específico, natural y fiel; traducciones adaptadas por idioma.
-
-**Trabajo:**
-
-1. Hero: quitar la repetición entre la lista de especialidades y el párrafo. Conservar solo una enumeración de áreas y usar el otro bloque para explicar el tipo de trabajo, si la evidencia disponible lo permite. La propuesta de A4 («Desarrollo aplicaciones…») es un punto de partida para editar, no texto aprobado.
-2. Título principal: revisar «Software que resuelve» junto con el rol y el párrafo; conservarlo solo si la combinación completa aporta una voz propia y no repite la misma promesa.
-3. Contacto: reemplazar invitaciones intercambiables por una instrucción profesional sencilla si el propietario está de acuerdo. Mantener el aviso de que el enlace abre el cliente de correo y el `mailto:` existente.
-4. Footer: retirar «café y cariño» salvo que el propietario confirme que representa una preferencia personal que quiere publicar. No inventar una firma informal nueva para sustituirlo.
-5. Experiencia: evaluar «Experiencia, paso a paso» y la transición «De trabajar con personas a construir software…». Evitar presentar hostelería como algo ajeno a trabajar con personas. Solo añadir el contexto de financiar la formación si ayuda a entender la trayectoria.
-6. Títulos: probar «Proyectos con IA» y «Herramientas que utilizo» contra la intención real de cada sección. Retirar fórmulas tipo «Una decisión del proyecto» al hacer la fase 1.
-7. Escribir inglés como copy idiomático, no traducción palabra por palabra. Revisar lectura en voz alta en ambos idiomas y comprobar que CTA, títulos y párrafos no se contradicen.
-
-**Archivos principales:** `src/i18n/translations.ts`, `src/pages/Index.tsx`, componentes de experiencia y footer según ubicación real, pruebas de copy aprobada.
-
-**Criterio de salida:** cada texto describe algo verificable o indica claramente la acción que puede realizar el visitante; EN y ES están completas; no se ha añadido un claim, métrica o promesa no aprobados; el contacto sigue describiendo correctamente el `mailto:`.
-
-**Revisión del propietario:** presentar el copy EN/ES propuesto completo antes de sustituir textos personales cuyo significado dependa de la voz del propietario.
-
-## Fase 3 · Mejorar la lectura del stack y la experiencia
-
-**Problemas:** A8 y parte de A6/A11. Se beneficia de la revisión de copy de la fase 2.
-
-**Entregable:** tecnologías principales visibles sin obligar a explorar una tarjeta; el detalle interactivo sigue aportando contexto y funciona con ratón, tacto y teclado.
-
-**Trabajo:**
-
-1. Definir qué nombres son tecnologías principales con la lista verificada existente; no usar la interfaz como excusa para añadir herramientas que no figuran en el perfil aprobado.
-2. Comparar dos tratamientos locales en la composición real: una línea/lista de selección siempre visible más expansión de categorías, o mantener tarjetas con una pista clara del contenido. Elegir el que descubra mejor el stack con menos carga visual.
-3. Mostrar una selección comprensible antes de abrir la interacción. La interacción puede revelar la lista completa, iconos o contexto, pero no debe ocultar todas las tecnologías.
-4. Revisar las tarjetas altas y estrechas a 320 px, el desplazamiento horizontal, los grupos que quedan fuera del viewport y el indicador de que se pueden recorrer.
-5. Conservar `aria-expanded`, relación `aria-controls`, foco visible, una sola categoría activa si ese comportamiento se mantiene, y el scrollIntoView sin saltos bruscos.
-6. Revisar los grupos de experiencia: conservar acordeón de una sola categoría abierta y la cronología completa. No quitar datos ni alterar fechas como efecto visual.
-
-**Archivos principales:** `src/components/Tools.tsx`, `src/components/Experience.tsx`, `src/index.css`, traducciones `tools.*` y pruebas/interacciones existentes.
-
-**Verificación:** ratón, teclado (Tab/Enter/Space), tacto o viewport sin hover; 320 px, móvil ancho y escritorio; scroll horizontal; `prefers-reduced-motion`; labels y regiones en lector de pantalla si está disponible.
-
-**Criterio de salida:** al primer vistazo se entiende al menos el stack principal; todo el inventario sigue alcanzable; no aparecen recortes, regiones invisibles o controles sin indicación.
-
-## Fase 4 · Reducir decoración redundante y revisar jerarquía de medios
-
-**Problemas:** A7 y A9. Depende de respetar la aprobación de medios y el orden fijo del catálogo.
-
-**Entregable:** portada, herramientas, experiencia y archivo priorizan retrato, texto y medios que explican el caso; la decoración restante tiene una función clara.
-
-**Trabajo:**
-
-1. Hacer inventario visual de cada recurso actual y marcarlo como identidad (retrato), evidencia del producto, ilustración conceptual o decoración.
-2. Evaluar las órbitas del hero por separado del retrato facetado. Conservar el retrato si el propietario lo prefiere; probar quitar o simplificar órbitas redundantes sin cambiar el concepto de identidad.
-3. Comparar los fondos borrosos de herramientas y experiencia con fondos simples de tokens. Evitar que el difuminado compita con el texto o sugiera capturas reales que no existen.
-4. Retirar o simplificar monogramas y círculos decorativos del copiloto solo si no cumplen una función de identificación. No agregar nuevas ilustraciones generadas para tapar la falta de capturas.
-5. Revisar el encuadre de las imágenes ya disponibles por su capacidad de comunicar uso. En concreto, comparar el logo de MatchVision y bienvenida de GameVision con capturas existentes aprobadas; no degradar la jerarquía solo por el patrón de `nth-child`.
-6. Mantener el mosaico de cinco elementos y el orden de lectura del catálogo y teclado. Si la importancia de una tarjeta cambia, ajustar el estilo por ID/contenido sin reordenar silenciosamente los elementos.
-7. No añadir capturas nuevas ni convertir imágenes conceptuales en supuestas capturas de aplicación. Pedir aprobación explícita del propietario para cada medio nuevo o privado y mantener datos ficticios en las demos.
-
-**Archivos principales:** `src/index.css`, componentes de hero/proyectos/herramientas/experiencia/copiloto, `src/data/case-studies.ts` si cambia solo una referencia ya autorizada, textos alternativos en `src/i18n/translations.ts`.
-
-**Verificación:** comparar antes/después en escritorio y 320 px; confirmar que cada medio conserva su descripción honesta y texto alternativo, que el mosaico soporta grupos incompletos y que la navegación por teclado conserva el orden del catálogo.
-
-**Criterio de salida:** cada imagen tiene una función identificable; decoración secundaria no compite con el texto; no se añadió ningún medio sin permiso; el mosaico y su orden permanecen intactos.
-
-## Fase 5 · Simplificar el ritmo y consolidar valores compartidos
-
-**Problemas:** A10 y A12. Hacer después de estabilizar el contenido de las fases 1–4; el contenido determina la altura real de los bloques.
-
-**Entregable:** un ritmo vertical coherente desde la ficha superior a la ampliación y un conjunto reducido de escalas compartidas.
-
-**Trabajo:**
-
-1. Medir la separación visual completa entre datos principales, sección inferior, subtítulos, controles desplegables y footer; identificar el elemento que actualmente aporta cada margen/padding.
-2. Elegir un solo propietario del espacio entre ficha y ampliación. Evitar sumar margen inferior, margen superior y padding vertical para producir la misma separación.
-3. Probar la transición con ficha breve, ficha larga y galería con vídeo en móvil y escritorio. Ajustar proporciones con los tokens existentes antes de inventar valores locales.
-4. Agrupar los `clamp()` de títulos y espaciados que realmente expresan una escala repetida. Actualizar JSON de tokens y regenerar con `npm run tokens`; no promover valores únicos solo para reducir líneas CSS.
-5. Comparar contraste, longitud de línea, jerarquía del H1/H2/H3, líneas debajo de subtítulos y pie. Evitar subrayar cada título: el acento del hero y las reglas cortas de ficha tienen funciones distintas.
-
-**Archivos principales:** `src/index.css`, `src/styles/tokens/*.json`, artefactos generados solo mediante `npm run tokens`.
-
-**Verificación:** `npm run tokens:test`, build/typecheck y revisión visual de 320 px, escritorio y estado con todos los detalles abiertos. Revisar footer en una ficha con poco contenido y otra larga.
-
-**Criterio de salida:** se puede explicar qué regla controla cada separación; no hay hueco acumulado antes del footer; el ritmo sobrevive a la longitud real de contenido.
-
-## Fase 6 · Revisión integrada y decisión de publicación
-
-**Problemas:** cierre de A1–A12 y controles transversales.
-
-**Entregable:** una revisión local reproducible del conjunto, lista de defectos pendientes y contenido exacto que se propondría para preview.
-
-**Matriz mínima de revisión:**
-
-- Las siete rutas de proyecto directas; `/`, `/projects`, filtros de área existentes, IDs desconocidos y ruta desconocida.
-- ES y EN: fichas, portada, herramientas, experiencia, contacto, estados de demo/concepto/en desarrollo y contenido desplegable.
-- 320 px, viewport móvil corriente y escritorio; una ficha con un solo detalle, BD Películas con varios detalles, vídeo y grupos incompletos en el archivo.
-- Teclado desde carga: skip link, navegación, cambio de idioma, tarjetas, acordeón, galería, enlaces de vuelta y `<details>`; foco visible y orden correcto.
-- Recarga en ruta profunda, historial atrás/adelante, origen del enlace de regreso y fallback del enlace directo a `/projects`.
-- `prefers-reduced-motion`, texto alternativo, títulos accesibles y ausencia de contenido significativo solo en hover.
-- Contacto abre correo mediante `mailto:` y no afirma que el sitio envía el mensaje.
-
-**Comandos sugeridos según alcance:**
-
-```sh
-npm run typecheck
-npm run lint
-npm test
-npm run test:e2e
-npm run tokens:test
-npm run perf:budget
-npm run build
-git diff --check
-```
-
-No asumir que los resultados anteriores de `CODEBASE-MAP.md` describen esta revisión. La auditoría previa registró un fallo conocido de e2e sobre el texto «opens your email app»; al verificar, confirmar si sigue vigente y distinguirlo de fallos nuevos en vez de corregirlo fuera de alcance automáticamente.
-
-**Criterio de salida:** las pruebas definidas terminan con resultado registrado; cada defecto no resuelto tiene descripción y alcance; las afirmaciones publicables tienen fuente; el propietario puede inspeccionar la versión local y una lista exacta de cambios.
-
-**Aprobación externa al roadmap:** antes de push de preview, el propietario confirma audiencia y efecto del push. Merge, PR y producción requieren la aprobación que establece `AGENTS.md`.
-
-## Registro de progreso
-
-Marcar una tarea solo al completarla y añadir fecha, commit o referencia de revisión local cuando sirva para retomarla. No marcar las fases como cerradas por haber escrito este documento.
-
-- [ ] Fase 0 · Matriz de evidencia y publicación
-- [ ] Fase 1 · Estructura y contenido variable de fichas
-- [ ] Fase 2 · Copy general ES/EN
-- [ ] Fase 3 · Descubrimiento de herramientas y experiencia
-- [ ] Fase 4 · Decoración y jerarquía de medios
-- [ ] Fase 5 · Espaciado y tokens
-- [ ] Fase 6 · Revisión integrada y aprobación de publicación
-
-## Relación con la continuidad del proyecto
-
-Este documento aborda la auditoría del 11 de noviembre. Para el estado global del portfolio, cambios locales, tareas previas, verificaciones recientes y otras dependencias, consultar `docs/CODEBASE-MAP.md`. No actualizar la sección de estado global hasta que una fase se implemente y se verifique; este roadmap no indica que ningún hallazgo esté corregido.
+| Rutas | Portada, archivo y filtros, siete casos y 404; entrada directa y retorno desde cada origen. |
+| Idiomas | ES/EN, persistencia, lang, metadatos y ausencia de claves sin traducir. |
+| Responsive | 320, 390, 768, 1440 y ancho grande; escritorio de poca altura; títulos largos, controles, galerías y footer. |
+| Accesibilidad | Teclado, foco, orden, skip link, nombres de controles, contraste, zoom de texto y movimiento reducido; lector de pantalla si disponible. |
+| Medios | Dimensiones, encuadres, carga, pósteres, vídeo silencioso, controles, fallbacks y alt. |
+| Contenido | Fuentes, estados honestos, datos personales revisados y ausencia de relleno pendiente. |
+| Enlaces | Repositorios, demos, credenciales, mailto y redes; registrar fecha/destinos inaccesibles. |
+| Rendimiento | Presupuesto y medición sobre build con condiciones registradas; separar laboratorio y datos reales. |
+| SEO | Título, descripción, canonical, OG, JSON-LD y HTML por ruta coherentes con lo servido. |
+| Publicación | CI, commit desplegado, rutas directas y recursos en dominio público. |
+
+**Comandos:** build/typecheck, pruebas relevantes, lint, tokens:test, test:e2e, perf:budget y diff --check según package.json. Repetir cuando cambios o fallos lo justifiquen. No añadir pruebas que solo repitan la implementación.
+
+Revalidar el fallo histórico e2e del contacto y el presupuesto JS: las 144 pruebas unitarias no los cierran. El build de 5ef1685 informó 84,77 kB gzip de JS; contrastar con límite/método del script antes de afirmar cumplimiento.
+
+**Cierre:** resultados por commit y evidencia visual actual; defectos restantes descritos; ningún fallo crítico abierto de navegación, lectura, privacidad o accesibilidad. Los límites de medición permanecen explícitos.
+
+## Fase 8 · Publicación y entrega
+
+**Dependencias:** fase 7 y decisiones cerradas. **Estado:** pendiente.
+
+- Presentar versión final y alcance de publicación; respetar autorizaciones existentes y pedir las necesarias solo para acciones nuevas.
+- Publicar commit acordado y verificar despliegue servido, no únicamente push.
+- Actualizar README, PRODUCT, mapa y documentación de diseño con decisiones implementadas.
+- Entregar inventario de medios activos/fuentes y guía breve para editar casos, galerías, credenciales y textos.
+- Archivar documentos sustituidos con enlaces al vigente; evitar backlogs incompatibles.
+- Separar mantenimiento futuro de requisitos de cierre.
+
+**Cierre global:** commit publicado identificado, contenido revisado, matriz completada y documentación suficiente para continuar sin depender del chat.
+
+## Decisiones del propietario y momento límite
+
+| Decisión | Antes de | Propuesta inicial |
+| --- | --- | --- |
+| Foco profesional y voz | Fase 2 | Software con ejemplos de móvil, web e integraciones. |
+| Alcance profesional publicable/datos de capturas | Ampliar contenido | Solo información verificable y permitida. |
+| Variante de experiencia | Implementar fase 3 | Dos capítulos; desarrollo visible y trayectoria previa compacta. |
+| Peso de Creators y transición | Cerrar prototipo | Espacio adicional solo si aporta contenido. |
+| Destacados | Cambiar pesos en fase 5 | Madurez y evidencia; archivo completo accesible. |
+| Firma y contacto | Aprobar copy | Preferencia personal explícita. |
+| Vídeos TFM | Fase 5 | Opcionales, no bloqueo del cierre. |
+
+## Seguimiento
+
+| Fase | Estado | Evidencia de cierre |
+| --- | --- | --- |
+| Integración y medios pendientes | Completada | 5ef1685; build y 144 pruebas. Despliegue servido sin confirmar. |
+| 0 · Evidencia/contexto | Pendiente | — |
+| 1 · Fichas | Pendiente | — |
+| 2 · Relato/copy | Pendiente; ejecutar después de fase 6 | Revisión editorial completa al final de la implementación. |
+| 3 · Experiencia | Decisión pendiente | Alternativas documentadas. |
+| 4 · Herramientas | Pendiente | — |
+| 5 · Proyectos/medios | Pendiente | Ajustes actuales son base, no revisión integral. |
+| 6 · Coherencia visual | Pendiente | — |
+| 7 · Verificación | Pendiente | — |
+| 8 · Publicación/entrega | Pendiente | — |
+
+Al ejecutar cada fase, registrar fecha, commit, decisión y evidencia. Registrar también tareas descartadas y motivo; no mantenerlas como pendientes perpetuos.
