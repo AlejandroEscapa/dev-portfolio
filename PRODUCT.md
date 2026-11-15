@@ -35,8 +35,9 @@ responsive layouts.
   illustrations and demos honestly; existing media does not authorize new media.
 - Do not publish unverified client names, titles, grades, metrics, private
   material, CV content, or project media.
-- The hospitality background is three years while funding education; no
-  employer or dates are claimed.
+- The hospitality background includes the previously approved public employers
+  and periods. Content provenance and unresolved questions are recorded in
+  `docs/content/CONTENT.md`; do not infer new claims from old private drafts.
 - The site is built with React, TypeScript, and Vite and deploys through Vercel.
 
 ## Evidence on Hand

@@ -4,6 +4,11 @@
 **Rama examinada:** `redesign/ego-v2`.  
 **Ámbito:** sección Experiencia de la portada. No modifica el diseño ni el comportamiento.
 
+**Continuidad:** alternativas conservadas como referencia de decisión para la
+fase 3 del [roadmap consolidado](../../design/2026-11-11-roadmap-anti-slop.md).
+La implementación examinada se integró después en main 5ef1685; redesign ya
+no existe como rama. Las propuestas siguen pendientes de elección.
+
 ## Qué elevaría el portfolio
 
 La sección debe contar una historia profesional con una jerarquía fácil de leer: el trabajo de software es el presente y el foco profesional; la hostelería y la logística forman parte real del recorrido y explican cómo se llegó aquí. Un visitante debería captar esa progresión en pocos segundos y poder leer los puestos de desarrollo con suficiente detalle sin abrir varios niveles de interfaz.
@@ -16,7 +21,7 @@ El salto de calidad no requiere más decoración. Requiere que el orden visual r
 
 En esta rama hay tres experiencias de software (Creators Co., MAS Ingeniería y Leasba), tres de cocina (UDON, PEZ TOMILLO SL y Alsea) y una de logística (Hilton Foods). La página también contiene una introducción breve. El sistema visual actual usa filas delimitadas por líneas y títulos sobrios; la sección vive dentro de una página editorial continua.
 
-La dirección antigua de `docs/superpowers/specs/2026-11-05-experiencia-herramientas.md` registra el acordeón y la vista completa como aprobados e implementados en aquel momento. Esta propuesta reabre la decisión visual: no presupone que el diseño anterior siga siendo la solución preferida.
+El acordeón y la vista completa se aprobaron e implementaron anteriormente. Esta propuesta reabre la decisión visual: no presupone que el diseño anterior siga siendo la solución preferida.
 
 ## Diagnóstico
 
