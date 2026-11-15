@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { LanguageProvider } from "@/context/LanguageContext";
 import ProjectsArchive from "./ProjectsArchive";
@@ -22,7 +22,8 @@ describe("project routes", () => {
   it("opens a project by stable ID", () => {
     renderRoute("/projects/gamevision");
     expect(screen.getByRole("heading", { name: "GameVision" })).toBeInTheDocument();
-    expect(screen.getByText(/public README describes RAWG-powered game search/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /View repository/i })).toHaveAttribute("href", "https://github.com/AlejandroEscapa/GameVisionTFM");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-logo.webp");
   });
 
   it("keeps a sparse case sparse when verified detail is unavailable", () => {
@@ -46,9 +47,45 @@ describe("project routes", () => {
     expect(screen.getByRole("button", { name: /repository unavailable/i })).toBeDisabled();
   });
 
-  it("does not offer empty gallery slides", () => {
+  it("navigates GameVision from its logo through all four captures", () => {
     renderRoute("/projects/gamevision");
-    expect(screen.queryByRole("button", { name: /Go to slide/i })).not.toBeInTheDocument();
+    const previous = screen.getByRole("button", { name: "Previous image or video" });
+    const next = screen.getByRole("button", { name: "Next image or video" });
+    expect(screen.getAllByRole("button", { name: /Go to slide/i })).toHaveLength(5);
+    expect(previous).toBeDisabled();
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-logo.webp");
+    for (const name of ["search", "detail", "news", "share"]) {
+      fireEvent.click(next);
+      expect(screen.getByRole("img")).toHaveAttribute("src", `/images/projects/gamevision-${name}.webp`);
+      expect(previous).toBeEnabled();
+    }
+    expect(next).toBeDisabled();
+    fireEvent.click(previous);
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-news.webp");
+  });
+
+  it("starts MatchVision with its logo and shows the selected cropped screens", () => {
+    renderRoute("/projects/matchvision");
+    expect(screen.getAllByRole("button", { name: /Go to slide/i })).toHaveLength(5);
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/matchvision-logo.webp");
+    const next = screen.getByRole("button", { name: "Next image or video" });
+    for (const name of ["home", "news", "profile", "settings"]) {
+      fireEvent.click(next);
+      expect(screen.getByRole("img")).toHaveAttribute("src", `/images/projects/matchvision-${name}.webp`);
+    }
+    expect(next).toBeDisabled();
+  });
+
+  it("shows the Sync logo followed by all six selected demo captures", () => {
+    renderRoute("/projects/sync-app");
+    expect(screen.getAllByRole("button", { name: /Go to slide/i })).toHaveLength(7);
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/sync-logo.png");
+    const next = screen.getByRole("button", { name: "Next image or video" });
+    for (const name of ["panel1", "panel2", "metricas1", "metricas2", "analisis1-png", "patrones"]) {
+      fireEvent.click(next);
+      expect(screen.getByRole("img")).toHaveAttribute("src", `/images/projects/sync-${name}.webp`);
+    }
+    expect(next).toBeDisabled();
   });
 
   it("lists all seven projects", () => {

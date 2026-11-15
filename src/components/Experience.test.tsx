@@ -32,6 +32,7 @@ describe("experience navigation", () => {
     expect(within(list).getByText("Hilton Foods")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Back to categories" }));
     expect(screen.getByRole("button", { name: "View full experience" })).toHaveFocus();
-    expect(screen.getByRole("button", { name: /development/i })).toBeVisible();
+    expect(screen.getByRole("button", { name: /development/i })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("MAS Ingeniería")).toBeVisible();
   });
 });

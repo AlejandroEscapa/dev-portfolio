@@ -15,8 +15,11 @@ editorial website. The public routes are `/`, `/projects`, and
   `src/pages/ProjectCase.tsx`
 - Project catalog: `src/data/case-studies.ts`
 - Public copy: `src/i18n/translations.ts`
-- Current state, code map and roadmap: `docs/CODEBASE-MAP.md`. Other plans and
-  handoffs are historical and may describe superseded states.
+- Current state and code map: `docs/CODEBASE-MAP.md`.
+- Active completion roadmap: `docs/design/2026-11-11-roadmap-anti-slop.md`,
+  consolidated on 2026-11-14. Other plans and handoffs are historical.
+- Visual direction: `DESIGN.md`; content provenance: `docs/content/CONTENT.md`.
+  Read the map and current roadmap phase first; load other references as needed.
 - Contact is a `mailto:` link. There is no message backend.
 - Vercel project: `spark-portfolio`; canonical domain: `https://aoe-dev.vercel.app`.
   Update canonical, Open Graph, and JSON-LD values in `index.html` if the
@@ -74,8 +77,8 @@ portfolio owner asks to change that configuration.
   layouts down to 320px, and `prefers-reduced-motion` behavior.
 - Keep route and locale state usable on direct navigation, reload, and browser
   history.
-- The archive uses a repeating five-item editorial mosaic. Preserve catalog and
-  keyboard order, handle incomplete groups, and test the single-column layout.
+- The archive uses rectangular editorial rows. Preserve catalog and keyboard
+  order, filters, incomplete groups, and the responsive layout.
 - Experience uses an editorial single-open accordion (Development initially open)
   and a separate complete timeline;
   certifications use a two-column grid that stacks on narrow screens.
@@ -87,9 +90,10 @@ portfolio owner asks to change that configuration.
 
 ## Release boundary
 
-Work on the `redesign/ego-v2` branch. Do not merge, create a pull request,
-deploy to production, or push a preview until the owner approves the preview
-audience and the effect of the push.
+The redesign was integrated into main at 5ef1685 with the owner's authorization.
+Check the active checkout before editing; the old structure folder is detached
+and contains unrelated local changes. Future releases must follow the scope of
+the owner's authorization; do not infer permission from a historical plan.
 
 ## Shared background
 
