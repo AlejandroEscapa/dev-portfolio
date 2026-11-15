@@ -5,8 +5,8 @@ import { useLanguage } from "@/context/LanguageContext";
 const experience = [
   { id: "creators", organization: "Creators Co.", technologies: ["Laravel", "Slim 3", "SQL Server", "Android", "Magento", "Odoo"], software: true },
   { id: "mas", organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"], software: true },
-  { id: "udon", organization: "UDON Asian Food", technologies: [], software: false },
-  { id: "pez", organization: "PEZ TOMILLO SL", technologies: [], software: false },
+  { id: "udon", organization: "Udon Asian Food", technologies: [], software: false },
+  { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false },
   { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL"], software: true },
   { id: "hilton", organization: "Hilton Foods", technologies: [], software: false },
   { id: "alsea", organization: "Alsea", technologies: [], software: false },
@@ -37,7 +37,7 @@ export function Experience() {
       </Accordion.Item>
       <Accordion.Item value="previous" className="experience-chapter">
         <Accordion.Header asChild><h3><Accordion.Trigger className="experience-chapter-trigger">
-          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">UDON · PEZ TOMILLO · Hilton Foods · Alsea</span></span><ChevronDown size={22} aria-hidden="true" />
+          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">Udon · Pez Tomillo · Hilton Foods · Alsea</span></span><ChevronDown size={22} aria-hidden="true" />
         </Accordion.Trigger></h3></Accordion.Header>
         <Accordion.Content className="experience-chapter-content experience-chapter-content--previous">
           <p>{t("experience.category.kitchen")}: {t("experience.category.kitchen.summary")}</p>
