@@ -1,13 +1,18 @@
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import Index from "./pages/Index";
-import ProjectsArchive from "./pages/ProjectsArchive";
-import ProjectCase from "./pages/ProjectCase";
+const ProjectsArchive = lazy(() => import("./pages/ProjectsArchive"));
+const ProjectCase = lazy(() => import("./pages/ProjectCase"));
 import NotFound from "./pages/NotFound";
 import { getRouteMetadata } from "@/lib/route-metadata";
 import { useLanguage } from "@/context/LanguageContext";
 import { RouteScroll } from "@/components/RouteScroll";
 import { AuroraBackground } from "@/components/background/AuroraBackground";
+
+function RouteLoading() {
+  const { lang } = useLanguage();
+  return <p role="status" className="section-wrap">{lang === "es" ? "Cargando página…" : "Loading page…"}</p>;
+}
 
 function RouteMetadata() {
   const { pathname } = useLocation();
@@ -27,10 +32,10 @@ function RouteMetadata() {
 }
 
 export default function App() {
-  return <BrowserRouter><AuroraBackground /><RouteScroll /><RouteMetadata /><Routes>
+  return <BrowserRouter><AuroraBackground /><RouteScroll /><RouteMetadata /><Suspense fallback={<RouteLoading />}><Routes>
     <Route path="/" element={<Index />} />
     <Route path="/projects" element={<ProjectsArchive />} />
     <Route path="/projects/:id" element={<ProjectCase />} />
     <Route path="*" element={<NotFound />} />
-  </Routes></BrowserRouter>;
+  </Routes></Suspense></BrowserRouter>;
 }

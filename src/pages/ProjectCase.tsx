@@ -48,7 +48,7 @@ export default function ProjectCase() {
         </div>
       </div>
       </div>
-      <a className="case-scroll-cue" href="#case-story-title">{t("case.study.title")}<ArrowDown size={18} aria-hidden="true" /></a>
+      {(project.story.features.length > 0 || project.story.details.length > 0) && <a className="case-scroll-cue" href="#case-story-title">{t("case.study.title")}<ArrowDown size={18} aria-hidden="true" /></a>}
       </div>
       <ProjectStory key={project.id} project={project} />
     </main>

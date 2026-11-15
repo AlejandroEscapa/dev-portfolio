@@ -13,16 +13,16 @@ Las anclas antiguas `#hero` y `#trayectoria` apuntan al inicio y a la
 experiencia. Las demás anclas de secciones retiradas no tienen equivalente y
 no se redirigen a contenido diferente.
 
-El contacto es un enlace `mailto:`. Abre el cliente de correo y
+El formulario de contacto prepara un borrador mediante `mailto:`. Abre el cliente de correo y
 no envía mensajes automáticamente. Los proyectos combinan ilustraciones CSS
 con medios existentes; revisar la procedencia y autorización antes de añadir
 o publicar capturas, demos u otros recursos.
 
-La experiencia usa un acordeón editorial con Desarrollo abierto al entrar y
-una cronología completa alternativa. Las certificaciones forman una cuadrícula
-2 × 2 que se apila en móvil e incluye descripciones ES/EN. GameVision y
-MatchVision tienen galerías de cinco medios, incluidos sus logos. El fondo aurora
-compartido reacciona al scroll y respeta movimiento reducido.
+La experiencia usa dos capítulos plegables independientes, ambos abiertos al
+entrar: desarrollo destacado y experiencia anterior compacta. Las certificaciones
+forman una cuadrícula 2 × 2 que se apila en móvil. La portada filtra los siete
+casos por plataforma; el archivo añade contexto comparativo. Las galerías y el
+fondo aurora compartido respetan movimiento reducido.
 
 ## Desarrollo
 
@@ -46,15 +46,26 @@ fuente están en `src/styles/tokens/`; `npm run tokens` genera los archivos de
 
 Consulta [el estado y mapa del código](docs/CODEBASE-MAP.md) y el
 [roadmap consolidado de cierre](docs/design/2026-11-11-roadmap-anti-slop.md).
-Este último integra la auditoría pendiente y las propuestas del 14 de noviembre.
-Los demás planes y handoffs son referencias históricas.
+El roadmap conserva solo el trabajo no cerrado; las propuestas ya implementadas
+se consolidaron en las guías vigentes.
 
 La dirección visual está en [DESIGN.md](DESIGN.md) y la procedencia de contenido
 en [CONTENT.md](docs/content/CONTENT.md). Consultarlos según la fase que se trabaje.
 
 ## Publicación
 
-La rama vigente es `main`; el rediseño y sus cambios pendientes se integraron
-en `5ef1685`. El proyecto Vercel es `spark-portfolio`. El dominio canónico actual es
-[aoe-dev.vercel.app](https://aoe-dev.vercel.app). El push de la rama de preview
-requiere revisar y aprobar primero su audiencia de acceso.
+La rama vigente es `main`; la base inspeccionada es `e79169c`, con cambios
+locales posteriores conservados. El proyecto Vercel es `spark-portfolio`. El dominio canónico actual es
+[aoe-dev.vercel.app](https://aoe-dev.vercel.app). Una nueva publicación requiere autorización dentro de su alcance; la revisión
+documental no acredita el commit servido.
+
+## Mapa del proyecto
+
+Graphify genera `graphify-out/graph.html` (interactivo), `GRAPH_REPORT.md`
+(informe) y `graph.json` (datos). El mapa incluye código y documentación del
+portfolio, excluyendo skills y tooling local. No sustituye la verificación de
+fuentes. En una sesión con la skill: `$graphify . --update` actualiza los cambios;
+`$graphify query "¿Cómo se conserva el filtro al volver de una ficha?"` lo consulta.
+
+Los artefactos se generan localmente y no se despliegan con la web. Ver
+[CODEBASE-MAP.md](docs/CODEBASE-MAP.md) para estado, edición y límites de cobertura.

@@ -1,6 +1,6 @@
 # Diseño del portfolio
 
-Actualizado el 14 de noviembre de 2026. Guía del estado actual y decisiones vigentes; las propuestas pendientes viven únicamente en el [roadmap](docs/design/2026-11-11-roadmap-anti-slop.md).
+Actualizado el 15 de noviembre de 2026. Guía del estado actual y decisiones vigentes; las propuestas pendientes viven únicamente en el [roadmap](docs/design/2026-11-11-roadmap-anti-slop.md).
 
 ## Dirección
 
@@ -16,10 +16,10 @@ Un acento petróleo; texto claro en CTA de fondo acento. Los ratios históricos 
 
 ## Composición actual
 
-- Portada: identidad y acciones con retrato; proyectos móviles, personales y Ecosistema IA; herramientas; experiencia; formación/certificaciones; contacto.
+- Portada: identidad y acciones con retrato; catálogo único filtrable por plataforma; herramientas; experiencia; formación/certificaciones; contacto.
 - Proyectos: la portada filtra el catálogo por plataforma; el archivo organiza los casos en grupos de móvil, personales e IA. Ambas vistas usan filas horizontales uniformes que se apilan en móvil.
 - Fichas: introducción, galería e información; indicador de scroll hacia el relato inferior, siempre abierto y sin controles de contracción.
-- Experiencia: dos bloques editoriales desplegables: desarrollo abierto inicialmente, con Creators destacado, y trayectoria anterior compacta. Las alternativas y la decisión están en docs/design/2026-11-15-brainstorm-experiencia.md.
+- Experiencia: dos bloques editoriales desplegables: ambos abiertos inicialmente y plegables de forma independiente, con Creators destacado y trayectoria anterior compacta. No hay selector de cronología alternativa.
 - Certificaciones: bento 2×2 adaptable; una columna en tamaños estrechos.
 
 ## Medios y encuadres
@@ -42,7 +42,7 @@ Preservar teclado, foco visible, controles semánticos, textos alternativos y ta
 
 ## Cambios de diseño pendientes
 
-Consultar fases 1–6 del roadmap. Las alternativas de experiencia permanecen en su documento hasta elegir una. Consolidar aquí la decisión implementada, sin copiar el backlog ni marcar propuestas como realizadas.
+Consultar fases 1–6 del roadmap. La dirección de experiencia ya está implementada; las verificaciones y revisiones restantes están en el roadmap.
 
 ## Escala tipográfica compartida — 15 de noviembre de 2026
 
@@ -53,3 +53,13 @@ Proyectos, stack y experiencia comparten introducción de 65ch como límite, int
 Títulos balanceados y párrafos con ajuste pretty. Tracking de display -0.03em y títulos pequeños -0.025em. El puesto actual destaca por peso dentro de la escala de puestos. Formación comparte escala con los títulos de proyecto y certificaciones usa detail-title.
 
 Verificación de esta pasada: build y 145 pruebas unitarias correctas; 14 comprobaciones de tokens correctas; detector de tipografía sin hallazgos. Portada EN medida a 1440, 902, 768, 390 y 320 px; revisión ES móvil en experiencia y ficha, archivo sin desbordamiento. Esta pasada no acredita una auditoría completa de zoom ni todos los proyectos en ambos idiomas.
+
+## Flujo de proyectos consolidado
+
+Portada para descubrir y filtrar, archivo para comparar por contexto y ficha
+para profundizar. Acceso directo a cada ficha desde ambas listas. Filtro en URL;
+retorno contextual y restauración mediante RouteScroll, con fallback al archivo.
+Archivo: resumen ampliado, dos aspectos, hasta tres tecnologías y una única fila
+enlazada sin controles anidados. Conservar geometría compartida, orden y lectura
+completa; no usar recorte de texto para forzar igualdad de alturas. El contenido
+específico de las fichas sigue pendiente según el roadmap.

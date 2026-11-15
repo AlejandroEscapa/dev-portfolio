@@ -26,7 +26,7 @@ export function Experience() {
   return <>
     <div className="section-heading experience-heading"><h2>{t("story.heading")}</h2></div>
     <p className="section-intro">{t("experience.intro")}</p>
-    <Accordion.Root className="experience-chapters" type="single" collapsible defaultValue="development">
+    <Accordion.Root className="experience-chapters" type="multiple" defaultValue={["development", "previous"]}>
       <Accordion.Item value="development" className="experience-chapter">
         <Accordion.Header asChild><h3><Accordion.Trigger className="experience-chapter-trigger">
           <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.development")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.development.summary")}</span><span className="experience-chapter-preview" aria-hidden="true">Creators Co. · MAS Ingeniería · Leasba</span></span><ChevronDown size={22} aria-hidden="true" />
@@ -40,7 +40,6 @@ export function Experience() {
           <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">Udon · Pez Tomillo · Hilton Foods · Alsea</span></span><ChevronDown size={22} aria-hidden="true" />
         </Accordion.Trigger></h3></Accordion.Header>
         <Accordion.Content className="experience-chapter-content experience-chapter-content--previous">
-          <p>{t("experience.category.kitchen")}: {t("experience.category.kitchen.summary")}</p>
           <ExperienceList items={experience.filter(item => !item.software)} label={t("experience.previous")} compact />
         </Accordion.Content>
       </Accordion.Item>

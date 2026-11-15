@@ -4,17 +4,20 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { Experience } from "./Experience";
 
 describe("experience", () => {
-  it("opens development initially and switches to the complete earlier experience", () => {
+  it("starts both chapters open and toggles each independently", () => {
     render(<LanguageProvider><Experience /></LanguageProvider>);
-    const development = screen.getByRole("button", { name: "Career in technology" });
-    const previous = screen.getByRole("button", { name: "Earlier experience" });
+    const development = screen.getByRole("button", { name: "Experience in software development" });
+    const previous = screen.getByRole("button", { name: "Before software" });
     expect(development).toHaveAttribute("aria-expanded", "true");
-    expect(within(screen.getByRole("list", { name: "Career in technology" })).getAllByRole("article")).toHaveLength(3);
-    expect(previous).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(previous);
-    expect(development).toHaveAttribute("aria-expanded", "false");
     expect(previous).toHaveAttribute("aria-expanded", "true");
-    expect(within(screen.getByRole("list", { name: "Earlier experience" })).getAllByRole("article")).toHaveLength(4);
-    expect(screen.getByText("Hilton Foods")).toBeVisible();
+    expect(within(screen.getByRole("list", { name: "Experience in software development" })).getAllByRole("article")).toHaveLength(3);
+    expect(within(screen.getByRole("list", { name: "Before software" })).getAllByRole("article")).toHaveLength(4);
+    fireEvent.click(previous);
+    expect(previous).toHaveAttribute("aria-expanded", "false");
+    expect(development).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(previous);
+    fireEvent.click(development);
+    expect(previous).toHaveAttribute("aria-expanded", "true");
+    expect(development).toHaveAttribute("aria-expanded", "false");
   });
 });
