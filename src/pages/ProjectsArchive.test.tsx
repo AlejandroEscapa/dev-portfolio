@@ -92,15 +92,12 @@ describe("project routes", () => {
     renderRoute("/projects");
     expect(screen.getAllByRole("link").filter((link) => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(7);
   });
-  it("separates the project and AI lists", () => {
-    const first = renderRoute("/projects?area=projects");
-    expect(screen.getByRole("link", { name: /GameVision/i })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /AE Agent Harness/i })).not.toBeInTheDocument();
-    first.unmount();
-    renderRoute("/projects?area=ai");
-    expect(screen.getByRole("link", { name: /AE Agent Harness/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Incident Copilot/i })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /GameVision/i })).not.toBeInTheDocument();
+  it("groups all projects by their original categories", () => {
+    renderRoute("/projects");
+    expect(screen.getByRole("heading", { name: /Mobile development/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Personal projects/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /AI ecosystem/ })).toBeInTheDocument();
+    expect(screen.getAllByRole("link").filter(link => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(7);
   });
 
 });

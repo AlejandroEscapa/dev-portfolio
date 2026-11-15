@@ -17,7 +17,7 @@ index.html → src/main.tsx → LanguageProvider → App.tsx.
 | Ruta | Página | Función |
 | --- | --- | --- |
 | / | pages/Index.tsx | Hero, proyectos móviles/personales/IA, herramientas, experiencia, formación y contacto. |
-| /projects | pages/ProjectsArchive.tsx | Catálogo en filas; area=projects o area=ai selecciona grupo. |
+| /projects | pages/ProjectsArchive.tsx | Catálogo completo en filas, agrupado por móvil, personales e IA; los filtros por plataforma están en portada. |
 | /projects/:id | pages/ProjectCase.tsx | Galería, resumen, tecnología, acción y relato inferior estático. |
 | Resto / ID desconocido | pages/NotFound.tsx | Estado no encontrado. |
 
@@ -31,7 +31,7 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - ProjectGallery.tsx: selección de diapositiva, flechas/puntos y teclado; sin controles con cero/un medio.
 - ProjectStory.tsx: relato inferior; todavía fuerza tres funcionalidades y tiene bloque de documentación pendiente. Corregir según fase 1, no reintroducir contracción.
 - Tools.tsx: grupos móvil/frontend/backend/IA; inicialmente cerrados.
-- Experience.tsx: siete empleos, categorías Desarrollo/Cocina/Logística; Desarrollo abierto y vista completa alternativa.
+- Experience.tsx: siete empleos en dos bloques desplegables; desarrollo abierto inicialmente y trayectoria anterior compacta.
 - Education.tsx: dos titulaciones y cuatro credenciales en bento adaptable.
 - index.css y styles/tokens/: presentación y valores fuente. scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.
 - lib/route-metadata.ts, App.tsx, index.html y vite.config.ts: metadatos y HTML por ruta generado en build.
@@ -72,3 +72,5 @@ El fallo histórico e2e de contacto y el presupuesto JS deben repetirse antes de
 6. Auditoría y alternativas de experiencia: consultar solo si la fase lo requiere.
 
 No cargar documentación histórica ni skills enteras por defecto. Las decisiones implementadas se reflejan aquí y en la guía correspondiente; las tareas pendientes solo en el roadmap.
+
+Existe una [matriz de evidencia local](design/2026-11-13-matriz-evidencia-casos.md) del 13 de noviembre. Registra dudas sobre Copiloto + Cerebro y medios pendientes de aprobación; contrastarla con la revisión posterior antes de cerrar la fase 0.

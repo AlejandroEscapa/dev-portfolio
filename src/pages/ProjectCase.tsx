@@ -15,12 +15,13 @@ export default function ProjectCase() {
   const location = useLocation();
   const navigate = useNavigate();
   const origin = location.state?.projectOrigin;
-  const backTo = origin === "home" ? "/#projects" : origin === "home-ai" ? "/#ai-ecosystem" : "/projects";
+  const homeFilter = ["Android", "iOS", "Web", "AI"].includes(location.state?.projectFilter) ? `?platform=${location.state.projectFilter}` : "";
+  const backTo = origin === "home" ? `/${homeFilter}#projects` : origin === "home-ai" ? "/#ai-ecosystem" : "/projects";
   const backLabel = t(origin === "home" || origin === "home-ai" ? "case.home" : "case.back");
   const goBack = (event: MouseEvent<HTMLAnchorElement>) => {
     if ((origin === "home" || origin === "home-ai" || origin === "archive") && window.history.state?.idx > 0 && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      if (origin === "home" || origin === "home-ai") navigate(backTo);
+      if (origin === "home" || origin === "home-ai") navigate(backTo, { state: { projectFilter: location.state?.projectFilter } });
       else navigate(-1);
     }
   };

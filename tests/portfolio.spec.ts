@@ -71,17 +71,16 @@ test("home exposes the approved identity, content and contact path", async ({ pa
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alejandro Olivares Escapa");
   await expect(page.getByText("Alejandro Olivares Escapa").first()).toBeVisible();
-  await expect(page.getByText(/three years alongside my studies/i)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Contact me", exact: true })).toHaveAttribute("href", /^mailto:/);
-  await expect(page.getByText(/opens your email app/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Earlier experience" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send email" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send email" })).toHaveAttribute("aria-describedby", "contact-email-behavior");
   await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9\/10/i);
-  await page.getByRole("button", { name: "View full experience" }).click();
   await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
 });
 
 test("project routes survive direct navigation, reload and browser history", async ({ page }) => {
   await page.goto("/projects");
-  await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "My projects in detail", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("link", { name: /GameVision/ })).toHaveAttribute("href", "/projects/gamevision");
   await page.goto("/projects/gamevision");
@@ -155,7 +154,7 @@ test("archive navigation starts at the top and Back restores the project section
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
   const previousScroll = await page.evaluate(() => window.scrollY);
   await page.getByRole("link", { name: "View projects" }).click();
-  await expect(page).toHaveURL(/\/projects\?area=projects$/);
+  await expect(page).toHaveURL(/\/projects$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("main")).toBeFocused();
   await page.goBack();
@@ -193,10 +192,9 @@ test("Back restores an archive entry that was never scrolled", async ({ page }) 
 test("reduced motion keeps the portrait static and the experience readable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#experience");
-  await page.getByRole("button", { name: "View full experience" }).click();
   await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
   expect(await page.locator(".hero-portrait").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  await expect(page.locator(".experience-list > li")).toHaveCount(7);
+  await expect(page.locator(".experience-list > li")).toHaveCount(3);
 });
 
 test("Back preserves manual scrolling after arriving at a home anchor", async ({ page }) => {
@@ -211,33 +209,16 @@ test("Back preserves manual scrolling after arriving at a home anchor", async ({
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(Math.round(previous));
 });
 
-test("experience categories and complete list work with keyboard on a narrow screen", async ({ page }) => {
+test("experience remains readable on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/#experience");
-  const development = page.getByRole("button", { name: /Development.*Software/i });
-  await development.focus();
+  await expect(page.getByRole("list", { name: "Software development" }).locator(":scope > li")).toHaveCount(3);
+  await page.getByRole("button", { name: "Earlier experience" }).focus();
   await page.keyboard.press("Enter");
-  await expect(development).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText("MAS Ingeniería", { exact: true })).toBeVisible();
-  const panelBox = await page.locator("#experience-development").boundingBox();
-  const kitchenBox = await page.getByRole("button", { name: /Kitchen.*studies/i }).boundingBox();
-  expect(panelBox!.y + panelBox!.height).toBeLessThanOrEqual(kitchenBox!.y);
-  const logistics = page.getByRole("button", { name: /Logistics.*warehouse/i });
-  await logistics.focus();
-  await page.keyboard.press("Enter");
-  await expect(development).toHaveAttribute("aria-expanded", "false");
-  await expect(logistics).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("list", { name: "Earlier experience" }).locator(":scope > li")).toHaveCount(4);
   await expect(page.getByText("Hilton Foods", { exact: true })).toBeVisible();
-  const full = page.getByRole("button", { name: "View full experience" });
-  await full.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "Back to categories" })).toBeFocused();
-  await expect(page.getByRole("list", { name: "Full experience" }).locator(":scope > li")).toHaveCount(7);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "View full experience" })).toBeFocused();
 });
-
 
 test("detail return follows its origin and direct links fall back to the archive", async ({ page }) => {
   await page.goto("/#projects");

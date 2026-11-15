@@ -20,10 +20,7 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
         <h4>{t(`${prefix}.detail${number}.title`)}</h4>
         <p>{t(`${prefix}.detail${number}.body`)}</p>
       </div>)}
-      {detailCount < 2 && <div>
-        <h4>{t("case.study.more")}</h4>
-        <p>{t("case.study.pending")}</p>
-      </div>}
+
     </div>
   </section>;
 }

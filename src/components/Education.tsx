@@ -14,13 +14,14 @@ export function Education() {
   const { t } = useLanguage();
   return <>
     <h2>{t("education.heading")}</h2>
+    <p className="section-intro">{t("education.intro")}</p>
     <div className="education-block">{["mobile", "dam"].map(id => <article className="education-card" key={id}>
       <img className="education-logo-background" src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" />
       <div className="education-card-header"><p className="experience-period">{t(`education.${id}.period`)}</p><img className={`education-logo education-logo--${id}`} src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" /></div>
       <h3>{t(`education.${id}.title`)}</h3><p className="education-institution">{t(`education.${id}.institution`)}</p>
       <p>{t(`education.${id}.description`)}</p>
     </article>)}</div>
-    <div className="certification-header"><h3 id="certifications-heading">{t("education.certifications")}</h3></div>
+    <div className="certification-header"><h3 id="certifications-heading">{t("education.certifications")}</h3><p className="section-intro">{t("education.certifications_intro")}</p></div>
     <div className="credential-grid" role="region" aria-labelledby="certifications-heading">{credentials.map(item => <article className={`credential-card credential-card--${item.id}`} key={item.id}>
       {item.logo && <img className="credential-logo-background" src={item.background ?? item.logo} alt="" />}
       <div className="credential-card-header"><p className="credential-issuer">{item.issuer}</p>{item.logo && <img className="credential-logo" src={item.logo} alt="" />}</div><h4>{t(`credential.${item.id}.title`)}</h4>
