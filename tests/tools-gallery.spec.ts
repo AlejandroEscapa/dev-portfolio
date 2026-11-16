@@ -21,6 +21,8 @@ test("mobile interaction opens the chosen card without clipping its contents", a
   const frontend = page.getByRole("button", { name: "Frontend" });
   await frontend.tap();
   await expect(frontend).toHaveAttribute("aria-expanded", "true");
+  await page.locator(".tools-grid").dispatchEvent("mouseout", { relatedTarget: null });
+  await expect(frontend).toHaveAttribute("aria-expanded", "true");
   const panel = page.getByRole("region", { name: "Frontend" });
   await expect(panel.getByText("Tailwind CSS")).toBeVisible();
   const visible = await panel.getByText("Tailwind CSS").evaluate(element => {
