@@ -194,7 +194,7 @@ test("reduced motion keeps the portrait static and the experience readable", asy
   await page.goto("/#experience");
   await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
   expect(await page.locator(".hero-portrait").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  await expect(page.getByRole("list", { name: "Experience in software development" }).locator(":scope > li")).toHaveCount(3);
+  await expect(page.getByRole("list", { name: "Based in software development" }).locator(":scope > li")).toHaveCount(3);
 });
 
 test("Back preserves manual scrolling after arriving at a home anchor", async ({ page }) => {
