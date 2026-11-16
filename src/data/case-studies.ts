@@ -62,7 +62,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "Web",
     media: { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935 },
     gallery: [
-      { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935 },
+      { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935, framing: { detail: { fit: "contain", position: "center", zoom: 0.95 } } },
       { type: "image", src: "/images/projects/bd-peliculas-recomendaciones.webp", altKey: "case.bdpeliculas.recommendations_alt", width: 1108, height: 583 },
       { type: "image", src: "/images/projects/bd-peliculas-gustos.webp", altKey: "case.bdpeliculas.tastes_alt", width: 1157, height: 342 },
       { type: "image", src: "/images/projects/bd-peliculas-valoraciones.webp", altKey: "case.bdpeliculas.ratings_alt", width: 1132, height: 461 },
