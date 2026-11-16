@@ -242,7 +242,8 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 .case-page h1 { margin-top: 0; }
 .archive-intro { margin-top: 1.25rem; color: hsl(var(--muted-foreground)); line-height: 1.7; }
 .archive-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 2rem; }
-.archive-filters button { min-height: 44px; padding: .4rem .75rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius-sm); background: hsl(var(--card) / .5); color: hsl(var(--muted-foreground)); font-size: .875rem; cursor: pointer; }
+.archive-filters button { min-height: 44px; min-width: 44px; padding: .35rem .6rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius-sm); background: hsl(var(--card) / .5); color: hsl(var(--muted-foreground)); font-size: .875rem; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .archive-filters button { min-height: 40px; } }
 .archive-filters button[aria-pressed="true"] { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .projects-section > .section-heading { margin-bottom: 0; }
 .projects-section > .archive-intro { max-width: var(--measure-intro); margin-top: 1.25rem; font-size: var(--text-intro); line-height: 1.65; }
