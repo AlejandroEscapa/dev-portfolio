@@ -1,5 +1,5 @@
 export type ImageFraming = { fit: "contain" | "cover"; position: string; zoom: number };
-export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number; framing?: { card?: ImageFraming; detail?: ImageFraming } } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number };
+export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number; framing?: { card?: ImageFraming; detail?: ImageFraming } } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number; autoPlay?: boolean };
 export type CaseStudy = {
   platform: "Android" | "iOS" | "Web" | "AI";
   media?: ProjectMedia;
@@ -83,8 +83,8 @@ export const caseStudies: CaseStudy[] = [
     gallery: [
       { type: "image", src: "/images/projects/casa-portada.webp", altKey: "case.casahumedo.cover_alt", width: 1506, height: 856 },
       { type: "image", src: "/images/projects/casa-filosofia.webp", altKey: "case.casahumedo.philosophy_alt", width: 842, height: 491 },
-      { type: "video", src: "/videos/casa-filosofia-sin-audio.mp4", poster: "/images/projects/casa-filosofia-video.webp", altKey: "case.casahumedo.philosophy_video_alt", width: 1300, height: 734 },
-      { type: "video", src: "/videos/casa-carta-sin-audio.mp4", poster: "/images/projects/casa-carta-video.webp", altKey: "case.casahumedo.menu_video_alt", width: 1478, height: 770 },
+      { type: "video", src: "/videos/casa-filosofia-sin-audio.mp4", poster: "/images/projects/casa-filosofia-video.webp", altKey: "case.casahumedo.philosophy_video_alt", width: 1300, height: 734, autoPlay: true },
+      { type: "video", src: "/videos/casa-carta-sin-audio.mp4", poster: "/images/projects/casa-carta-video.webp", altKey: "case.casahumedo.menu_video_alt", width: 1478, height: 770, autoPlay: true },
       { type: "image", src: "/images/projects/casa-ubicacion.webp", altKey: "case.casahumedo.location_alt", width: 1303, height: 582 },
       { type: "image", src: "/images/projects/casa-resumen.webp", altKey: "case.casahumedo.summary_alt", width: 1313, height: 458 },
       { type: "image", src: "/images/projects/casa-reserva.webp", altKey: "case.casahumedo.booking_alt", width: 1139, height: 672 },

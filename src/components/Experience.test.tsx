@@ -20,4 +20,14 @@ describe("experience", () => {
     expect(previous).toHaveAttribute("aria-expanded", "true");
     expect(development).toHaveAttribute("aria-expanded", "false");
   });
+  it("moves focus between chapter buttons with arrow keys", () => {
+    render(<LanguageProvider><Experience /></LanguageProvider>);
+    const development = screen.getByRole("button", { name: "Experience in software development" });
+    const previous = screen.getByRole("button", { name: "Before software" });
+    development.focus();
+    fireEvent.keyDown(development, { key: "ArrowDown" });
+    expect(previous).toHaveFocus();
+    fireEvent.keyDown(previous, { key: "Home" });
+    expect(development).toHaveFocus();
+  });
 });
