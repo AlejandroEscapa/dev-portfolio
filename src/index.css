@@ -147,7 +147,7 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 }
 .section-intro { max-width: var(--measure-intro); margin-top: 1.25rem; color: hsl(var(--muted-foreground)); font-size: var(--text-intro); line-height: 1.65; }
 .experience-heading { margin-bottom: 0; }
-.experience-chapters { margin-top: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 0; }
+.experience-chapters { margin-top: clamp(1rem, 1.75vw, 1.5rem); border-bottom: 0; }
 .experience-chapter:last-child { border-bottom: 0; }
 .experience-chapter { border-top: 1px solid hsl(var(--border)); }
 .experience-chapter:first-child { border-top: 0; }
