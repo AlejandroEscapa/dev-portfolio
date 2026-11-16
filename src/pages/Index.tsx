@@ -65,7 +65,6 @@ const Index = () => {
 
       <section className="section-wrap section-block projects-section" id="projects">
         <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects">{t("section.view_projects")}<ArrowRight size={17} /></Link></div>
-        <p className="archive-intro">{t("archive.intro")}</p>
         <div className="archive-filters" role="group" aria-label={t("archive.filter_label")}>
           {filters.map(filter => <button key={filter} type="button" aria-pressed={platform === filter} onClick={() => setPlatform(filter)}>{filter === "all" ? t("archive.filter_all") : filter === "AI" ? t("archive.filter_ai") : filter}</button>)}
         </div>
