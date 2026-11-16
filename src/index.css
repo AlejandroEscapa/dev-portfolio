@@ -308,6 +308,7 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 .case-story { margin-top: clamp(4rem, 8vw, 7rem); padding-top: clamp(3rem, 5vw, 5rem); border-top: 1px solid hsl(var(--border)); }
 .case-page { padding-bottom: clamp(4rem, 5vw, 5rem); }
 .case-story > h2 { font-size: var(--text-section-title); }
+.case-story-note { margin-top: 1rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
 .case-story-heading { width: fit-content; max-width: 100%; margin: clamp(2.5rem, 4vw, 4rem) 0 1.5rem; padding-bottom: .65rem; border-bottom: 1px solid hsl(var(--border)); font-size: var(--text-item-title); }
 .case-story-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .case-story-feature { padding: 0 2rem; border-left: 1px solid hsl(var(--border)); }
