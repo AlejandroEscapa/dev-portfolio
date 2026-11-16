@@ -68,7 +68,10 @@ describe("project media", () => {
       expect(video).toHaveAttribute("autoplay");
       expect(video).toHaveAttribute("loop");
       expect(video.muted).toBe(true);
-      expect(video).toHaveAttribute("controls");
+      expect(video).not.toHaveAttribute("controls");
+      expect(screen.getByRole("button", { name: "Play video" })).toBeInTheDocument();
+      fireEvent.play(video);
+      expect(screen.getByRole("button", { name: "Pause video" })).toBeInTheDocument();
       unmount();
     }
   });

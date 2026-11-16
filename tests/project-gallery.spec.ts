@@ -25,9 +25,12 @@ test("Casa Húmedo gallery presents images and two playable videos", async ({ pa
   for (const slide of [3, 4]) {
     await gallery.getByRole("button", { name: `Go to slide ${slide}` }).click();
     const video = gallery.locator("video");
-    await expect(video).toHaveAttribute("controls", "");
+    await expect(video).not.toHaveAttribute("controls");
     await video.evaluate(element => (element as HTMLVideoElement).load());
     await expect.poll(() => video.evaluate(element => (element as HTMLVideoElement).readyState)).toBeGreaterThan(0);
+    await expect(gallery.getByRole("button", { name: "Pause video" })).toBeVisible();
+    await gallery.getByRole("button", { name: "Pause video" }).click();
+    await expect(gallery.getByRole("button", { name: "Play video" })).toBeVisible();
   }
   await gallery.getByRole("button", { name: "Go to slide 7" }).click();
   await expect(gallery.locator("img")).toHaveAttribute("src", "/images/projects/casa-reserva.webp");
