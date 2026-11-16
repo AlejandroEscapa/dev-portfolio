@@ -61,7 +61,7 @@
 .button-quiet { border-color: hsl(var(--border)); background: hsl(var(--card)); }
 .button-quiet:hover { background: hsl(var(--secondary)); }
 .section-block, .split-section, .story-section { padding-block: var(--section-gap-sm); }
-.story-section { padding-bottom: calc(var(--section-gap-sm) * .5); }
+.story-section { padding-block: clamp(2rem, 4vw, 3rem); }
 .section-block, .split-section, .story-section, .contact-section, .site-footer { box-shadow: inset 0 1px hsl(var(--border)); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
 h2 { font-size: var(--text-section-title); line-height: 1.1; }
@@ -147,11 +147,12 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 }
 .section-intro { max-width: var(--measure-intro); margin-top: 1.25rem; color: hsl(var(--muted-foreground)); font-size: var(--text-intro); line-height: 1.65; }
 .experience-heading { margin-bottom: 0; }
-.experience-chapters { margin-top: clamp(1rem, 1.75vw, 1.5rem); border-bottom: 0; }
+.story-section > .section-intro { margin-top: 1rem; }
+.experience-chapters { margin-top: clamp(1.5rem, 2.5vw, 2.25rem); border-bottom: 0; }
 .experience-chapter:last-child { border-bottom: 0; }
 .experience-chapter { border-top: 1px solid hsl(var(--border)); }
 .experience-chapter:first-child { border-top: 0; }
-.experience-chapter-trigger { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: 1.25rem clamp(1rem, 2.5vw, 2rem); border: 0; border-radius: var(--radius-md); background: transparent; color: hsl(var(--foreground)); text-align: left; font: 500 clamp(1.25rem, 1.8vw, 1.5rem)/1.3 var(--font-display); cursor: pointer; }
+.experience-chapter-trigger { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: 1.5rem clamp(1rem, 2.5vw, 2rem); border: 0; border-radius: var(--radius-md); background: transparent; color: hsl(var(--foreground)); text-align: left; font: 500 clamp(1.25rem, 1.8vw, 1.5rem)/1.3 var(--font-display); cursor: pointer; }
 .experience-chapter-copy { display: grid; gap: .55rem; min-width: 0; }
 .experience-chapter-title { font: inherit; }
 .experience-chapter-summary { color: hsl(var(--muted-foreground)); font: 400 1rem/1.5 var(--font-sans); }
@@ -161,7 +162,7 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 .experience-chapter-trigger svg { flex: none; color: hsl(var(--primary)); transform: rotate(-90deg); transition: transform .2s ease; }
 .experience-chapter-trigger[data-state="open"] svg { transform: rotate(0); }
 .experience-chapter-trigger:hover { color: hsl(var(--primary)); }
-.experience-chapter-content { overflow: hidden; padding-bottom: 1.5rem; }
+.experience-chapter-content { overflow: hidden; padding-bottom: 1rem; }
 .experience-chapter-content:not(.experience-chapter-content--previous) { padding-bottom: 2.5rem; }
 @media (prefers-reduced-motion: no-preference) {
   .experience-chapter-copy { transition: transform .25s ease; }
@@ -232,12 +233,13 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 .contact-form label { display: grid; gap: .5rem; color: hsl(var(--foreground)); font-size: var(--text-body-sm); font-weight: 600; }
 .contact-form input, .contact-form textarea { width: 100%; min-width: 0; border: 1px solid hsl(var(--border)); border-radius: var(--radius-sm); background: hsl(var(--card)); color: hsl(var(--foreground)); padding: .85rem 1rem; font: 400 1rem/1.5 var(--font-sans); }
 .contact-form input { min-height: 3.25rem; }
-.contact-form textarea { resize: vertical; min-height: 3.25rem; }
+.contact-form textarea { height: 4.75rem; resize: vertical; min-height: 3.25rem; }
 .contact-social { color: hsl(var(--primary)); }
 .site-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding-block: 1.5rem 2rem; color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); }
 .site-footer a { min-height: 44px; display: inline-flex; align-items: center; justify-self: end; grid-column: 3; }
 .footer-made { display: inline-flex; align-items: center; gap: .5rem; justify-self: end; grid-column: 3; }
 .footer-made svg { color: hsl(var(--primary)); flex: none; }
+@media (max-width: 1024px) { .footer-made > span { display: none; } }
 .archive-page, .case-page { min-height: calc(100svh - 10rem); padding-block: 3rem var(--section-gap); }
 .back-link { margin-bottom: 2.5rem; }
 .archive-page h1, .case-page h1 { font-size: var(--text-page-title); line-height: 1.08; overflow-wrap: anywhere; }
@@ -276,8 +278,9 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 .archive-copy { width: 100%; }
 .archive-copy h3 { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .6rem; font-size: clamp(1.35rem, 2vw, 1.8rem); overflow-wrap: anywhere; }
 @media (max-width: 760px) {
-  .contact-section { grid-template-columns: 1fr; }
+  .contact-section { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2.5rem 1.5rem; }
   .contact-form { grid-template-columns: 1fr; grid-template-areas: "email" "message" "button"; }
+  .contact-form textarea { height: 3.25rem; overflow: hidden; resize: none; }
   .archive-groups, .archive-group--masters .archive-list, .archive-group--web .archive-list { grid-template-columns: 1fr; }
   .archive-group--masters { grid-column: auto; }
   .archive-group .archive-row:nth-child(n) { display: flex; flex-direction: column; }
@@ -358,7 +361,8 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
   }
 }
 @media (max-width: 760px) {
-  .section-wrap, .site-header { width: calc(100% - 2rem); }
+  .section-wrap { width: calc(100% - 2rem); }
+  .site-header { width: 100%; padding-inline: 1rem; }
   .desktop-nav { display: none; }.mobile-nav { display: block; }
   .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 3rem; }
   .hero h1 { max-width: none; font-size: var(--text-page-title); }
@@ -378,6 +382,10 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
   .archive-row { display: flex; flex-direction: column; }
   .archive-row > .project-media { flex: none; height: auto; min-height: 0; aspect-ratio: 16 / 8; }
   .archive-copy { align-self: stretch; }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .contact-section { grid-template-columns: 1fr; gap: 2rem; }
 }
 
 @media (max-width: 420px) {
