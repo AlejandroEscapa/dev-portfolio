@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { CaseStudy, ProjectMedia as Media } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
@@ -7,11 +7,32 @@ import { ProjectMedia } from "@/components/ProjectMedia";
 export function ProjectGallery({ project }: { project: CaseStudy }) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
+  const galleryRef = useRef<HTMLElement>(null);
   const media: Media[] = project.gallery ?? (project.media ? [project.media] : []);
   const total = media.length;
   const current = media[index];
+  const next = media[index + 1];
+  const nextImage = next?.type === "video" ? next.poster : next?.src;
+  useEffect(() => {
+    if (!nextImage) return;
+    const currentImage = galleryRef.current?.querySelector<HTMLImageElement>(".gallery-slide img");
+    const preload = () => {
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.src = nextImage;
+    };
+    if (!currentImage || currentImage.complete) preload();
+    else {
+      currentImage.addEventListener("load", preload, { once: true });
+      currentImage.addEventListener("error", preload, { once: true });
+      return () => {
+        currentImage.removeEventListener("load", preload);
+        currentImage.removeEventListener("error", preload);
+      };
+    }
+  }, [index, nextImage]);
   if (total <= 1) return <section className={`case-gallery case-gallery--${project.id}`} aria-label={t("gallery.label")}><ProjectMedia project={{ ...project, media: current }} /></section>;
-  return <section className={`case-gallery case-gallery--${project.id}`} aria-label={t("gallery.label")} aria-roledescription="carousel" onKeyDown={event => {
+  return <section ref={galleryRef} className={`case-gallery case-gallery--${project.id}`} aria-label={t("gallery.label")} aria-roledescription="carousel" onKeyDown={event => {
     if (event.target instanceof HTMLVideoElement) return;
     if (event.key === "ArrowRight") { event.preventDefault(); setIndex(value => Math.min(total - 1, value + 1)); }
     if (event.key === "ArrowLeft") { event.preventDefault(); setIndex(value => Math.max(0, value - 1)); }
