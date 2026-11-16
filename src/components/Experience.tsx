@@ -1,4 +1,4 @@
-import * as Accordion from "@radix-ui/react-accordion";
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -23,26 +23,34 @@ function ExperienceList({ items, label, compact = false }: { items: typeof exper
 
 export function Experience() {
   const { t } = useLanguage();
+  const [developmentOpen, setDevelopmentOpen] = useState(true);
+  const [previousOpen, setPreviousOpen] = useState(true);
   return <>
     <div className="section-heading experience-heading"><h2>{t("story.heading")}</h2></div>
     <p className="section-intro">{t("experience.intro")}</p>
-    <Accordion.Root className="experience-chapters" type="multiple" defaultValue={["development", "previous"]}>
-      <Accordion.Item value="development" className="experience-chapter">
-        <Accordion.Header asChild><h3><Accordion.Trigger className="experience-chapter-trigger">
+    <div className="experience-chapters" onKeyDown={event => {
+      if (!(event.target instanceof HTMLButtonElement) || !event.target.classList.contains("experience-chapter-trigger")) return;
+      const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".experience-chapter-trigger"));
+      const index = buttons.indexOf(event.target);
+      const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : event.key === "ArrowDown" ? (index + 1) % buttons.length : event.key === "ArrowUp" ? (index + buttons.length - 1) % buttons.length : -1;
+      if (next >= 0) { event.preventDefault(); buttons[next].focus(); }
+    }}>
+      <div className="experience-chapter">
+        <h3><button type="button" className="experience-chapter-trigger" aria-expanded={developmentOpen} aria-controls="experience-development" data-state={developmentOpen ? "open" : "closed"} onClick={() => setDevelopmentOpen(open => !open)}>
           <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.development")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.development.summary")}</span><span className="experience-chapter-preview" aria-hidden="true">Creators Co. · MAS Ingeniería · Leasba</span></span><ChevronDown size={22} aria-hidden="true" />
-        </Accordion.Trigger></h3></Accordion.Header>
-        <Accordion.Content className="experience-chapter-content">
+        </button></h3>
+        <div id="experience-development" className="experience-chapter-content" data-state={developmentOpen ? "open" : "closed"} hidden={!developmentOpen}>
           <ExperienceList items={experience.filter(item => item.software)} label={t("experience.development")} />
-        </Accordion.Content>
-      </Accordion.Item>
-      <Accordion.Item value="previous" className="experience-chapter">
-        <Accordion.Header asChild><h3><Accordion.Trigger className="experience-chapter-trigger">
+        </div>
+      </div>
+      <div className="experience-chapter">
+        <h3><button type="button" className="experience-chapter-trigger" aria-expanded={previousOpen} aria-controls="experience-previous" data-state={previousOpen ? "open" : "closed"} onClick={() => setPreviousOpen(open => !open)}>
           <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">Udon · Pez Tomillo · Hilton Foods · Alsea</span></span><ChevronDown size={22} aria-hidden="true" />
-        </Accordion.Trigger></h3></Accordion.Header>
-        <Accordion.Content className="experience-chapter-content experience-chapter-content--previous">
+        </button></h3>
+        <div id="experience-previous" className="experience-chapter-content experience-chapter-content--previous" data-state={previousOpen ? "open" : "closed"} hidden={!previousOpen}>
           <ExperienceList items={experience.filter(item => !item.software)} label={t("experience.previous")} compact />
-        </Accordion.Content>
-      </Accordion.Item>
-    </Accordion.Root>
+        </div>
+      </div>
+    </div>
   </>;
 }

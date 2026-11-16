@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { caseStudies, type CaseStudy } from "@/data/case-studies";
 import { ProjectMedia } from "./ProjectMedia";
@@ -57,5 +57,31 @@ describe("project media", () => {
     expect(video).toHaveAttribute("poster", "/poster.webp");
     expect(video).not.toHaveAttribute("autoplay");
     expect(video.style.cssText).toBe("");
+  });
+  it("autoplays both Casa videos silently in a loop", () => {
+    const casa = caseStudies.find(project => project.id === "casahumedo")!;
+    const videos = casa.gallery!.filter(media => media.type === "video");
+    expect(videos).toHaveLength(2);
+    for (const media of videos) {
+      const { container, unmount } = render(<LanguageProvider><ProjectMedia project={{ ...casa, media }} /></LanguageProvider>);
+      const video = container.querySelector("video")!;
+      expect(video).toHaveAttribute("autoplay");
+      expect(video).toHaveAttribute("loop");
+      expect(video.muted).toBe(true);
+      expect(video).toHaveAttribute("controls");
+      unmount();
+    }
+  });
+  it("does not autoplay the Casa menu video when reduced motion is requested", () => {
+    const matchMedia = vi.spyOn(window, "matchMedia").mockImplementation(query => ({
+      matches: true, media: query, onchange: null, addListener() {}, removeListener() {},
+      addEventListener() {}, removeEventListener() {}, dispatchEvent: () => true,
+    }));
+    const casa = caseStudies.find(project => project.id === "casahumedo")!;
+    const menu = casa.gallery!.find(media => media.type === "video" && media.src.includes("carta"))!;
+    const { container, unmount } = render(<LanguageProvider><ProjectMedia project={{ ...casa, media: menu }} /></LanguageProvider>);
+    expect(container.querySelector("video")).not.toHaveAttribute("autoplay");
+    unmount();
+    matchMedia.mockRestore();
   });
 });
