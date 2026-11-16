@@ -35,11 +35,11 @@ export default function ProjectCase() {
       <div className="case-intro-main">
       <h1>{t(project.nameKey)}</h1>
       <p className="case-summary">{t(project.summaryKey)}</p>
+      {project.detailKey && <p className="case-detail case-detail--tablet">{t(project.detailKey)}</p>}
       <div className="case-content">
         <ProjectGallery key={project.id} project={project} />
         <div className="case-info">
-          {project.detailKey && <p className="case-detail">{t(project.detailKey)}</p>}
-          {project.id === "casahumedo" && <p className="case-detail">{t("case.casahumedo.demo_note")}</p>}
+          {project.detailKey && <p className="case-detail case-detail--standard">{t(project.detailKey)}</p>}
           {project.id === "sync-app" && <p className="case-detail">{t("case.sync.demo_note")}</p>}
           {project.id === "ae-agent-harness" && <p className="case-detail">{t("case.harness.art_note")}</p>}
           <p className="case-detail">{t(`case.category.${project.category}`)}</p>

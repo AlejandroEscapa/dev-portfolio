@@ -291,7 +291,12 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
   @keyframes case-scroll-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 }
 .case-summary { max-width: 50rem; margin-top: 1.25rem; color: hsl(var(--muted-foreground)); font-size: 1.2rem; line-height: 1.7; }
-.case-content { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; margin-top: 1.5rem; padding-bottom: 2.5rem; }
+.case-detail--tablet { display: none; }
+@media (min-width: 761px) and (max-width: 1023px) {
+  .case-detail--tablet { display: block; margin-top: 1.5rem; max-width: 65ch; }
+  .case-detail--standard { display: none; }
+}
+.case-content { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; margin-top: 2rem; padding-bottom: 2.5rem; }
 .case-gallery { min-width: 0; position: relative; }
 .case-gallery .project-media { aspect-ratio: 16 / 10; height: auto; min-height: 0; border: 1px solid hsl(var(--border)); border-radius: var(--radius-md); padding: 0; }
 .case-story { margin-top: clamp(4rem, 8vw, 7rem); padding-top: clamp(3rem, 5vw, 5rem); border-top: 1px solid hsl(var(--border)); }
@@ -316,7 +321,7 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 .case-gallery .project-media--bd-peliculas { padding: 0; background: hsl(var(--media-bd-surface)); }
 .case-gallery .project-media img { object-fit: cover; object-position: center; }
 .case-gallery .project-media--gamevision img, .case-gallery .project-media--matchvision img, .case-gallery .project-media--sync-app img { object-fit: contain; }
-.case-gallery .project-media--bd-peliculas img { object-fit: cover; }
+.case-gallery .project-media--bd-peliculas img { object-fit: contain; }
 .case-gallery .project-media video { object-fit: contain; background: #151515; }
 .case-gallery .project-media:has(video) { background: #151515; box-shadow: 0 12px 32px hsl(var(--foreground) / .14); }
 
@@ -441,7 +446,7 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 .archive-highlights li { display: inline-flex; align-items: baseline; gap: .5rem; }
 .archive-highlights li::before { content: ""; flex: none; width: .3rem; height: .3rem; border-radius: 50%; background: hsl(var(--primary)); align-self: center; }
 .archive-page--detailed .archive-copy > .project-meta { margin-top: 0; }
-.archive-page--detailed .archive-copy > .technology-list { margin-top: 1rem; }
+.archive-page--detailed .archive-copy > .technology-list { margin: 1rem 0 0; }
 .archive-page--detailed .archive-case-action { margin-top: 1.25rem; }
 .archive-page--detailed .project-media--gamevision img, .archive-page--detailed .project-media--matchvision img, .archive-page--detailed .project-media--sync-app img { object-fit: contain; }
 

@@ -24,7 +24,7 @@ export default function ProjectsArchive() {
           <ProjectMedia project={project} preview />
           <div className="archive-copy">
             <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && ` · ${t(`case.status.development`)}`}</p>
-            <h3>{t(project.nameKey)}<ArrowRight className="archive-arrow" size={18} aria-hidden="true" /></h3>
+            <h3>{t(project.nameKey)}</h3>
             <p>{t(project.detailKey ?? project.summaryKey)}</p>
             <ul className="archive-highlights">{[1, 2].map(number => <li key={number}>{t(`case.study.${project.id}.feature${number}.title`)}</li>)}</ul>
             <ul className="technology-list archive-technologies">{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>

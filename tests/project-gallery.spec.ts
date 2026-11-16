@@ -7,7 +7,7 @@ test("project gallery shows only available slides and supports keyboard navigati
   await expect(gallery.getByRole("button", { name: /Go to slide/ })).toHaveCount(5);
   await page.goto("/projects/bd-peliculas");
   await expect(gallery.getByRole("img")).toHaveAttribute("src", "/images/projects/bd-peliculas-catalogo.webp");
-  await expect(gallery.getByRole("img")).toHaveCSS("object-fit", "cover");
+  await expect(gallery.getByRole("img")).toHaveCSS("object-fit", "contain");
   await expect(gallery.getByRole("button", { name: /Go to slide/ })).toHaveCount(5);
   await gallery.getByRole("button", { name: "Next image or video" }).click();
   await expect(gallery.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute("aria-current", "true");
