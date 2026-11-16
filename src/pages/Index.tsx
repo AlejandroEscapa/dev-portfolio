@@ -94,7 +94,7 @@ const Index = () => {
         </div></div>
         <form className="contact-form" onSubmit={prepareContact}>
           <label className="contact-form-email"><span className="sr-only">{t("contact.form_email")}</span><input name="email" type="email" autoComplete="email" placeholder={t("contact.form_email")} required /></label>
-          <label className="contact-form-message"><span className="sr-only">{t("contact.form_message")}</span><textarea name="message" rows={2} placeholder={t("contact.form_message")} required /></label>
+          <label className="contact-form-message"><span className="sr-only">{t("contact.form_message")}</span><textarea name="message" rows={1} placeholder={t("contact.form_message")} onInput={event => { if (window.matchMedia("(max-width: 760px)").matches) { event.currentTarget.style.height = "auto"; event.currentTarget.style.height = `${event.currentTarget.scrollHeight}px`; } }} required /></label>
           <button className="button button-primary contact-form-button" type="submit" aria-describedby="contact-email-behavior" title={t("contact.form_hint")}><Mail size={18} aria-hidden="true" />{t("contact.form_action")}</button>
           <span className="sr-only" id="contact-email-behavior">{t("contact.form_hint")}</span>
         </form>
