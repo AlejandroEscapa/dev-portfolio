@@ -9,6 +9,7 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
 
   return <section className="case-story" aria-labelledby="case-story-title">
     <h2 id="case-story-title">{t("case.study.title")}</h2>
+    {project.id === "ae-agent-harness" && <p className="case-story-note">{t("case.harness.art_note")}</p>}
     {features.length > 0 && <>
       <h3 className="case-story-heading">{t("case.study.features")}</h3>
       <div className="case-story-features">

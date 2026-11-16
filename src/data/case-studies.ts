@@ -127,7 +127,6 @@ export const caseStudies: CaseStudy[] = [
     detailKey: "case.copilot.detail",
     category: "professional",
     technologies: ["Cursor", "Markdown", "Redmine"],
-    privateRepository: true,
   },
   {
     id: "ae-agent-harness",
@@ -145,7 +144,6 @@ export const caseStudies: CaseStudy[] = [
     category: "personal",
     status: "in-development",
     technologies: ["Markdown", "AI agents"],
-    privateRepository: true,
   },
 ];
 

@@ -176,6 +176,17 @@ test("all cases identify their category and offer available actions", async ({ p
   }
 });
 
+test("AI cases offer contact without an unavailable repository button", async ({ page }) => {
+  for (const id of ["copiloto-cerebro", "ae-agent-harness"]) {
+    await page.goto(`/projects/${id}`);
+    await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Ask about this project" })).toHaveAttribute("href", /^mailto:/);
+  }
+  const note = page.getByText("Conceptual illustrations, not screenshots of an application.");
+  await expect(page.locator(".case-story").getByText("Conceptual illustrations, not screenshots of an application.")).toBeVisible();
+  await expect(note).toHaveCount(1);
+});
+
 test("Back restores an archive entry that was never scrolled", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1400 });
   await page.goto("/projects");
