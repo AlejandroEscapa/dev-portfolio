@@ -1,5 +1,48 @@
 import { expect, test } from "@playwright/test";
 
+test("the next gallery image is prepared without fetching later slides", async ({ page }) => {
+  await page.goto("/projects/gamevision");
+  await expect.poll(() => page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname)))
+    .toContain("/images/projects/gamevision-search.webp");
+  const requested = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname));
+  expect(requested).not.toContain("/images/projects/gamevision-detail.webp");
+  await page.getByRole("button", { name: "Next image or video" }).click();
+  await expect.poll(() => page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname)))
+    .toContain("/images/projects/gamevision-detail.webp");
+});
+
+test("the next video poster is prepared without fetching the video", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/projects/casahumedo");
+  await page.getByRole("button", { name: "Go to slide 2" }).click();
+  await expect.poll(() => page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname)))
+    .toContain("/images/projects/casa-filosofia-video.webp");
+  const requested = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname));
+  expect(requested).not.toContain("/videos/casa-filosofia-sin-audio.mp4");
+});
+
+test("a preloaded image is reused with revalidation cache headers", async ({ page }) => {
+  let requests = 0;
+  await page.route("**/images/projects/gamevision-search.webp", async route => {
+    requests++;
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), "cache-control": "public, max-age=0, must-revalidate" } });
+  });
+  const loaded = page.waitForResponse(response => response.url().endsWith("/gamevision-search.webp"));
+  await page.goto("/projects/gamevision");
+  await loaded;
+  await page.getByRole("button", { name: "Next image or video" }).click();
+  await page.locator(".gallery-slide img").evaluate(image => (image as HTMLImageElement).decode());
+  expect(requests).toBe(1);
+});
+
+test("a failed image still prepares the next slide", async ({ page }) => {
+  await page.route("**/images/projects/gamevision-logo.webp", route => route.abort());
+  await page.goto("/projects/gamevision");
+  await expect.poll(() => page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname)))
+    .toContain("/images/projects/gamevision-search.webp");
+});
+
 test("project gallery shows only available slides and supports keyboard navigation", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/projects/gamevision");
