@@ -37,9 +37,9 @@ test("mobile interaction opens the chosen card without clipping its contents", a
 test("reduced motion removes the gallery animation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#stack");
-  await page.getByRole("button", { name: "Backend" }).focus();
-  const card = page.getByRole("button", { name: "Backend" }).locator("..", {}).locator("..", {});
-  await expect(page.getByRole("region", { name: "Backend" })).toBeVisible();
+  await page.getByRole("button", { name: "Backend & data" }).focus();
+  const card = page.getByRole("button", { name: "Backend & data" }).locator("..", {}).locator("..", {});
+  await expect(page.getByRole("region", { name: "Backend & data" })).toBeVisible();
   expect(await card.evaluate(element => getComputedStyle(element).transitionDuration)).toBe("0s");
 });
 
@@ -48,7 +48,7 @@ test("tool descriptions share the same top alignment across categories", async (
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#stack");
   const offsets: number[] = [];
-  for (const name of ["Mobile", "Frontend", "Backend", "Applied AI"]) {
+  for (const name of ["Mobile", "Frontend", "Backend & data", "Applied AI"]) {
     await page.getByRole("button", { name, exact: true }).focus();
     const offset = await page.getByRole("region", { name, exact: true }).locator("p").evaluate(element => {
       const card = element.closest(".tools-card")!;

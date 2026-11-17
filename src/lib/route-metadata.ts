@@ -8,9 +8,9 @@ export function getRouteMetadata(pathname: string, lang: Lang) {
   return {
     title: project ? `${t[project.nameKey]} — Alejandro Olivares Escapa`
       : path === "/projects" ? `${t["section.projects"]} — Alejandro Olivares Escapa`
-      : path === "/" ? "Alejandro Olivares Escapa — Software Engineer"
+      : path === "/" ? `Alejandro Olivares Escapa — ${t["home.role"].split(" · ")[0]}`
       : "404 — Alejandro Olivares Escapa",
-    description: project ? t[project.summaryKey]
+    description: project ? `${t[project.summaryKey]}${project.status === "in-development" ? ` ${t["case.status.development"]}.` : ""}`
       : path === "/projects" ? t["archive.intro"]
       : path === "/" ? t["home.lede"] : t["not_found.message"],
     canonical: `https://aoe-dev.vercel.app${path === "/" ? "/" : path}`,

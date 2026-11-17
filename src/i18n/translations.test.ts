@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { translations } from "./translations";
+import { caseStoryTranslations } from "./case-story-translations";
+import { caseStudies } from "@/data/case-studies";
 
 describe("public portfolio translations", () => {
   it("keeps the English and Spanish catalogs in sync", () => {
@@ -10,8 +12,22 @@ describe("public portfolio translations", () => {
     for (const locale of ["en", "es"] as const) {
       expect(translations[locale]["home.title"]).toBeTruthy();
       expect(translations[locale]["home.lede"]).toBeTruthy();
-      expect(translations[locale]["case.sync.summary"]).toMatch(/development|desarrollo/i);
+      expect(translations[locale]["case.sync.detail"]).toMatch(/development|desarrollo/i);
       expect(translations[locale]["contact.note"]).toMatch(/automatically|automáticamente/i);
+    }
+  });
+
+  it("keeps long project stories out of the initial catalog while preserving both locales", () => {
+    for (const locale of ["en", "es"] as const) {
+      for (const project of caseStudies) {
+        for (const entry of [...project.story.features, ...project.story.details]) {
+          for (const field of ["title", "body"] as const) {
+            const key = `case.study.${project.id}.${entry}.${field}`;
+            expect(translations[locale][key]).toBeUndefined();
+            expect(caseStoryTranslations[locale][key]).toBeTruthy();
+          }
+        }
+      }
     }
   });
 });

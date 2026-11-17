@@ -4,9 +4,11 @@ import { Nav } from "@/components/Nav";
 import { projectCases, aiCases } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
 import { ProjectMedia } from "@/components/ProjectMedia";
+import { caseStoryTranslations } from "@/i18n/case-story-translations";
 
 export default function ProjectsArchive() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const storyT = (key: string) => caseStoryTranslations[lang][key] ?? key;
   const [params] = useSearchParams();
   const groups = [
     { id: "mobile", title: "projects.group.mobile", projects: projectCases.filter(project => ["gamevision", "matchvision"].includes(project.id)) },
@@ -26,7 +28,7 @@ export default function ProjectsArchive() {
             <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && ` · ${t(`case.status.development`)}`}</p>
             <h3>{t(project.nameKey)}</h3>
             <p>{t(project.detailKey ?? project.summaryKey)}</p>
-            <ul className="archive-highlights">{[1, 2].map(number => <li key={number}>{t(`case.study.${project.id}.feature${number}.title`)}</li>)}</ul>
+            <ul className="archive-highlights">{[1, 2].map(number => <li key={number}>{storyT(`case.study.${project.id}.feature${number}.title`)}</li>)}</ul>
             <ul className="technology-list archive-technologies">{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
             <span className="archive-case-action">{t("archive.open_case")}<ArrowRight size={17} aria-hidden="true" /></span>
           </div>

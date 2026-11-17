@@ -1,8 +1,10 @@
 import { useLanguage } from "@/context/LanguageContext";
+import { caseStoryTranslations } from "@/i18n/case-story-translations";
 import type { CaseStudy } from "@/data/case-studies";
 
 export function ProjectStory({ project }: { project: CaseStudy }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const storyText = (key: string) => caseStoryTranslations[lang][key] ?? key;
   const prefix = `case.study.${project.id}`;
   const { features, details } = project.story;
   if (!features.length && !details.length) return null;
@@ -14,8 +16,8 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
       <h3 className="case-story-heading">{t("case.study.features")}</h3>
       <div className="case-story-features">
         {features.map(key => <div className="case-story-feature" key={key}>
-          <h4>{t(`${prefix}.${key}.title`)}</h4>
-          <p>{t(`${prefix}.${key}.body`)}</p>
+          <h4>{storyText(`${prefix}.${key}.title`)}</h4>
+          <p>{storyText(`${prefix}.${key}.body`)}</p>
         </div>)}
       </div>
     </>}
@@ -23,8 +25,8 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
       <h3 className="case-story-heading">{t("case.study.details")}</h3>
       <div className="case-story-disclosures">
         {details.map(key => <div key={key}>
-          <h4>{t(`${prefix}.${key}.title`)}</h4>
-          <p>{t(`${prefix}.${key}.body`)}</p>
+          <h4>{storyText(`${prefix}.${key}.title`)}</h4>
+          <p>{storyText(`${prefix}.${key}.body`)}</p>
         </div>)}
       </div>
     </>}

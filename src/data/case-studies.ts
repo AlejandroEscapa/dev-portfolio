@@ -20,7 +20,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "gamevision",
-    story: { features: ["feature1", "feature2", "feature3"], details: ["detail1"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5", "feature6"], details: ["detail1"] },
     platform: "Android",
     media: { type: "image", src: "/images/projects/gamevision-logo.webp", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
     gallery: [
@@ -39,7 +39,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "matchvision",
-    story: { features: ["feature1", "feature2", "feature3"], details: ["detail1"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5", "feature6"], details: ["detail1"] },
     platform: "iOS",
     media: { type: "image", src: "/images/projects/matchvision-logo.webp", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
     gallery: [
@@ -58,7 +58,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "bd-peliculas",
-    story: { features: ["feature1", "feature2", "feature3"], details: ["detail1", "detail2"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1", "detail2", "detail3"] },
     platform: "Web",
     media: { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935 },
     gallery: [
@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "casahumedo",
-    story: { features: ["feature1", "feature2", "feature3"], details: [] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1"] },
     platform: "Web",
     media: { type: "image", src: "/images/projects/casa-portada.webp", altKey: "case.casahumedo.cover_alt", width: 1506, height: 856 },
     gallery: [
@@ -94,11 +94,11 @@ export const caseStudies: CaseStudy[] = [
     nameKey: "case.casahumedo.name",
     summaryKey: "case.casahumedo.summary",
     category: "personal",
-    technologies: ["Next.js 14", "TypeScript", "Tailwind CSS", "Supabase", "n8n", "Framer Motion"],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Framer Motion"],
   },
   {
     id: "sync-app",
-    story: { features: ["feature1", "feature2", "feature3"], details: ["detail1"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5"], details: ["detail1"] },
     platform: "Android",
     media: { type: "image", src: "/images/projects/sync-logo.png", altKey: "case.sync.logo_alt", width: 500, height: 500 },
     gallery: [
@@ -120,7 +120,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "copiloto-cerebro",
-    story: { features: ["feature1", "feature2", "feature3"], details: ["detail1"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1"] },
     platform: "AI",
     nameKey: "case.copilot.name",
     summaryKey: "case.copilot.summary",
@@ -130,7 +130,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "ae-agent-harness",
-    story: { features: ["feature1", "feature2", "feature3"], details: ["detail1"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5"], details: ["detail2", "detail3", "detail4", "detail1"] },
     platform: "AI",
     media: { type: "image", src: "/images/projects/ae-harness-definicion.webp", altKey: "case.harness.definition_alt", width: 1672, height: 941 },
     gallery: [

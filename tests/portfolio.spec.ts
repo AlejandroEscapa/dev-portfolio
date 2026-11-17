@@ -72,8 +72,8 @@ test("home exposes the approved identity, content and contact path", async ({ pa
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alejandro Olivares Escapa");
   await expect(page.getByText("Alejandro Olivares Escapa").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Before software" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Send email" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Send email" })).toHaveAttribute("aria-describedby", "contact-email-behavior");
+  await expect(page.getByRole("button", { name: "Prepare email" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Prepare email" })).toHaveAttribute("aria-describedby", "contact-email-behavior");
   await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9\/10/i);
   await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
 });
