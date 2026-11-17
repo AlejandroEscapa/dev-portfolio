@@ -1,6 +1,6 @@
 # Contenido y evidencia del portfolio
 
-Actualizado el 15 de noviembre de 2026. Referencia editorial interna; no es copy para publicar automáticamente ni una nueva verificación de los proyectos. El texto servido vive en src/i18n/translations.ts y el catálogo en src/data/case-studies.ts.
+Actualizado el 17 de noviembre de 2026. Referencia editorial interna; no es copy para publicar automáticamente ni una nueva verificación de los proyectos. El texto servido vive en src/i18n/translations.ts y el catálogo en src/data/case-studies.ts. La revisión aprobada del 17-11 está en [el registro editorial](2026-11-17-investigacion-copy.md) y sustituye propuestas anteriores.
 
 ## Procedencia y alcance
 
@@ -12,13 +12,13 @@ No recuperar métricas internas, notas académicas, CV, nombres de clientes o ma
 
 | Entrada | Base disponible | Revisión pendiente |
 | --- | --- | --- |
-| Creators Co. | Desarrollo desde julio de 2026; SQL Server, Laravel/Slim, Android industrial e integraciones Magento/Odoo. Resumen aprobado en registro del 5 de noviembre. | Mantener alcance profesional permitido; no añadir arquitectura interna, clientes, tickets o resultados. |
+| Creators Co. | Desarrollo desde julio de 2026; SQL Server/MySQL, PHP/Laravel, PDAs Android e integraciones Magento/Odoo; Slim de uso muy puntual. Resumen aprobado en registro del 5 de noviembre. | Mantener alcance profesional permitido; no añadir arquitectura interna, clientes, tickets o resultados. |
 | MAS Ingeniería | Prácticas frontend marzo–junio 2026; kiosco Angular, TypeScript/RxJS. | Contrastar cualquier ampliación de responsabilidades. |
 | Leasba | Prácticas marzo–mayo 2023; Business Central y AL. | Conservar atribución de prácticas. |
 | UDON, PEZ TOMILLO SL y Alsea | Puestos y periodos del copy aprobado el 5 de noviembre, hoy en traducciones. | No inferir duración total sumando periodos parciales. |
-| Hilton Foods | Entrada actual de logística en Zaandam, septiembre 2020–enero 2021. | El registro del 5 de noviembre no la incluye; localizar procedencia específica antes de ampliar su relato. |
+| Hilton Foods | Logística en Zaandam, octubre 2018–enero 2019, según EGO y export de LinkedIn coincidentes. | Periodo corregido con aprobación explícita el 17-11; sin ampliar funciones. |
 
-Tres años de hostelería mientras financiaba estudios es contexto previamente aprobado, no una métrica a recalcular con meses incompletos. La jerarquía visual está implementada; la revisión editorial del relato de transición sigue pendiente.
+Tres años de hostelería mientras financiaba estudios es contexto previamente aprobado, no una métrica a recalcular con meses incompletos. El texto de transición aprobado es «Trabajé en cocina mientras estudiaba» / “I worked in kitchens while studying”. La jerarquía visual está implementada.
 
 Formación actual: Tokio School, máster móvil enero 2024–marzo 2026; DAM, IES San Andrés, noviembre 2021–mayo 2023. Las credenciales activas están en Education.tsx: Elev8, IBM AI Fundamentals, BIG School y Scrum. Revisar destinos/fechas antes del cierre; una descripción de curso no acredita dominio profesional. BIG School no tiene enlace activo.
 
@@ -33,8 +33,8 @@ Esta tabla es punto de partida para la fase 0, no acredita ejecución completa. 
 | BD Películas | Catálogo SQLite, importación CSV incremental, enriquecimiento TMDB/OMDb y dashboard Python/HTML. | Demo configurada en catálogo. Hubo un hallazgo histórico de datos personales; verificar destino y capturas actuales, sin asumir que persiste o se resolvió. |
 | Casa Húmedo | Concepto personal de restaurante; presentación, carta y propuesta de reservas. No afirmar cliente o servicio comercial operativo. | Demo configurada, nuevas capturas y vídeos del propietario. Contrastar diferencia entre propuesta y backend funcional. |
 | Sync App | Android en desarrollo; Health Connect y análisis por reglas. Medios demo con datos ficticios. | Código privado según revisión histórica; comprobar estado actual. Coaching con IA sigue previsto, no probado por AI Insights. |
-| Copiloto + Cerebro | Asistencia a investigación de incidencias y conocimiento personal; sistemas separados, supervisión humana. | Texto actual publicado; documentar fuente y límites profesionales antes de añadir detalles. |
-| AE Agent Harness | Marco documental de especialistas IA en desarrollo; ilustraciones conceptuales. | Contrastar documentación actual; compatibilidad práctica entre plataformas pendiente de verificar. |
+| Copiloto + Cerebro | Asistencia a investigación de incidencias y conocimiento personal; sistemas separados, supervisión humana. | Alcance del flujo documentado en EGO y aprobado el 17-11; no añadir detalles internos sin revisión. |
+| AE Agent Harness | Marco documental de especialistas IA en desarrollo; ilustraciones conceptuales. | Ramas VECTOR/ATLAS revisadas el 17-11; presentadas como conceptos por petición expresa. Compatibilidad general pendiente. |
 
 ## Medios
 

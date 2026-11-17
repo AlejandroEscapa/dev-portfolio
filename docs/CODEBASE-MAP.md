@@ -1,24 +1,14 @@
 # Mapa y estado del portfolio
 
-Actualizado el 15 de noviembre de 2026. Describe implementación y localización; el único plan pendiente es el [roadmap de cierre](design/2026-11-11-roadmap-anti-slop.md).
+Actualizado el 17 de noviembre de 2026. Describe implementación y localización; el único plan pendiente es el [roadmap de cierre](design/2026-11-11-roadmap-anti-slop.md).
 
 ## Estado y entrada al trabajo
 
-Checkout inspeccionado: `main`, HEAD `e79169c`. Antes de esta revisión ya había
-cambios locales en Education, Experience y sus pruebas, catálogo y sus pruebas,
-traducciones, CSS y la prueba de anclas de Index. Se conservan; este documento
-incluye su comportamiento actual sin atribuirles un commit todavía.
+Checkout actual: `codex/copy-review-2026-11-17`, base `b9d5858` traída de origin/main. Copy revisado con el propietario y aplicado localmente; sin commit, push ni despliegue. Los cambios aprobados y fuentes están en [el registro editorial](content/2026-11-17-investigacion-copy.md). Hay artefactos sin seguimiento anteriores en `.taste-skill/` y `graphify-out/`; conservarlos.
 
-Hitos: `5ef1685` integró el rediseño; `e868504` consolidó flujo de proyectos,
-contacto y tipografía; `a6a2dfb` refinó experiencia; `e79169c` ajustó galerías/copy.
-Comprobar `git status` al retomar. No asumir sincronización remota ni estado de
-otras carpetas a partir de informes históricos.
+Cierre local del 17-11: build/typecheck correctos, 159 pruebas unitarias en 41 archivos y 39 E2E Chromium correctas. Lint sin errores: 20 avisos (10 en la copia auxiliar `.taste-skill/ci-review/`). El presupuesto `perf:budget` pasa: JavaScript inicial 77,5 KB gzip / 80 KB y CSS 26,4 / 30 KB. Los relatos largos se separan del catálogo inicial y se cargan con archivo/detalle. El cálculo es el del script del presupuesto, distinto del gzip mostrado por Vite.
 
-Verificación local del 15-11-2026: build/typecheck correctos, 145 pruebas en 39
-archivos correctas, lint sin errores y con 10 avisos. Presupuesto JS incumplido
-(88.760 B gzip / 81.920 B). E2E: el 16-11-2026 se instaló Chromium de Playwright, se actualizaron
-expectativas anteriores al rediseño y pasaron 34 pruebas en Chromium. No acredita revisión visual,
-accesibilidad completa ni commit servido por Vercel. Detalles en el roadmap.
+Revisión sobre build a 320/390/768/1440 en ES/EN: portada, archivo y siete fichas (72 combinaciones); sin overflow horizontal de página ni recorte medido en texto/listas de las cuatro tarjetas abiertas. Capturas revisadas por hojas de contacto, incluidos nuevos bloques y formación. No acredita accesibilidad completa, lector de pantalla, ejecución de aplicaciones externas ni despliegue. No confundir pruebas de geometría con evaluación completa de toda la página.
 
 ## Rutas y composición
 
@@ -36,7 +26,7 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 ## Responsabilidades
 
 - data/case-studies.ts: siete casos, orden, categorías, estado, tecnologías, URLs y medios; ajuste selectivo de imagen card/detail.
-- i18n/translations.ts y context/LanguageContext.tsx: ES/EN y persistencia.
+- i18n/translations.ts y context/LanguageContext.tsx: ES/EN y persistencia; i18n/case-story-translations.ts contiene los relatos extensos que comparten el archivo lazy y las fichas lazy.
 - ProjectMedia.tsx: imagen/vídeo, preview, encuadre y fallback si falla el recurso.
 - ProjectGallery.tsx: selección de diapositiva, flechas/puntos y teclado; sin controles con cero/un medio.
 - ProjectStory.tsx: relato inferior estático; las listas story.features y story.details de cada caso determinan sus entradas. Los grupos vacíos y el enlace al relato ausente se omiten. Añadir las claves de título y cuerpo en ambos idiomas; no reintroducir contracción.

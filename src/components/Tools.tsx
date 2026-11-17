@@ -3,10 +3,10 @@ import { ArrowRight, Database, Workflow } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const groups = [
-  { id: "mobile", tools: [["Kotlin", "kotlin"], ["Swift", "swift"], ["Android", "android"]] },
-  { id: "web", tools: [["React", "react"], ["TypeScript", "typescript"], ["Angular", "angular"], ["Tailwind CSS", "tailwindcss"], ["Git", "git"]] },
-  { id: "data", tools: [["PHP", "php"], ["Laravel", "laravel"], ["SQL Server", ""], ["Python", "python"], ["SQLite", "sqlite"]] },
-  { id: "ai", tools: [["Claude", "claude"], ["Cursor", "cursor"], ["MCP", ""], ["Skills", ""]] },
+  { id: "mobile", tools: [["Kotlin", "kotlin"], ["Jetpack Compose", "android"], ["Android", "android"], ["Swift", "swift"], ["SwiftUI", "swift"]] },
+  { id: "web", tools: [["Angular", "angular"], ["TypeScript", "typescript"], ["React", "react"], ["Tailwind CSS", "tailwindcss"]] },
+  { id: "data", tools: [["PHP", "php"], ["Laravel", "laravel"], ["SQL Server", ""], ["MySQL", ""], ["Python", "python"], ["SQLite", "sqlite"]] },
+  { id: "ai", tools: [["Claude Code", "claude"], ["Cursor", "cursor"], ["MCP", ""], ["Skills", ""]] },
 ];
 export function Tools() {
   const { t } = useLanguage();

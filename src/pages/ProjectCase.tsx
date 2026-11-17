@@ -41,6 +41,7 @@ export default function ProjectCase() {
         <div className="case-info">
           {project.detailKey && <p className="case-detail case-detail--standard">{t(project.detailKey)}</p>}
           {project.id === "sync-app" && <p className="case-detail">{t("case.sync.demo_note")}</p>}
+          {project.id === "casahumedo" && <p className="case-detail">{t("case.casahumedo.demo_note")}</p>}
           <p className="case-detail">{t(`case.category.${project.category}`)}</p>
           {project.technologies.length > 0 && <><h2>{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></>}
           {project.privateRepository ? <><button className="button button-primary" type="button" disabled>{t("case.repository_unavailable")}</button> <a className="button button-quiet" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a></> : project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}

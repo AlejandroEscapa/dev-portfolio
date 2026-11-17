@@ -21,12 +21,12 @@ describe("tools gallery", () => {
     expect(screen.getByText("React")).toBeVisible();
     fireEvent.focus(screen.getByRole("button", { name: "Applied AI" }));
     expect(screen.getByRole("button", { name: "Applied AI" })).toHaveAttribute("aria-expanded", "true");
-    expect(within(screen.getByRole("region", { name: "Applied AI" })).getByText("Claude")).toBeVisible();
+    expect(within(screen.getByRole("region", { name: "Applied AI" })).getByText("Claude Code")).toBeVisible();
   });
   it("does not switch categories when cards move under a stationary pointer", () => {
     render(<LanguageProvider><Tools /></LanguageProvider>);
     const frontend = screen.getByRole("button", { name: "Frontend" });
-    const backend = screen.getByRole("button", { name: "Backend" });
+    const backend = screen.getByRole("button", { name: "Backend & data" });
     mousePointer(frontend.closest("article")!, "pointermove", 300, 200);
     mousePointer(backend.closest("article")!, "pointermove", 300, 200);
     expect(frontend).toHaveAttribute("aria-expanded", "true");

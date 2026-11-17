@@ -135,7 +135,7 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 }
 @media (hover: none) { .tools-card, .tools-card h3 { transition-property: background, border-color; } .tools-label-idle, .tools-label-active { transition: none; } .tools-panel:not([hidden]) { animation: none; } }
 @media (max-width: 760px) {
-  .tools-card { flex-basis: 4.5rem; height: 22rem; }
+  .tools-card { flex-basis: 4.5rem; height: auto; min-height: 22rem; }
   .tools-grid.is-idle .tools-card { flex-basis: 7rem; }
   .tools-label-idle { font-size: 1rem; }
   .tools-grid.is-idle .tools-scroll-cue { display: block; }
