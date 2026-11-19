@@ -8,8 +8,8 @@ const experience = [
   { id: "udon", organization: "Udon Asian Food", technologies: [], software: false },
   { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false },
   { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL", "Java"], software: true },
-  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false },
   { id: "alsea", organization: "Alsea", technologies: [], software: false },
+  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false },
 ];
 
 function ExperienceList({ items, label, compact = false }: { items: typeof experience; label: string; compact?: boolean }) {
@@ -45,7 +45,7 @@ export function Experience() {
       </div>
       <div className="experience-chapter">
         <h3><button type="button" className="experience-chapter-trigger" aria-expanded={previousOpen} aria-controls="experience-previous" data-state={previousOpen ? "open" : "closed"} onClick={() => setPreviousOpen(open => !open)}>
-          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">Udon · Pez Tomillo · Hilton Foods · Alsea</span></span><ChevronDown size={22} aria-hidden="true" />
+          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">Udon · Pez Tomillo · Alsea · Hilton Foods</span></span><ChevronDown size={22} aria-hidden="true" />
         </button></h3>
         <div id="experience-previous" className="experience-chapter-content experience-chapter-content--previous" data-state={previousOpen ? "open" : "closed"} hidden={!previousOpen}>
           <ExperienceList items={experience.filter(item => !item.software)} label={t("experience.previous")} compact />
