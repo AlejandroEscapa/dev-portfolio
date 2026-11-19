@@ -1,3 +1,0 @@
-import { chromium } from '@playwright/test';
-const b=await chromium.launch();
-for (const width of [390,1440]) for (const lang of ['en','es']) {const p=await b.newPage({viewport:{width,height:900}}); await p.addInitScript(l=>localStorage.setItem('portfolio-lang',l),lang); await p.goto('http://127.0.0.1:4178/projects/casahumedo',{waitUntil:'networkidle'}); await p.locator('.case-story').screenshot({path:`.taste-skill/casa-story-${width}-${lang}.png`}); console.log(width,lang,'overflow',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),'story',await p.locator('.case-story').innerText()); await p.close();} await b.close();

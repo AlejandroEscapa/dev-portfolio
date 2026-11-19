@@ -16,12 +16,12 @@ editorial website. The public routes are `/`, `/projects`, and
 - Project catalog: `src/data/case-studies.ts`
 - Public copy: `src/i18n/translations.ts`
 - Current state and code map: `docs/CODEBASE-MAP.md`.
-- Active completion roadmap: `docs/design/2026-11-11-roadmap-anti-slop.md`,
-  consolidated on 2026-11-15. Completed proposals were removed; remaining work lives there.
+- Active completion roadmap: `docs/ROADMAP.md`,
+  It lists only remaining work.
 - Visual direction: `DESIGN.md`; content provenance: `docs/content/CONTENT.md`.
   Read the map and current roadmap phase first; load other references as needed.
 - Contact is a form that prepares a `mailto:` draft via `src/lib/contact-mailto.ts`. There is no message backend or automatic sending.
-- Vercel project: `spark-portfolio`; canonical domain: `https://aoe-dev.vercel.app`.
+- Vercel project: `dev-portfolio`; canonical domain: `https://aoe-dev.vercel.app`.
   Update canonical, Open Graph, and JSON-LD values in `index.html` if the
   production domain changes.
 
