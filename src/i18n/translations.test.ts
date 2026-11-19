@@ -18,8 +18,8 @@ describe("public portfolio translations", () => {
   });
 
   it("presents the agreed full-stack positioning", () => {
-    expect(translations.es["home.role"]).toBe("Desarrollador full-stack · Web y móvil");
-    expect(translations.en["home.role"]).toBe("Full-Stack Developer · Web & Mobile");
+    expect(translations.es["home.role"]).toBe("Desarrollador full-stack");
+    expect(translations.en["home.role"]).toBe("Full-Stack Developer");
     expect(translations.es["home.lede"]).toContain("sistema de gestión de almacén en producción");
     expect(translations.en["home.lede"]).toContain("warehouse management system in production");
   });
