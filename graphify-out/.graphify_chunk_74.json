@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "public_images_projects_matchvision_news_visual",
+      "label": "MatchVision: noticia destacada",
+      "file_type": "image",
+      "description": "Tarjeta de noticia deportiva con foto de celebración, titular, fuente, fecha y acceso al artículo.",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\matchvision-news.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_projects_matchvision_news_contenido_visual",
+      "label": "Tarjeta de noticia deportiva con foto de celebración, titular, fuente, fecha y acceso al artículo.",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\matchvision-news.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_images_projects_matchvision_news_visual",
+      "target": "public_images_projects_matchvision_news_contenido_visual",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\matchvision-news.webp",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\matchvision-news.webp": 0
+  }
+}

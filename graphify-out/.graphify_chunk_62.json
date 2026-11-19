@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "public_images_projects_casa_resumen_visual",
+      "label": "Casa Húmedo: resumen de interfaz",
+      "file_type": "image",
+      "description": "Fila de cuatro bloques sobre reseñas, reserva directa, confirmación y ubicación; los números y promesas son contenido visual no verificado.",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\casa-resumen.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_projects_casa_resumen_contenido_visual",
+      "label": "Fila de cuatro bloques sobre reseñas, reserva directa, confirmación y ubicación; los números y promesas son contenido visual no verificado.",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\casa-resumen.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_images_projects_casa_resumen_visual",
+      "target": "public_images_projects_casa_resumen_contenido_visual",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\casa-resumen.webp",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\casa-resumen.webp": 0
+  }
+}

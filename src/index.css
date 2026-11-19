@@ -357,7 +357,7 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 .case-info h2 { margin: 0 0 1rem; font-size: var(--text-detail-title); }.case-info p { color: hsl(var(--muted-foreground)); line-height: 1.75; }.case-info .case-detail { margin-bottom: 1.5rem; }
 .technology-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; padding: 0; list-style: none; }.technology-list li { padding: .5rem .7rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius-sm); color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy { animation: hero-arrive .6s ease-out both; }
+  .hero-copy { animation: hero-arrive .6s ease-out; }
   @keyframes hero-arrive { from { opacity: .6; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 }
 @supports (animation-timeline: view()) {

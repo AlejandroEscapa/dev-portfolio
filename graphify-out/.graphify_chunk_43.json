@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "id": "public_images_projects_ae_harness_definicion_visual_asset",
+      "label": "Conceptual illustration: geometric specialist definitions and layered documents",
+      "file_type": "image",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\ae-harness-definicion.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Visual inspection of the asset only; does not verify product operation or publication rights."
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_images_projects_ae_harness_definicion_visual_asset",
+      "target": "docs_media_review_ae_agent_harness_01_definicion_visual_asset",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\ae-harness-definicion.webp",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\ae-harness-definicion.webp": 0
+  },
+  "token_usage_status": "unavailable_from_host_agent_tool"
+}

@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "public_images_projects_matchvision_matches_visual",
+      "label": "MatchVision: partidos vacíos",
+      "file_type": "image",
+      "description": "Pantalla de partidos con fecha, recarga, cero resultados y mensaje explícito de ausencia de partidos.",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\matchvision-matches.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_projects_matchvision_matches_contenido_visual",
+      "label": "Pantalla de partidos con fecha, recarga, cero resultados y mensaje explícito de ausencia de partidos.",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\matchvision-matches.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_images_projects_matchvision_matches_visual",
+      "target": "public_images_projects_matchvision_matches_contenido_visual",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\matchvision-matches.webp",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\matchvision-matches.webp": 0
+  }
+}

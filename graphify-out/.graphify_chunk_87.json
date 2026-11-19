@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "public_images_stack_ai_assistant_visual",
+      "label": "Stack: asistente ilustrado",
+      "file_type": "image",
+      "description": "Ilustración verdosa de interfaz de chat con icono de robot conectado a documentos, imágenes, código, engranaje y gráfico.",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\stack\\ai-assistant.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_stack_ai_assistant_contenido_visual",
+      "label": "Ilustración verdosa de interfaz de chat con icono de robot conectado a documentos, imágenes, código, engranaje y gráfico.",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\stack\\ai-assistant.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_images_stack_ai_assistant_visual",
+      "target": "public_images_stack_ai_assistant_contenido_visual",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\stack\\ai-assistant.webp",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\stack\\ai-assistant.webp": 0
+  }
+}

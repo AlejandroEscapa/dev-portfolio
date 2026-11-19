@@ -1,0 +1,2 @@
+import { chromium } from '@playwright/test';
+const b=await chromium.launch(); for(const width of [390,876,1440]) { const p=await b.newPage({viewport:{width,height:900}}); await p.goto('http://127.0.0.1:4173/projects/bd-peliculas',{waitUntil:'networkidle'}); const gallery=p.locator('.case-gallery'); for(let i=1;i<=5;i++){await p.getByRole('button',{name:`Go to slide ${i}`}).click(); await gallery.locator('img').evaluate(img=>img.decode()); await gallery.screenshot({path:`.taste-skill/bd-${width}-${i}.png`});} await p.close();} await b.close();

@@ -7,7 +7,7 @@ describe("route metadata", () => {
   it("keeps the home identity consistent with the selected language", () => {
     for (const lang of ["en", "es"] as const) {
       const role = translations[lang]["home.role"].split(" · ")[0];
-      expect(getRouteMetadata("/", lang).title).toBe(`Alejandro Olivares Escapa — ${role}`);
+      expect(getRouteMetadata("/", lang).title).toBe(`Alejandro Olivares — ${role}`);
       expect(getRouteMetadata("/", lang).description).toBe(translations[lang]["home.lede"]);
     }
   });
@@ -25,12 +25,13 @@ describe("route metadata", () => {
     expect(person.jobTitle).toBe(translations.en["home.role"].split(" · ")[0]);
   });
   it("normalizes trailing slashes and localizes known routes", () => {
-    expect(getRouteMetadata("/projects/", "en").title).toBe("Projects — Alejandro Olivares Escapa");
+    expect(getRouteMetadata("/projects/", "en").title).toBe("Projects — Alejandro Olivares");
     expect(getRouteMetadata("/projects/gamevision/", "es")).toMatchObject({
-      title: "GameVision — Alejandro Olivares Escapa",
+      title: "GameVision — Alejandro Olivares",
       canonical: "https://aoe-dev.vercel.app/projects/gamevision",
     });
-    expect(getRouteMetadata("/projects/missing", "en").title).toMatch(/^404/);
+    expect(getRouteMetadata("/projects/missing", "en").title).toBe("Page Not Found — Alejandro Olivares");
+    expect(getRouteMetadata("/missing", "es").title).toBe("Página no encontrada — Alejandro Olivares");
   });
 
   it("keeps in-development status in each project preview description", () => {
