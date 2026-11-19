@@ -15,8 +15,8 @@ const experience = [
 function ExperienceList({ items, label, compact = false }: { items: typeof experience; label: string; compact?: boolean }) {
   const { t } = useLanguage();
   return <ol className={compact ? "experience-list experience-list--previous" : "experience-list"} aria-label={label}>{items.map(item => <li key={item.id} className={`experience-entry${item.id === "creators" ? " experience-entry--featured" : ""}`}>
-    <article><div className="experience-entry-header"><h4>{t(`experience.${item.id}.role`)}</h4><div className="experience-entry-meta"><p className="experience-organization">{item.organization}</p><p className="experience-period">{t(`experience.${item.id}.period`)}</p></div></div>{!compact && <><p>{t(`experience.${item.id}.detail`)}</p>
-      {item.technologies.length > 0 && <ul className="technology-list">{item.technologies.map(technology => <li key={technology}>{technology}</li>)}</ul>}</>}
+    <article><div className="experience-entry-header"><h4>{t(`experience.${item.id}.role`)}</h4><div className="experience-entry-meta"><p className="experience-organization">{item.organization}</p><p className="experience-period">{t(`experience.${item.id}.period`)}</p></div></div><p>{t(`experience.${item.id}.detail`)}</p>
+      {item.technologies.length > 0 && <ul className="technology-list">{item.technologies.map(technology => <li key={technology}>{technology}</li>)}</ul>}
     </article>
   </li>)}</ol>;
 }
