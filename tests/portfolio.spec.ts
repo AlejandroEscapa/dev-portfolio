@@ -31,7 +31,7 @@ test("mobile menu closes after navigating to a home section", async ({ page }) =
 test("trailing slashes keep the metadata of known routes", async ({ page }) => {
   for (const [path, title] of [["/projects/", "Projects"], ["/projects/gamevision/", "GameVision"]]) {
     await page.goto(path);
-    await expect(page).toHaveTitle(`${title} — Alejandro Olivares Escapa`);
+    await expect(page).toHaveTitle(`${title} — Alejandro Olivares`);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://aoe-dev.vercel.app${path.slice(0, -1)}`);
   }
 });
@@ -85,7 +85,7 @@ test("project routes survive direct navigation, reload and browser history", asy
   await expect(page.getByRole("link", { name: /GameVision/ })).toHaveAttribute("href", "/projects/gamevision");
   await page.goto("/projects/gamevision");
   await expect(page.getByRole("heading", { name: "GameVision" })).toBeVisible();
-  await expect(page).toHaveTitle("GameVision — Alejandro Olivares Escapa");
+  await expect(page).toHaveTitle("GameVision — Alejandro Olivares");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://aoe-dev.vercel.app/projects/gamevision");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://aoe-dev.vercel.app/projects/gamevision");
   await page.reload();
