@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "public_images_projects_casa_carta_video_visual",
+      "label": "Casa Húmedo: carta de brasa",
+      "file_type": "image",
+      "description": "Composición oscura con imagen de carne sobre brasas, títulos editoriales, platos y botón de carta.",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\casa-carta-video.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_projects_casa_carta_video_contenido_visual",
+      "label": "Composición oscura con imagen de carne sobre brasas, títulos editoriales, platos y botón de carta.",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\casa-carta-video.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_images_projects_casa_carta_video_visual",
+      "target": "public_images_projects_casa_carta_video_contenido_visual",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\casa-carta-video.webp",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\casa-carta-video.webp": 0
+  }
+}

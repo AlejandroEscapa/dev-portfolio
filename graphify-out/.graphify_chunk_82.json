@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "public_images_projects_sync_metricas2_visual",
+      "label": "Sync: actividad",
+      "file_type": "image",
+      "description": "Recorte de tarjetas de pasos y peso, acción de actualizar peso y navegación inferior.",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\sync-metricas2.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_images_projects_sync_metricas2_contenido_visual",
+      "label": "Recorte de tarjetas de pasos y peso, acción de actualizar peso y navegación inferior.",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\sync-metricas2.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_images_projects_sync_metricas2_visual",
+      "target": "public_images_projects_sync_metricas2_contenido_visual",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\sync-metricas2.webp",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\projects\\sync-metricas2.webp": 0
+  }
+}

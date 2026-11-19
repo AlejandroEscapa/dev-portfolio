@@ -1,0 +1,224 @@
+{
+  "files": 354,
+  "detected": 344,
+  "code_files": 237,
+  "documents": 11,
+  "images": 92,
+  "video_transcripts": 0,
+  "untranscribed_videos": [
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\docs\\assets\\flip-check.webm",
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\videos\\casa-carta-sin-audio.mp4",
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\videos\\casa-filosofia-sin-audio.mp4",
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\videos\\casa-humedo-portfolio.mp4"
+  ],
+  "skipped_sensitive": [
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\src\\styles\\tokens\\tokens.index.json"
+  ],
+  "token_usage": "unavailable in agent tool; zero placeholders are not measured cost",
+  "health": {
+    "node_count": 1700,
+    "unverified_node_count": 0,
+    "raw_edge_count": 4286,
+    "non_object_edges": 0,
+    "missing_endpoint_edges": 0,
+    "dangling_endpoint_edges": 34,
+    "external_reference_edges": 21,
+    "self_loop_edges": 1,
+    "valid_candidate_edges": 4231,
+    "exact_duplicate_edges": 1,
+    "directed_unique_endpoint_pairs": 4184,
+    "directed_same_endpoint_collapsed_edges": 47,
+    "undirected_unique_endpoint_pairs": 4184,
+    "undirected_same_endpoint_collapsed_edges": 47,
+    "same_endpoint_group_count": 41,
+    "relation_variant_groups": 18,
+    "source_file_variant_groups": 0,
+    "source_location_variant_groups": 22,
+    "context_variant_groups": 0,
+    "post_build_graph_type": "Graph",
+    "post_build_node_count": 1723,
+    "post_build_edge_count": 4119,
+    "post_build_error": "",
+    "producer_suppression": {
+      "path": "C:\\Users\\aleja\\AppData\\Roaming\\Python\\Python315\\site-packages\\graphify\\extract.py",
+      "total_sites": 12,
+      "sites": [
+        {
+          "line": 1887,
+          "name": "seen_ids",
+          "tuple_arity": 0,
+          "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+        },
+        {
+          "line": 2582,
+          "name": "seen_ids",
+          "tuple_arity": 0,
+          "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+        },
+        {
+          "line": 2584,
+          "name": "seen_doc_refs",
+          "tuple_arity": 0,
+          "sample": "seen_doc_refs: set[str] = set()"
+        },
+        {
+          "line": 3251,
+          "name": "seen_ids",
+          "tuple_arity": 0,
+          "sample": "seen_ids: set[str] = {n[\"id\"] for n in nodes}"
+        },
+        {
+          "line": 3398,
+          "name": "seen_ids",
+          "tuple_arity": 0,
+          "sample": "seen_ids = {n.get(\"id\") for n in nodes}"
+        },
+        {
+          "line": 4812,
+          "name": "seen_keys",
+          "tuple_arity": 0,
+          "sample": "seen_keys: set[tuple] = set()"
+        },
+        {
+          "line": 4998,
+          "name": "seen_keys",
+          "tuple_arity": 0,
+          "sample": "seen_keys: set[tuple] = set()"
+        },
+        {
+          "line": 9409,
+          "name": "seen_ids",
+          "tuple_arity": 0,
+          "sample": "seen_ids: set[str] = set()"
+        },
+        {
+          "line": 9517,
+          "name": "seen_ids",
+          "tuple_arity": 0,
+          "sample": "seen_ids: set[str] = set()"
+        },
+        {
+          "line": 9596,
+          "name": "seen_ids",
+          "tuple_arity": 0,
+          "sample": "seen_ids: set[str] = set()"
+        },
+        {
+          "line": 10121,
+          "name": "seen_ids",
+          "tuple_arity": 0,
+          "sample": "seen_ids: set[str] = set()"
+        },
+        {
+          "line": 10122,
+          "name": "seen_edges",
+          "tuple_arity": 4,
+          "sample": "seen_edges: set[tuple[str, str, str, str | None]] = set()"
+        }
+      ],
+      "error": ""
+    },
+    "examples": [
+      {
+        "source": "github_workflows_ci_verify_steps",
+        "target": "github_workflows_ci_steps_run",
+        "edge_count": 8,
+        "relations": [
+          "contains"
+        ],
+        "source_files": [
+          ".github/workflows/ci.yml"
+        ],
+        "source_locations": [
+          "L17",
+          "L18",
+          "L19",
+          "L20",
+          "L21",
+          "L22",
+          "L23",
+          "L24"
+        ],
+        "contexts": [
+          ""
+        ]
+      },
+      {
+        "source": "github_workflows_ci_verify_steps",
+        "target": "github_workflows_ci_steps_uses",
+        "edge_count": 2,
+        "relations": [
+          "contains"
+        ],
+        "source_files": [
+          ".github/workflows/ci.yml"
+        ],
+        "source_locations": [
+          "L12",
+          "L13"
+        ],
+        "contexts": [
+          ""
+        ]
+      },
+      {
+        "source": "src_components_cli_cliterminal_test",
+        "target": "src_components_cli_cliterminal_test_harness",
+        "edge_count": 2,
+        "relations": [
+          "calls",
+          "contains"
+        ],
+        "source_files": [
+          "src/components/cli/CliTerminal.test.tsx"
+        ],
+        "source_locations": [
+          "L20",
+          "L8"
+        ],
+        "contexts": [
+          "",
+          "call"
+        ]
+      },
+      {
+        "source": "src_components_fx_decryptedtext",
+        "target": "ref_framer_motion",
+        "edge_count": 2,
+        "relations": [
+          "imports_from"
+        ],
+        "source_files": [
+          "src/components/fx/DecryptedText.tsx"
+        ],
+        "source_locations": [
+          "L4",
+          "L5"
+        ],
+        "contexts": [
+          "import"
+        ]
+      },
+      {
+        "source": "src_components_fx_magnetic_test",
+        "target": "src_hooks_usemediaquery_usemediaquery",
+        "edge_count": 2,
+        "relations": [
+          "imports",
+          "indirect_call"
+        ],
+        "source_files": [
+          "src/components/fx/Magnetic.test.tsx"
+        ],
+        "source_locations": [
+          "L21",
+          "L3"
+        ],
+        "contexts": [
+          "argument",
+          "import"
+        ]
+      }
+    ]
+  }
+}

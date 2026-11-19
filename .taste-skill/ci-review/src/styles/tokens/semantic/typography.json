@@ -1,0 +1,102 @@
+{
+  "$description": "Theme-invariant typography: font families + the display scale + tracking. Fonts loaded via the single Google Fonts <link> in index.html. The scale exists so sections stop inventing their own clamp(): text-* tokens are emitted into Tailwind's --text-* namespace (utilities text-display/text-h1/...) and tracking-* into --tracking-*. Line-heights stay utilities on purpose.",
+  "font-display": {
+    "$value": "\"Space Grotesk\", system-ui, sans-serif",
+    "$type": "fontFamily",
+    "$description": "Editorial headings and display text."
+  },
+  "font-sans": {
+    "$value": "\"Geist\", system-ui, sans-serif",
+    "$type": "fontFamily",
+    "$description": "Body, navigation and interface text."
+  },
+  "font-mono": {
+    "$value": "\"Geist Mono\", ui-monospace, monospace",
+    "$type": "fontFamily",
+    "$description": "Technical labels and compact metadata."
+  },
+  "text-display": {
+    "$value": "clamp(3rem, 7.5vw, 4.25rem)",
+    "$type": "fontSize",
+    "$description": "Fluid editorial display size."
+  },
+  "text-h1": {
+    "$value": "clamp(2rem, 4vw, 3rem)",
+    "$type": "fontSize",
+    "$description": "Fluid section heading size."
+  },
+  "text-h2": {
+    "$value": "clamp(1.875rem, 6.25vw, 3rem)",
+    "$type": "fontSize",
+    "$description": "Sub-headlines (about h2). Calibrated: 30px mobile, 48px from 768 up; interpolates 40-48px in the 640-768 band where the old utility sat at 36."
+  },
+  "text-h3": {
+    "$value": "1.25rem",
+    "$type": "fontSize",
+    "$description": "Card titles at a fixed 20px (the size the text-xl they consumed rendered)."
+  },
+  "text-body": {
+    "$value": "1rem",
+    "$type": "fontSize"
+  },
+  "text-body-sm": {
+    "$value": "0.875rem",
+    "$type": "fontSize"
+  },
+  "text-caption": {
+    "$value": "0.8125rem",
+    "$type": "fontSize"
+  },
+  "text-label": {
+    "$value": "0.75rem",
+    "$type": "fontSize",
+    "$description": "Uppercase tracked micro-labels (the text-xs they rendered before the token)."
+  },
+  "tracking-display": {
+    "$value": "-0.03em",
+    "$type": "dimension",
+    "$description": "Display-size headings; also the h1-h6 base rule (was a -0.04em literal in index.css)."
+  },
+  "tracking-heading": {
+    "$value": "-0.025em",
+    "$type": "dimension",
+    "$description": "Section h2 tracking; calibrated to the tracking-tighter the section headlines actually rendered (-0.02em was the phase-1 aspiration, discarded because it moved the render)."
+  },
+  "tracking-mono": {
+    "$value": "0.02em",
+    "$type": "dimension"
+  },
+  "tracking-label": {
+    "$value": "0.3em",
+    "$type": "dimension",
+    "$description": "Wide uppercase labels; calibrated to the tracking-[0.3em] they rendered before the token (0.24em was the phase-1 aspiration, discarded because it moved the render)."
+  },
+  "text-page-title": {
+    "$value": "clamp(2.25rem, 6vw, 5rem)",
+    "$type": "fontSize"
+  },
+  "text-section-title": {
+    "$value": "clamp(2rem, 4vw, 3rem)",
+    "$type": "fontSize"
+  },
+  "text-chapter-title": {
+    "$value": "clamp(1.5rem, 2.5vw, 2rem)",
+    "$type": "fontSize"
+  },
+  "text-item-title": {
+    "$value": "clamp(1.3125rem, 2.2vw, 1.75rem)",
+    "$type": "fontSize"
+  },
+  "text-detail-title": {
+    "$value": "clamp(1.1875rem, 1.6vw, 1.375rem)",
+    "$type": "fontSize"
+  },
+  "text-intro": {
+    "$value": "clamp(1.0625rem, 1rem + .2vw, 1.125rem)",
+    "$type": "fontSize"
+  },
+  "measure-intro": {
+    "$value": "65ch",
+    "$type": "dimension"
+  }
+}

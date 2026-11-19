@@ -43,7 +43,7 @@ describe("public project catalog", () => {
   });
 
   it("orders all projects and retains their platforms", () => {
-    expect(featuredCaseStudies.map(project => project.id)).toEqual(["gamevision", "matchvision", "sync-app", "casahumedo", "bd-peliculas", "copiloto-cerebro", "ae-agent-harness"]);
+    expect(featuredCaseStudies.map(project => project.id)).toEqual(["bd-peliculas", "gamevision", "matchvision", "sync-app", "casahumedo", "copiloto-cerebro", "ae-agent-harness"]);
     expect(caseStudies.map(project => project.platform)).toEqual(["Android", "iOS", "Web", "Web", "Android", "AI", "AI"]);
     expect(caseStudies.every(project => project.technologies.length > 0)).toBe(true);
     expect(caseStudies.filter(project => project.media).map(project => project.id)).toEqual(["gamevision", "matchvision", "bd-peliculas", "casahumedo", "sync-app", "ae-agent-harness"]);

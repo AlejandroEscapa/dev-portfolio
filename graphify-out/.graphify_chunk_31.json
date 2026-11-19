@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    {
+      "id": "public_images_alejandro_hero_1280_visual_asset",
+      "label": "Faceted portrait with orange shirt and orbital lines, large rendition",
+      "file_type": "image",
+      "source_file": "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\alejandro-hero-1280.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Visual inspection of the asset only; does not verify product operation or publication rights."
+    }
+  ],
+  "edges": [],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\Users\\aleja\\Desktop\\Proyectos\\dev-portfolio\\public\\images\\alejandro-hero-1280.webp": 0
+  },
+  "token_usage_status": "unavailable_from_host_agent_tool"
+}
