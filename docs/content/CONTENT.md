@@ -53,3 +53,9 @@ conserva las fuentes y límites de aquella consulta; no es una comprobación ext
 nueva. Los medios actuales ya están conectados a la web. Su incorporación anterior
 no concede autorización para nuevos medios ni cierra revisiones de privacidad.
 No se han añadido afirmaciones públicas, enlaces ni recursos durante esta revisión.
+
+## Revisión de demos y vista social — 19 de noviembre de 2026
+
+- BD Películas: la ruta pública configurada muestra recomendaciones y sus explicaciones; la ruta `/demo` también permite desplegar razones y consultar fichas. La documentación de medios indica que `/demo` utiliza valoraciones sintéticas. La raíz muestra datos distintos; revisar su procedencia y privacidad antes de difundir el enlace ampliamente.
+- Casa Húmedo: el enlace abre el concepto y el formulario de reserva, pero la propia demo presenta el restaurante y la confirmación como reales y solicita nombre y teléfono sin un aviso visible de simulación. No se envió la reserva: hay que verificar el destino y la persistencia de datos, añadir una identificación clara de demostración y probar el envío con datos sintéticos en un entorno confirmado de prueba antes de priorizar el caso.
+- Vista social: no se ha identificado una imagen social específicamente aprobada. No se añadió `og:image`; queda pendiente seleccionar y aprobar una imagen y comprobar su representación en LinkedIn.
