@@ -77,4 +77,4 @@ Se modificaron localmente `data/persona.md`, `data/skills.md` y `data/proyectos.
 
 ## Verificación del cierre
 
-Verificación final: build/typecheck, 159 pruebas unitarias, 39 E2E Chromium y `perf:budget` correctos; lint 0 errores y 20 avisos de Fast Refresh, de los cuales 10 aparecen también en la copia auxiliar `.taste-skill/ci-review/`. JavaScript inicial 77,5 KB gzip (80 KB de límite), CSS 26,4 KB (30 KB). La geometría de 72 combinaciones se registra en `docs/CODEBASE-MAP.md`; no equivale a auditoría accesible completa. Plan: `docs/design/2026-11-17-copy-closeout.md`.
+Verificación final: build/typecheck, 159 pruebas unitarias, 39 E2E Chromium y `perf:budget` correctos; lint 0 errores y 20 avisos de Fast Refresh, de los cuales 10 aparecen también en la copia auxiliar `.taste-skill/ci-review/`. JavaScript inicial 77,5 KB gzip (80 KB de límite), CSS 26,4 KB (30 KB). La revisión midió 72 combinaciones de ruta, idioma y ancho; no equivale a auditoría accesible completa.

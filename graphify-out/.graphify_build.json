@@ -1,1 +1,0 @@
-{"excludes": [".agents/", ".claude/", ".codex/", ".impeccable/", ".taste-skill/", ".taste-skill-local-before-pull/", ".v2c/"], "gitignore": true}

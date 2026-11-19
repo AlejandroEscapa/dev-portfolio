@@ -75,3 +75,7 @@ repomix-output.xml
 
 # === Scratch del método (superpowers) ===
 .superpowers/
+
+# Generated maps and local review artifacts
+/graphify-out/
+/.taste-skill/

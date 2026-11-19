@@ -1,2 +1,0 @@
-import { chromium } from '@playwright/test';
-const b=await chromium.launch();const p=await b.newPage();await p.addInitScript(()=>localStorage.setItem('portfolio-lang','es'));for(const path of ['/','/projects','/projects/casahumedo']) {const res=await p.goto('https://aoe-dev.vercel.app'+path,{waitUntil:'networkidle'});console.log(path,res.status(),(await p.locator('h1').innerText()),path==='/'?await p.getByText('De los fogones al código').count():'');}await b.close();

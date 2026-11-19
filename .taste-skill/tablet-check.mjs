@@ -1,1 +1,0 @@
-import { chromium } from '@playwright/test';const b=await chromium.launch();const p=await b.newPage({viewport:{width:876,height:830}});await p.goto('http://127.0.0.1:8080/projects/casahumedo',{waitUntil:'networkidle'});await p.screenshot({path:'.taste-skill/casa-tablet-new.png'});await b.close();

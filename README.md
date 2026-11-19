@@ -45,7 +45,7 @@ fuente están en `src/styles/tokens/`; `npm run tokens` genera los archivos de
 `src/styles/generated/`.
 
 Consulta [el estado y mapa del código](docs/CODEBASE-MAP.md) y el
-[roadmap consolidado de cierre](docs/design/2026-11-11-roadmap-anti-slop.md).
+[roadmap consolidado de cierre](docs/ROADMAP.md).
 El roadmap conserva solo el trabajo no cerrado; las propuestas ya implementadas
 se consolidaron en las guías vigentes.
 
@@ -54,10 +54,8 @@ en [CONTENT.md](docs/content/CONTENT.md). Consultarlos según la fase que se tra
 
 ## Publicación
 
-La rama vigente es `main`; la base inspeccionada es `e79169c`, con cambios
-locales posteriores conservados. El proyecto Vercel es `spark-portfolio`. El dominio canónico actual es
-[aoe-dev.vercel.app](https://aoe-dev.vercel.app). Una nueva publicación requiere autorización dentro de su alcance; la revisión
-documental no acredita el commit servido.
+Vercel despliega desde la rama `main` del proyecto `dev-portfolio` al dominio
+[aoe-dev.vercel.app](https://aoe-dev.vercel.app).
 
 ## Mapa del proyecto
 
