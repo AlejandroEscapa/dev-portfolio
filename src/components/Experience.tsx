@@ -5,18 +5,18 @@ import { useLanguage } from "@/context/LanguageContext";
 const experience = [
   { id: "creators", organization: "Creators Co.", technologies: ["PHP", "Laravel", "Android", "SQL Server", "MySQL"], software: true },
   { id: "mas", organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"], software: true },
-  { id: "udon", organization: "Udon Asian Food", technologies: [], software: false },
-  { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false },
+  { id: "udon", organization: "Udon Asian Food", technologies: ["teamwork", "discipline", "pressure"], software: false },
+  { id: "pez", organization: "Pez Tomillo SL", technologies: ["teamwork", "pressure"], software: false },
   { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL", "Java"], software: true },
-  { id: "alsea", organization: "Alsea", technologies: [], software: false },
-  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false },
+  { id: "alsea", organization: "Alsea", technologies: ["teamwork", "discipline"], software: false },
+  { id: "hilton", organization: "Hilton Foods", technologies: ["warehouse", "logistics"], software: false },
 ];
 
 function ExperienceList({ items, label, compact = false }: { items: typeof experience; label: string; compact?: boolean }) {
   const { t } = useLanguage();
   return <ol className={compact ? "experience-list experience-list--previous" : "experience-list"} aria-label={label}>{items.map(item => <li key={item.id} className={`experience-entry${item.id === "creators" ? " experience-entry--featured" : ""}`}>
     <article><div className="experience-entry-header"><h4>{t(`experience.${item.id}.role`)}</h4><div className="experience-entry-meta"><p className="experience-organization">{item.organization}</p><p className="experience-period">{t(`experience.${item.id}.period`)}</p></div></div><p>{t(`experience.${item.id}.detail`)}</p>
-      {item.technologies.length > 0 && <ul className="technology-list">{item.technologies.map(technology => <li key={technology}>{technology}</li>)}</ul>}
+      {item.technologies.length > 0 && <ul className="technology-list">{item.technologies.map(technology => <li key={technology}>{item.software ? technology : t(`experience.skill.${technology}`)}</li>)}</ul>}
     </article>
   </li>)}</ol>;
 }
