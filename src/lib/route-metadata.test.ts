@@ -7,7 +7,7 @@ describe("route metadata", () => {
   it("keeps the home identity consistent with the selected language", () => {
     for (const lang of ["en", "es"] as const) {
       const role = translations[lang]["home.role"];
-      expect(getRouteMetadata("/", lang).title).toBe(`Alejandro Olivares — ${role}`);
+      expect(getRouteMetadata("/", lang).title).toBe(`Alejandro Olivares — ${role} · ${translations[lang]["home.specialty"]}`);
       expect(getRouteMetadata("/", lang).description).toBe(translations[lang]["home.lede"]);
     }
   });
@@ -22,7 +22,7 @@ describe("route metadata", () => {
     }
     expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(description);
     const person = JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!);
-    expect(person.jobTitle).toBe(translations.en["home.role"]);
+    expect(person.jobTitle).toBe(`${translations.en["home.role"]} · ${translations.en["home.specialty"]}`);
   });
   it("normalizes trailing slashes and localizes known routes", () => {
     expect(getRouteMetadata("/projects/", "en").title).toBe("Projects — Alejandro Olivares");

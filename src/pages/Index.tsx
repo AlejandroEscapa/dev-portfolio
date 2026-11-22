@@ -48,7 +48,7 @@ const Index = () => {
       <section className="hero section-wrap" id="home">
         <div className="hero-copy" id="hero">
           <h1>{t("home.identity")}</h1>
-          <p className="hero-role"><span>{t("home.role").split(/(full-stack)/i).map((word, i) => i === 1 ? <span className="hero-role-accent" key={i}>{word}</span> : word)}</span></p>
+          <p className="hero-role"><span>{t("home.role").split(/(full-stack)/i).map((word, i) => i === 1 ? <span className="hero-role-accent" key={i}>{word}</span> : word)}</span><span>{t("home.specialty")}</span></p>
           <p className="hero-lede">{t("home.lede")}</p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} /></Link>

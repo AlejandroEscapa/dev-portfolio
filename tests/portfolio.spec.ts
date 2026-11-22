@@ -2,20 +2,25 @@ import { expect, test } from "@playwright/test";
 import { caseStudies } from "../src/data/case-studies";
 import { getRouteMetadata } from "../src/lib/route-metadata";
 
+const escapeHtmlAttribute = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 test("each public route returns its own metadata without JavaScript", async ({ request }) => {
   for (const path of ["/", "/projects", ...caseStudies.map(({ id }) => `/projects/${id}`)]) {
     const response = await request.get(path);
     expect(response.ok()).toBeTruthy();
     const html = await response.text();
     const { title, description, canonical } = getRouteMetadata(path, "en");
-    expect(html).toContain(`<title>${title}</title>`);
+    const escapedTitle = escapeHtmlAttribute(title);
+    const escapedDescription = escapeHtmlAttribute(description);
+    expect(html).toContain(`<title>${escapedTitle}</title>`);
     expect(html).toContain(`href="${canonical}"`);
     expect(html).toContain(`property="og:url" content="${canonical}"`);
-    expect(html).toContain(`property="og:title" content="${title}"`);
-    expect(html).toContain(`name="twitter:title" content="${title}"`);
-    expect(html).toContain(`name="description" content="${description}"`);
-    expect(html).toContain(`property="og:description" content="${description}"`);
-    expect(html).toContain(`name="twitter:description" content="${description}"`);
+    expect(html).toContain(`property="og:title" content="${escapedTitle}"`);
+    expect(html).toContain(`name="twitter:title" content="${escapedTitle}"`);
+    expect(html).toContain(`name="description" content="${escapedDescription}"`);
+    expect(html).toContain(`property="og:description" content="${escapedDescription}"`);
+    expect(html).toContain(`name="twitter:description" content="${escapedDescription}"`);
   }
 });
 
