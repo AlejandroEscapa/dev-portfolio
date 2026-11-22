@@ -66,6 +66,9 @@ describe("public project catalog", () => {
         expect(project.githubUrl).toMatch(/^https:\/\/github\.com\/AlejandroEscapa\//);
       }
     }
-    expect(caseStudies.find(({ id }) => id === "bd-peliculas")?.githubUrl).toBeUndefined();
+    const movies = caseStudies.find(({ id }) => id === "bd-peliculas");
+    expect(movies?.githubUrl).toBeUndefined();
+    expect(movies?.demoUrl).toBe("https://bd-peliculas-weld.vercel.app/demo");
+    expect(caseStudies.find(({ id }) => id === "casahumedo")?.demoUrl).toBeUndefined();
   });
 });
