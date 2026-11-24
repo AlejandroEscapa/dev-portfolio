@@ -308,31 +308,30 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
   @keyframes case-scroll-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 }
 .case-summary { max-width: 50rem; margin-top: 1.25rem; color: hsl(var(--muted-foreground)); font-size: 1.2rem; line-height: 1.7; }
-.case-detail--tablet { display: none; }
-@media (min-width: 761px) and (max-width: 1023px) {
-  .case-detail--tablet { display: block; margin-top: 1.5rem; max-width: 65ch; }
-  .case-detail--standard { display: none; }
-}
+.case-overview, .case-media-note, .case-description > .case-field-heading { display: none; }
+.case-visual { min-width: 0; }
+.case-type { display: flex; flex-wrap: wrap; gap: .25rem .4rem; margin: 0 0 1.5rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
+.case-type dd { margin: 0; }
+.case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .case-content { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; margin-top: 2rem; padding-bottom: 2.5rem; }
 .case-gallery { min-width: 0; position: relative; }
 .case-gallery .project-media { aspect-ratio: 16 / 10; height: auto; min-height: 0; border: 1px solid hsl(var(--border)); border-radius: var(--radius-md); padding: 0; }
-.case-story { margin-top: clamp(4rem, 8vw, 7rem); padding-top: clamp(3rem, 5vw, 5rem); border-top: 1px solid hsl(var(--border)); }
+.case-story { margin-top: clamp(3rem, 5vw, 5rem); padding-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid hsl(var(--border)); }
 .case-page { padding-bottom: clamp(4rem, 5vw, 5rem); }
-.case-story > h2 { font-size: var(--text-section-title); }
+.case-story > h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
 .case-story-note { margin-top: 1rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
-.case-story-heading { width: fit-content; max-width: 100%; margin: clamp(2.5rem, 4vw, 4rem) 0 1.5rem; padding-bottom: .65rem; border-bottom: 1px solid hsl(var(--border)); font-size: var(--text-item-title); }
-.case-story-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.case-story-feature { padding: 0 2rem; border-left: 1px solid hsl(var(--border)); }
-.case-story-feature:first-child { padding-left: 0; border-left: 0; }
-.case-story-feature h4 { margin: 0 0 .8rem; font-family: var(--font-display); font-size: var(--text-detail-title); font-weight: 500; }
+.case-story-group { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: clamp(2rem, 4vw, 4rem); margin-top: 2.5rem; }
+.case-story-group + .case-story-group { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid hsl(var(--border)); }
+.case-story-heading { margin: 0; font-size: 1.375rem; line-height: 1.35; }
+.case-story-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
+.case-story-feature h4 { margin: 0 0 .625rem; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.4; font-weight: 600; }
 .case-story-feature p, .case-story-disclosures p { max-width: 65ch; color: hsl(var(--muted-foreground)); line-height: 1.75; }
-.case-story-disclosures { display: grid; gap: .75rem; }
-.case-story-disclosures > div { padding: 0 0 1rem; }
-.case-story-disclosures h4 { font-family: var(--font-display); font-size: var(--text-detail-title); font-weight: 500; margin: 0 0 .65rem; }
+.case-story-disclosures { display: grid; gap: 2rem; }
+.case-story-disclosures h4 { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.4; font-weight: 600; margin: 0 0 .625rem; }
 @media (max-width: 760px) {
-  .case-story-features { grid-template-columns: 1fr; }
-  .case-story-feature, .case-story-feature:first-child { padding: 1.25rem 0; border-left: 0; border-top: 1px solid hsl(var(--border)); }
-  .case-story-feature:first-child { border-top: 0; padding-top: 0; }
+  .case-story-group { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .case-story-group + .case-story-group { margin-top: 2rem; padding-top: 2rem; }
+  .case-story-features { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 .project-media.project-media--bd-peliculas { padding: clamp(.75rem, 2vw, 1.25rem); }
 .project-media.project-media--bd-peliculas img { object-fit: contain; object-position: center; }
@@ -370,12 +369,23 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 @media (min-width: 761px) {
   .case-intro .back-link { margin-bottom: 1rem; }
   .case-summary { margin-top: 1rem; }
-  .case-detail--tablet { margin-top: 1.25rem; }
-  .case-content { margin-top: 1.5rem; padding-bottom: 1.5rem; }
-  .case-info p { line-height: 1.65; }
-  .case-info .case-detail { margin-bottom: .75rem; }
-  .case-info h2 { margin-bottom: .625rem; }
-  .case-info .technology-list { margin-bottom: 1rem; }
+  .case-content { align-items: start; margin-top: 1.5rem; padding-bottom: 1.5rem; }
+  .case-info { display: flex; flex-direction: column; gap: 1.5rem; max-width: none; padding-block: .25rem; }
+  .case-description > .case-field-heading, .case-overview, .case-media-note { display: block; }
+  .case-description .case-detail--standard, .case-mobile-note { display: none; }
+  .case-info .case-field-heading { margin: 0 0 .625rem; font-family: var(--font-body); font-size: .9375rem; line-height: 1.5; font-weight: 700; }
+  .case-info p { margin: 0; line-height: 1.65; }
+  .case-type { margin: 0; line-height: 1.5; }
+  .case-type dt { color: hsl(var(--foreground)); font-size: .9375rem; }
+  .case-info .technology-list { margin: 0; }
+  .case-media-note { max-width: 65ch; margin-top: .75rem; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; }
+}
+@media (min-width: 1024px) {
+  .case-page h1 { max-width: 24ch; font-size: clamp(2.5rem, 4vw, 3.5rem); }
+  .case-summary { display: none; }
+  .case-gallery .project-media { height: 26rem; aspect-ratio: auto; }
+  .case-info { min-height: 26rem; }
+  .case-actions { margin-top: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: hero-arrive .6s ease-out; }
@@ -508,7 +518,6 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 h1, h2, h3, h4 { text-wrap: balance; }
 h4 { letter-spacing: var(--tracking-heading); }
 p { text-wrap: pretty; }
-.case-story-heading { font-size: var(--text-chapter-title); }
 
 /* Tactile feedback for framed controls; keyboard focus remains visible. */
 @media (hover: hover) and (pointer: fine) {

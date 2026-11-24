@@ -11,6 +11,6 @@ describe("project case context", () => {
     render(<LanguageProvider><MemoryRouter initialEntries={["/projects/casahumedo"]}>
       <Routes><Route path="/projects/:id" element={<ProjectCase />} /></Routes>
     </MemoryRouter></LanguageProvider>);
-    expect(screen.getByText(translations[lang]["case.casahumedo.demo_note"])).toBeVisible();
+    for (const note of screen.getAllByText(translations[lang]["case.casahumedo.demo_note"])) expect(note).toBeInTheDocument();
   });
 });

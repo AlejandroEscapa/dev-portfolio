@@ -27,6 +27,7 @@ export default function ProjectCase() {
   };
   const project = caseStudies.find((item) => item.id === id);
   if (!project) return <NotFound />;
+  const mediaNote = project.id === "sync-app" ? "case.sync.demo_note" : project.id === "casahumedo" ? "case.casahumedo.demo_note" : null;
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
     <main id="main" tabIndex={-1} className="section-wrap case-page">
@@ -35,16 +36,23 @@ export default function ProjectCase() {
       <div className="case-intro-main">
       <h1>{t(project.nameKey)}</h1>
       <p className="case-summary">{t(project.summaryKey)}</p>
-      {project.detailKey && <p className="case-detail case-detail--tablet">{t(project.detailKey)}</p>}
       <div className="case-content">
+        <div className="case-visual">
         <ProjectGallery key={project.id} project={project} />
+        {mediaNote && <p className="case-media-note">{t(mediaNote)}</p>}
+        </div>
         <div className="case-info">
-          {project.detailKey && <p className="case-detail case-detail--standard">{t(project.detailKey)}</p>}
-          {project.id === "sync-app" && <p className="case-detail">{t("case.sync.demo_note")}</p>}
-          {project.id === "casahumedo" && <p className="case-detail">{t("case.casahumedo.demo_note")}</p>}
-          <p className="case-detail">{t("case.type")}: {t(`case.category.${project.category}`)}</p>
-          {project.technologies.length > 0 && <><h2>{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></>}
+          <section className="case-description" aria-labelledby="case-description-title">
+            <h2 id="case-description-title" className="case-field-heading">{t("case.description")}</h2>
+            <p className="case-overview">{t(`case.overview.${project.id}`)}</p>
+            {project.detailKey && <p className="case-detail case-detail--standard">{t(project.detailKey)}</p>}
+          </section>
+          {mediaNote && <p className="case-detail case-mobile-note">{t(mediaNote)}</p>}
+          <dl className="case-type"><dt><strong>{t("case.type")}:</strong></dt>{" "}<dd>{t(`case.category.${project.category}`)}</dd></dl>
+          {project.technologies.length > 0 && <section className="case-technologies" aria-labelledby="case-technologies-title"><h2 id="case-technologies-title" className="case-field-heading">{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></section>}
+          <div className="case-actions">
           {project.privateRepository ? <><button className="button button-primary" type="button" disabled>{t("case.repository_unavailable")}</button> <a className="button button-quiet" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a></> : project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}
+          </div>
         </div>
       </div>
       </div>

@@ -21,11 +21,12 @@ su detector binario ni su almacenamiento de informes.
 
 ## Hallazgos corregidos
 
-La publicación incorpora además espacios más compactos en las fichas desde
-761 px y el prefijo bilingüe de tipo de proyecto. Se compararon las medidas de
-los siete casos a 390 px antes y después: sin cambios geométricos. A 1440 px se
-comprueba en ambos idiomas que el bloque de información cabe en la altura de la
-imagen. En tablet se conserva altura flexible para no recortar notas o acciones.
+El ajuste inicial de espacios se amplió a una [plantilla común de las fichas](2026-11-24-project-template.md).
+Desde 1024 px se comprueban una galería y ficha de 26rem, con descripción breve,
+tipo en negrita, tecnologías y acciones en ambos idiomas. En tablet se conserva
+altura flexible. El resumen y la descripción móvil permanecen completos;
+la comparación geométrica sin cambios corresponde al ajuste inicial, anterior
+a la nueva estructura semántica y la revisión de «Sobre el proyecto».
 
 | Prioridad | Ubicación | Problema comprobado | Corrección |
 | --- | --- | --- | --- |
@@ -146,7 +147,7 @@ Resultado final:
   que cubren tablet, escritorio y texto ampliado: todas correctas.
 - Lint: cero errores; diez advertencias de Fast Refresh en archivos ajenos a las
   correcciones, ya presentes antes de esta pasada.
-- Presupuesto gzip de la publicación: JS inicial 78,1 KB / 80 KB y CSS 26,8 KB / 30 KB;
+- Presupuesto gzip de la publicación: JS inicial 78,6 KB / 80 KB y CSS 26,9 KB / 30 KB;
   todos los chunks dentro del presupuesto.
 - Comparación visual: ocho capturas de escritorio sin diferencias de píxel.
 - Diff sin errores de whitespace.
