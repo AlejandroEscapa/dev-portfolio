@@ -182,17 +182,24 @@ test("all cases identify their category and offer available actions", async ({ p
 });
 
 test("desktop case information fits the image height in both languages", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 939 });
-  for (const lang of ["en", "es"]) {
+  for (const width of [1024, 1440]) for (const lang of ["en", "es"]) {
+    await page.setViewportSize({ width, height: 939 });
     await page.goto("/");
     await page.evaluate(locale => localStorage.setItem("portfolio-lang", locale), lang);
     for (const project of caseStudies) {
       await page.goto(`/projects/${project.id}`);
       const info = page.locator(".case-info");
       await expect(info).toContainText(lang === "es" ? "Tipo:" : "Type:");
+      await expect(info.getByRole("heading", { name: lang === "es" ? "Descripción" : "Description", exact: true })).toBeVisible();
+      await expect(page.locator(".case-summary")).toBeHidden();
+      expect(Number(await info.locator(".case-type strong").evaluate(element => getComputedStyle(element).fontWeight))).toBeGreaterThanOrEqual(600);
       const image = await page.locator(".case-gallery .project-media").boundingBox();
       const content = await info.boundingBox();
       expect(content!.height, `${project.id} ${lang}`).toBeLessThanOrEqual(image!.height + 1);
+      expect(image!.height).toBe(416);
+      if (project.id === "sync-app" || project.id === "casahumedo") {
+        await expect(page.locator(".case-media-note:visible, .case-mobile-note:visible")).toHaveCount(1);
+      }
     }
   }
 });

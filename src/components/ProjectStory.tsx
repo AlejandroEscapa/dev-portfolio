@@ -12,23 +12,23 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
   return <section className="case-story" aria-labelledby="case-story-title">
     <h2 id="case-story-title">{t("case.study.title")}</h2>
     {project.id === "ae-agent-harness" && <p className="case-story-note">{t("case.harness.art_note")}</p>}
-    {features.length > 0 && <>
-      <h3 className="case-story-heading">{t("case.study.features")}</h3>
+    {features.length > 0 && <section className="case-story-group" aria-labelledby="case-features-title">
+      <h3 id="case-features-title" className="case-story-heading">{t("case.study.features")}</h3>
       <div className="case-story-features">
         {features.map(key => <div className="case-story-feature" key={key}>
           <h4>{storyText(`${prefix}.${key}.title`)}</h4>
           <p>{storyText(`${prefix}.${key}.body`)}</p>
         </div>)}
       </div>
-    </>}
-    {details.length > 0 && <>
-      <h3 className="case-story-heading">{t("case.study.details")}</h3>
+    </section>}
+    {details.length > 0 && <section className="case-story-group" aria-labelledby="case-implementation-title">
+      <h3 id="case-implementation-title" className="case-story-heading">{t("case.study.details")}</h3>
       <div className="case-story-disclosures">
         {details.map(key => <div key={key}>
           <h4>{storyText(`${prefix}.${key}.title`)}</h4>
           <p>{storyText(`${prefix}.${key}.body`)}</p>
         </div>)}
       </div>
-    </>}
+    </section>}
   </section>;
 }
