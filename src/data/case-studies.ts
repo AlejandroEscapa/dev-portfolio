@@ -150,4 +150,4 @@ const projectOrder = ["gamevision", "matchvision", "sync-app", "casahumedo", "bd
 const aiOrder = ["copiloto-cerebro", "ae-agent-harness"];
 export const projectCases = projectOrder.map(id => caseStudies.find(project => project.id === id)!);
 export const aiCases = aiOrder.map(id => caseStudies.find(project => project.id === id)!);
-export const featuredCaseStudies = [projectCases.find(project => project.id === "bd-peliculas")!, ...projectCases.filter(project => project.id !== "bd-peliculas"), ...aiCases];
+export const featuredCaseStudies = [...projectCases, ...aiCases];

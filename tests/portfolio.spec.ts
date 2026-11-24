@@ -36,7 +36,7 @@ test("mobile menu closes after navigating to a home section", async ({ page }) =
 test("trailing slashes keep the metadata of known routes", async ({ page }) => {
   for (const [path, title] of [["/projects/", "Projects"], ["/projects/gamevision/", "GameVision"]]) {
     await page.goto(path);
-    await expect(page).toHaveTitle(`${title} — Alejandro Olivares`);
+    await expect(page).toHaveTitle(`${title} - Alejandro Olivares`);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://aoe-dev.vercel.app${path.slice(0, -1)}`);
   }
 });
@@ -90,7 +90,7 @@ test("project routes survive direct navigation, reload and browser history", asy
   await expect(page.getByRole("link", { name: /GameVision/ })).toHaveAttribute("href", "/projects/gamevision");
   await page.goto("/projects/gamevision");
   await expect(page.getByRole("heading", { name: "GameVision" })).toBeVisible();
-  await expect(page).toHaveTitle("GameVision — Alejandro Olivares");
+  await expect(page).toHaveTitle("GameVision - Alejandro Olivares");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://aoe-dev.vercel.app/projects/gamevision");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://aoe-dev.vercel.app/projects/gamevision");
   await page.reload();
@@ -173,11 +173,27 @@ test("archive navigation starts at the top and Back restores the project section
 test("all cases identify their category and offer available actions", async ({ page }) => {
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
-    await expect(page.getByText(project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project", { exact: true })).toBeVisible();
+    await expect(page.getByText(`Type: ${project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project"}`, { exact: true })).toBeVisible();
     await expect(page.locator(".technology-list li").first()).toBeVisible();
     if (project.privateRepository) await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toBeDisabled();
     await expect(page.locator(".case-info a.button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
     await expect(page.locator(".project-media")).toBeVisible();
+  }
+});
+
+test("desktop case information fits the image height in both languages", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 939 });
+  for (const lang of ["en", "es"]) {
+    await page.goto("/");
+    await page.evaluate(locale => localStorage.setItem("portfolio-lang", locale), lang);
+    for (const project of caseStudies) {
+      await page.goto(`/projects/${project.id}`);
+      const info = page.locator(".case-info");
+      await expect(info).toContainText(lang === "es" ? "Tipo:" : "Type:");
+      const image = await page.locator(".case-gallery .project-media").boundingBox();
+      const content = await info.boundingBox();
+      expect(content!.height, `${project.id} ${lang}`).toBeLessThanOrEqual(image!.height + 1);
+    }
   }
 });
 

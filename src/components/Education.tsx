@@ -4,7 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 type Credential = { id: string; issuer: string; url?: string; logo?: string; background?: string };
 
 const credentials: Credential[] = [
-  { id: "elev8", issuer: "Elev8 School", logo: "/images/certifications/elev8.jpeg", url: "https://credsverse.com/credentials/e43bf971-c499-4c43-a69a-a546bc3a8be9?preview=1" },
+  { id: "elev8", issuer: "Elev8 School", logo: "/images/certifications/elev8.jpeg", url: "https://aula.elev8.school/cert/1940306502CF" },
   { id: "ibm", issuer: "IBM SkillsBuild", logo: "/images/certifications/ibm.jpeg", url: "https://www.credly.com/badges/1965d5c5-2593-47ca-bed5-a5190bfa7667" },
   { id: "big", issuer: "BIG School", logo: "/images/certifications/big-school.jpeg" },
   { id: "scrum", issuer: "Coursera · IBM", logo: "/images/certifications/ibm.jpeg", url: "https://www.credly.com/badges/faea52d0-ff95-4dcb-87c6-6aba4e7e51bc" },

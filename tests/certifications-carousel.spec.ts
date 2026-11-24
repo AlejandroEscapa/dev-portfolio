@@ -12,6 +12,7 @@ test("certifications form a two by two grid on desktop", async ({ page }) => {
   expect(boxes[2].y).toBeGreaterThan(boxes[0].y);
   expect(boxes[1].x).toBeGreaterThan(boxes[0].x);
   await expect(grid.getByRole("link")).toHaveCount(3);
+  await expect(grid.getByRole("link", { name: "View credential: Bootcamp IA & Agentes Autónomos", exact: true })).toHaveAttribute("href", "https://aula.elev8.school/cert/1940306502CF");
   await expect(grid.getByRole("note", { name: "Credential unavailable" })).toBeVisible();
 });
 

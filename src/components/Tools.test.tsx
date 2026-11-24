@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { Tools } from "./Tools";
@@ -19,7 +19,7 @@ describe("tools gallery", () => {
     fireEvent.click(web);
     expect(web).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("React")).toBeVisible();
-    fireEvent.focus(screen.getByRole("button", { name: "Applied AI" }));
+    act(() => screen.getByRole("button", { name: "Applied AI" }).focus());
     expect(screen.getByRole("button", { name: "Applied AI" })).toHaveAttribute("aria-expanded", "true");
     expect(within(screen.getByRole("region", { name: "Applied AI" })).getByText("Claude Code")).toBeVisible();
   });

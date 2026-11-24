@@ -8,7 +8,7 @@ index.html → src/main.tsx → LanguageProvider → App.tsx.
 
 | Ruta | Página | Función |
 | --- | --- | --- |
-| / | pages/Index.tsx | Hero, catálogo con BD Películas primero y filtros por plataforma en URL, herramientas, experiencia, formación y contacto. |
+| / | pages/Index.tsx | Hero, catálogo con BD Películas después de Casa Húmedo y filtros por plataforma en URL, herramientas, experiencia, formación y contacto. |
 | /projects | pages/ProjectsArchive.tsx | Filas comparativas por móvil, personales e IA, con resumen ampliado, dos aspectos y hasta tres tecnologías; filtros solo en portada. |
 | /projects/:id | pages/ProjectCase.tsx | Galería, resumen, tecnología, acción y relato inferior estático. |
 | Resto / ID desconocido | pages/NotFound.tsx | Estado no encontrado. |
@@ -20,6 +20,7 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - data/case-studies.ts: siete casos, orden, categorías, estado, tecnologías, URLs y medios; ajuste selectivo de imagen card/detail.
 - i18n/translations.ts y context/LanguageContext.tsx: ES/EN y persistencia; i18n/case-story-translations.ts contiene los relatos extensos que comparten el archivo lazy y las fichas lazy.
 - ProjectMedia.tsx: imagen/vídeo, preview, encuadre y fallback si falla el recurso.
+- ProjectCase.tsx muestra «Tipo:» / «Type:» antes de la categoría. Desde 761 px compacta los espacios de la introducción y la ficha; a 1440 px la información de los siete casos cabe en la altura de la imagen. Los estilos móviles conservan su maquetación.
 - ProjectGallery.tsx: selección de diapositiva, flechas/puntos y teclado; sin controles con cero/un medio.
 - ProjectStory.tsx: relato inferior estático; las listas story.features y story.details de cada caso determinan sus entradas. Los grupos vacíos y el enlace al relato ausente se omiten. Añadir las claves de título y cuerpo en ambos idiomas; no reintroducir contracción.
 - Tools.tsx: grupos móvil/frontend/backend/IA; inicialmente cerrados, con dos tecnologías anticipadas por grupo. Paneles separados por trabajo profesional y proyectos/formación; IA comparte un único bloque de trabajo y proyectos.
@@ -27,6 +28,8 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - Education.tsx: dos titulaciones y cuatro credenciales en bento adaptable.
 - index.css y styles/tokens/: presentación y valores fuente. scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.
 - lib/route-metadata.ts, App.tsx, index.html y vite.config.ts: metadatos y HTML por ruta generado en build.
+- Favicon: `public/favicon.png`, exportado de la firma vectorial `public/favicon.svg`, solo trazos sobre fondo transparente. Los títulos de pestaña y metadatos usan un guion corto como separador.
+- Tools incluye una barra sincronizada con el carrusel táctil, oculta cuando no hay desbordamiento. La credencial de Elev8 utiliza `aula.elev8.school/cert/1940306502CF`.
 - portfolio.config.json/lib/config.ts: identidad y destinos de contacto/redes. Formulario en Index prepara un borrador mailto mediante lib/contact-mailto.ts, sin backend; no envía mensajes automáticamente.
 - Componentes heredados pueden seguir en src sin montarse en App/Index. Comprobar consumidores antes de reutilizar o retirar.
 
@@ -55,6 +58,12 @@ package.json y lockfile son autoridad de versiones/comandos. npm run dev genera 
 La verificación actual sustituye las cifras antiguas de `5ef1685`. No convertir
 avisos de tooling ni bloqueos por navegador ausente en defectos confirmados de UI.
 El presupuesto gzip usa el método de scripts/check-bundle-budget.mjs.
+
+La [auditoría responsive del 24 de noviembre](design/2026-11-24-responsive-audit.md)
+registra la matriz de rutas, idiomas, tamaños, texto ampliado y entrada táctil.
+`tests/responsive.spec.ts` amplía la suite de Chromium;
+`playwright.responsive.config.ts` añade Firefox/WebKit con servidor propio en 4174.
+Se conservan los límites de dispositivos físicos y lector de pantalla del informe.
 
 ## Referencias
 
