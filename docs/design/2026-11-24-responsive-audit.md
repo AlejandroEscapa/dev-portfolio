@@ -22,8 +22,8 @@ su detector binario ni su almacenamiento de informes.
 ## Hallazgos corregidos
 
 El ajuste inicial de espacios se amplió a una [plantilla común de las fichas](2026-11-24-project-template.md).
-Desde 1024 px se comprueban una galería y ficha de 26rem, con descripción breve,
-tipo en negrita, tecnologías y acciones en ambos idiomas. En tablet se conserva
+Desde 1024 px se comprueban medios entre 20 y 24rem y ficha con altura natural,
+con descripción breve, tipo en negrita, tecnologías y acciones agrupadas en ambos idiomas. En tablet se conserva
 altura flexible. El resumen y la descripción móvil permanecen completos;
 la comparación geométrica sin cambios corresponde al ajuste inicial, anterior
 a la nueva estructura semántica y la revisión de «Sobre el proyecto».
@@ -147,7 +147,7 @@ Resultado final:
   que cubren tablet, escritorio y texto ampliado: todas correctas.
 - Lint: cero errores; diez advertencias de Fast Refresh en archivos ajenos a las
   correcciones, ya presentes antes de esta pasada.
-- Presupuesto gzip de la publicación: JS inicial 78,6 KB / 80 KB y CSS 26,9 KB / 30 KB;
+- Presupuesto gzip de la publicación: JS inicial 78,6 KB / 80 KB y CSS 27,0 KB / 30 KB;
   todos los chunks dentro del presupuesto.
 - Comparación visual: ocho capturas de escritorio sin diferencias de píxel.
 - Diff sin errores de whitespace.
