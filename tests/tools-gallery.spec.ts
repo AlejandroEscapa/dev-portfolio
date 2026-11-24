@@ -1,5 +1,29 @@
 import { expect, test } from "@playwright/test";
 
+test("opening cards keeps the gallery at its resting height throughout the transition", async ({ page }) => {
+  for (const width of [768, 1081, 1440]) {
+    await page.setViewportSize({ width, height: 939 });
+    await page.goto("/#stack");
+    await page.evaluate(() => document.fonts.ready);
+    for (const name of ["Mobile", "Frontend", "Backend & data", "Applied AI"]) {
+      const button = page.getByRole("button", { name, exact: true });
+      await button.scrollIntoViewIfNeeded();
+      const heights = await button.evaluate(async element => {
+        const gallery = element.closest(".tools-grid")!;
+        const values: number[] = [gallery.getBoundingClientRect().height];
+        (element as HTMLButtonElement).focus();
+        const start = performance.now();
+        while (performance.now() - start < 800) {
+          await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+          values.push(gallery.getBoundingClientRect().height);
+        }
+        return values;
+      });
+      expect(Math.max(...heights) - Math.min(...heights), `${name} at ${width}px`).toBeLessThanOrEqual(2);
+    }
+  }
+});
+
 test("a stationary pointer does not select another moving card", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#stack");
