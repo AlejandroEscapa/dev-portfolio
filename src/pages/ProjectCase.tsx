@@ -1,11 +1,10 @@
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import type { MouseEvent } from "react";
-import { ArrowDown, ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowLeft } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { caseStudies } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
 import NotFound from "./NotFound";
-import { portfolioConfig } from "@/lib/config";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectStory } from "@/components/ProjectStory";
 
@@ -50,9 +49,6 @@ export default function ProjectCase() {
           {mediaNote && <p className="case-detail case-mobile-note">{t(mediaNote)}</p>}
           <dl className="case-type"><dt><strong>{t("case.type")}:</strong></dt>{" "}<dd>{t(`case.category.${project.category}`)}</dd></dl>
           {project.technologies.length > 0 && <section className="case-technologies" aria-labelledby="case-technologies-title"><h2 id="case-technologies-title" className="case-field-heading">{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></section>}
-          <div className="case-actions">
-          {project.privateRepository ? <><button className="button button-primary" type="button" disabled>{t("case.repository_unavailable")}</button> <a className="button button-quiet" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a></> : project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}
-          </div>
         </div>
       </div>
       </div>

@@ -71,7 +71,7 @@ No se han añadido afirmaciones públicas, enlaces ni recursos durante esta revi
 - BD Películas pasa inmediatamente después de Casa Húmedo en portada, igual que en el archivo.
 - La credencial de Elev8 utiliza el enlace migrado `https://aula.elev8.school/cert/1940306502CF`; conserva el contenido y las fechas aprobadas.
 - La firma del favicon se exporta como PNG transparente de 32 × 32 desde el SVG original, sin recuadro. Los títulos y metadatos por ruta usan un guion corto como separador.
-- Las fichas usan una plantilla común con descripción, «Tipo:» / «Type:» en negrita, tecnologías y acciones. En PC el resumen se integra en una descripción breve basada en los hechos aprobados; móvil conserva los textos completos. «Sobre el proyecto» organiza funciones e implementación en bloques con jerarquía y espaciado común. Véase [la plantilla final](../design/2026-11-24-project-template.md).
+- Las fichas recuperan el resumen bajo el título en todos los tamaños. La cabecera de PC tiene un marco fijo con descripción, «Tipo:» / «Type:» en negrita y tecnologías. Las acciones se trasladan a «Enlaces del proyecto», dentro del relato inferior. Móvil conserva los textos completos. «Sobre el proyecto» organiza funciones, implementación y enlaces en bloques con jerarquía y espaciado común. Véase [la plantilla final](../design/2026-11-24-project-template.md).
 - La revisión responsive y sus límites se documentan en [el informe](../design/2026-11-24-responsive-audit.md). El stack táctil añade una barra que refleja y permite controlar su desplazamiento.
 - Las nuevas ilustraciones únicas de Copiloto y AE Agent Harness siguen pendientes de selección; esta publicación conserva los medios existentes.
 

@@ -1,6 +1,8 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { caseStoryTranslations } from "@/i18n/case-story-translations";
 import type { CaseStudy } from "@/data/case-studies";
+import { ExternalLink } from "lucide-react";
+import { portfolioConfig } from "@/lib/config";
 
 export function ProjectStory({ project }: { project: CaseStudy }) {
   const { lang, t } = useLanguage();
@@ -30,5 +32,11 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
         </div>)}
       </div>
     </section>}
+    <section className="case-story-group" aria-labelledby="case-links-title">
+      <h3 id="case-links-title" className="case-story-heading">{t("case.links")}</h3>
+      <div className="case-actions">
+        {project.privateRepository ? <><button className="button button-primary" type="button" disabled>{t("case.repository_unavailable")}</button><a className="button button-quiet" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a></> : project.githubUrl || project.demoUrl ? <a className="button button-primary" href={project.githubUrl || project.demoUrl} target="_blank" rel="noreferrer">{t(project.githubUrl ? "case.repository" : "case.demo")}<ExternalLink size={16} /></a> : <a className="button button-primary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent(t(project.nameKey))}`}>{t("case.ask")}</a>}
+      </div>
+    </section>
   </section>;
 }
