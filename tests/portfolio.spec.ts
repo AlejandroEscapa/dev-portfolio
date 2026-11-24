@@ -181,7 +181,7 @@ test("all cases identify their category and offer available actions", async ({ p
   }
 });
 
-test("desktop case information fits the image height in both languages", async ({ page }) => {
+test("desktop cases keep bounded media and grouped information in both languages", async ({ page }) => {
   for (const width of [1024, 1440]) for (const lang of ["en", "es"]) {
     await page.setViewportSize({ width, height: 939 });
     await page.goto("/");
@@ -194,12 +194,36 @@ test("desktop case information fits the image height in both languages", async (
       await expect(page.locator(".case-summary")).toBeHidden();
       expect(Number(await info.locator(".case-type strong").evaluate(element => getComputedStyle(element).fontWeight))).toBeGreaterThanOrEqual(600);
       const image = await page.locator(".case-gallery .project-media").boundingBox();
-      const content = await info.boundingBox();
-      expect(content!.height, `${project.id} ${lang}`).toBeLessThanOrEqual(image!.height + 1);
-      expect(image!.height).toBe(416);
+      expect(image!.height).toBeGreaterThanOrEqual(320);
+      expect(image!.height).toBeLessThanOrEqual(384);
+      const technologies = await info.locator(".technology-list").boundingBox();
+      const actions = await info.locator(".case-actions").boundingBox();
+      expect(actions!.y - technologies!.y - technologies!.height, `${project.id} ${lang}`).toBeGreaterThanOrEqual(16);
+      expect(actions!.y - technologies!.y - technologies!.height, `${project.id} ${lang}`).toBeLessThanOrEqual(24);
       if (project.id === "sync-app" || project.id === "casahumedo") {
         await expect(page.locator(".case-media-note:visible, .case-mobile-note:visible")).toHaveCount(1);
       }
+    }
+  }
+});
+
+test("the case template grows with copy without separating or clipping its actions", async ({ page }) => {
+  for (const width of [1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/projects/gamevision");
+    for (const text of ["A short project description.", "A longer project description with context and implementation details. ".repeat(40)]) {
+      await page.locator(".case-overview").evaluate((element, copy) => { element.textContent = copy; }, text);
+      const overview = await page.locator(".case-overview").boundingBox();
+      const type = await page.locator(".case-type").boundingBox();
+      const technologies = await page.locator(".case-technologies").boundingBox();
+      const actions = await page.locator(".case-actions").boundingBox();
+      const story = await page.locator(".case-story").boundingBox();
+      expect(type!.y).toBeGreaterThanOrEqual(overview!.y + overview!.height);
+      expect(actions!.y - technologies!.y - technologies!.height).toBeLessThanOrEqual(24);
+      expect(story!.y).toBeGreaterThan(actions!.y + actions!.height);
+      expect(await page.locator(".case-overview").evaluate(element => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
+      await page.locator(".case-actions").scrollIntoViewIfNeeded();
+      await expect(page.locator(".case-actions a")).toBeVisible();
     }
   }
 });
