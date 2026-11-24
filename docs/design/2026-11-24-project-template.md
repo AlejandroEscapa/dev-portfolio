@@ -6,44 +6,51 @@ Se aplican Taste y frontend-design dentro de la dirección editorial existente.
 
 ## Introducción
 
-- Desde 1024 px: nombre con escala acotada y medios entre 20 y 24rem de alto,
-  según el ancho disponible. La ficha tiene altura natural y se centra junto a
-  la galería. Descripción y tecnologías comparten el estilo de etiqueta; el tipo
-  utiliza una lista de definición con etiqueta en negrita.
-- Los bloques de la ficha mantienen 1.25rem de separación. La acción sigue a las
-  tecnologías con esa misma distancia: no se empuja al fondo con margen automático.
-- La introducción no fuerza una pantalla completa. Galería, controles, notas y
-  enlace al relato ocupan su espacio real en el flujo, sin alturas de relleno.
-- El resumen redundante bajo el título se oculta en PC. Las claves bilingües
+- Se revierte la composición de altura natural por petición del propietario.
+  Desde 1024 px, galería y ficha tienen un tamaño prediseñado de 26rem (416 px
+  con la escala normal). Se alinean arriba y conservan el mismo marco entre casos.
+- La ficha superior contiene exclusivamente descripción, tipo y tecnologías.
+  El área de descripción reserva el espacio restante; tipo y tecnologías ocupan
+  las filas inferiores, con separación de 1.5rem y una reserva de 8rem para las
+  tecnologías, manteniendo sus posiciones entre los siete casos. Los botones se muestran al final
+  de «Sobre el proyecto», en el grupo «Enlaces del proyecto».
+- El resumen bajo el título está visible en todos los tamaños. Las claves bilingües
   `case.overview.<id>` condensan hechos ya aprobados para la descripción visible.
 - Hasta 760 px se conservan el resumen y la descripción completa; no se limita
   su extensión ni se oculta texto. En tablet la ficha tiene altura flexible.
 - Las notas sobre demos permanecen visibles: junto a los medios en tablet/PC y
   dentro de la ficha en móvil.
-- El tope de alto se aplica solo a los medios: texto ampliado y
-  contenido más extenso aumentan la altura de la ficha. Sin elipsis,
+- La excepción al marco fijo es el contenido que requiere más espacio por
+  accesibilidad: la altura mínima intrínseca evita solapar texto ampliado. Sin elipsis,
   scroll interno ni `overflow: hidden` en el texto.
 
 ## Criterios para futuros contenidos
 
-- Una descripción breve de dos a cuatro frases suele equilibrar la ficha; es una
-  pauta editorial, no un límite técnico. Los textos completos pueden crecer.
+- La descripción breve debe caber en el marco prediseñado, normalmente dos a
+  cuatro frases. Los desarrollos extensos pertenecen al relato inferior.
 - Mantener las etiquetas y el orden de campos. Las tecnologías se envuelven en
-  nuevas filas; los botones conservan su distancia respecto al último campo.
-- No añadir texto de relleno, recortar con elipsis ni reservar líneas vacías para
-  igualar casos. La alineación vertical y el marco de medios proporcionan equilibrio.
+  nuevas filas. Las acciones permanecen en el bloque inferior de enlaces.
+- No añadir texto de relleno ni recortar con elipsis. Las áreas reservadas de la
+  plantilla mantienen la disposición entre proyectos con distintas descripciones.
 - Los controles de galería y las notas pertenecen al flujo del documento y deben
   ocupar espacio incluso cuando aumentan por idioma o tamaño de texto.
 
 ## Sobre el proyecto
 
-Dos grupos: funciones e implementación. Cada grupo tiene un título lateral y un
+Tres grupos: funciones, implementación y enlaces. Cada grupo tiene un título lateral y un
 área de contenido. Las funciones usan dos columnas con espacios iguales entre
 filas; la implementación conserva un ancho legible. Solo se separan con una línea
-los dos grupos principales. No hay separadores verticales ni sangrías por índice.
+los grupos principales. No hay separadores verticales ni sangrías por índice.
 En móvil se usa una columna y se conserva todo el contenido.
 
 ## Verificación
+
+Revisión de marco fijo: 15 pruebas unitarias de las fichas, relatos, catálogo y
+traducciones correctas; cinco pruebas seleccionadas de Chromium y diez de
+Firefox/WebKit verifican la nueva disposición. Los botones se comprueban dentro
+del relato y fuera de la cabecera. La plantilla comprueba también las posiciones
+relativas de tipo y tecnologías entre los siete casos en ambos idiomas.
+El diseño de altura natural documentado en la revisión siguiente queda sustituido.
 
 Revisión de densidad de contenido: build correcto, lint sin errores y bundle
 dentro de presupuesto (JS inicial 78,6 KB / 80 KB, CSS 27,0 KB / 30 KB).
@@ -53,11 +60,11 @@ Firefox/WebKit cubren 1024/1440 px y texto al 200 %. Todas correctas.
 Las cifras que siguen documentan la verificación anterior de la plantilla completa.
 
 La prueba de las fichas comprueba los siete casos en ambos idiomas a 1024 y
-1440 px: medios entre 320 y 384 px, distancia estable entre tecnologías y acción,
-etiqueta de descripción visible, tipo en negrita y resumen de PC oculto.
+1440 px: medios y ficha de 416 px, acciones en los detalles inferiores,
+etiqueta de descripción visible, tipo en negrita y resumen bajo el título visible.
 Una prueba adicional sustituye temporalmente la descripción por una frase y por
-un texto extenso para comprobar crecimiento natural, ausencia de recortes y
-separación correcta del relato. Es contenido de prueba, no copy publicado.
+un texto de longitud editorial normal para comprobar que el marco mantiene
+su tamaño sin solapar el tipo. Es contenido de prueba, no copy publicado.
 La matriz responsive cubre además tablet, móvil y texto al 200 %.
 Build y presupuesto de bundle correctos; lint sin errores (diez avisos previos).
 Chromium: 66 pruebas correctas, más repetición aislada de la prueba de plantilla

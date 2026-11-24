@@ -176,30 +176,33 @@ test("all cases identify their category and offer available actions", async ({ p
     await expect(page.getByText(`Type: ${project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project"}`, { exact: true })).toBeVisible();
     await expect(page.locator(".technology-list li").first()).toBeVisible();
     if (project.privateRepository) await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toBeDisabled();
-    await expect(page.locator(".case-info a.button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
+    await expect(page.locator(".case-story .case-actions a.button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
     await expect(page.locator(".project-media")).toBeVisible();
   }
 });
 
-test("desktop cases keep bounded media and grouped information in both languages", async ({ page }) => {
+test("desktop cases keep a fixed frame, visible summary and actions in their details", async ({ page }) => {
   for (const width of [1024, 1440]) for (const lang of ["en", "es"]) {
     await page.setViewportSize({ width, height: 939 });
     await page.goto("/");
     await page.evaluate(locale => localStorage.setItem("portfolio-lang", locale), lang);
+    let fieldOffsets: number[] | undefined;
     for (const project of caseStudies) {
       await page.goto(`/projects/${project.id}`);
       const info = page.locator(".case-info");
       await expect(info).toContainText(lang === "es" ? "Tipo:" : "Type:");
       await expect(info.getByRole("heading", { name: lang === "es" ? "Descripción" : "Description", exact: true })).toBeVisible();
-      await expect(page.locator(".case-summary")).toBeHidden();
+      await expect(page.locator(".case-summary")).toBeVisible();
       expect(Number(await info.locator(".case-type strong").evaluate(element => getComputedStyle(element).fontWeight))).toBeGreaterThanOrEqual(600);
       const image = await page.locator(".case-gallery .project-media").boundingBox();
-      expect(image!.height).toBeGreaterThanOrEqual(320);
-      expect(image!.height).toBeLessThanOrEqual(384);
-      const technologies = await info.locator(".technology-list").boundingBox();
-      const actions = await info.locator(".case-actions").boundingBox();
-      expect(actions!.y - technologies!.y - technologies!.height, `${project.id} ${lang}`).toBeGreaterThanOrEqual(16);
-      expect(actions!.y - technologies!.y - technologies!.height, `${project.id} ${lang}`).toBeLessThanOrEqual(24);
+      expect(image!.height).toBe(416);
+      expect((await info.boundingBox())!.height, `${project.id} ${lang}`).toBe(416);
+      const top = (await info.boundingBox())!.y;
+      const offsets = [(await info.locator(".case-type").boundingBox())!.y - top, (await info.locator(".case-technologies").boundingBox())!.y - top];
+      if (fieldOffsets) offsets.forEach((offset, index) => expect(Math.abs(offset - fieldOffsets![index])).toBeLessThan(1));
+      fieldOffsets = offsets;
+      await expect(info.locator(".case-actions")).toHaveCount(0);
+      await expect(page.locator(".case-story .case-actions a")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
       if (project.id === "sync-app" || project.id === "casahumedo") {
         await expect(page.locator(".case-media-note:visible, .case-mobile-note:visible")).toHaveCount(1);
       }
@@ -207,20 +210,19 @@ test("desktop cases keep bounded media and grouped information in both languages
   }
 });
 
-test("the case template grows with copy without separating or clipping its actions", async ({ page }) => {
+test("the case template keeps its frame with short and standard descriptions", async ({ page }) => {
   for (const width of [1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/projects/gamevision");
-    for (const text of ["A short project description.", "A longer project description with context and implementation details. ".repeat(40)]) {
+    for (const text of ["A short project description.", "A project description with context, platform and implementation details. ".repeat(3)]) {
       await page.locator(".case-overview").evaluate((element, copy) => { element.textContent = copy; }, text);
       const overview = await page.locator(".case-overview").boundingBox();
       const type = await page.locator(".case-type").boundingBox();
-      const technologies = await page.locator(".case-technologies").boundingBox();
       const actions = await page.locator(".case-actions").boundingBox();
       const story = await page.locator(".case-story").boundingBox();
       expect(type!.y).toBeGreaterThanOrEqual(overview!.y + overview!.height);
-      expect(actions!.y - technologies!.y - technologies!.height).toBeLessThanOrEqual(24);
-      expect(story!.y).toBeGreaterThan(actions!.y + actions!.height);
+      expect((await page.locator(".case-info").boundingBox())!.height).toBe(416);
+      expect(actions!.y).toBeGreaterThan(story!.y);
       expect(await page.locator(".case-overview").evaluate(element => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
       await page.locator(".case-actions").scrollIntoViewIfNeeded();
       await expect(page.locator(".case-actions a")).toBeVisible();

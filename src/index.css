@@ -381,16 +381,10 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
   .case-media-note { max-width: 65ch; margin-top: .75rem; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; }
 }
 @media (min-width: 1024px) {
-  .case-intro { min-height: 0; }
-  .case-intro-main { margin-bottom: 0; }
   .case-page h1 { max-width: 24ch; font-size: clamp(2.5rem, 4vw, 3.5rem); }
-  .case-summary { display: none; }
-  .case-content { align-items: center; padding-bottom: 0; }
-  .case-gallery .project-media { height: clamp(20rem, 26vw, 24rem); aspect-ratio: auto; }
+  .case-gallery .project-media { height: 26rem; aspect-ratio: auto; }
   .case-gallery .gallery-controls { position: static; margin-top: .75rem; }
-  .case-info { gap: 1.25rem; }
-  .case-scroll-cue { margin-top: 1.5rem; }
-  .case-story { margin-top: clamp(2.5rem, 4vw, 4rem); }
+  .case-info { display: grid; grid-template-rows: minmax(min-content, 1fr) auto minmax(8rem, auto); gap: 1.5rem; height: 26rem; min-height: min-content; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: hero-arrive .6s ease-out; }
