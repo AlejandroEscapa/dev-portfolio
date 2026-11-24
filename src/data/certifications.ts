@@ -1,5 +1,5 @@
 // Certificaciones verificables. Solo elev8 declara validUntil e IBM/elev8 llevan credentialId.
-// La URL apunta al feed de LinkedIn donde se publicó la credencial.
+// URLs de verificación o publicaciones de las credenciales.
 export interface Certification {
   id: string; // "elev8" | "big_school" | "ibm"
   issuer: string; // texto plano
@@ -17,8 +17,8 @@ export const certifications: Certification[] = [
     titleKey: "certifications.elev8_title",
     date: "Sept 2026",
     validUntil: "2030",
-    credentialId: "e43bf971-c499-4c43-a69a-a546bc3a8be9",
-    url: "https://www.linkedin.com/feed/update/urn:li:activity:7514304684887826432/",
+    credentialId: "1940306502CF",
+    url: "https://aula.elev8.school/cert/1940306502CF",
   },
   {
     id: "big_school",

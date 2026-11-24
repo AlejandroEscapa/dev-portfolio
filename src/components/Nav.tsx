@@ -29,7 +29,13 @@ export function Nav() {
         <button className="language-toggle" type="button" onClick={toggleLang} aria-label={t(lang === "en" ? "nav.switch_to_spanish" : "nav.switch_to_english")}>
           <img src={lang === "en" ? "/icons/flags/es.svg" : "/icons/flags/gb.svg"} alt="" width="30" height="30" />
         </button>
-        <details className="mobile-nav" onClick={(event) => {
+        <details className="mobile-nav" onKeyDown={event => {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.preventDefault();
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary")?.focus();
+          }
+        }} onClick={(event) => {
           if ((event.target as HTMLElement).closest("nav a")) event.currentTarget.open = false;
         }}>
           <summary aria-label={t("nav.open_menu")}><span></span><span></span></summary>

@@ -1,5 +1,24 @@
 import { expect, test } from "@playwright/test";
 
+test("the mobile scrollbar follows scrolling, supports keyboard control and updates after resizing", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#stack");
+  const scrollbar = page.getByRole("slider", { name: "Scroll technologies" });
+  const gallery = page.locator(".tools-grid");
+  await expect(scrollbar).toBeVisible();
+  if (process.env.RESPONSIVE_CAPTURE) await page.locator(".tools-gallery").screenshot({ path: ".taste-skill/stack-scrollbar.png" });
+  await scrollbar.focus();
+  await scrollbar.press("End");
+  await expect.poll(() => gallery.evaluate(element => element.scrollLeft / (element.scrollWidth - element.clientWidth))).toBeGreaterThan(.99);
+  await scrollbar.press("Home");
+  await expect.poll(() => gallery.evaluate(element => element.scrollLeft)).toBeLessThan(1);
+  await gallery.evaluate(element => { element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2; });
+  await expect.poll(async () => Number(await scrollbar.inputValue())).toBeGreaterThan(45);
+  await expect.poll(async () => Number(await scrollbar.inputValue())).toBeLessThan(55);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(scrollbar).not.toBeVisible();
+});
+
 test("opening cards keeps the gallery at its resting height throughout the transition", async ({ page }) => {
   for (const width of [768, 1081, 1440]) {
     await page.setViewportSize({ width, height: 939 });

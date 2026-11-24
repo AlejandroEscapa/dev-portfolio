@@ -22,6 +22,12 @@ Tres años de hostelería mientras financiaba estudios es contexto previamente a
 
 Formación actual: Tokio School, máster móvil enero 2024–marzo 2026; DAM, IES San Andrés, noviembre 2021–mayo 2023. Las credenciales activas están en Education.tsx: Elev8, IBM AI Fundamentals, BIG School y Scrum. Revisar destinos/fechas antes del cierre; una descripción de curso no acredita dominio profesional. BIG School no tiene enlace activo.
 
+Actualización Elev8 (24 de noviembre de 2026): por comunicación aportada por
+Alejandro, el enlace de credsverse deja de ser válido y se sustituye por
+https://aula.elev8.school/cert/1940306502CF. Se comprobó respuesta HTTP 200 y
+coincidencia del nombre y bootcamp. Cambia el destino y su identificador público;
+no cambia la fecha, el título, la imagen ni la validez del certificado.
+
 ## Matriz inicial por proyecto
 
 Esta tabla es punto de partida para la fase 0, no acredita ejecución completa. Añadir fuente exacta, fecha de revisión, afirmaciones verificadas y límites de publicación a medida que se contrasten.
@@ -59,6 +65,15 @@ No se han añadido afirmaciones públicas, enlaces ni recursos durante esta revi
 - BD Películas: la ruta pública configurada muestra recomendaciones y sus explicaciones; la ruta `/demo` también permite desplegar razones y consultar fichas. La documentación de medios indica que `/demo` utiliza valoraciones sintéticas. La raíz muestra datos distintos; revisar su procedencia y privacidad antes de difundir el enlace ampliamente.
 - Casa Húmedo: el enlace abre el concepto y el formulario de reserva, pero la propia demo presenta el restaurante y la confirmación como reales y solicita nombre y teléfono sin un aviso visible de simulación. No se envió la reserva: hay que verificar el destino y la persistencia de datos, añadir una identificación clara de demostración y probar el envío con datos sintéticos en un entorno confirmado de prueba antes de priorizar el caso.
 - Vista social: no se ha identificado una imagen social específicamente aprobada. No se añadió `og:image`; queda pendiente seleccionar y aprobar una imagen y comprobar su representación en LinkedIn.
+
+## Actualización del 24 de noviembre de 2026
+
+- BD Películas pasa inmediatamente después de Casa Húmedo en portada, igual que en el archivo.
+- La credencial de Elev8 utiliza el enlace migrado `https://aula.elev8.school/cert/1940306502CF`; conserva el contenido y las fechas aprobadas.
+- La firma del favicon se exporta como PNG transparente de 32 × 32 desde el SVG original, sin recuadro. Los títulos y metadatos por ruta usan un guion corto como separador.
+- Las fichas identifican la categoría con «Tipo:» / «Type:». Se compactan los espacios desde 761 px conservando textos, tecnologías, botones y medidas móviles.
+- La revisión responsive y sus límites se documentan en [el informe](../design/2026-11-24-responsive-audit.md). El stack táctil añade una barra que refleja y permite controlar su desplazamiento.
+- Las nuevas ilustraciones únicas de Copiloto y AE Agent Harness siguen pendientes de selección; esta publicación conserva los medios existentes.
 
 ## Revisión editorial del 22 de noviembre de 2026
 
