@@ -87,7 +87,7 @@ const Index = () => {
       </section>
 
       <section className="section-wrap contact-section" id="contact">
-        <div className="contact-copy"><h2><span className="hero-role-accent">{t("home.contact_heading")}</span></h2><p>{t("contact.invitation")}</p><div className="contact-actions">
+        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><div className="contact-actions">
           <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={19} aria-hidden="true" />GitHub</a>
           <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19} aria-hidden="true" />LinkedIn</a>
         </div></div>

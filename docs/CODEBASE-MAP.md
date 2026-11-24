@@ -22,7 +22,7 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - ProjectMedia.tsx: imagen/vídeo, preview, encuadre y fallback si falla el recurso.
 - ProjectGallery.tsx: selección de diapositiva, flechas/puntos y teclado; sin controles con cero/un medio.
 - ProjectStory.tsx: relato inferior estático; las listas story.features y story.details de cada caso determinan sus entradas. Los grupos vacíos y el enlace al relato ausente se omiten. Añadir las claves de título y cuerpo en ambos idiomas; no reintroducir contracción.
-- Tools.tsx: grupos móvil/frontend/backend/IA; inicialmente cerrados, con dos tecnologías anticipadas por grupo.
+- Tools.tsx: grupos móvil/frontend/backend/IA; inicialmente cerrados, con dos tecnologías anticipadas por grupo. Paneles separados por trabajo profesional y proyectos/formación; IA comparte un único bloque de trabajo y proyectos.
 - Experience.tsx: siete empleos en dos bloques desplegables independientes, ambos abiertos inicialmente, con descripciones bilingües en ambos; desarrollo destacado y trayectoria anterior compacta. Sin cronología alternativa.
 - Education.tsx: dos titulaciones y cuatro credenciales en bento adaptable.
 - index.css y styles/tokens/: presentación y valores fuente. scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.
