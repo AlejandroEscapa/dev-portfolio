@@ -1,4 +1,5 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { Link } from "@/components/LocaleLink";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { projectCases, aiCases } from "@/data/case-studies";

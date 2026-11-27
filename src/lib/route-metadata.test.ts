@@ -28,7 +28,7 @@ describe("route metadata", () => {
     expect(getRouteMetadata("/projects/", "en").title).toBe("Projects - Alejandro Olivares");
     expect(getRouteMetadata("/projects/gamevision/", "es")).toMatchObject({
       title: "GameVision - Alejandro Olivares",
-      canonical: "https://aoe-dev.vercel.app/projects/gamevision",
+      canonical: "https://aoe-dev.vercel.app/es/projects/gamevision",
     });
     expect(getRouteMetadata("/projects/missing", "en").title).toBe("Page Not Found - Alejandro Olivares");
     expect(getRouteMetadata("/missing", "es").title).toBe("Página no encontrada - Alejandro Olivares");

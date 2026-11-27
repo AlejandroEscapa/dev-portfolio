@@ -4,37 +4,42 @@ import tailwindcss from "@tailwindcss/vite";
 import { spawnSync } from "node:child_process";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
-import { caseStudies } from "./src/data/case-studies.ts";
-import { getRouteMetadata } from "./src/lib/route-metadata.ts";
+import { existsSync, readFileSync } from "node:fs";
+import { localizePath } from "./src/lib/locale.ts";
+import { allRouteFiles, buildSitemap, renderNotFoundHtml, renderRouteHtml } from "./src/lib/route-html.ts";
 
 function routeHtmlPlugin(): Plugin {
-  const routes = ["/projects", ...caseStudies.map(({ id }) => `/projects/${id}`)];
+  const files = allRouteFiles();
   return {
     name: "route-html",
-    apply: "build",
     enforce: "post",
     configurePreviewServer(server) {
-      server.middlewares.use((req, _res, next) => {
+      // Mirrors Vercel: cleanUrls serves <route>.html, anything else is a real 404.
+      const pages = new Map(files.map(({ route, lang, file }) => [localizePath(route, lang), file]));
+      server.middlewares.use((req, res, next) => {
         const url = new URL(req.url || "/", "http://localhost");
-        const route = url.pathname.replace(/\/+$/, "");
-        if (routes.includes(route)) req.url = `${route}.html${url.search}`;
-        next();
+        const route = url.pathname.replace(/\/+$/, "") || "/";
+        const file = pages.get(route);
+        if (file) { req.url = `/${file}${url.search}`; return next(); }
+        if (/\.[a-z0-9]+$/i.test(route)) return next();
+        const page = path.resolve(server.config.build.outDir, "404.html");
+        res.statusCode = 404;
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.end(existsSync(page) ? readFileSync(page) : "Not found");
       });
     },
     generateBundle(_, bundle) {
       const index = bundle["index.html"];
       if (!index || index.type !== "asset") throw new Error("Missing index.html in build");
-      const escape = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      for (const route of ["/", ...routes]) {
-        const { title, description, canonical } = getRouteMetadata(route, "en");
-        let html = String(index.source).replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`);
-        for (const [attribute, value] of [["name=\"description\"", description], ["property=\"og:title\"", title], ["property=\"og:description\"", description], ["property=\"og:url\"", canonical], ["name=\"twitter:title\"", title], ["name=\"twitter:description\"", description]]) {
-          html = html.replace(new RegExp(`(${attribute} content=")[^"]*`), (_, prefix) => `${prefix}${escape(value)}`);
-        }
-        html = html.replace(/(rel="canonical" href=")[^"]*/, (_, prefix) => `${prefix}${escape(canonical)}`);
-        if (route === "/") index.source = html;
-        else this.emitFile({ type: "asset", fileName: `${route.slice(1)}.html`, source: html });
+      const shell = String(index.source);
+      for (const { route, lang, file } of files) {
+        const html = renderRouteHtml(shell, route, lang);
+        if (file === "index.html") index.source = html;
+        else this.emitFile({ type: "asset", fileName: file, source: html });
       }
+      const notFoundHtml = renderNotFoundHtml(shell);
+      this.emitFile({ type: "asset", fileName: "404.html", source: notFoundHtml });
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: buildSitemap() });
     },
   };
 }

@@ -9,15 +9,17 @@ import ProjectCase from "./ProjectCase";
 import NotFound from "./NotFound";
 
 const renderRoute = (path: string) => render(
-  <LanguageProvider>
-    <MemoryRouter initialEntries={[path]}>
+  <MemoryRouter initialEntries={[path]}>
+    <LanguageProvider>
       <Routes>
         <Route path="/projects" element={<ProjectsArchive />} />
         <Route path="/projects/:id" element={<ProjectCase />} />
+        <Route path="/es/projects" element={<ProjectsArchive />} />
+        <Route path="/es/projects/:id" element={<ProjectCase />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </MemoryRouter>
-  </LanguageProvider>,
+    </LanguageProvider>
+  </MemoryRouter>,
 );
 
 describe("project routes", () => {
@@ -107,7 +109,7 @@ describe("project routes", () => {
     renderRoute("/projects");
     const checkHighlights = (locale: "en" | "es") => {
       for (const project of caseStudies) {
-        const row = screen.getAllByRole("link").find(link => (link as HTMLAnchorElement).pathname === `/projects/${project.id}`);
+        const row = screen.getAllByRole("link").find(link => (link as HTMLAnchorElement).pathname === `${locale === "es" ? "/es" : ""}/projects/${project.id}`);
         expect(row).toBeDefined();
         expect(row).toHaveTextContent(caseStoryTranslations[locale][`case.study.${project.id}.feature1.title`]);
         expect(row).toHaveTextContent(caseStoryTranslations[locale][`case.study.${project.id}.feature2.title`]);
