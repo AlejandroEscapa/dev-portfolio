@@ -44,9 +44,10 @@ describe("project routes", () => {
     expect(screen.getByRole("link", { name: /AE Agent Harness/i })).toHaveAttribute("href", "/projects/ae-agent-harness");
   });
 
-  it("shows a disabled repository button for private projects", () => {
+  it("offers contact without a filler repository button for private projects", () => {
     renderRoute("/projects/sync-app");
-    expect(screen.getByRole("button", { name: /repository unavailable/i })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: /repository unavailable/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ask about this project" }).getAttribute("href")).toMatch(/^mailto:/);
   });
 
   it("navigates GameVision from its logo through all four captures", () => {
