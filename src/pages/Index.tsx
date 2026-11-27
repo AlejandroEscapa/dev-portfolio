@@ -4,7 +4,7 @@ import type { FormEvent } from "react";
 import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
-import { featuredCaseStudies, type CaseStudy } from "@/data/case-studies";
+import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy } from "@/data/case-studies";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
@@ -15,12 +15,13 @@ import { contactMailto } from "@/lib/contact-mailto";
 function ProjectGrid({ projects, origin, filter }: { projects: CaseStudy[]; origin: "home" | "home-ai"; filter: string }) {
   const { t } = useLanguage();
   return <div className="project-grid editorial-projects">
-    {projects.map((project, index) => <Link className={`project-card project-card-${index + 1}`} key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
+    {projects.map(project => <Link className="project-card" key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
       <ProjectMedia project={project} preview />
       <div className="project-card-copy">
-        <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && <span> · {t("case.status.development")}</span>}</p>
+        <p className="project-meta">{t(projectGroupTitleKey[projectGroup(project)])}{project.status && <span> · {t("case.status.development")}</span>}</p>
         <h3>{t(project.nameKey)}<ArrowRight aria-hidden="true" className="card-arrow" size={18} /></h3>
-        <p>{t(project.summaryKey)}</p>
+        <p className="project-card-line">{t(project.summaryKey)}</p>
+        <ul className="project-card-tech" aria-label={t("case.technologies")}>{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
       </div>
     </Link>)}
   </div>;

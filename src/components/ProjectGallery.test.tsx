@@ -8,7 +8,7 @@ describe("showcase gallery states", () => {
   it("does not invent slides when no public media exists", () => {
     render(<LanguageProvider><ProjectGallery project={{ ...caseStudies[0], media: undefined, gallery: [] }} /></LanguageProvider>);
     expect(screen.getByText("Internal tool: no public screenshots. Here is how it works:")).toBeInTheDocument();
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /sources.*copilot.*person reviews/i })).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
