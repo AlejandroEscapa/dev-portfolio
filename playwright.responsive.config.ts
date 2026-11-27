@@ -10,7 +10,7 @@ export default defineConfig({
     url: "http://127.0.0.1:4174",
   },
   outputDir: "test-results/responsive-cross-browser",
-  testMatch: "responsive.spec.ts",
+  testMatch: ["responsive.spec.ts", "project-showcase.spec.ts"],
   projects: [
     { name: "firefox", use: { browserName: "firefox" } },
     { name: "webkit", use: { browserName: "webkit" } },
