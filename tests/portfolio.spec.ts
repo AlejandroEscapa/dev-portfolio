@@ -28,7 +28,7 @@ test("mobile menu closes after navigating to a home section", async ({ page }) =
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");
   await page.locator(".mobile-nav summary").click();
-  await page.locator(".mobile-nav").getByRole("link", { name: "Contact" }).click();
+  await page.locator(".mobile-nav").getByRole("link", { name: "Let's talk" }).click();
   await expect(page.locator(".mobile-nav")).not.toHaveAttribute("open", "");
   await expect(page).toHaveURL(/#contact$/);
 });
@@ -158,7 +158,7 @@ test("archive navigation starts at the top and Back restores the project section
   await page.getByRole("link", { name: "Explore projects", exact: true }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
   const previousScroll = await page.evaluate(() => window.scrollY);
-  await page.getByRole("link", { name: "Explore projects in detail" }).click();
+  await page.getByRole("link", { name: "All case studies" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("main")).toBeFocused();
@@ -248,7 +248,7 @@ test("reduced motion keeps the portrait static and the experience readable", asy
   await page.goto("/#experience");
   await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
   expect(await page.locator(".hero-portrait").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  await expect(page.getByRole("list", { name: "Based in software development" }).locator(":scope > li")).toHaveCount(3);
+  await expect(page.getByRole("list", { name: "Software development" }).locator(":scope > li")).toHaveCount(3);
 });
 
 test("Back preserves manual scrolling after arriving at a home anchor", async ({ page }) => {
