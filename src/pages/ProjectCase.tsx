@@ -1,4 +1,5 @@
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link } from "@/components/LocaleLink";
 import type { MouseEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Nav } from "@/components/Nav";
@@ -13,7 +14,7 @@ import "@/styles/project-showcase.css";
 
 export default function ProjectCase() {
   const { id } = useParams();
-  const { t } = useLanguage();
+  const { t, path } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
   const origin = location.state?.projectOrigin;
@@ -23,7 +24,7 @@ export default function ProjectCase() {
   const goBack = (event: MouseEvent<HTMLAnchorElement>) => {
     if ((origin === "home" || origin === "home-ai" || origin === "archive") && window.history.state?.idx > 0 && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      if (origin === "home" || origin === "home-ai") navigate(backTo, { state: { projectFilter: location.state?.projectFilter } });
+      if (origin === "home" || origin === "home-ai") navigate(path(backTo), { state: { projectFilter: location.state?.projectFilter } });
       else navigate(-1);
     }
   };
