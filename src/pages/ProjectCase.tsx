@@ -1,12 +1,15 @@
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import type { MouseEvent } from "react";
-import { ArrowDown, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { caseStudies } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
 import NotFound from "./NotFound";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectStory } from "@/components/ProjectStory";
+import { ProjectActions } from "@/components/ProjectActions";
+import { ProjectMetadata } from "@/components/ProjectMetadata";
+import "@/styles/project-showcase.css";
 
 export default function ProjectCase() {
   const { id } = useParams();
@@ -26,34 +29,22 @@ export default function ProjectCase() {
   };
   const project = caseStudies.find((item) => item.id === id);
   if (!project) return <NotFound />;
-  const mediaNote = project.id === "sync-app" ? "case.sync.demo_note" : project.id === "casahumedo" ? "case.casahumedo.demo_note" : null;
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
-    <main id="main" tabIndex={-1} className="section-wrap case-page">
-      <div className="case-intro">
+    <main id="main" tabIndex={-1} className="section-wrap case-page project-showcase">
       <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
-      <div className="case-intro-main">
-      <h1>{t(project.nameKey)}</h1>
-      <p className="case-summary">{t(project.summaryKey)}</p>
-      <div className="case-content">
-        <div className="case-visual">
+      <header className="project-header">
+        <p className="project-kicker">{t(`case.platform.${project.platform}`)} · {t(`case.category.${project.category}`)}{project.status === "in-development" && <> · {t("case.status.development")}</>}</p>
+        <h1>{t(project.nameKey)}</h1>
+        <p className="project-value">{t(project.summaryKey)}</p>
+        <p className="project-introduction">{t(`case.intro.${project.id}`)}</p>
+        <ProjectActions project={project} />
+      </header>
+      <div className="project-visual">
         <ProjectGallery key={project.id} project={project} />
-        {mediaNote && <p className="case-media-note">{t(mediaNote)}</p>}
-        </div>
-        <div className="case-info">
-          <section className="case-description" aria-labelledby="case-description-title">
-            <h2 id="case-description-title" className="case-field-heading">{t("case.description")}</h2>
-            <p className="case-overview">{t(`case.overview.${project.id}`)}</p>
-            {project.detailKey && <p className="case-detail case-detail--standard">{t(project.detailKey)}</p>}
-          </section>
-          {mediaNote && <p className="case-detail case-mobile-note">{t(mediaNote)}</p>}
-          <dl className="case-type"><dt><strong>{t("case.type")}:</strong></dt>{" "}<dd>{t(`case.category.${project.category}`)}</dd></dl>
-          {project.technologies.length > 0 && <section className="case-technologies" aria-labelledby="case-technologies-title"><h2 id="case-technologies-title" className="case-field-heading">{t("case.technologies")}</h2><ul className="technology-list">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></section>}
-        </div>
+        {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
       </div>
-      </div>
-      {(project.story.features.length > 0 || project.story.details.length > 0) && <a className="case-scroll-cue" href="#case-story-title">{t("case.study.title")}<ArrowDown size={18} aria-hidden="true" /></a>}
-      </div>
+      <ProjectMetadata project={project} />
       <ProjectStory key={project.id} project={project} />
     </main>
     <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to={backTo} onClick={goBack}>{backLabel}</Link></footer>

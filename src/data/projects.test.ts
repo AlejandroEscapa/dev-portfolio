@@ -20,7 +20,7 @@ describe("public project catalog", () => {
       for (const locale of ["es", "en"] as const) {
         expect(translations[locale][project.nameKey]).toBeTruthy();
         expect(translations[locale][project.summaryKey]).toBeTruthy();
-        expect(translations[locale][`case.overview.${project.id}`]).toBeTruthy();
+        expect(translations[locale][`case.intro.${project.id}`]).toBeTruthy();
       }
     }
   });
