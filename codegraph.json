@@ -1,0 +1,12 @@
+{
+  "exclude": [
+    ".agents/",
+    ".claude/",
+    ".codex/",
+    ".impeccable/",
+    ".superpowers/",
+    ".taste-skill/",
+    ".taste-skill-local-before-pull/",
+    "graphify-out/"
+  ]
+}

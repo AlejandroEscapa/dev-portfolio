@@ -18,7 +18,7 @@ Un acento petróleo; texto claro en CTA de fondo acento. Los ratios históricos 
 
 - Portada: identidad y acciones con retrato; catálogo único filtrable por plataforma; herramientas; experiencia; formación/certificaciones; contacto.
 - Proyectos: la portada filtra el catálogo por plataforma; el archivo organiza los casos en grupos de móvil, personales e IA. Ambas vistas usan filas horizontales uniformes que se apilan en móvil.
-- Fichas: introducción, galería e información; indicador de scroll hacia el relato inferior, siempre abierto y sin controles de contracción.
+- Fichas en `codex/project-detail-showcase`: cabecera editorial, acciones reales, galería protagonista de ancho completo, resumen técnico horizontal y relato siempre abierto. Paleta y tipografía conservadas; [decisiones y verificación](docs/design/2026-11-24-project-showcase.md).
 - Experiencia: dos bloques editoriales desplegables: ambos abiertos inicialmente y plegables de forma independiente, con Creators destacado y trayectoria anterior compacta. No hay selector de cronología alternativa.
 - Certificaciones: bento 2×2 adaptable; una columna en tamaños estrechos.
 
@@ -28,7 +28,7 @@ Catálogo y orden: src/data/case-studies.ts. Render: ProjectMedia y ProjectGalle
 
 Respetar proporción y legibilidad. El marco común no exige rellenar toda la caja ni igualar espacio libre entre imágenes de proporciones distintas. Usar el ajuste selectivo card/detail del modelo cuando sea necesario; evitar zoom global.
 
-Logos originales de GameVision/MatchVision centrados en superficie secundaria; conservar su integración visual actual hasta revisar el resultado. MatchVision tiene un PNG generado alternativo no conectado: no sustituir el logo original automáticamente. Evitar recortar marca, títulos o controles para aumentar tamaño.
+Logos originales centrados y contenidos en superficie secundaria. En el detalle se presentan con sus colores íntegros, sin contraste añadido, mezcla de color ni recortes; la portada y el archivo conservan su integración anterior. MatchVision tiene un PNG generado alternativo no conectado: no sustituir el logo original automáticamente. Evitar recortar marca, títulos o controles para aumentar tamaño.
 
 Casa usa vídeos sin pista de audio, controles, poster y preload=none. Las galerías tienen flechas y puntos; con cero/un medio no muestran controles. Revisar teclado y comportamiento de vídeo al cambiar composición.
 

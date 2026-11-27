@@ -1,5 +1,5 @@
 export type ImageFraming = { fit: "contain" | "cover"; position: string; zoom: number };
-export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number; framing?: { card?: ImageFraming; detail?: ImageFraming } } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number; autoPlay?: boolean };
+export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number; role?: "logo"; framing?: { card?: ImageFraming; detail?: ImageFraming } } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number; autoPlay?: boolean };
 export type CaseStudy = {
   platform: "Android" | "iOS" | "Web" | "AI";
   media?: ProjectMedia;
@@ -9,10 +9,12 @@ export type CaseStudy = {
   nameKey: string;
   summaryKey: string;
   detailKey?: string;
+  mediaNoteKey?: string;
   category: "academic" | "personal" | "professional";
   status?: "in-development";
   technologies: string[];
-  story: { features: string[]; details: string[] };
+  technical?: { architecture?: string; integrations?: string[] };
+  story: { features: string[]; details: string[]; noteKey?: string };
   githubUrl?: string;
   privateRepository?: boolean;
 };
@@ -20,11 +22,12 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     id: "gamevision",
+    technical: { architecture: "MVVM · Clean Architecture", integrations: ["RAWG API"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5", "feature6"], details: ["detail1"] },
     platform: "Android",
-    media: { type: "image", src: "/images/projects/gamevision-logo.webp", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
+    media: { type: "image", src: "/images/projects/gamevision-logo.webp", role: "logo", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
     gallery: [
-      { type: "image", src: "/images/projects/gamevision-logo.webp", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
+      { type: "image", src: "/images/projects/gamevision-logo.webp", role: "logo", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
       { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 796 },
       { type: "image", src: "/images/projects/gamevision-detail.webp", altKey: "case.gamevision.game_detail_alt", width: 1080, height: 1528 },
       { type: "image", src: "/images/projects/gamevision-news.webp", altKey: "case.gamevision.news_alt", width: 1080, height: 949 },
@@ -39,11 +42,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "matchvision",
+    technical: { architecture: "MVVM", integrations: ["Firebase", "API-Football"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5", "feature6"], details: ["detail1"] },
     platform: "iOS",
-    media: { type: "image", src: "/images/projects/matchvision-logo.webp", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
+    media: { type: "image", src: "/images/projects/matchvision-logo.webp", role: "logo", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
     gallery: [
-      { type: "image", src: "/images/projects/matchvision-logo.webp", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
+      { type: "image", src: "/images/projects/matchvision-logo.webp", role: "logo", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
       { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 750 },
       { type: "image", src: "/images/projects/matchvision-news.webp", altKey: "case.matchvision.news_alt", width: 1080, height: 1108 },
       { type: "image", src: "/images/projects/matchvision-profile.webp", altKey: "case.matchvision.profile_alt", width: 1080, height: 1209 },
@@ -58,6 +62,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "bd-peliculas",
+    technical: { integrations: ["TMDB", "OMDb"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1", "detail2", "detail3"] },
     platform: "Web",
     media: { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935 },
@@ -77,6 +82,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "casahumedo",
+    mediaNoteKey: "case.casahumedo.demo_note",
+    technical: { integrations: ["Supabase"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1"] },
     platform: "Web",
     media: { type: "image", src: "/images/projects/casa-portada.webp", altKey: "case.casahumedo.cover_alt", width: 1506, height: 856 },
@@ -97,11 +104,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "sync-app",
+    mediaNoteKey: "case.sync.demo_note",
+    technical: { architecture: "MVVM", integrations: ["Health Connect"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5"], details: ["detail1"] },
     platform: "Android",
-    media: { type: "image", src: "/images/projects/sync-logo.png", altKey: "case.sync.logo_alt", width: 500, height: 500 },
+    media: { type: "image", src: "/images/projects/sync-logo.png", role: "logo", altKey: "case.sync.logo_alt", width: 500, height: 500 },
     gallery: [
-      { type: "image", src: "/images/projects/sync-logo.png", altKey: "case.sync.logo_alt", width: 500, height: 500 },
+      { type: "image", src: "/images/projects/sync-logo.png", role: "logo", altKey: "case.sync.logo_alt", width: 500, height: 500 },
       { type: "image", src: "/images/projects/sync-panel1.webp", altKey: "case.sync.panel1_alt", width: 713, height: 643 },
       { type: "image", src: "/images/projects/sync-panel2.webp", altKey: "case.sync.panel2_alt", width: 713, height: 606 },
       { type: "image", src: "/images/projects/sync-metricas1.webp", altKey: "case.sync.metrics1_alt", width: 713, height: 540 },
@@ -119,6 +128,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "copiloto-cerebro",
+    technical: { integrations: ["Redmine"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1"] },
     platform: "AI",
     nameKey: "case.copilot.name",
@@ -129,7 +139,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "ae-agent-harness",
-    story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5"], details: ["detail2", "detail3", "detail4", "detail1"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5"], details: ["detail2", "detail3", "detail4", "detail1"], noteKey: "case.harness.art_note" },
     platform: "AI",
     media: { type: "image", src: "/images/projects/ae-harness-definicion.webp", altKey: "case.harness.definition_alt", width: 1672, height: 941 },
     gallery: [

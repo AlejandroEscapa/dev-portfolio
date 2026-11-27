@@ -173,59 +173,48 @@ test("archive navigation starts at the top and Back restores the project section
 test("all cases identify their category and offer available actions", async ({ page }) => {
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
-    await expect(page.getByText(`Type: ${project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project"}`, { exact: true })).toBeVisible();
+    await expect(page.locator(".project-kicker")).toContainText(project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project");
     await expect(page.locator(".technology-list li").first()).toBeVisible();
-    if (project.privateRepository) await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toBeDisabled();
-    await expect(page.locator(".case-story .case-actions a.button")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
+    await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toHaveCount(0);
+    await expect(page.locator(".project-actions a.button").first()).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
     await expect(page.locator(".project-media")).toBeVisible();
   }
 });
 
-test("desktop cases keep a fixed frame, visible summary and actions in their details", async ({ page }) => {
+test("project showcases align the header, gallery, metadata and story vertically", async ({ page }) => {
   for (const width of [1024, 1440]) for (const lang of ["en", "es"]) {
     await page.setViewportSize({ width, height: 939 });
     await page.goto("/");
     await page.evaluate(locale => localStorage.setItem("portfolio-lang", locale), lang);
-    let fieldOffsets: number[] | undefined;
     for (const project of caseStudies) {
       await page.goto(`/projects/${project.id}`);
-      const info = page.locator(".case-info");
-      await expect(info).toContainText(lang === "es" ? "Tipo:" : "Type:");
-      await expect(info.getByRole("heading", { name: lang === "es" ? "Descripción" : "Description", exact: true })).toBeVisible();
-      await expect(page.locator(".case-summary")).toBeVisible();
-      expect(Number(await info.locator(".case-type strong").evaluate(element => getComputedStyle(element).fontWeight))).toBeGreaterThanOrEqual(600);
-      const image = await page.locator(".case-gallery .project-media").boundingBox();
-      expect(image!.height).toBe(416);
-      expect((await info.boundingBox())!.height, `${project.id} ${lang}`).toBe(416);
-      const top = (await info.boundingBox())!.y;
-      const offsets = [(await info.locator(".case-type").boundingBox())!.y - top, (await info.locator(".case-technologies").boundingBox())!.y - top];
-      if (fieldOffsets) offsets.forEach((offset, index) => expect(Math.abs(offset - fieldOffsets![index])).toBeLessThan(1));
-      fieldOffsets = offsets;
-      await expect(info.locator(".case-actions")).toHaveCount(0);
-      await expect(page.locator(".case-story .case-actions a")).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.locator(".project-value")).toBeVisible();
+      const blocks = await Promise.all([".project-header", ".project-visual", ".project-metadata", ".case-story"].map(selector => page.locator(selector).boundingBox()));
+      for (let index = 1; index < blocks.length; index++) {
+        expect(Math.abs(blocks[index]!.x - blocks[0]!.x)).toBeLessThan(1);
+        expect(Math.abs(blocks[index]!.width - blocks[0]!.width)).toBeLessThan(1);
+        expect(blocks[index]!.y).toBeGreaterThanOrEqual(blocks[index - 1]!.y + blocks[index - 1]!.height);
+      }
+      await expect(page.locator(".project-actions a").first()).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
       if (project.id === "sync-app" || project.id === "casahumedo") {
-        await expect(page.locator(".case-media-note:visible, .case-mobile-note:visible")).toHaveCount(1);
+        await expect(page.locator(".project-media-note")).toBeVisible();
       }
     }
   }
 });
 
-test("the case template keeps its frame with short and standard descriptions", async ({ page }) => {
-  for (const width of [1024, 1440]) {
+test("showcase headers accommodate longer copy without clipping or overlapping the gallery", async ({ page }) => {
+  for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/projects/gamevision");
     for (const text of ["A short project description.", "A project description with context, platform and implementation details. ".repeat(3)]) {
-      await page.locator(".case-overview").evaluate((element, copy) => { element.textContent = copy; }, text);
-      const overview = await page.locator(".case-overview").boundingBox();
-      const type = await page.locator(".case-type").boundingBox();
-      const actions = await page.locator(".case-actions").boundingBox();
-      const story = await page.locator(".case-story").boundingBox();
-      expect(type!.y).toBeGreaterThanOrEqual(overview!.y + overview!.height);
-      expect((await page.locator(".case-info").boundingBox())!.height).toBe(416);
-      expect(actions!.y).toBeGreaterThan(story!.y);
-      expect(await page.locator(".case-overview").evaluate(element => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
-      await page.locator(".case-actions").scrollIntoViewIfNeeded();
-      await expect(page.locator(".case-actions a")).toBeVisible();
+      await page.locator(".project-introduction").evaluate((element, copy) => { element.textContent = copy; }, text);
+      const header = await page.locator(".project-header").boundingBox();
+      const gallery = await page.locator(".project-visual").boundingBox();
+      expect(gallery!.y).toBeGreaterThan(header!.y + header!.height);
+      expect(await page.locator(".project-introduction").evaluate(element => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
+      await expect(page.locator(".project-actions a").first()).toBeVisible();
     }
   }
 });

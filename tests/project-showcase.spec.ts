@@ -1,0 +1,70 @@
+import { expect, test } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+import { caseStudies } from "../src/data/case-studies";
+
+for (const width of [1920, 1440, 1024, 768, 390, 320]) for (const lang of ["en", "es"]) {
+  test(`showcase content and media fit at ${width}px in ${lang}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width, height: 900 });
+    await page.addInitScript(locale => localStorage.setItem("portfolio-lang", locale), lang);
+    for (const project of caseStudies) {
+      await page.goto(`/projects/${project.id}`);
+      const main = page.locator(".project-showcase");
+      const gallery = main.locator(".case-gallery");
+      await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(main.locator(".project-value")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const frame = await main.boundingBox();
+      const media = await gallery.boundingBox();
+      expect(Math.abs(frame!.x - media!.x)).toBeLessThan(1);
+      expect(Math.abs(frame!.width - media!.width)).toBeLessThan(1);
+      const total = project.gallery?.length ?? (project.media ? 1 : 0);
+      await expect(gallery.getByRole("button", { name: /Go to slide|Ir a la diapositiva/ })).toHaveCount(total > 1 ? total : 0);
+      await expect(main.locator(".project-actions button:disabled")).toHaveCount(0);
+      if (total) {
+        const image = gallery.locator("img");
+        await expect(image).toHaveCSS("object-fit", "contain");
+        await expect(image).toHaveCSS("filter", "none");
+        await expect(image).toHaveCSS("mix-blend-mode", "normal");
+        await expect(image).toHaveCSS("clip-path", "none");
+        const bounds = await image.evaluate(async element => {
+          await element.decode();
+          const rect = element.getBoundingClientRect();
+          return { width: rect.width, height: rect.height, naturalWidth: element.naturalWidth, naturalHeight: element.naturalHeight };
+        });
+        expect(bounds.width).toBeLessThanOrEqual(bounds.naturalWidth + 1);
+        expect(bounds.height).toBeLessThanOrEqual(bounds.naturalHeight + 1);
+      } else {
+        await expect(gallery.locator("img, video, button")).toHaveCount(0);
+        await expect(gallery.locator(".project-media-empty")).toBeVisible();
+      }
+      for (const button of await gallery.getByRole("button").all()) {
+        const rect = await button.boundingBox();
+        expect(Math.round(rect!.width * 100) / 100).toBeGreaterThanOrEqual(44);
+        expect(Math.round(rect!.height * 100) / 100).toBeGreaterThanOrEqual(44);
+        expect(rect!.x).toBeGreaterThanOrEqual(0);
+        expect(rect!.x + rect!.width).toBeLessThanOrEqual(width);
+      }
+      if (process.env.SHOWCASE_CAPTURE && project.id === "matchvision") {
+        mkdirSync(".taste-skill/showcase", { recursive: true });
+        await page.screenshot({ path: `.taste-skill/showcase/after-${lang}-matchvision-${width}.png`, fullPage: true });
+      }
+    }
+  });
+}
+
+test("a gallery swipe changes slides without changing the stage height", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "The gesture uses Chromium CDP");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects/gamevision");
+  const gallery = page.locator(".case-gallery");
+  await gallery.scrollIntoViewIfNeeded();
+  const stage = await gallery.locator(".project-media").boundingBox();
+  const session = await page.context().newCDPSession(page);
+  const y = stage!.y + stage!.height / 2;
+  await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 300, y }] });
+  await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 100, y }] });
+  await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(gallery.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute("aria-current", "true");
+  expect((await gallery.locator(".project-media").boundingBox())!.height).toBe(stage!.height);
+});

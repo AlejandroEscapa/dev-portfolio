@@ -1,5 +1,9 @@
 # Plantilla de los proyectos — 24 de noviembre de 2026
 
+Referencia del diseño fijo publicado en `main` (`6ae7a4c`). La rama
+`codex/project-detail-showcase` implementa una [propuesta vertical posterior](2026-11-24-project-showcase.md)
+según el nuevo documento del propietario; esta referencia se conserva como historial.
+
 La revisión final sustituye el ajuste provisional de espacios por una plantilla
 común para los siete casos, conservando paleta, fuentes, botones y medios.
 Se aplican Taste y frontend-design dentro de la dirección editorial existente.
