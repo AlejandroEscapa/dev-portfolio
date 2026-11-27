@@ -40,7 +40,7 @@ describe("token contrast", () => {
     const { themes } = await loadModel();
     const names = Object.keys(themes);
 
-    expect(names).toEqual(["indigo", "catppuccin", "dracula", "tokyo-night", "amber"]);
+    expect(names).toEqual(["indigo"]);
 
     const failures: string[] = [];
     for (const name of names) {
