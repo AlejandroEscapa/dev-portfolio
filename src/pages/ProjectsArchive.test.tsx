@@ -121,4 +121,16 @@ describe("project routes", () => {
     checkHighlights("es");
   });
 
+  it("lists the masters first, then Sync, web, and AI, and never previews a logo", () => {
+    renderRoute("/projects");
+    const ids = screen.getAllByRole("link").map(link => (link as HTMLAnchorElement).pathname.replace("/projects/", "")).filter(id => caseStudies.some(project => project.id === id));
+    expect(ids).toEqual(["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "ae-agent-harness"]);
+    expect(caseStudies.every(project => project.media?.type !== "image" || project.media.role !== "logo")).toBe(true);
+  });
+
+  it("shows the flow diagram on the Copilot detail", () => {
+    renderRoute("/projects/copiloto-cerebro");
+    expect(screen.getByTestId("project-diagram")).toBeInTheDocument();
+    expect(screen.queryByText(/No public preview/i)).not.toBeInTheDocument();
+  });
 });

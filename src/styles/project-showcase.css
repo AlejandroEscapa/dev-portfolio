@@ -13,7 +13,7 @@ body:has(.project-showcase) .aurora-background { opacity: .4; }
 .project-showcase .case-gallery { overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: var(--radius-lg, 1rem); background: hsl(var(--secondary) / .75); touch-action: pan-y; }
 .project-showcase .case-gallery:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
 .project-showcase .case-gallery[data-media-kind="logo"] { background: hsl(var(--card)); }
-.project-showcase .case-gallery .project-media { display: grid; place-items: center; width: 100%; height: clamp(21.25rem, 32vw, 26.25rem); min-height: 0; padding: 1.5rem; border: 0; border-radius: 0; background: transparent; aspect-ratio: auto; box-shadow: none; }
+.project-showcase .case-gallery .project-media { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: clamp(24rem, 46vw, 36rem); min-height: 0; padding: 1.5rem; border: 0; border-radius: 0; background: transparent; aspect-ratio: auto; box-shadow: none; }
 .project-showcase .case-gallery .project-media img { width: auto; height: auto; max-width: min(100%, var(--media-width, 100%)); max-height: min(100%, var(--media-height, 100%)); object-fit: contain; object-position: center; transform: none; clip-path: none; filter: none; mix-blend-mode: normal; }
 .project-showcase .case-gallery[data-media-kind="logo"] .project-media img { max-width: min(38%, var(--media-width, 100%)); }
 .project-showcase .case-gallery[data-media-count="1"][data-media-kind="logo"] .project-media { height: clamp(14rem, 26vw, 20rem); }
