@@ -18,14 +18,13 @@ function ProjectGrid({ projects, origin, filter }: { projects: CaseStudy[]; orig
       <ProjectMedia project={project} preview />
       <div className="project-card-copy">
         <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && <span> · {t("case.status.development")}</span>}</p>
-        <h3>{t(project.nameKey)}<ArrowUpRight /></h3>
+        <h3>{t(project.nameKey)}<ArrowRight aria-hidden="true" className="card-arrow" size={18} /></h3>
         <p>{t(project.summaryKey)}</p>
       </div>
     </Link>)}
   </div>;
 }
 
-function ArrowUpRight() { return <ArrowRight aria-hidden="true" className="card-arrow" size={18} />; }
 
 const Index = () => {
   const { t } = useLanguage();
@@ -78,7 +77,6 @@ const Index = () => {
       </section>
 
       <section className="section-wrap story-section" id="experience">
-        <span id="trayectoria" />
         <Experience />
       </section>
 
