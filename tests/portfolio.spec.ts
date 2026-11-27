@@ -114,7 +114,7 @@ test("JavaScript-off visitors still get a bilingual contact path", async ({ brow
 test("unknown project IDs render the localized NotFound page", async ({ page }) => {
   await page.goto("/projects/not-a-project");
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+  await expect(page.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("href", "/");
 });
 
 test("language switch keeps project URLs stable", async ({ page }) => {
@@ -291,4 +291,50 @@ test("detail return follows its origin and direct links fall back to the archive
   await expect(page).toHaveURL(/\/projects$/);
   await page.goto("/projects/gamevision");
   await expect(page.locator(".case-page .back-link")).toHaveAttribute("href", "/projects");
+});
+
+test.describe("spanish routes", () => {
+  test("spanish browsers land on /es and a manual choice survives reload", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "es-ES" });
+    const page = await context.newPage();
+    await page.goto("/projects");
+    await expect(page).toHaveURL(/\/es\/projects$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", "https://aoe-dev.vercel.app/projects");
+    await page.getByRole("button", { name: "Cambiar a inglés" }).click();
+    await expect(page).toHaveURL(/\/projects$/);
+    await page.reload();
+    await expect(page).toHaveURL(/\/projects$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await context.close();
+  });
+
+  test("direct links, reload and history work in both languages", async ({ page }) => {
+    await page.goto("/es/projects/gamevision");
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.getByRole("heading", { name: "Tecnologías" })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Tecnologías" })).toBeVisible();
+    await page.goto("/es/projects");
+    await page.getByRole("link", { name: /GameVision/ }).click();
+    await expect(page).toHaveURL(/\/es\/projects\/gamevision$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/es\/projects$/);
+    await page.goForward();
+    await expect(page).toHaveURL(/\/es\/projects\/gamevision$/);
+  });
+
+  test("unknown routes return a real 404 with navigation and a single 404", async ({ page }) => {
+    const response = await page.goto("/no-such-page");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("navigation").first()).toBeVisible();
+    await expect(page.getByText("404")).toHaveCount(1);
+    expect((await page.goto("/projects/missing"))?.status()).toBe(404);
+    expect((await page.goto("/es/projects"))?.status()).toBe(200);
+  });
+
+  test("sitemap and robots respond", async ({ request }) => {
+    expect((await request.get("/sitemap.xml")).status()).toBe(200);
+    expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
+  });
 });

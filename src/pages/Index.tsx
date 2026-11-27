@@ -1,4 +1,5 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Link } from "@/components/LocaleLink";
 import type { FormEvent } from "react";
 import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
