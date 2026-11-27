@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { FormEvent } from "react";
-import { ArrowDownRight, ArrowRight, Coffee, Heart, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
 import { featuredCaseStudies, type CaseStudy } from "@/data/case-studies";
@@ -48,6 +48,7 @@ const Index = () => {
         <div className="hero-copy" id="hero">
           <h1>{t("home.identity")}</h1>
           <p className="hero-role">{t("home.role").split(/(full-stack)/i).map((word, i) => i === 1 ? <span className="hero-role-accent" key={i}>{word}</span> : word)}</p>
+          <p className="hero-role-secondary">{t("home.role_secondary")}</p>
           <p className="hero-lede">{t("home.lede")}</p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} /></Link>
@@ -97,7 +98,7 @@ const Index = () => {
         </form>
       </section>
     </main>
-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolioConfig.name}</span><span className="footer-made" role="img" aria-label={t("footer.made")}><span aria-hidden="true">{t("footer.made_prefix")}</span><Coffee size={16} aria-hidden="true" /><span aria-hidden="true">{t("footer.and")}</span><Heart size={16} aria-hidden="true" /></span></footer>
+    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolioConfig.name} · {t("footer.location")}</span></footer>
   </>;
 };
 

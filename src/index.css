@@ -42,6 +42,7 @@
 .hero-copy { min-width: 0; }
 .hero h1 { max-width: 12ch; font-size: var(--text-page-title); line-height: 1.02; }
 .hero-role { margin-top: clamp(1rem, 1.5vw, 1.5rem); color: hsl(var(--foreground)); font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 500; line-height: 1.25; }
+.hero-role-secondary { margin-top: .35rem; color: hsl(var(--muted-foreground)); font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.4; }
 .hero-role-accent { position: relative; white-space: nowrap; }
 .hero-role-accent::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.12em; height: .12em; border-radius: 55% 45% 45% 55%; background: hsl(var(--primary)); transform: rotate(-1deg); }
 .hero-lede { max-width: 48ch; margin-top: .6rem; color: hsl(var(--muted-foreground)); font-size: 1.1rem; line-height: 1.65; }
