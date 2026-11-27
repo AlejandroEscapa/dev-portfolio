@@ -45,7 +45,7 @@ Las fases van **en serie**, porque varias tocan los mismos archivos (`translatio
 | Fase | Estado |
 |---|---|
 | F0 | pendiente |
-| F1 | implementada en la rama, pendiente de commit y PR |
+| F1 | hecha (PR de limpieza integrado en main) |
 | F2 | pendiente |
 | F3 | pendiente |
 | F4 | pendiente |
