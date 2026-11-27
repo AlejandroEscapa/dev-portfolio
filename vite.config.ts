@@ -52,7 +52,7 @@ function watchTokensPlugin(): Plugin {
     buildStart() {
       const out = spawnSync("node", ["scripts/build-tokens.mjs"], {
         stdio: "inherit",
-        cwd: path.resolve(__dirname),
+        cwd: path.resolve(import.meta.dirname),
       });
       if (out.status !== 0) this.error("build-tokens.mjs failed at dev startup");
     },
@@ -92,14 +92,12 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
   ].filter(Boolean),
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: { "@": path.resolve(import.meta.dirname, "./src") },
     dedupe: [
       "react",
       "react-dom",
       "react/jsx-runtime",
       "react/jsx-dev-runtime",
-      "@tanstack/react-query",
-      "@tanstack/query-core",
     ],
   },
 }));
