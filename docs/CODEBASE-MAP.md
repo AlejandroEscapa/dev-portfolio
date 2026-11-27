@@ -35,7 +35,7 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - Favicon: `public/favicon.png`, exportado de la firma vectorial `public/favicon.svg`, solo trazos sobre fondo transparente. Los títulos de pestaña y metadatos usan un guion corto como separador.
 - Tools incluye una barra sincronizada con el carrusel táctil, oculta cuando no hay desbordamiento. La credencial de Elev8 utiliza `aula.elev8.school/cert/1940306502CF`.
 - portfolio.config.json/lib/config.ts: identidad y destinos de contacto/redes. Formulario en Index prepara un borrador mailto mediante lib/contact-mailto.ts, sin backend; no envía mensajes automáticamente.
-- Componentes heredados pueden seguir en src sin montarse en App/Index. Comprobar consumidores antes de reutilizar o retirar.
+- Base limpia (F1): `src` solo contiene código montado. Ya no existen los componentes del escritorio antiguo, la carpeta `components/ui/` (shadcn), los hooks/libs/datos asociados ni los temas alternativos (solo `indigo`); tampoco `bun.lockb` (el gestor es npm).
 
 ## Inventario de medios activos
 

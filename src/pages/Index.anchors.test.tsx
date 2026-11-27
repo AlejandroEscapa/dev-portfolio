@@ -19,7 +19,6 @@ describe("home page navigation", () => {
     expect(container.querySelector("#contact")).toBeInTheDocument();
     expect(container.querySelector('a[href="/projects"]')).toBeInTheDocument();
     expect(container.querySelector("#hero")).toBeInTheDocument();
-    expect(container.querySelector("#trayectoria")).toBeInTheDocument();
   });
 
   it("filters homepage projects by platform", () => {

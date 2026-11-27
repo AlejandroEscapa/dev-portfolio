@@ -8,10 +8,6 @@
     "semantic/layout.json",
     "semantic/typography.json",
     "semantic/motion.json",
-    "themes/indigo.json",
-    "themes/catppuccin.json",
-    "themes/dracula.json",
-    "themes/tokyo-night.json",
-    "themes/amber.json"
+    "themes/indigo.json"
   ]
 }
