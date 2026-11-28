@@ -22,6 +22,24 @@ describe("project story", () => {
   });
 });
 
+  it("numbers the steps only when the story is ordered and has several details", () => {
+    const base = { ...caseStudies[0], story: { features: [], details: ["detail1", "detail2"] } };
+    const { container, rerender } = render(<LanguageProvider><ProjectStory project={base} /></LanguageProvider>);
+    expect(container.querySelectorAll(".case-story-step-number")).toHaveLength(0);
+    rerender(<LanguageProvider><ProjectStory project={{ ...base, story: { ...base.story, ordered: true } }} /></LanguageProvider>);
+    const numbers = container.querySelectorAll(".case-story-step-number");
+    expect(Array.from(numbers).map(n => n.textContent)).toEqual(["01", "02"]);
+    expect(numbers[0]).toHaveAttribute("aria-hidden", "true");
+    rerender(<LanguageProvider><ProjectStory project={{ ...base, story: { features: [], details: ["detail1"], ordered: true } }} /></LanguageProvider>);
+    expect(container.querySelectorAll(".case-story-step-number")).toHaveLength(0);
+  });
+
+  it("omits a detail title that repeats the group label", () => {
+    const project = caseStudies.find(p => p.id === "copiloto-cerebro")!;
+    render(<LanguageProvider><ProjectStory project={project} /></LanguageProvider>);
+    expect(screen.getAllByRole("heading", { name: "How it works" })).toHaveLength(1);
+  });
+
   it("has complete story translations for every catalog entry", () => {
     for (const project of caseStudies) {
       for (const entry of [...project.story.features, ...project.story.details]) {

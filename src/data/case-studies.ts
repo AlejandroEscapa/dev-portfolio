@@ -14,7 +14,7 @@ export type CaseStudy = {
   status?: "in-development";
   technologies: string[];
   technical?: { architecture?: string; integrations?: string[] };
-  story: { features: string[]; details: string[]; noteKey?: string };
+  story: { features: string[]; details: string[]; noteKey?: string; ordered?: boolean };
   githubUrl?: string;
   privateRepository?: boolean;
 };
@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "bd-peliculas",
     technical: { integrations: ["TMDB", "OMDb"] },
-    story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1", "detail2", "detail3"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1", "detail2", "detail3"], ordered: true },
     platform: "Web",
     media: { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935 },
     gallery: [
