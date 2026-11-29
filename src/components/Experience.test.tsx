@@ -20,13 +20,9 @@ describe("experience", () => {
     expect(previous).toHaveAttribute("aria-expanded", "true");
     expect(development).toHaveAttribute("aria-expanded", "false");
   });
-  it.each([["en", "Teamwork", "Warehouse"], ["es", "Trabajo en equipo", "Almacén"]])("shows translated badges for previous roles in %s", (lang, teamwork, warehouse) => {
-    localStorage.setItem("portfolio-lang", lang);
+  it("shows no skill badges for previous roles", () => {
     render(<LanguageProvider><Experience /></LanguageProvider>);
-    const articles = screen.getAllByRole("article");
-    expect(within(articles[3]).getByText(teamwork)).toBeInTheDocument();
-    expect(within(articles[6]).getByText(warehouse)).toBeInTheDocument();
-    localStorage.removeItem("portfolio-lang");
+    for (const article of within(screen.getByRole("list", { name: "Before software" })).getAllByRole("article")) expect(within(article).queryByRole("list")).toBeNull();
   });
   it("moves focus between chapter buttons with arrow keys", () => {
     render(<LanguageProvider><Experience /></LanguageProvider>);

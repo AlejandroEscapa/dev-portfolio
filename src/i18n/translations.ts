@@ -247,7 +247,7 @@ export const translations: Record<Lang, Translations> = {
     "nav.home": "Inicio",
     "nav.primary": "Navegación principal",
     "nav.projects": "Proyectos",
-    "nav.stack": "Sobre mí",
+    "nav.stack": "Cómo trabajo",
     "nav.experience": "Trayectoria",
     "nav.contact": "Hablemos",
     "nav.switch_to_spanish": "Cambiar a español",
