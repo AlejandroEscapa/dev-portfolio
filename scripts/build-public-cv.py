@@ -57,7 +57,7 @@ story = [
     p("Desarrollo y adaptación de flujos de facturación en Microsoft Dynamics 365 Business Central con AL y SQL."),
     p("PROYECTOS SELECCIONADOS", "Section"),
     p("<b>WMS | Creators Co.</b> - Caso de sistemas en producción: SQL Server, PHP/Laravel, inventario e integraciones. Sin datos operativos ni material de clientes."),
-    p("<b>Sync App</b> — Producto mobile personal en desarrollo que explora Health Connect e insights de bienestar asistidos por IA. Código privado; los ejemplos públicos usan datos sintéticos."),
+    p("<b>Sync</b> — Producto mobile personal en desarrollo que explora Health Connect e insights de bienestar asistidos por IA. Código privado; los ejemplos públicos usan datos sintéticos."),
     p("<b>GameVision / MatchVision</b> — Proyectos finales Android e iOS, ambos calificados con 9/10."),
     p("TECNOLOGÍAS", "Section"),
     p("<b>Producción:</b> PHP, Laravel, SQL Server, T-SQL, Slim 3, APIs REST, Angular, TypeScript, Android. &nbsp; <b>Mobile:</b> Kotlin, Jetpack Compose, Swift, SwiftUI. &nbsp; <b>IA aplicada:</b> Claude, Cursor, skills, MCP."),

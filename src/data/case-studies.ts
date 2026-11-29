@@ -1,5 +1,5 @@
 export type ImageFraming = { fit: "contain" | "cover"; position: string; zoom: number };
-export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number; role?: "logo"; framing?: { card?: ImageFraming; detail?: ImageFraming } } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number; autoPlay?: boolean };
+export type ProjectMedia = { type: "image"; src: string; altKey: string; width: number; height: number; role?: "logo"; shape?: "mobile"; framing?: { card?: ImageFraming; detail?: ImageFraming } } | { type: "video"; src: string; poster: string; altKey: string; width: number; height: number; autoPlay?: boolean };
 export type CaseStudy = {
   platform: "Android" | "iOS" | "Web" | "AI";
   media?: ProjectMedia;
@@ -14,7 +14,7 @@ export type CaseStudy = {
   status?: "in-development";
   technologies: string[];
   technical?: { architecture?: string; integrations?: string[] };
-  story: { features: string[]; details: string[]; noteKey?: string };
+  story: { features: string[]; details: string[]; noteKey?: string; ordered?: boolean };
   githubUrl?: string;
   privateRepository?: boolean;
 };
@@ -25,13 +25,13 @@ export const caseStudies: CaseStudy[] = [
     technical: { architecture: "MVVM · Clean Architecture", integrations: ["RAWG API"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5", "feature6"], details: ["detail1"] },
     platform: "Android",
-    media: { type: "image", src: "/images/projects/gamevision-logo.webp", role: "logo", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
+    media: { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 796, shape: "mobile" },
     gallery: [
       { type: "image", src: "/images/projects/gamevision-logo.webp", role: "logo", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
-      { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 796 },
-      { type: "image", src: "/images/projects/gamevision-detail.webp", altKey: "case.gamevision.game_detail_alt", width: 1080, height: 1528 },
-      { type: "image", src: "/images/projects/gamevision-news.webp", altKey: "case.gamevision.news_alt", width: 1080, height: 949 },
-      { type: "image", src: "/images/projects/gamevision-share.webp", altKey: "case.gamevision.share_alt", width: 1080, height: 706 },
+      { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 796, shape: "mobile" },
+      { type: "image", src: "/images/projects/gamevision-detail.webp", altKey: "case.gamevision.game_detail_alt", width: 1080, height: 1528, shape: "mobile" },
+      { type: "image", src: "/images/projects/gamevision-news.webp", altKey: "case.gamevision.news_alt", width: 1080, height: 949, shape: "mobile" },
+      { type: "image", src: "/images/projects/gamevision-share.webp", altKey: "case.gamevision.share_alt", width: 1080, height: 706, shape: "mobile" },
     ],
     nameKey: "case.gamevision.name",
     summaryKey: "case.gamevision.summary",
@@ -45,13 +45,13 @@ export const caseStudies: CaseStudy[] = [
     technical: { architecture: "MVVM", integrations: ["Firebase", "API-Football"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5", "feature6"], details: ["detail1"] },
     platform: "iOS",
-    media: { type: "image", src: "/images/projects/matchvision-logo.webp", role: "logo", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
+    media: { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 750, shape: "mobile" },
     gallery: [
       { type: "image", src: "/images/projects/matchvision-logo.webp", role: "logo", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
-      { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 750 },
-      { type: "image", src: "/images/projects/matchvision-news.webp", altKey: "case.matchvision.news_alt", width: 1080, height: 1108 },
-      { type: "image", src: "/images/projects/matchvision-profile.webp", altKey: "case.matchvision.profile_alt", width: 1080, height: 1209 },
-      { type: "image", src: "/images/projects/matchvision-settings.webp", altKey: "case.matchvision.settings_alt", width: 1080, height: 1033 },
+      { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 750, shape: "mobile" },
+      { type: "image", src: "/images/projects/matchvision-news.webp", altKey: "case.matchvision.news_alt", width: 1080, height: 1108, shape: "mobile" },
+      { type: "image", src: "/images/projects/matchvision-profile.webp", altKey: "case.matchvision.profile_alt", width: 1080, height: 1209, shape: "mobile" },
+      { type: "image", src: "/images/projects/matchvision-settings.webp", altKey: "case.matchvision.settings_alt", width: 1080, height: 1033, shape: "mobile" },
     ],
     nameKey: "case.matchvision.name",
     summaryKey: "case.matchvision.summary",
@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "bd-peliculas",
     technical: { integrations: ["TMDB", "OMDb"] },
-    story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1", "detail2", "detail3"] },
+    story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1", "detail2", "detail3"], ordered: true },
     platform: "Web",
     media: { type: "image", src: "/images/projects/bd-peliculas-catalogo.webp", altKey: "case.bdpeliculas.catalogue_alt", width: 1426, height: 935 },
     gallery: [
@@ -108,15 +108,15 @@ export const caseStudies: CaseStudy[] = [
     technical: { architecture: "MVVM", integrations: ["Health Connect"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5"], details: ["detail1"] },
     platform: "Android",
-    media: { type: "image", src: "/images/projects/sync-logo.png", role: "logo", altKey: "case.sync.logo_alt", width: 500, height: 500 },
+    media: { type: "image", src: "/images/projects/sync-panel2.webp", altKey: "case.sync.panel2_alt", width: 713, height: 606, shape: "mobile", framing: { card: { fit: "cover", position: "50% 0%", zoom: 1 } } },
     gallery: [
       { type: "image", src: "/images/projects/sync-logo.png", role: "logo", altKey: "case.sync.logo_alt", width: 500, height: 500 },
-      { type: "image", src: "/images/projects/sync-panel1.webp", altKey: "case.sync.panel1_alt", width: 713, height: 643 },
-      { type: "image", src: "/images/projects/sync-panel2.webp", altKey: "case.sync.panel2_alt", width: 713, height: 606 },
-      { type: "image", src: "/images/projects/sync-metricas1.webp", altKey: "case.sync.metrics1_alt", width: 713, height: 540 },
-      { type: "image", src: "/images/projects/sync-metricas2.webp", altKey: "case.sync.metrics2_alt", width: 713, height: 827 },
-      { type: "image", src: "/images/projects/sync-analisis1-png.webp", altKey: "case.sync.insight1_alt", width: 713, height: 530 },
-      { type: "image", src: "/images/projects/sync-patrones.webp", altKey: "case.sync.patterns_alt", width: 713, height: 577 },
+      { type: "image", src: "/images/projects/sync-panel1.webp", altKey: "case.sync.panel1_alt", width: 713, height: 643, shape: "mobile" },
+      { type: "image", src: "/images/projects/sync-panel2.webp", altKey: "case.sync.panel2_alt", width: 713, height: 606, shape: "mobile" },
+      { type: "image", src: "/images/projects/sync-metricas1.webp", altKey: "case.sync.metrics1_alt", width: 713, height: 540, shape: "mobile" },
+      { type: "image", src: "/images/projects/sync-metricas2.webp", altKey: "case.sync.metrics2_alt", width: 713, height: 827, shape: "mobile" },
+      { type: "image", src: "/images/projects/sync-analisis1-png.webp", altKey: "case.sync.insight1_alt", width: 713, height: 530, shape: "mobile" },
+      { type: "image", src: "/images/projects/sync-patrones.webp", altKey: "case.sync.patterns_alt", width: 713, height: 577, shape: "mobile" },
     ],
     detailKey: "case.sync.detail",
     nameKey: "case.sync.name",
@@ -156,8 +156,12 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-const projectOrder = ["gamevision", "matchvision", "sync-app", "casahumedo", "bd-peliculas"];
-const aiOrder = ["copiloto-cerebro", "ae-agent-harness"];
-export const projectCases = projectOrder.map(id => caseStudies.find(project => project.id === id)!);
-export const aiCases = aiOrder.map(id => caseStudies.find(project => project.id === id)!);
-export const featuredCaseStudies = [...projectCases, ...aiCases];
+// Single display order shared by the home gallery and the /projects archive:
+// master's apps, personal work (mobile, then web), then applied AI.
+const displayOrder = ["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "ae-agent-harness"];
+export const featuredCaseStudies = displayOrder.map(id => caseStudies.find(project => project.id === id)!);
+
+// Group labels shared by the home cards and the /projects sections.
+export type ProjectGroup = "mobile" | "personal" | "ai";
+export const projectGroupTitleKey: Record<ProjectGroup, string> = { mobile: "projects.group.mobile", personal: "projects.group.personal", ai: "section.ai_ecosystem" };
+export const projectGroup = (project: CaseStudy): ProjectGroup => project.platform === "AI" ? "ai" : project.category === "academic" ? "mobile" : "personal";

@@ -7,7 +7,8 @@ commands are defined by `package.json`.
 
 An English/Spanish portfolio for Alejandro Olivares Escapa, built as a small
 editorial website. The public routes are `/`, `/projects`, and
-`/projects/:id`; unknown paths and unknown project IDs render a not-found page.
+`/projects/:id`, plus the same three under `/es`; unknown paths and unknown
+project IDs render a not-found page.
 
 - Entry: `index.html` → `src/main.tsx` → `src/App.tsx`
 - Main page: `src/pages/Index.tsx`
@@ -80,8 +81,8 @@ portfolio owner asks to change that configuration.
 - The archive uses rectangular editorial rows. Preserve catalog and keyboard
   order, filters, incomplete groups, and the responsive layout.
 - Experience uses two independent editorial accordion chapters, both initially open,
-  with featured development and compact previous experience; there is no alternate timeline;
-  certifications use a two-column grid that stacks on narrow screens.
+  with featured development and compact previous experience; each job has a node on a
+  vertical line (current job highlighted); certifications use a two-column grid that stacks on narrow screens.
 - Project detail back navigation depends on its origin; preserve the direct-link
   fallback to the archive and the scroll restoration in `RouteScroll`.
 - Do not reintroduce the former desktop-shell portfolio (dock, terminal,
@@ -90,10 +91,9 @@ portfolio owner asks to change that configuration.
 
 ## Release boundary
 
-The redesign was integrated into main at 5ef1685 with the owner's authorization.
-Check the active checkout before editing; the old structure folder is detached
-and contains unrelated local changes. Future releases must follow the scope of
-the owner's authorization; do not infer permission from a historical plan.
+Only the green editorial design (audit phases F1–F4) is valid. Check the active
+branch before editing or launching dev. Releases must follow the scope of the
+owner's authorization; do not infer permission from a historical plan.
 
 ## Shared background
 

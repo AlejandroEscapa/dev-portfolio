@@ -32,9 +32,10 @@ export function ProjectGallery({ project }: { project: CaseStudy }) {
       };
     }
   }, [index, nextImage]);
+  const shape = media.some(item => item.type === "image" && item.shape === "mobile") ? "mobile" : undefined;
   const kind = current?.type === "image" && current.role === "logo" ? "logo" : "media";
-  if (total <= 1) return <section className={`case-gallery case-gallery--${project.id}`} data-media-count={total} data-media-kind={kind} aria-label={t("gallery.label")}><ProjectMedia showcase project={{ ...project, media: current }} /></section>;
-  return <section ref={galleryRef} className={`case-gallery case-gallery--${project.id}`} data-media-count={total} data-media-kind={kind} tabIndex={0} aria-label={t("gallery.label")} aria-roledescription="carousel" onPointerDown={event => {
+  if (total <= 1) return <section className={`case-gallery case-gallery--${project.id}`} data-media-count={total} data-media-kind={kind} data-shape={shape} aria-label={t("gallery.label")}><ProjectMedia showcase project={{ ...project, media: current }} /></section>;
+  return <section ref={galleryRef} className={`case-gallery case-gallery--${project.id}`} data-media-count={total} data-media-kind={kind} data-shape={shape} tabIndex={0} aria-label={t("gallery.label")} aria-roledescription="carousel" onPointerDown={event => {
     if (event.pointerType === "mouse" || (event.target as HTMLElement).closest("button, video, input, a")) return;
     pointer.current = { x: event.clientX, y: event.clientY };
   }} onPointerCancel={() => { pointer.current = null; }} onPointerUp={event => {

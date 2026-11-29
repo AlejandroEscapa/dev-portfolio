@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Nav } from "@/components/Nav";
-import { projectCases, aiCases } from "@/data/case-studies";
+import { featuredCaseStudies, projectGroup, projectGroupTitleKey } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { caseStoryTranslations } from "@/i18n/case-story-translations";
@@ -11,11 +11,8 @@ export default function ProjectsArchive() {
   const { lang, t } = useLanguage();
   const storyT = (key: string) => caseStoryTranslations[lang][key] ?? key;
   const [params] = useSearchParams();
-  const groups = [
-    { id: "mobile", title: "projects.group.mobile", projects: projectCases.filter(project => ["gamevision", "matchvision"].includes(project.id)) },
-    { id: "personal", title: "projects.group.personal", projects: projectCases.filter(project => !["gamevision", "matchvision"].includes(project.id)) },
-    { id: "ai", title: "section.ai_ecosystem", projects: aiCases },
-  ];
+  // Same order as the home gallery; groups are consecutive runs of that order.
+  const groups = (["mobile", "personal", "ai"] as const).map(id => ({ id, title: projectGroupTitleKey[id], projects: featuredCaseStudies.filter(project => projectGroup(project) === id) }));
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
     <main id="main" tabIndex={-1} className="section-wrap archive-page archive-page--detailed">

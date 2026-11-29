@@ -7,6 +7,7 @@ Portfolio personal de Alejandro Olivares Escapa, en inglés y español.
 - `/` — perfil, proyectos destacados, tecnologías, experiencia, formación y contacto.
 - `/projects` — archivo completo de proyectos en filas editoriales adaptables.
 - `/projects/:id` — detalle de un proyecto aprobado.
+- Las mismas tres rutas en español bajo `/es`.
 - Cualquier otra ruta muestra una página 404.
 
 Las anclas antiguas `#hero` y `#trayectoria` apuntan al inicio y a la
