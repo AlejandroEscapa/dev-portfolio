@@ -479,3 +479,13 @@ p { text-wrap: pretty; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 .systems-diagram { max-width: 56rem; margin-block: 1.5rem 2rem; }
+
+.ai-workflow { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.ai-workflow h3 { font-size: var(--text-h3, 1.5rem); }
+.ai-workflow-steps { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.ai-workflow-steps li { padding: 1.25rem; border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--card)); }
+.ai-workflow-steps li:nth-child(3) { border-color: hsl(var(--primary)); }
+.ai-workflow-number { color: hsl(var(--primary)); font: 500 .8125rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.ai-workflow-steps h4 { margin: .5rem 0; font-family: var(--font-display); font-size: 1.125rem; }
+.ai-workflow-steps p { margin: 0; color: hsl(var(--muted-foreground)); line-height: 1.6; }
+@media (max-width: 760px) { .ai-workflow-steps { grid-template-columns: 1fr; } }

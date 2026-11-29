@@ -8,6 +8,7 @@ import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
+import { AiWorkflow } from "@/components/AiWorkflow";
 import { SystemsDiagram } from "@/components/SystemsDiagram";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
@@ -79,6 +80,7 @@ const Index = () => {
         <p className="section-intro">{t("stack.intro")}</p>
         <SystemsDiagram />
         <Tools />
+        <AiWorkflow />
       </section>
 
       <section className="section-wrap story-section" id="experience">
