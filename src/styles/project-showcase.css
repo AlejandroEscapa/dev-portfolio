@@ -4,7 +4,7 @@ body:has(.project-showcase) .aurora-background { opacity: .4; }
 .project-showcase > .back-link { margin-bottom: 2rem; }
 .project-header { margin-bottom: 2.25rem; }
 .project-kicker { margin: 0 0 .625rem; color: hsl(var(--muted-foreground)); font-size: .75rem; line-height: 1.6; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
-.project-showcase h1 { max-width: 24ch; margin: 0; font-size: min(var(--text-page-title), 4.5rem); font-weight: 500; line-height: 1.08; }
+.project-showcase h1 { max-width: 24ch; margin: 0; font-size: var(--text-page-title); font-weight: 400; line-height: 1.08; }
 .project-value { max-width: 48rem; margin-top: 1rem; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.45; text-wrap: pretty; }
 .project-introduction { max-width: 45rem; margin-top: .75rem; color: hsl(var(--muted-foreground)); font-size: var(--text-body); line-height: 1.65; }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }

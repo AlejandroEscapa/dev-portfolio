@@ -26,7 +26,7 @@ describe("home page navigation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Android" }));
     expect(screen.getByRole("button", { name: "Android" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("link", { name: /GameVision/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Sync App/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Sync/i })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /MatchVision/i })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "All" }));
     expect(screen.getByRole("link", { name: /MatchVision/i })).toBeInTheDocument();
