@@ -8,6 +8,7 @@ import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
+import { SystemsDiagram } from "@/components/SystemsDiagram";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
@@ -15,7 +16,7 @@ import { contactMailto } from "@/lib/contact-mailto";
 function ProjectGrid({ projects, origin, filter }: { projects: CaseStudy[]; origin: "home" | "home-ai"; filter: string }) {
   const { t } = useLanguage();
   return <div className="project-grid editorial-projects">
-    {projects.map(project => <Link className="project-card" key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
+    {projects.map(project => <Link className="project-card" key={project.id} viewTransition to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
       <ProjectMedia project={project} preview />
       <div className="project-card-copy">
         <p className="project-meta">{t(projectGroupTitleKey[projectGroup(project)])}{project.status && <span> · {t("case.status.development")}</span>}</p>
@@ -76,6 +77,7 @@ const Index = () => {
       <section className="section-wrap split-section" id="stack">
         <h2>{t("section.stack")}</h2>
         <p className="section-intro">{t("stack.intro")}</p>
+        <SystemsDiagram />
         <Tools />
       </section>
 
