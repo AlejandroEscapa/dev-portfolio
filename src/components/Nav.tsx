@@ -27,7 +27,7 @@ export function Nav() {
       </nav>
       <div className="header-actions">
         <button className="language-toggle" type="button" onClick={toggleLang} aria-label={t(lang === "en" ? "nav.switch_to_spanish" : "nav.switch_to_english")}>
-          <img src={lang === "en" ? "/icons/flags/es.svg" : "/icons/flags/gb.svg"} alt="" width="30" height="30" />
+          <span aria-hidden="true"><b className={lang === "es" ? "is-current" : undefined}>ES</b> · <b className={lang === "en" ? "is-current" : undefined}>EN</b></span>
         </button>
         <details className="mobile-nav" onKeyDown={event => {
           if (event.key === "Escape" && event.currentTarget.open) {

@@ -8,6 +8,8 @@ import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
+import { AiWorkflow } from "@/components/AiWorkflow";
+import { SystemsDiagram } from "@/components/SystemsDiagram";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
@@ -15,7 +17,7 @@ import { contactMailto } from "@/lib/contact-mailto";
 function ProjectGrid({ projects, origin, filter }: { projects: CaseStudy[]; origin: "home" | "home-ai"; filter: string }) {
   const { t } = useLanguage();
   return <div className="project-grid editorial-projects">
-    {projects.map(project => <Link className="project-card" key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
+    {projects.map(project => <Link className="project-card" key={project.id} viewTransition to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
       <ProjectMedia project={project} preview />
       <div className="project-card-copy">
         <p className="project-meta">{t(projectGroupTitleKey[projectGroup(project)])}{project.status && <span> · {t("case.status.development")}</span>}</p>
@@ -76,7 +78,9 @@ const Index = () => {
       <section className="section-wrap split-section" id="stack">
         <h2>{t("section.stack")}</h2>
         <p className="section-intro">{t("stack.intro")}</p>
+        <SystemsDiagram />
         <Tools />
+        <AiWorkflow />
       </section>
 
       <section className="section-wrap story-section" id="experience">
@@ -88,19 +92,19 @@ const Index = () => {
       </section>
 
       <section className="section-wrap contact-section" id="contact">
-        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><div className="contact-actions">
+        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><p className="contact-email"><a className="text-link" href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email}</a></p><div className="contact-actions">
           <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={19} aria-hidden="true" />GitHub</a>
           <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19} aria-hidden="true" />LinkedIn</a>
         </div></div>
         <form className="contact-form" onSubmit={prepareContact}>
           <label className="contact-form-email"><span className="sr-only">{t("contact.form_email")}</span><input name="email" type="email" autoComplete="email" placeholder={t("contact.form_email")} required /></label>
-          <label className="contact-form-message"><span className="sr-only">{t("contact.form_message")}</span><textarea name="message" rows={1} placeholder={t("contact.form_message")} onInput={event => { if (window.matchMedia("(max-width: 760px)").matches) { event.currentTarget.style.height = "auto"; event.currentTarget.style.height = `${event.currentTarget.scrollHeight}px`; } }} required /></label>
+          <label className="contact-form-message"><span className="sr-only">{t("contact.form_message")}</span><textarea name="message" rows={4} placeholder={t("contact.form_message")} onInput={event => { if (window.matchMedia("(max-width: 760px)").matches) { event.currentTarget.style.height = "auto"; event.currentTarget.style.height = `${event.currentTarget.scrollHeight}px`; } }} required /></label>
           <button className="button button-primary contact-form-button" type="submit" aria-describedby="contact-email-behavior" title={t("contact.form_hint")}><Mail size={18} aria-hidden="true" />{t("contact.form_action")}</button>
           <span className="sr-only" id="contact-email-behavior">{t("contact.form_hint")}</span>
         </form>
       </section>
     </main>
-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolioConfig.name} · {t("footer.location")}</span></footer>
+    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolioConfig.name} · {t("footer.location")}</span><div className="footer-links"><a className="text-link" href={portfolioConfig.github} target="_blank" rel="noreferrer">GitHub</a><a className="text-link" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a className="text-link" href={`mailto:${portfolioConfig.email}`}>Email</a></div></footer>
   </>;
 };
 

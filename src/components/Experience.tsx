@@ -5,11 +5,11 @@ import { useLanguage } from "@/context/LanguageContext";
 const experience = [
   { id: "creators", organization: "Creators Co.", technologies: ["PHP", "Laravel", "Android", "SQL Server", "MySQL"], software: true },
   { id: "mas", organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"], software: true },
-  { id: "udon", organization: "Udon Asian Food", technologies: ["teamwork", "discipline", "pressure"], software: false },
-  { id: "pez", organization: "Pez Tomillo SL", technologies: ["teamwork", "pressure"], software: false },
+  { id: "udon", organization: "Udon Asian Food", technologies: [], software: false },
+  { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false },
   { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL", "Java"], software: true },
-  { id: "alsea", organization: "Alsea", technologies: ["teamwork", "discipline"], software: false },
-  { id: "hilton", organization: "Hilton Foods", technologies: ["warehouse", "logistics"], software: false },
+  { id: "alsea", organization: "Alsea", technologies: [], software: false },
+  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false },
 ];
 
 function ExperienceList({ items, label, compact = false }: { items: typeof experience; label: string; compact?: boolean }) {

@@ -1,6 +1,6 @@
-# Handoff: estado tras F4
+# Handoff: estado tras F7
 
-Actualizado el 29 de noviembre de 2026. Solo lo que falta; lo hecho está en el código y en el historial de git. Trabajo siguiente: fases F5–F7 y Cierre (`docs/audit/fases/README.md`, `docs/ROADMAP.md`).
+Actualizado el 29 de noviembre de 2026. Solo lo que falta; lo hecho está en el código y en el historial de git. Trabajo siguiente: solo el Cierre (`docs/audit/fases/README.md`, `docs/ROADMAP.md`).
 
 ## Alcance acordado
 

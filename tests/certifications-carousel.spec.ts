@@ -27,9 +27,9 @@ test("certifications stack without horizontal overflow on mobile", async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
 });
 
-test("credential logos and backgrounds load", async ({ page }) => {
+test("credential logos load", async ({ page }) => {
   await page.goto("/#education");
   const images = page.locator(".credential-card img");
-  await expect(images).toHaveCount(8);
+  await expect(images).toHaveCount(4);
   await expect.poll(() => images.evaluateAll(items => items.every(item => (item as HTMLImageElement).complete && (item as HTMLImageElement).naturalWidth > 0))).toBeTruthy();
 });

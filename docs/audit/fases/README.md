@@ -7,15 +7,7 @@ La auditoría del 26-11-2026 se ejecuta por fases. Cada fase tiene su brief y no
 
 ## Orden
 
-Las fases van **en serie**, porque varias tocan los mismos archivos (`translations.ts`, `Index.tsx`).
-
-| Fase | Brief | Skill | Rama | Depende de |
-|---|---|---|---|---|
-| F0 | [Punto de partida](F0-punto-de-partida.md) | — | rama actual → `main` | — |
-| F5 | [Resto de la home](F5-home.md) | `/impeccable layout` + `harden` | `fase/f5-home` | F2 |
-| F6 | [Rendimiento](F6-rendimiento.md) | `/impeccable optimize` | `fase/f6-rendimiento` | F4, F5 |
-| F7 | [Diferenciales](F7-diferenciales.md) | `superpowers:brainstorming` | `fase/f7-diferenciales` | F2–F6 |
-| — | [Cierre](cierre.md) | `/impeccable polish` + `audit` | `fase/cierre` | todas |
+Quedan solo el [Cierre](cierre.md) y lo listado en [ROADMAP.md](../../ROADMAP.md).
 
 ## Cómo se trabaja cada fase
 
@@ -38,12 +30,4 @@ Las fases van **en serie**, porque varias tocan los mismos archivos (`translatio
 
 ## Estado
 
-F1–F4 están hechas e integradas en `main`; sus briefs se retiraron y siguen en el historial de git.
-
-| Fase | Estado |
-|---|---|
-| F0 | parcial: PR #3 (`codex/project-detail-showcase`) integrado en main el 27-nov; tabla de decisiones del brief sin rellenar |
-| F5 | pendiente |
-| F6 | pendiente |
-| F7 | pendiente |
-| Cierre | pendiente |
+F0–F7 están hechas; sus briefs se retiraron y siguen en el historial de git. F0: `og:image` = retrato; el resto de decisiones abiertas (KPIs, máster individual, caso a fondo) quedan como «no publicar». Pendiente: [Cierre](cierre.md).
