@@ -472,3 +472,10 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .button:hover, .button:not(:disabled):hover, .project-card:hover, .archive-row:hover, .archive-filters button:hover, .gallery-controls > button:not(:disabled):hover { transform: none; }
 }
+
+/* Transición entre tarjeta y detalle: fundido corto; sin animación con reduced-motion */
+::view-transition-group(root) { animation-duration: .25s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.systems-diagram { max-width: 56rem; margin-block: 1.5rem 2rem; }
