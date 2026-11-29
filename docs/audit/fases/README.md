@@ -44,11 +44,11 @@ Las fases van **en serie**, porque varias tocan los mismos archivos (`translatio
 
 | Fase | Estado |
 |---|---|
-| F0 | pendiente |
+| F0 | parcial: PR #3 (`codex/project-detail-showcase`) integrado en main el 27-nov; tabla de decisiones del brief sin rellenar |
 | F1 | hecha (PR de limpieza integrado en main) |
-| F2 | pendiente |
-| F3 | pendiente |
-| F4 | pendiente |
+| F2 | hecha (PR #5 integrado en main el 27-nov) |
+| F3 | hecha (PR #6 integrado en main el 27-nov) |
+| F4 | en curso (rama `fase/f4-proyectos`, sin integrar en main) |
 | F5 | pendiente |
 | F6 | pendiente |
 | F7 | pendiente |
