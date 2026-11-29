@@ -12,10 +12,6 @@ Las fases van **en serie**, porque varias tocan los mismos archivos (`translatio
 | Fase | Brief | Skill | Rama | Depende de |
 |---|---|---|---|---|
 | F0 | [Punto de partida](F0-punto-de-partida.md) | — | rama actual → `main` | — |
-| F1 | [Base limpia](F1-base-limpia.md) | `/impeccable distill` | `fase/f1-base-limpia` | F0 |
-| F2 | [Posicionamiento y copy](F2-posicionamiento.md) | `/impeccable clarify` | `fase/f2-posicionamiento` | F0 (decisiones) |
-| F3 | [Idioma y rutas](F3-idioma-rutas.md) | `/impeccable harden` | `fase/f3-idioma-rutas` | F2 |
-| F4 | [Proyectos](F4-proyectos.md) | `/impeccable layout` | `fase/f4-proyectos` | F2 |
 | F5 | [Resto de la home](F5-home.md) | `/impeccable layout` + `harden` | `fase/f5-home` | F2 |
 | F6 | [Rendimiento](F6-rendimiento.md) | `/impeccable optimize` | `fase/f6-rendimiento` | F4, F5 |
 | F7 | [Diferenciales](F7-diferenciales.md) | `superpowers:brainstorming` | `fase/f7-diferenciales` | F2–F6 |
@@ -42,13 +38,11 @@ Las fases van **en serie**, porque varias tocan los mismos archivos (`translatio
 
 ## Estado
 
+F1–F4 están hechas e integradas en `main`; sus briefs se retiraron y siguen en el historial de git.
+
 | Fase | Estado |
 |---|---|
 | F0 | parcial: PR #3 (`codex/project-detail-showcase`) integrado en main el 27-nov; tabla de decisiones del brief sin rellenar |
-| F1 | hecha (PR de limpieza integrado en main) |
-| F2 | hecha (PR #5 integrado en main el 27-nov) |
-| F3 | hecha (PR #6 integrado en main el 27-nov) |
-| F4 | hecha (PR #7 integrado en main el 29-nov) |
 | F5 | pendiente |
 | F6 | pendiente |
 | F7 | pendiente |
