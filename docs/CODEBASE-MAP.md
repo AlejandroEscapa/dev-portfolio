@@ -19,21 +19,22 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 
 - data/case-studies.ts: siete casos, orden, categorías, estado, tecnologías, URLs y medios; ajuste selectivo de imagen card/detail.
 - i18n/translations.ts y context/LanguageContext.tsx: ES/EN y persistencia; i18n/case-story-translations.ts contiene los relatos extensos que comparten el archivo lazy y las fichas lazy.
-- ProjectMedia.tsx: imagen/vídeo, preview, encuadre y fallback si falla el recurso.
+- ProjectMedia.tsx: imagen/vídeo, preview, encuadre y fallback si falla el recurso. Las tarjetas usan `srcset` con la variante `-720.webp` (la comprueba `ProjectMedia.variants.test.ts`).
 - ProjectCase.tsx: composición vertical (showcase), sin marco lateral fijo. Conserva retorno contextual y rutas. La cabecera usa resumen e introducción complementaria; las notas vienen de `mediaNoteKey`. Ver [el showcase](design/2026-11-24-project-showcase.md).
 - ProjectActions.tsx: enlaces reales a demo/repositorio público; contacto existente cuando no hay esos destinos; navegación interna al relato. Sin botones ficticios o deshabilitados.
 - ProjectMetadata.tsx: definición horizontal adaptable de plataforma/contexto y arquitectura/integraciones opcionales verificadas en `technical`.
 - ProjectGallery.tsx: galería de ancho completo con marco estable, controles integrados, teclado, gesto táctil y preload adyacente; sin controles con cero/un medio. Los logos llevan `role: logo`; la ausencia de medios usa un mensaje honesto.
 - ProjectMedia.tsx: el modo showcase respeta el archivo completo, colores y tamaño nativo; vídeo con controles y sin autoplay. La representación de tarjetas/archivo conserva su comportamiento previo.
 - ProjectStory.tsx: relato inferior estático con descripción completa, funciones, implementación y stack. `story.features`, `story.details` y `story.noteKey` determinan las entradas; se omiten grupos vacíos. Añadir títulos y cuerpos en ambos idiomas; no reintroducir contracción.
-- Tools.tsx: grupos móvil/frontend/backend/IA; inicialmente cerrados, con dos tecnologías anticipadas por grupo. Paneles separados por trabajo profesional y proyectos/formación; IA comparte un único bloque de trabajo y proyectos.
+- Tools.tsx: cuatro grupos (móvil/frontend/backend/IA) en rejilla estática con trabajo profesional y proyectos/formación; sin carrusel ni acordeón.
+- SystemsDiagram.tsx: mapa SVG WMS ↔ Magento/Odoo ↔ terminales Android ↔ SQL Server/MySQL; dos layouts por container query, sin flechas (no afirma dirección). Reutiliza las clases `.diagram-*`.
 - Experience.tsx: siete empleos en dos bloques desplegables independientes, ambos abiertos inicialmente, con descripciones bilingües en ambos; desarrollo destacado y trayectoria anterior compacta. Cada empleo lleva un nodo en una línea vertical: verde oscuro los completados y, el actual (`experience-entry--featured`), en `--primary` con halo pulsante solo con movimiento permitido.
 - Education.tsx: dos titulaciones y cuatro credenciales en bento adaptable.
 - index.css y styles/tokens/: presentación y valores fuente. scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.
 - styles/project-showcase.css: estilos cargados con la ruta de detalle y limitados a `.project-showcase`; reduce Aurora solo en esa vista y elimina filtros/recortes heredados sobre sus imágenes.
-- lib/route-metadata.ts, App.tsx, index.html y vite.config.ts: metadatos y HTML por ruta generado en build.
+- lib/route-metadata.ts, App.tsx, index.html y vite.config.ts: metadatos y HTML por ruta generado en build. `og:image`/`twitter:image` = `public/og-image.jpg`. Las tarjetas de portada navegan con `viewTransition`; el CSS la anula con reduced-motion.
 - Favicon: `public/favicon.png`, exportado de la firma vectorial `public/favicon.svg`, solo trazos sobre fondo transparente. Los títulos de pestaña y metadatos usan un guion corto como separador.
-- Tools incluye una barra sincronizada con el carrusel táctil, oculta cuando no hay desbordamiento. La credencial de Elev8 utiliza `aula.elev8.school/cert/1940306502CF`.
+- La credencial de Elev8 utiliza `aula.elev8.school/cert/1940306502CF`.
 - portfolio.config.json/lib/config.ts: identidad y destinos de contacto/redes. Formulario en Index prepara un borrador mailto mediante lib/contact-mailto.ts, sin backend; no envía mensajes automáticamente.
 
 ## Inventario de medios activos

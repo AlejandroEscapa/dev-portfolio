@@ -1,16 +1,16 @@
 # Cierre
 
-**Skill:** `/impeccable polish` y después `/impeccable audit` · **Rama:** `fase/cierre` · **Depende de:** todas las fases anteriores integradas en `main`
+**Skill:** `/impeccable audit` · **Depende de:** F0–F7 integradas en `main`
 
 ## Objetivo
 
 Una pasada final de calidad y una medición que se pueda comparar con la de partida.
 
-## Qué cubre
+## Qué queda
 
-1. **`/impeccable polish`** sobre `/`, `/projects` y un detalle: alineaciones, espaciado, estados de foco y hover, y textos que se desbordan.
-2. **Accesibilidad manual**, más allá de la suite automatizada (pendiente del ROADMAP): contraste, zoom al 200 %, lector de pantalla y navegación solo con teclado.
-3. **`/impeccable audit`** y comparación con la puntuación de partida.
+1. **Accesibilidad manual** (la parte automatizada pasó con `npm run test:e2e`): lector de pantalla, zoom al 200 % y teclado en una pasada real.
+2. **`/impeccable audit`** y rellenar la tabla de abajo.
+3. **CWV en producción** tras el despliegue, con `node docs/audit/herramientas/cwv.cjs <ruta absoluta>`. Referencia previa: LCP 1,43 s.
 
 ## Puntuación de partida (26-11-2026)
 
@@ -28,7 +28,6 @@ Notas del diagnóstico de partida, sobre 10: diseño 7, coherencia 6,5, responsi
 
 ## Hecho cuando
 
-- [ ] Tabla rellena con la nota final y una línea por dimensión que explique el cambio.
-- [ ] CWV re-medidos con `docs/audit/herramientas/cwv.cjs` en producción.
-- [ ] [ROADMAP.md](../../ROADMAP.md) sin pendientes de la auditoría, y [README de fases](README.md) con todas las fases marcadas como hechas.
-- [ ] `docs/CODEBASE-MAP.md` actualizado con el estado final.
+- [ ] Tabla rellena con la nota final y una línea por dimensión.
+- [ ] CWV re-medidos en producción.
+- [ ] Borrar este brief y las referencias a la auditoría de ROADMAP.md.
