@@ -18,7 +18,6 @@ Quedan **marcados, no en curso**: no se hacen ahora. No se abren fases nuevas ni
 3. Fila coja 3+2 con 5 ítems en «Qué permite» (`ae-agent-harness`, `sync-app`).
 4. Sin probar a mano: foco y teclado en «Sobre el proyecto», EN a 320 px, y la cronología de Experiencia a 320 px.
 5. Cronología de Experiencia: la posición de los nodos usa CSS `round()` (Chrome 125, Firefox 118, Safari 15.4). Sin soporte, el nodo queda sin ajuste de píxel; decidir si se añade un fallback.
-6. `tests/project-showcase.spec.ts` (líneas 27-28) exige `filter: none` y `mix-blend-mode: normal` en toda imagen de la galería, pero el logo de GameVision lleva `darken` y filtro a propósito (`src/index.css:502-504`). Ese e2e fallaría: o se exceptúa el logo en el test, o se decide otra cosa.
 
 Ruta de prueba: `/es/projects/bd-peliculas` y `/es/projects/gamevision`. El resto del cierre de F4 está en [docs/HANDOFF-F4.md](docs/HANDOFF-F4.md).
 
