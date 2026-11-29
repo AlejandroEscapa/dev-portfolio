@@ -1,17 +1,17 @@
 {
-  "$description": "Theme-invariant typography: font families + the display scale + tracking. Fonts loaded via the single Google Fonts <link> in index.html. The scale exists so sections stop inventing their own clamp(): text-* tokens are emitted into Tailwind's --text-* namespace (utilities text-display/text-h1/...) and tracking-* into --tracking-*. Line-heights stay utilities on purpose.",
+  "$description": "Theme-invariant typography: font families + the display scale + tracking. Fonts self-hosted via @fontsource-variable (imported in main.tsx). The scale exists so sections stop inventing their own clamp(): text-* tokens are emitted into Tailwind's --text-* namespace (utilities text-display/text-h1/...) and tracking-* into --tracking-*. Line-heights stay utilities on purpose.",
   "font-display": {
-    "$value": "\"Space Grotesk\", system-ui, sans-serif",
+    "$value": "\"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif",
     "$type": "fontFamily",
     "$description": "Editorial headings and display text."
   },
   "font-sans": {
-    "$value": "\"Geist\", system-ui, sans-serif",
+    "$value": "\"Geist Variable\", \"Geist\", system-ui, sans-serif",
     "$type": "fontFamily",
     "$description": "Body, navigation and interface text."
   },
   "font-mono": {
-    "$value": "\"Geist Mono\", ui-monospace, monospace",
+    "$value": "\"Geist Mono Variable\", \"Geist Mono\", ui-monospace, monospace",
     "$type": "fontFamily",
     "$description": "Technical labels and compact metadata."
   },
