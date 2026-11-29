@@ -1,39 +1,29 @@
-# Handoff: ficha de proyecto, sección «Sobre el proyecto»
+# Handoff: pendientes de F4
 
-Rama `fase/f4-proyectos`. Fecha: 28 de noviembre de 2026.
+Rama `fase/f4-proyectos`. Actualizado el 29 de noviembre de 2026. Solo lo que falta; lo hecho está en el código y en el historial de git.
 
-## Hecho en esta sesión
+## Alcance acordado (29-nov-2026)
 
-- Párrafo introductorio (`.case-story-intro`) a ancho completo y filete superior en cada grupo.
-- **Opción B** implementada (ver `docs/design/elecciones-detalles-perfil.md` para la crítica y las alternativas descartadas):
-  - Etiqueta de grupo como kicker sobre el filete; contenido a todo el ancho.
-  - «Qué permite»: rejilla de 3 columnas (2×2 con 4 ítems, 2 columnas en tablet, 1 en móvil).
-  - «Cómo funciona»: lista de pasos; numerales 01/02/03 solo si `story.ordered` (solo `bd-peliculas`).
-  - El `h4` de un detalle se omite si su título es igual al del grupo («Cómo funciona»), caso real en `copiloto-cerebro` y `ae-agent-harness`.
-- Archivos: `src/components/ProjectStory.tsx`, `src/components/ProjectStory.test.tsx`, `src/styles/project-showcase.css`, `src/data/case-studies.ts`.
+El dueño considera la página lista para producción. Los únicos cambios que contempla por ahora, a mayores, son de pulido en:
 
-## Verificación
+- Perfil (sección de presentación en la home).
+- Proyectos y su ficha: detalles de «Sobre el proyecto», tamaño de imágenes, disposición de pantalla, espaciados y ajustes generales de detalle.
 
-- Tests de `ProjectStory` y `ProjectCase`: 7 en verde. El subagente reportó typecheck limpio, lint sin errores nuevos, 91 tests en verde y `impeccable detect` sin hallazgos.
-- Revisión visual: `bd-peliculas` en ES a ancho de escritorio. El subagente midió 6 proyectos a 1440, 768 y 320 px sin desbordamiento; no reverificado a mano.
+Quedan **marcados, no en curso**: no se hacen ahora. No se abren fases nuevas ni se amplía el alcance sin que el dueño lo pida. F5–F7 y Cierre siguen sin ejecutarse (ver `docs/audit/fases/README.md`).
 
 ## Pendiente / a decidir
 
-1. `casahumedo`: el título de su detalle es «Tecnologías», igual que el grupo de debajo (mismo solape que el ya resuelto).
-2. Reglas huérfanas en `src/index.css` (~308-309 y ~317-318, `.case-story-group` en grid lateral) sobrescritas en la ficha. No se borraron por haber cambios sin commitear en ese archivo.
-3. Fila coja 3+2 con 5 ítems (`ae-agent-harness`, `sync-app`).
-4. Falta probar foco y teclado en la sección y revisar EN a 320 px a mano.
+1. `casahumedo`: el título de su detalle es «Tecnologías», igual que el grupo de debajo (mismo solape que ya se resolvió en `copiloto-cerebro` y `ae-agent-harness`).
+2. Reglas huérfanas en `src/index.css` (líneas 307-308 y 316-317, `.case-story-group` en grid lateral), sobrescritas por `src/styles/project-showcase.css`. Borrarlas es un cambio aparte.
+3. Fila coja 3+2 con 5 ítems en «Qué permite» (`ae-agent-harness`, `sync-app`).
+4. Sin probar a mano: foco y teclado en «Sobre el proyecto», EN a 320 px, y la cronología de Experiencia a 320 px.
+5. Cronología de Experiencia: la posición de los nodos usa CSS `round()` (Chrome 125, Firefox 118, Safari 15.4). Sin soporte, el nodo queda sin ajuste de píxel; decidir si se añade un fallback.
+6. `tests/project-showcase.spec.ts` (líneas 27-28) exige `filter: none` y `mix-blend-mode: normal` en toda imagen de la galería, pero el logo de GameVision lleva `darken` y filtro a propósito (`src/index.css:502-504`). Ese e2e fallaría: o se exceptúa el logo en el test, o se decide otra cosa.
 
-## Fuera del commit (cambios locales previos, sin tocar)
-
-- `src/index.css`: timeline de Experiencia (nodos, pulso del actual).
-- `tests/project-showcase.spec.ts`: excepción de blend/filtro para los logos de GameVision y MatchVision.
-- `.claude/launch.json` (dev en puerto 8080, cae a 8081 si está ocupado) y `.codegraph/`.
+Ruta de prueba: `/es/projects/bd-peliculas` y `/es/projects/gamevision`. El resto del cierre de F4 está en [docs/HANDOFF-F4.md](docs/HANDOFF-F4.md).
 
 ## Cómo seguir
 
 ```powershell
 npm run dev
 ```
-
-Ruta de prueba: `/es/projects/bd-peliculas` (3 pasos numerados) y `/es/projects/gamevision` (1 paso, 6 features).

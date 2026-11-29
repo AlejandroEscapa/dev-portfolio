@@ -4,11 +4,8 @@
 
 La auditoría del 26-11-2026 se trabaja por fases, en serie y cada una en su propia rama. Cada brief se basta solo: para trabajar una fase basta con cargar su brief. El índice, el orden y el método están en [audit/fases/README.md](audit/fases/README.md).
 
-- [F0 · Punto de partida](audit/fases/F0-punto-de-partida.md): integrar la rama actual en `main` y cerrar las decisiones abiertas.
-- [F1 · Base limpia](audit/fases/F1-base-limpia.md): quitar el código, las dependencias y los archivos heredados.
-- [F2 · Posicionamiento y copy](audit/fases/F2-posicionamiento.md): hero, textos de sección, meta, Open Graph y JSON-LD.
-- [F3 · Idioma y rutas](audit/fases/F3-idioma-rutas.md): `/es`, detección de idioma, `hreflang`, un 404 real y el sitemap.
-- [F4 · Proyectos](audit/fases/F4-proyectos.md): orden, bento arriba, capturas reales y el diagrama del Copilot.
+- [F0 · Punto de partida](audit/fases/F0-punto-de-partida.md): quedan por cerrar las decisiones abiertas del dueño.
+- [F4 · Proyectos](audit/fases/F4-proyectos.md): **en curso** en `fase/f4-proyectos`. Queda lo de [HANDOFF-F4.md](HANDOFF-F4.md) y [HANDOFF.md](../HANDOFF.md), y el PR.
 - [F5 · Resto de la home](audit/fases/F5-home.md): Cómo trabajo, Experiencia, Formación, Contacto, nav y footer.
 - [F6 · Rendimiento](audit/fases/F6-rendimiento.md): LCP móvil, `srcset` y fuentes servidas desde el propio sitio.
 - [F7 · Diferenciales](audit/fases/F7-diferenciales.md): diagrama de sistemas, caso a fondo, "Cómo uso IA" y `og:image`.
