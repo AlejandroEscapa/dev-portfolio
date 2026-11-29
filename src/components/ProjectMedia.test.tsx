@@ -35,7 +35,8 @@ describe("project media", () => {
     fireEvent.error(screen.getByRole("img"));
     expect(screen.getByTestId("project-illustration")).toBeInTheDocument();
     rerender(<LanguageProvider><ProjectMedia project={{ ...framed, media: undefined }} /></LanguageProvider>);
-    expect(screen.getByTestId("project-illustration")).toBeInTheDocument();
+    expect(screen.getByTestId("project-diagram")).toBeInTheDocument();
+    expect(screen.queryByTestId("project-illustration")).not.toBeInTheDocument();
   });
 
   it("uses a video poster in linked cards without nested video controls", () => {
