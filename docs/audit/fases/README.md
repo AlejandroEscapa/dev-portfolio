@@ -48,7 +48,7 @@ Las fases van **en serie**, porque varias tocan los mismos archivos (`translatio
 | F1 | hecha (PR de limpieza integrado en main) |
 | F2 | hecha (PR #5 integrado en main el 27-nov) |
 | F3 | hecha (PR #6 integrado en main el 27-nov) |
-| F4 | en curso (rama `fase/f4-proyectos`, sin integrar en main) |
+| F4 | hecha (PR #7 integrado en main el 29-nov) |
 | F5 | pendiente |
 | F6 | pendiente |
 | F7 | pendiente |
