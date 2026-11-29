@@ -24,8 +24,12 @@ for (const width of [1920, 1440, 1024, 768, 390, 320]) for (const lang of ["en",
       if (total) {
         const image = gallery.locator("img");
         await expect(image).toHaveCSS("object-fit", "contain");
-        await expect(image).toHaveCSS("filter", "none");
-        await expect(image).toHaveCSS("mix-blend-mode", "normal");
+        const first = project.gallery?.[0] ?? project.media;
+        // Los logos de GameVision y MatchVision llevan filtro/mezcla a propósito (src/index.css).
+        if (!(first?.type === "image" && first.role === "logo")) {
+          await expect(image).toHaveCSS("filter", "none");
+          await expect(image).toHaveCSS("mix-blend-mode", "normal");
+        }
         await expect(image).toHaveCSS("clip-path", "none");
         const bounds = await image.evaluate(async element => {
           await element.decode();
