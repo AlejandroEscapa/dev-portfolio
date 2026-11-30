@@ -1,19 +1,38 @@
 import { useLanguage } from "@/context/LanguageContext";
 
-const steps = ["agent", "evidence", "review"] as const;
+const methods = ["skills", "mcp", "docs"] as const;
+const flow = ["plan", "build", "review"] as const;
 
-/** Flujo real de trabajo con IA: agente → evidencia → verificación humana. Sin chatbot ni demo. */
+/** Sección de IA en filas editoriales: forma de trabajar y flujo completo. Sin chatbot ni demo. */
 export function AiWorkflow() {
   const { t } = useLanguage();
   return <div className="ai-workflow">
     <h3 id="ai-workflow-title">{t("ai_workflow.title")}</h3>
-    <p className="section-intro">{t("ai_workflow.intro")}</p>
-    <ol className="ai-workflow-steps" aria-labelledby="ai-workflow-title">
-      {steps.map((step, i) => <li key={step}>
-        <span className="ai-workflow-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-        <h4>{t(`ai_workflow.${step}`)}</h4>
-        <p>{t(`ai_workflow.${step}.desc`)}</p>
-      </li>)}
-    </ol>
+    <div className="ai-rows">
+      <section className="ai-row" aria-labelledby="ai-row-method">
+        <h4 className="ai-row-label" id="ai-row-method">{t("ai_rows.method.label")}</h4>
+        <div className="ai-row-body">
+          <p className="ai-row-lead">{t("ai_workflow.intro")}</p>
+          <ul className="ai-blocks">
+            {methods.map(key => <li key={key}>
+              <h5>{t(`ai_method.${key}.title`)}</h5>
+              <p>{t(`ai_method.${key}.desc`)}</p>
+            </li>)}
+          </ul>
+        </div>
+      </section>
+      <section className="ai-row" aria-labelledby="ai-row-flow">
+        <h4 className="ai-row-label" id="ai-row-flow">{t("ai_rows.flow.label")}</h4>
+        <div className="ai-row-body">
+          <ol className="ai-blocks ai-blocks--steps">
+            {flow.map((key, i) => <li key={key}>
+              <span className="ai-flow-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h5>{t(`ai_flow.${key}.title`)}</h5>
+              <p>{t(`ai_flow.${key}.desc`)}</p>
+            </li>)}
+          </ol>
+        </div>
+      </section>
+    </div>
   </div>;
 }

@@ -27,7 +27,6 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - ProjectMedia.tsx: el modo showcase respeta el archivo completo, colores y tamaño nativo; vídeo con controles y sin autoplay. La representación de tarjetas/archivo conserva su comportamiento previo.
 - ProjectStory.tsx: relato inferior estático con descripción completa, funciones, implementación y stack. `story.features`, `story.details` y `story.noteKey` determinan las entradas; se omiten grupos vacíos. Añadir títulos y cuerpos en ambos idiomas; no reintroducir contracción.
 - Tools.tsx: cuatro grupos (móvil/frontend/backend/IA) en rejilla estática con trabajo profesional y proyectos/formación; sin carrusel ni acordeón.
-- SystemsDiagram.tsx: mapa SVG WMS ↔ Magento/Odoo ↔ terminales Android ↔ SQL Server/MySQL; dos layouts por container query, sin flechas (no afirma dirección). Reutiliza las clases `.diagram-*`.
 - Experience.tsx: siete empleos en dos bloques desplegables independientes, ambos abiertos inicialmente, con descripciones bilingües en ambos; desarrollo destacado y trayectoria anterior compacta. Cada empleo lleva un nodo en una línea vertical: verde oscuro los completados y, el actual (`experience-entry--featured`), en `--primary` con halo pulsante solo con movimiento permitido.
 - Education.tsx: dos titulaciones y cuatro credenciales en bento adaptable.
 - index.css y styles/tokens/: presentación y valores fuente. scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.

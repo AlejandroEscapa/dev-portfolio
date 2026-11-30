@@ -9,7 +9,6 @@ import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
 import { AiWorkflow } from "@/components/AiWorkflow";
-import { SystemsDiagram } from "@/components/SystemsDiagram";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
@@ -78,7 +77,6 @@ const Index = () => {
       <section className="section-wrap split-section" id="stack">
         <h2>{t("section.stack")}</h2>
         <p className="section-intro">{t("stack.intro")}</p>
-        <SystemsDiagram />
         <Tools />
         <AiWorkflow />
       </section>
@@ -92,7 +90,7 @@ const Index = () => {
       </section>
 
       <section className="section-wrap contact-section" id="contact">
-        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><p className="contact-email"><a className="text-link" href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email}</a></p><div className="contact-actions">
+        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><div className="contact-actions">
           <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={19} aria-hidden="true" />GitHub</a>
           <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19} aria-hidden="true" />LinkedIn</a>
         </div></div>
