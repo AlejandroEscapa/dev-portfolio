@@ -18,7 +18,8 @@ Un acento petróleo; texto claro en CTA de fondo acento. Los ratios históricos 
 
 - Portada: identidad y acciones con retrato; catálogo único filtrable por plataforma; herramientas; experiencia; formación/certificaciones; contacto.
 - Proyectos: la portada filtra el catálogo por plataforma; el archivo organiza los casos en grupos de móvil, personales e IA. Ambas vistas usan filas horizontales uniformes que se apilan en móvil.
-- Fichas en `codex/project-detail-showcase`: cabecera editorial, acciones reales, galería protagonista de ancho completo, resumen técnico horizontal y relato siempre abierto. Paleta y tipografía conservadas; [decisiones y verificación](docs/design/2026-11-24-project-showcase.md).
+- Fichas en `codex/project-detail-showcase`: cabecera editorial, acciones reales, galería protagonista de ancho completo y relato siempre abierto: qué permite a la izquierda y, en un panel petróleo, cómo funciona con los datos del proyecto. Paleta y tipografía conservadas; [decisiones y verificación](docs/design/2026-11-24-project-showcase.md).
+- Cómo uso IA: flujo de tres pasos sobre una línea, método en tres bandas de petróleo y enlaces a los casos donde se adapta. [Diseño y alternativas](docs/superpowers/specs/2026-12-02-ia-ficha-escala-design.md).
 - Experiencia: dos bloques editoriales desplegables: ambos abiertos inicialmente y plegables de forma independiente, con Creators destacado y trayectoria anterior compacta. No hay selector de cronología alternativa.
 - Certificaciones: bento 2×2 adaptable; una columna en tamaños estrechos.
 
@@ -43,6 +44,10 @@ Preservar teclado, foco visible, controles semánticos, textos alternativos y ta
 ## Cambios de diseño pendientes
 
 Consultar fases 1–6 del roadmap. La dirección de experiencia ya está implementada; las verificaciones y revisiones restantes están en el roadmap.
+
+## Escala de escritorio — 2 de diciembre de 2026
+
+Desde 1025 px la base es el 90 % de la letra del navegador, en porcentaje para respetar la de cada visitante. Ningún texto visible baja de 12 px ni ningún botón de 44 px. Los tamaños en px de la escala siguiente son los de la base al 100 %.
 
 ## Escala tipográfica compartida — 15 de noviembre de 2026
 

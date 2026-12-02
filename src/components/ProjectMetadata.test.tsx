@@ -5,12 +5,14 @@ import { caseStudies } from "@/data/case-studies";
 import { ProjectMetadata } from "./ProjectMetadata";
 
 describe("project metadata", () => {
-  it("omits architecture and integrations when facts are absent", () => {
-    render(<LanguageProvider><ProjectMetadata project={{ ...caseStudies[0], technical: undefined }} /></LanguageProvider>);
-    expect(screen.getByText("Platform")).toBeInTheDocument();
-    expect(screen.getByText("Academic project")).toBeInTheDocument();
+  it("lists technologies once, without repeating the architecture", () => {
+    render(<LanguageProvider><ProjectMetadata project={caseStudies.find(p => p.id === "gamevision")!} /></LanguageProvider>);
+    expect(screen.getAllByRole("definition").map(d => d.textContent)).toEqual(["Android app", "Academic project", "MVVM · Clean Architecture", "Kotlin, Jetpack Compose, RAWG API"]);
+  });
+
+  it("omits the architecture when it is absent", () => {
+    render(<LanguageProvider><ProjectMetadata project={caseStudies.find(p => p.id === "casahumedo")!} /></LanguageProvider>);
     expect(screen.queryByText("Architecture")).not.toBeInTheDocument();
-    expect(screen.queryByText("Integrations")).not.toBeInTheDocument();
-    expect(screen.getAllByRole("definition")).toHaveLength(2);
+    expect(screen.getAllByRole("definition").map(d => d.textContent)).toEqual(["Web application", "Personal project", "Next.js, TypeScript, Tailwind CSS, Supabase, Framer Motion"]);
   });
 });

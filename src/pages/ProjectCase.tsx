@@ -9,7 +9,6 @@ import NotFound from "./NotFound";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectStory } from "@/components/ProjectStory";
 import { ProjectActions } from "@/components/ProjectActions";
-import { ProjectMetadata } from "@/components/ProjectMetadata";
 import "@/styles/project-showcase.css";
 
 export default function ProjectCase() {
@@ -45,7 +44,6 @@ export default function ProjectCase() {
         <ProjectGallery key={project.id} project={project} />
         {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
       </div>
-      <ProjectMetadata project={project} />
       <ProjectStory key={project.id} project={project} />
     </main>
     <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to={backTo} onClick={goBack}>{backLabel}</Link></footer>

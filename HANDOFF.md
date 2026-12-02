@@ -20,12 +20,9 @@ Quedan **marcados, no en curso**. No se abren fases nuevas ni se amplía el alca
 
 ## Pendiente de pulido
 
-1. `casahumedo`: el título de su detalle es «Tecnologías», igual que el grupo de debajo (mismo solape que ya se resolvió en `copiloto-cerebro` y `ae-agent-harness`).
-2. Reglas huérfanas en `src/index.css` (`.case-story-group` en grid lateral), sobrescritas por `src/styles/project-showcase.css`. Borrarlas es un cambio aparte.
-3. Fila coja 3+2 con 5 ítems en «Qué permite» (`ae-agent-harness`, `sync-app`).
-4. Sin probar a mano: foco y teclado en «Sobre el proyecto», EN a 320 px, y la cronología de Experiencia a 320 px.
-5. Cronología de Experiencia: la posición de los nodos usa CSS `round()` (Chrome 125, Firefox 118, Safari 15.4). Sin soporte, el nodo queda sin ajuste de píxel; decidir si se añade un fallback.
-6. Texto pequeño en las capturas web a 320 px: posible apertura a pantalla completa.
+1. Sin probar a mano: foco y teclado en «Sobre el proyecto», EN a 320 px, y la cronología de Experiencia a 320 px.
+2. Cronología de Experiencia: la posición de los nodos usa CSS `round()` (Chrome 125, Firefox 118, Safari 15.4). Sin soporte, el nodo queda sin ajuste de píxel; decidir si se añade un fallback.
+3. Texto pequeño en las capturas web a 320 px: posible apertura a pantalla completa.
 
 Ruta de prueba: `/es/projects/bd-peliculas` y `/es/projects/gamevision`.
 

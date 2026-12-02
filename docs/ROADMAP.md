@@ -4,7 +4,7 @@
 
 F0–F7 están hechas. El [Cierre](audit/fases/cierre.md) midió 16/20 (partida 14/20) y los CWV en producción; solo queda la accesibilidad manual.
 
-Diferido por decisión del dueño: caso profesional a fondo y KPIs (por privacidad de datos), e ilustraciones de Copiloto + Harness (los medios actuales ya cubren ambos casos). «Cómo uso IA» y las fuentes autoalojadas (`@fontsource-variable`) ya están hechas; la sección de IA espera feedback del dueño.
+Diferido por decisión del dueño: caso profesional a fondo y KPIs (por privacidad de datos), e ilustraciones de Copiloto + Harness (los medios actuales ya cubren ambos casos). «Cómo uso IA» y las fuentes autoalojadas (`@fontsource-variable`) ya están hechas; la sección de IA se rediseñó el 2 de diciembre con el dueño.
 
 ## Otros pendientes
 

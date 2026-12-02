@@ -125,7 +125,7 @@ test("language switch keeps project URLs stable", async ({ page }) => {
   await expect(page).toHaveURL(/\/projects\/gamevision$/);
   await expect(page.getByRole("heading", { name: "GameVision" })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Tecnologías" })).toBeVisible();
+  await expect(page.locator(".project-metadata").getByText("Tecnologías", { exact: true })).toBeVisible();
 });
 
 test("mobile reflows at 320px and reduced motion disables smooth scrolling", async ({ page }) => {
@@ -174,14 +174,14 @@ test("all cases identify their category and offer available actions", async ({ p
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
     await expect(page.locator(".project-kicker")).toContainText(project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project");
-    await expect(page.locator(".technology-list li").first()).toBeVisible();
+    await expect(page.locator(".project-metadata dd").last()).toBeVisible();
     await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toHaveCount(0);
     await expect(page.locator(".project-actions a.button").first()).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
     await expect(page.locator(".project-media")).toBeVisible();
   }
 });
 
-test("project showcases align the header, gallery, metadata and story vertically", async ({ page }) => {
+test("project showcases align the header, gallery and story vertically", async ({ page }) => {
   for (const width of [1024, 1440]) for (const lang of ["en", "es"]) {
     await page.setViewportSize({ width, height: 939 });
     await page.goto("/");
@@ -190,16 +190,41 @@ test("project showcases align the header, gallery, metadata and story vertically
       await page.goto(`/projects/${project.id}`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.locator(".project-value")).toBeVisible();
-      const blocks = await Promise.all([".project-header", ".project-visual", ".project-metadata", ".case-story"].map(selector => page.locator(selector).boundingBox()));
+      const blocks = await Promise.all([".project-header", ".project-visual", ".case-story"].map(selector => page.locator(selector).boundingBox()));
       for (let index = 1; index < blocks.length; index++) {
         expect(Math.abs(blocks[index]!.x - blocks[0]!.x)).toBeLessThan(1);
         expect(Math.abs(blocks[index]!.width - blocks[0]!.width)).toBeLessThan(1);
         expect(blocks[index]!.y).toBeGreaterThanOrEqual(blocks[index - 1]!.y + blocks[index - 1]!.height);
       }
+      const features = await page.locator(".case-story-features").boundingBox();
+      const panel = await page.locator(".case-story-panel").boundingBox();
+      if (width > 1024) expect(panel!.x).toBeGreaterThan(features!.x + features!.width);
+      else expect(panel!.y).toBeGreaterThan(features!.y + features!.height);
+      await expect(page.locator(".project-metadata")).toHaveCount(1);
+      await expect(page.locator(".case-story .technology-list")).toHaveCount(0);
       await expect(page.locator(".project-actions a").first()).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
       if (project.id === "sync-app" || project.id === "casahumedo") {
         await expect(page.locator(".project-media-note")).toBeVisible();
       }
+    }
+  }
+});
+
+test("project stories fit at the desktop breakpoint and with enlarged text", async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const [width, text] of [[1025, ""], [1025, "200%"], [1440, "200%"], [320, ""]] as const) for (const prefix of ["", "/es"]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const project of caseStudies) {
+      const route = `${prefix}/projects/${project.id}`;
+      await page.goto(route);
+      await page.locator(".case-story-panel").waitFor();
+      if (text) await page.addStyleTag({ content: `html { font-size: ${text}; }` });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${route} ${width}`).toBeLessThanOrEqual(width);
+      const outside = await page.locator(".case-story").evaluate(root => {
+        const limit = root.getBoundingClientRect();
+        return [...root.querySelectorAll("h2,h3,h4,p,dt,dd")].filter(e => e.getBoundingClientRect().right > limit.right + 1 || e.scrollWidth > e.clientWidth + 2).map(e => e.textContent!.slice(0, 40));
+      });
+      expect(outside, `${route} ${width}`).toEqual([]);
     }
   }
 });
@@ -263,6 +288,51 @@ test("Back preserves manual scrolling after arriving at a home anchor", async ({
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(Math.round(previous));
 });
 
+test("AI section links lead to a case with a working return", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".ai-adapt").getByRole("link", { name: "Incident Copilot" }).click();
+  await expect(page).toHaveURL(/\/projects\/copiloto-cerebro$/);
+  await page.locator(".back-link").click();
+  await expect(page).toHaveURL(/\/projects$/);
+});
+
+test("AI section reflows around the desktop breakpoint and on narrow screens", async ({ page }) => {
+  for (const width of [1025, 1024, 320]) for (const route of ["/", "/es"]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(route);
+    const section = page.locator(".ai-workflow");
+    await expect(section.locator(".ai-layers > li")).toHaveCount(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${route} ${width}`).toBeLessThanOrEqual(width);
+    const outside = await section.evaluate(root => [...root.querySelectorAll("h3,h4,h5,p,span,li")].filter(e => {
+      const rect = e.getBoundingClientRect();
+      return rect.left < -1 || rect.right > innerWidth + 1;
+    }).length);
+    expect(outside, `${route} ${width}`).toBe(0);
+  }
+});
+
+test("AI section keeps its words inside every block with enlarged text", async ({ page }) => {
+  for (const width of [320, 768, 1025]) for (const route of ["/", "/es"]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(route);
+    await page.locator(".ai-layers").waitFor();
+    await page.addStyleTag({ content: "html { font-size: 200%; }" });
+    const cut = await page.locator(".ai-workflow").evaluate(root => {
+      const words: string[] = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const limit = node.parentElement!.closest("li, .ai-section, .ai-workflow")!.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        if ([...range.getClientRects()].some(r => r.right > limit.right + 1 || r.left < limit.left - 1)) words.push(node.textContent!.slice(0, 40));
+      }
+      return words;
+    });
+    expect(cut, `${route} ${width}`).toEqual([]);
+    if (width === 320) expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(width);
+  }
+});
+
 test("experience remains readable on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/#experience");
@@ -312,9 +382,9 @@ test.describe("spanish routes", () => {
   test("direct links, reload and history work in both languages", async ({ page }) => {
     await page.goto("/es/projects/gamevision");
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
-    await expect(page.getByRole("heading", { name: "Tecnologías" })).toBeVisible();
+    await expect(page.locator(".project-metadata").getByText("Tecnologías", { exact: true })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Tecnologías" })).toBeVisible();
+    await expect(page.locator(".project-metadata").getByText("Tecnologías", { exact: true })).toBeVisible();
     await page.goto("/es/projects");
     await page.getByRole("link", { name: /GameVision/ }).click();
     await expect(page).toHaveURL(/\/es\/projects\/gamevision$/);

@@ -40,6 +40,22 @@ describe("project story", () => {
     expect(screen.getAllByRole("heading", { name: "How it works" })).toHaveLength(1);
   });
 
+  it("keeps the facts visible when a group or the whole story is missing", () => {
+    const base = caseStudies[0];
+    for (const story of [{ features: [], details: ["detail1"] }, { features: ["feature1"], details: [] }, { features: [], details: [] }]) {
+      const { container, unmount } = render(<LanguageProvider><ProjectStory project={{ ...base, story }} /></LanguageProvider>);
+      expect(container.querySelectorAll(".project-metadata")).toHaveLength(1);
+      expect(container.querySelector(".case-story-columns")).toBeNull();
+      unmount();
+    }
+  });
+
+  it("does not repeat the technologies heading in Casa Húmedo", () => {
+    render(<LanguageProvider><ProjectStory project={caseStudies.find(p => p.id === "casahumedo")!} /></LanguageProvider>);
+    expect(screen.getAllByRole("heading", { name: "How it works" })).toHaveLength(1);
+    expect(screen.queryByRole("heading", { name: "Technologies" })).toBeNull();
+  });
+
   it("has complete story translations for every catalog entry", () => {
     for (const project of caseStudies) {
       for (const entry of [...project.story.features, ...project.story.details]) {

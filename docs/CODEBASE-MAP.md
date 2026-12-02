@@ -10,7 +10,7 @@ index.html → src/main.tsx → LanguageProvider → App.tsx.
 | --- | --- | --- |
 | / y /es | pages/Index.tsx | Hero, catálogo con BD Películas después de Casa Húmedo y filtros por plataforma en URL, herramientas, experiencia, formación y contacto. |
 | /projects y /es/projects | pages/ProjectsArchive.tsx | Filas comparativas por móvil, personales e IA, con resumen ampliado, dos aspectos y hasta tres tecnologías; filtros solo en portada. |
-| /projects/:id y /es/projects/:id | pages/ProjectCase.tsx | Showcase vertical: cabecera editorial, acciones, galería, metadatos técnicos y relato estático. |
+| /projects/:id y /es/projects/:id | pages/ProjectCase.tsx | Showcase vertical: cabecera editorial, acciones, galería y relato con panel «Cómo funciona». |
 | Resto / ID desconocido | pages/NotFound.tsx | Estado no encontrado. |
 
 App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navegación e idioma. El retorno de detalle depende de origen home/home-ai/archive; entrada directa vuelve al archivo. Revisar restauración/foco al cambiar esos flujos.
@@ -22,14 +22,15 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - ProjectMedia.tsx: imagen/vídeo, preview, encuadre y fallback si falla el recurso. Las tarjetas usan `srcset` con la variante `-720.webp` (la comprueba `ProjectMedia.variants.test.ts`).
 - ProjectCase.tsx: composición vertical (showcase), sin marco lateral fijo. Conserva retorno contextual y rutas. La cabecera usa resumen e introducción complementaria; las notas vienen de `mediaNoteKey`. Ver [el showcase](design/2026-11-24-project-showcase.md).
 - ProjectActions.tsx: enlaces reales a demo/repositorio público; contacto existente cuando no hay esos destinos; navegación interna al relato. Sin botones ficticios o deshabilitados.
-- ProjectMetadata.tsx: definición horizontal adaptable de plataforma/contexto y arquitectura/integraciones opcionales verificadas en `technical`.
+- ProjectMetadata.tsx: lista de plataforma, contexto, arquitectura opcional (`technical`) y tecnologías, sin repetir lo que ya figura en la arquitectura. La renderiza ProjectStory.
 - ProjectGallery.tsx: galería de ancho completo con marco estable, controles integrados, teclado, gesto táctil y preload adyacente; sin controles con cero/un medio. Los logos llevan `role: logo`; la ausencia de medios usa un mensaje honesto.
 - ProjectMedia.tsx: el modo showcase respeta el archivo completo, colores y tamaño nativo; vídeo con controles y sin autoplay. La representación de tarjetas/archivo conserva su comportamiento previo.
-- ProjectStory.tsx: relato inferior estático con descripción completa, funciones, implementación y stack. `story.features`, `story.details` y `story.noteKey` determinan las entradas; se omiten grupos vacíos. Añadir títulos y cuerpos en ambos idiomas; no reintroducir contracción.
+- ProjectStory.tsx: relato estático con descripción, funciones y un panel con la implementación y los datos; dos columnas desde 1025 px, una si falta un grupo. `story.features`, `story.details` y `story.noteKey` determinan las entradas; se omiten grupos vacíos. Añadir títulos y cuerpos en ambos idiomas; no reintroducir contracción.
+- AiWorkflow.tsx: «Cómo uso IA» con flujo, método en tres bandas y enlaces a Copiloto Incidencias y Agent Harness (este con su estado).
 - Tools.tsx: cuatro grupos (móvil/frontend/backend/IA) en rejilla estática con trabajo profesional y proyectos/formación; sin carrusel ni acordeón.
 - Experience.tsx: siete empleos en dos bloques desplegables independientes, ambos abiertos inicialmente, con descripciones bilingües en ambos; desarrollo destacado y trayectoria anterior compacta. Cada empleo lleva un nodo en una línea vertical: verde oscuro los completados y, el actual (`experience-entry--featured`), en `--primary` con halo pulsante solo con movimiento permitido.
 - Education.tsx: dos titulaciones y cuatro credenciales en bento adaptable.
-- index.css y styles/tokens/: presentación y valores fuente. scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.
+- index.css y styles/tokens/: presentación y valores fuente. Desde 1025 px, `html` usa una base del 90 %; textos de 12 px o más y botones de 44 px o más (`tests/desktop-scale.spec.ts`). scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.
 - styles/project-showcase.css: estilos cargados con la ruta de detalle y limitados a `.project-showcase`; reduce Aurora solo en esa vista y elimina filtros/recortes heredados sobre sus imágenes.
 - lib/route-metadata.ts, App.tsx, index.html y vite.config.ts: metadatos y HTML por ruta generado en build. `og:image`/`twitter:image` = `public/og-image.jpg`. Las tarjetas de portada navegan con `viewTransition`; el CSS la anula con reduced-motion.
 - Favicon: `public/favicon.png`, exportado de la firma vectorial `public/favicon.svg`, solo trazos sobre fondo transparente. Los títulos de pestaña y metadatos usan un guion corto como separador.
