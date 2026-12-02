@@ -22,7 +22,9 @@ describe("AI workflow", () => {
     const list = screen.getByRole("list", { name: "I adapt it to the context" });
     expect(within(list).getAllByRole("link").map(a => a.getAttribute("href"))).toEqual(["/projects/copiloto-cerebro", "/projects/agent-harness"]);
     const [copilot, harness] = within(list).getAllByRole("listitem");
-    expect(within(copilot).queryByText("In development")).toBeNull();
-    expect(within(harness).getByText("In development")).toBeInTheDocument();
+    expect(within(copilot).queryByText("(In development)")).toBeNull();
+    expect(within(harness).getByText("(In development)")).toBeInTheDocument();
+    expect(within(copilot).getByText(/An internal prototype I designed on Cursor/)).toBeInTheDocument();
+    expect(within(harness).getByText(/definitions versioned in Git/)).toBeInTheDocument();
   });
 });
