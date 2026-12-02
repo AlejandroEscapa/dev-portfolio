@@ -36,7 +36,7 @@ describe("route metadata", () => {
 
   it("keeps in-development status in each project preview description", () => {
     for (const lang of ["en", "es"] as const) {
-      for (const projectId of ["sync-app", "ae-agent-harness"]) {
+      for (const projectId of ["sync-app", "agent-harness"]) {
         expect(getRouteMetadata(`/projects/${projectId}`, lang).description).toContain(translations[lang]["case.status.development"]);
       }
     }

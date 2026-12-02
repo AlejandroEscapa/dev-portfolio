@@ -341,6 +341,13 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
 /* Card previews fill their frame; galleries keep their own framing. */
 .project-card > .project-media, .archive-row > .project-media { padding: 0; }
 .project-card > .project-media img, .archive-row > .project-media img { object-fit: cover; }
+/* Mobile captures on home cards: show the whole screen with breathing room instead of filling the frame. */
+.project-card > .project-media[data-shape="mobile"] { padding: 2.5%; }
+.project-card > .project-media[data-shape="mobile"] img { object-fit: contain; border-radius: var(--radius-sm); }
+/* Sync y MatchVision: la captura llega al borde del marco; el hueco lo cubre el color de su propio fondo. */
+.project-card > .project-media.project-media--sync-app { padding: 4%; background: #f6f4f0; }
+.project-card > .project-media.project-media--matchvision { padding: 0; background: #ffffff; }
+.project-card > .project-media.project-media--sync-app img, .project-card > .project-media.project-media--matchvision img { border-radius: 0; }
 .project-card > .project-media--casahumedo img, .archive-row > .project-media--casahumedo img { object-position: 35% center; }
 .project-card > .project-media--bd-peliculas, .archive-row > .project-media--bd-peliculas { background: hsl(var(--media-bd-surface)); padding: .5rem; }
 .project-card > .project-media--bd-peliculas img, .archive-row > .project-media--bd-peliculas img { object-fit: contain; }
@@ -479,7 +486,7 @@ p { text-wrap: pretty; }
 /* Home gallery: one standard card for every project, two columns that stack on narrow screens.
    Order is the only priority signal; DOM order = visual order. */
 .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.project-card > .project-media { height: auto; aspect-ratio: 16 / 10; border-radius: 0; }
+.project-card > .project-media { height: auto; aspect-ratio: 4 / 3; border-radius: 0; }
 .project-card-copy { display: flex; flex: 1; flex-direction: column; }
 .project-card-copy .project-card-line { max-width: 44ch; margin-top: .75rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .project-card-tech { display: flex; flex-wrap: wrap; gap: .4rem; margin: auto 0 0; padding: 1.1rem 0 0; list-style: none; }
@@ -522,7 +529,7 @@ p { text-wrap: pretty; }
 }
 .archive-row > .project-media[data-shape="mobile"] { padding: .75rem; }
 .archive-row > .project-media[data-shape="mobile"] img { object-fit: contain; border-radius: var(--radius-sm); }
-.project-showcase .case-gallery[data-shape="mobile"] .project-media img:not([src*="-logo."]) { border: 1px solid hsl(var(--border)); box-shadow: 0 .5rem 1.5rem -.75rem hsl(var(--foreground) / .25); }
+.project-showcase .case-gallery[data-shape="mobile"] .project-media img:not([src*="-logo."]) { border: 0; border-radius: 0; box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .button:hover, .button:not(:disabled):hover, .project-card:hover, .archive-row:hover, .archive-filters button:hover, .gallery-controls > button:not(:disabled):hover { transform: none; }
@@ -548,7 +555,14 @@ p { text-wrap: pretty; }
 .ai-blocks p { max-width: 34ch; margin: .5rem 0 0; color: hsl(var(--muted-foreground)); font-size: .95rem; line-height: 1.6; }
 .ai-flow-number { display: block; margin-bottom: .5rem; color: hsl(var(--primary)); font: 500 .8125rem var(--font-mono); font-variant-numeric: tabular-nums; }
 .ai-blocks--steps { margin-top: 0; }
+.ai-blocks--method { display: block; margin-top: 1.25rem; border-bottom: 2px solid hsl(var(--foreground)); }
+.ai-blocks--method li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0; border-top: 2px solid hsl(var(--foreground)); }
+.ai-method-layer { color: hsl(var(--primary)); font: 500 .8125rem/1.5 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.ai-method-text { min-width: 0; }
+.ai-blocks--method h5 { font-size: var(--text-item-title); line-height: 1.15; }
+.ai-blocks--method p { max-width: 58ch; margin-top: .6rem; font-size: 1rem; }
 @media (max-width: 760px) {
   .ai-row { grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: 1.25rem 0; }
   .ai-blocks { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .ai-blocks--method li { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1.25rem 0; }
 }

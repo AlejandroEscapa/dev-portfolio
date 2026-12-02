@@ -40,7 +40,7 @@ Esta tabla es punto de partida para la fase 0, no acredita ejecución completa. 
 | Casa Húmedo | Concepto personal de restaurante; presentación, carta y propuesta de reservas. No afirmar cliente o servicio comercial operativo. | Demo configurada, nuevas capturas y vídeos del propietario. Contrastar diferencia entre propuesta y backend funcional. |
 | Sync App | Android en desarrollo; Health Connect y análisis por reglas. Medios demo con datos ficticios. | Código privado según revisión histórica; comprobar estado actual. Coaching con IA sigue previsto, no probado por AI Insights. |
 | Copiloto + Cerebro | Asistencia a investigación de incidencias y conocimiento personal; sistemas separados, supervisión humana. | Alcance del flujo documentado en EGO y aprobado el 17-11; no añadir detalles internos sin revisión. |
-| AE Agent Harness | Marco documental de especialistas IA en desarrollo; ilustraciones conceptuales. | Ramas VECTOR/ATLAS revisadas el 17-11; presentadas como conceptos por petición expresa. Compatibilidad general pendiente. |
+| Agent Harness | Marco documental de especialistas IA en desarrollo; ilustraciones conceptuales. | Ramas VECTOR/ATLAS revisadas el 17-11; presentadas como conceptos por petición expresa. Compatibilidad general pendiente. |
 
 ## Medios
 

@@ -220,7 +220,7 @@ test("showcase headers accommodate longer copy without clipping or overlapping t
 });
 
 test("AI cases offer contact without an unavailable repository button", async ({ page }) => {
-  for (const id of ["copiloto-cerebro", "ae-agent-harness"]) {
+  for (const id of ["copiloto-cerebro", "agent-harness"]) {
     await page.goto(`/projects/${id}`);
     await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Ask about this project" })).toHaveAttribute("href", /^mailto:/);

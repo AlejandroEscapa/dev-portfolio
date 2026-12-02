@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-hidden="true">
+  <rect width="1600" height="900" fill="#efe9dc"/>
+  <circle cx="330" cy="520" r="300" fill="#2f5d52"/>
+  <circle cx="1300" cy="250" r="170" fill="none" stroke="#1f2a27" stroke-width="1.5"/>
+  <g>
+    <rect x="150" y="250" width="260" height="170" rx="14" fill="#c9d9cf" stroke="#1f2a27" stroke-width="2"/>
+    <rect x="150" y="360" width="260" height="170" rx="14" fill="#f8f4ea" stroke="#1f2a27" stroke-width="2"/>
+    <rect x="200" y="410" width="160" height="12" rx="6" fill="#7fa695"/>
+    <rect x="200" y="438" width="120" height="12" rx="6" fill="#7fa695"/>
+  </g>
+  <g fill="none" stroke="#1f2a27" stroke-width="2.5" stroke-linecap="round">
+    <line x1="410" y1="445" x2="600" y2="445"/>
+  </g>
+  <circle cx="800" cy="445" r="140" fill="#f8f4ea" stroke="#1f2a27" stroke-width="3"/>
+  <circle cx="800" cy="445" r="78" fill="#2f5d52"/>
+  <circle cx="800" cy="445" r="22" fill="#efe9dc"/>
+  <g fill="none" stroke="#1f2a27" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 940 445 C 1020 445 1020 300 1100 300"/>
+    <path d="M 940 445 C 1020 445 1020 590 1100 590" stroke-dasharray="12 10"/>
+  </g>
+  <rect x="1100" y="250" width="200" height="100" rx="14" fill="#7fa695" stroke="#1f2a27" stroke-width="2"/>
+  <rect x="1100" y="540" width="200" height="100" rx="14" fill="#f8f4ea" stroke="#1f2a27" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="1220" cy="700" r="70" fill="#1f2a27"/>
+  <path d="M 1190 700 L 1212 722 L 1252 680" fill="none" stroke="#efe9dc" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1450" cy="130" r="26" fill="#1f2a27"/>
+</svg>

@@ -13,10 +13,13 @@ export function AiWorkflow() {
         <h4 className="ai-row-label" id="ai-row-method">{t("ai_rows.method.label")}</h4>
         <div className="ai-row-body">
           <p className="ai-row-lead">{t("ai_workflow.intro")}</p>
-          <ul className="ai-blocks">
+          <ul className="ai-blocks ai-blocks--method">
             {methods.map(key => <li key={key}>
-              <h5>{t(`ai_method.${key}.title`)}</h5>
-              <p>{t(`ai_method.${key}.desc`)}</p>
+              <span className="ai-method-layer">{t(`ai_method.${key}.layer`)}</span>
+              <div className="ai-method-text">
+                <h5>{t(`ai_method.${key}.title`)}</h5>
+                <p>{t(`ai_method.${key}.desc`)}</p>
+              </div>
             </li>)}
           </ul>
         </div>

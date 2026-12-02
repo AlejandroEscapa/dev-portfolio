@@ -1,1 +1,7 @@
-{ "cleanUrls": true }
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/projects/ae-agent-harness", "destination": "/projects/agent-harness", "permanent": true },
+    { "source": "/es/projects/ae-agent-harness", "destination": "/es/projects/agent-harness", "permanent": true }
+  ]
+}

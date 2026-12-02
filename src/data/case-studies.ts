@@ -31,7 +31,6 @@ export const caseStudies: CaseStudy[] = [
       { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 796, shape: "mobile" },
       { type: "image", src: "/images/projects/gamevision-detail.webp", altKey: "case.gamevision.game_detail_alt", width: 1080, height: 1528, shape: "mobile" },
       { type: "image", src: "/images/projects/gamevision-news.webp", altKey: "case.gamevision.news_alt", width: 1080, height: 949, shape: "mobile" },
-      { type: "image", src: "/images/projects/gamevision-share.webp", altKey: "case.gamevision.share_alt", width: 1080, height: 706, shape: "mobile" },
     ],
     nameKey: "case.gamevision.name",
     summaryKey: "case.gamevision.summary",
@@ -92,8 +91,8 @@ export const caseStudies: CaseStudy[] = [
       { type: "image", src: "/images/projects/casa-filosofia.webp", altKey: "case.casahumedo.philosophy_alt", width: 842, height: 491 },
       { type: "video", src: "/videos/casa-filosofia-sin-audio.mp4", poster: "/images/projects/casa-filosofia-video.webp", altKey: "case.casahumedo.philosophy_video_alt", width: 1300, height: 734, autoPlay: true },
       { type: "video", src: "/videos/casa-carta-sin-audio.mp4", poster: "/images/projects/casa-carta-video.webp", altKey: "case.casahumedo.menu_video_alt", width: 1478, height: 770, autoPlay: true },
-      { type: "image", src: "/images/projects/casa-ubicacion.webp", altKey: "case.casahumedo.location_alt", width: 1303, height: 582, framing: { detail: { fit: "contain", position: "center", zoom: 1 } } },
-      { type: "image", src: "/images/projects/casa-resumen.webp", altKey: "case.casahumedo.summary_alt", width: 1313, height: 458, framing: { detail: { fit: "contain", position: "center", zoom: 1 } } },
+      { type: "image", src: "/images/projects/casa-ubicacion.webp", altKey: "case.casahumedo.location_alt", width: 1303, height: 582 },
+      { type: "image", src: "/images/projects/casa-resumen.webp", altKey: "case.casahumedo.summary_alt", width: 1313, height: 458 },
       { type: "image", src: "/images/projects/casa-reserva.webp", altKey: "case.casahumedo.booking_alt", width: 1139, height: 672 },
     ],
     detailKey: "case.casahumedo.detail",
@@ -108,7 +107,7 @@ export const caseStudies: CaseStudy[] = [
     technical: { architecture: "MVVM", integrations: ["Health Connect"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5"], details: ["detail1"] },
     platform: "Android",
-    media: { type: "image", src: "/images/projects/sync-panel2.webp", altKey: "case.sync.panel2_alt", width: 713, height: 606, shape: "mobile", framing: { card: { fit: "cover", position: "50% 0%", zoom: 1 } } },
+    media: { type: "image", src: "/images/projects/sync-metricas1.webp", altKey: "case.sync.metrics1_alt", width: 713, height: 540, shape: "mobile" },
     gallery: [
       { type: "image", src: "/images/projects/sync-logo.png", role: "logo", altKey: "case.sync.logo_alt", width: 500, height: 500 },
       { type: "image", src: "/images/projects/sync-panel1.webp", altKey: "case.sync.panel1_alt", width: 713, height: 643, shape: "mobile" },
@@ -131,6 +130,10 @@ export const caseStudies: CaseStudy[] = [
     technical: { integrations: ["Redmine"] },
     story: { features: ["feature1", "feature2", "feature3", "feature4"], details: ["detail1"] },
     platform: "AI",
+    media: { type: "image", src: "/images/projects/copiloto-flujo.svg", altKey: "case.copilot.flow_alt", width: 1600, height: 900 },
+    gallery: [
+      { type: "image", src: "/images/projects/copiloto-flujo.svg", altKey: "case.copilot.flow_alt", width: 1600, height: 900 },
+    ],
     nameKey: "case.copilot.name",
     summaryKey: "case.copilot.summary",
     detailKey: "case.copilot.detail",
@@ -138,11 +141,12 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["Cursor", "Markdown", "Redmine"],
   },
   {
-    id: "ae-agent-harness",
+    id: "agent-harness",
     story: { features: ["feature1", "feature2", "feature3", "feature4", "feature5"], details: ["detail2", "detail3", "detail4", "detail1"], noteKey: "case.harness.art_note" },
     platform: "AI",
-    media: { type: "image", src: "/images/projects/ae-harness-definicion.webp", altKey: "case.harness.definition_alt", width: 1672, height: 941 },
+    media: { type: "image", src: "/images/projects/ae-harness-anatomia.svg", altKey: "case.harness.anatomy_alt", width: 1600, height: 900 },
     gallery: [
+      { type: "image", src: "/images/projects/ae-harness-anatomia.svg", altKey: "case.harness.anatomy_alt", width: 1600, height: 900 },
       { type: "image", src: "/images/projects/ae-harness-definicion.webp", altKey: "case.harness.definition_alt", width: 1672, height: 941 },
       { type: "image", src: "/images/projects/ae-harness-procedimientos.webp", altKey: "case.harness.process_alt", width: 1672, height: 941 },
       { type: "image", src: "/images/projects/ae-harness-evaluacion.webp", altKey: "case.harness.evaluation_alt", width: 1672, height: 941 },
@@ -158,7 +162,7 @@ export const caseStudies: CaseStudy[] = [
 
 // Single display order shared by the home gallery and the /projects archive:
 // master's apps, personal work (mobile, then web), then applied AI.
-const displayOrder = ["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "ae-agent-harness"];
+const displayOrder = ["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "agent-harness"];
 export const featuredCaseStudies = displayOrder.map(id => caseStudies.find(project => project.id === id)!);
 
 // Group labels shared by the home cards and the /projects sections.

@@ -43,7 +43,7 @@ describe("project routes", () => {
 
   it("includes the agent harness in the archive", () => {
     renderRoute("/projects");
-    expect(screen.getByRole("link", { name: /AE Agent Harness/i })).toHaveAttribute("href", "/projects/ae-agent-harness");
+    expect(screen.getByRole("link", { name: /Agent Harness/i })).toHaveAttribute("href", "/projects/agent-harness");
   });
 
   it("offers contact without a filler repository button for private projects", () => {
@@ -56,17 +56,17 @@ describe("project routes", () => {
     renderRoute("/projects/gamevision");
     const previous = screen.getByRole("button", { name: "Previous image or video" });
     const next = screen.getByRole("button", { name: "Next image or video" });
-    expect(screen.getAllByRole("button", { name: /Go to slide/i })).toHaveLength(5);
+    expect(screen.getAllByRole("button", { name: /Go to slide/i })).toHaveLength(4);
     expect(previous).toBeDisabled();
     expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-logo.webp");
-    for (const name of ["search", "detail", "news", "share"]) {
+    for (const name of ["search", "detail", "news"]) {
       fireEvent.click(next);
       expect(screen.getByRole("img")).toHaveAttribute("src", `/images/projects/gamevision-${name}.webp`);
       expect(previous).toBeEnabled();
     }
     expect(next).toBeDisabled();
     fireEvent.click(previous);
-    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-news.webp");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-detail.webp");
   });
 
   it("starts MatchVision with its logo and shows the selected cropped screens", () => {
@@ -124,13 +124,13 @@ describe("project routes", () => {
   it("lists the masters first, then Sync, web, and AI, and never previews a logo", () => {
     renderRoute("/projects");
     const ids = screen.getAllByRole("link").map(link => (link as HTMLAnchorElement).pathname.replace("/projects/", "")).filter(id => caseStudies.some(project => project.id === id));
-    expect(ids).toEqual(["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "ae-agent-harness"]);
+    expect(ids).toEqual(["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "agent-harness"]);
     expect(caseStudies.every(project => project.media?.type !== "image" || project.media.role !== "logo")).toBe(true);
   });
 
-  it("shows the flow diagram on the Copilot detail", () => {
+  it("shows the conceptual flow illustration on the Copilot detail", () => {
     renderRoute("/projects/copiloto-cerebro");
-    expect(screen.getByTestId("project-diagram")).toBeInTheDocument();
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/copiloto-flujo.svg");
     expect(screen.queryByText(/No public preview/i)).not.toBeInTheDocument();
   });
 });
