@@ -9,6 +9,7 @@ import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
 import { AiWorkflow } from "@/components/AiWorkflow";
+import { HeroSignature } from "@/components/HeroSignature";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
@@ -48,10 +49,13 @@ const Index = () => {
     <Nav />
     <main id="main" tabIndex={-1}>
       <section className="hero section-wrap" id="home">
+        <HeroSignature />
+        <div className="hero-cutout">
+          <img className="hero-portrait" src="/images/alejandro-hero-cut-960.webp" srcSet="/images/alejandro-hero-cut-640.webp 640w, /images/alejandro-hero-cut-960.webp 960w, /images/alejandro-hero-cut-1280.webp 1254w" sizes="(max-width: 760px) 100vw, 46vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />
+        </div>
         <div className="hero-copy" id="hero">
           <h1>{t("home.identity")}</h1>
-          <p className="hero-role">{t("home.role").split(/(full-stack)/i).map((word, i) => i === 1 ? <span className="hero-role-accent" key={i}>{word}</span> : word)}</p>
-          <p className="hero-role-secondary">{t("home.role_secondary")}</p>
+          <p className="hero-role">{t("home.role")}</p>
           <p className="hero-lede">{t("home.lede")}</p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} /></Link>
@@ -62,7 +66,7 @@ const Index = () => {
             </div>
           </div>
         </div>
-        <img className="hero-portrait" src="/images/alejandro-hero-960.webp" srcSet="/images/alejandro-hero-640.webp 640w, /images/alejandro-hero-960.webp 960w, /images/alejandro-hero-1280.webp 1254w" sizes="(max-width: 760px) 90vw, 45vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />
+        <span className="hero-baseline" aria-hidden="true" />
       </section>
 
       <section className="section-wrap section-block projects-section" id="projects">

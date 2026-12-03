@@ -32,6 +32,18 @@ describe("home page navigation", () => {
     expect(screen.getByRole("link", { name: /MatchVision/i })).toBeInTheDocument();
   });
 
+  it("renders the signature hero without the secondary role", () => {
+    const { container } = render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+    const hero = container.querySelector("section.hero")!;
+    expect(hero.querySelector("svg.hero-signature")).toBeInTheDocument();
+    expect(hero.querySelector(".hero-role-secondary")).toBeNull();
+    expect(hero).not.toHaveTextContent("Systems, integrations & applied AI");
+    const portrait = hero.querySelector("img.hero-portrait")!;
+    expect(portrait.getAttribute("srcset")).toContain("/images/alejandro-hero-cut-1280.webp 1254w");
+    expect(portrait.closest(".hero-cutout")).not.toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "Alejandro Olivares Escapa" })).toBeInTheDocument();
+  });
+
   it("includes the public name and previous experience", () => {
     render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
     expect(screen.getAllByText(/Alejandro Olivares Escapa/).length).toBeGreaterThan(0);
