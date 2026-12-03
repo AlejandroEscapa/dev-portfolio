@@ -46,6 +46,8 @@ Esta tabla es punto de partida para la fase 0, no acredita ejecución completa. 
 
 Inventario activo y orden en el [mapa](../CODEBASE-MAP.md). Material auxiliar y procedencia en [media-review](../media-review/README.md). Los originales del Escritorio no se han auditado completamente contra el repositorio: no recomendar borrarlos basándose únicamente en que existe una versión WebP.
 
+Retrato del hero recortado (`public/images/alejandro-hero-cut-{640,960,1280}.webp`): recorte con alfa del retrato aprobado `alejandro-hero-1280.webp`, mismo encuadre y sin el círculo de fondo. Lo aprobó el dueño el 3 de diciembre de 2026 para el hero «Firma de fondo».
+
 No recuperar capturas antiguas por su apariencia. Comprobar datos personales y autorización concreta de cualquier recurso nuevo. La optimización no acredita permiso ni exactitud funcional.
 
 ## Mantenimiento
