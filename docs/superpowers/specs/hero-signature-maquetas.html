@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero a gran escala · maquetas</title>
+<!-- Abrir con el servidor de desarrollo: http://localhost:8080/docs/superpowers/specs/hero-signature-maquetas.html
+     Carga la web real (/es) en un marco y le inyecta el CSS de cada variante. -->
+<style>
+body{margin:0;background:#16221f;color:#fff;font:13px/1.4 system-ui,sans-serif}
+#bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:9px 16px}
+#bar div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}#bar span{opacity:.7;margin-right:4px}
+button{font:inherit;color:#fff;background:none;border:1px solid #ffffff44;border-radius:8px;padding:6px 12px;min-height:32px;cursor:pointer}
+button:hover{background:#ffffff1a}button[aria-pressed=true]{background:#fff;color:#16221f;border-color:#fff}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#cap{margin:0;padding:9px 16px;background:#fff;color:#16221f;font-size:14px;line-height:1.5}
+#stage{position:relative;overflow:hidden;background:#fff}
+iframe{display:block;border:0;transform-origin:0 0;background:#f8f6f2}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<p id="cap"></p>
+<div id="stage"><iframe id="f" title="Portada con la variante aplicada" src="/es"></iframe></div>
+<script>
+// Variantes acumulativas: A llena el pantallazo; B unifica la rejilla; C escala fluida; D = A+B+C.
+const FILL = `
+@media (min-width:1025px){
+ .hero{--hero-h:min(calc(100svh - var(--nav-height)),64rem)}
+ .hero-cutout{width:min(54rem,46vw,calc(var(--hero-h)*1.02));right:max(0px,calc(var(--hero-gutter) - 14rem))}
+ .hero h1{max-width:min(44rem,50%);font-size:clamp(4.5rem,4.4vw,6rem);line-height:.96}
+ .hero-role{font-size:clamp(1.5rem,1.6vw,2rem);margin-top:1.15rem}
+ .hero-lede{font-size:1.125rem;line-height:1.6;max-width:min(34rem,44%);margin-top:1.1rem}
+ .hero-actions{margin-top:1.75rem;max-width:min(40rem,50%)}
+ .hero .button{min-height:3.25rem}
+}`;
+const GRID = `
+@media (min-width:761px){
+ .site-header{padding-inline:max(1.5rem,calc((100% - 76rem)/2))}
+}`;
+const FLUID = `
+@media (min-width:1025px){
+ html{font-size:clamp(90%,calc(90% + (100vw - 1440px)*.0034),100%)}
+}`;
+// E: de D toma el alto, el retrato y la rejilla; de C, la tipografía (sin el escalón extra del hero).
+const FILL_LAYOUT = `
+@media (min-width:1025px){
+ .hero{--hero-h:min(calc(100svh - var(--nav-height)),64rem)}
+ .hero-cutout{width:min(54rem,46vw,calc(var(--hero-h)*1.02));right:max(0px,calc(var(--hero-gutter) - 14rem))}
+ .hero-actions{margin-top:1.6rem}
+}`;
+const V=[
+ ['0','Actual','<b>Actual.</b> El hero está limitado a 50rem de alto (720 px) y la escala del 90 % deja el texto a 14,4 px: en 1910 × 960 sobran 168 px bajo el hero y el bloque de texto ocupa una franja estrecha. El logo (rejilla de 84rem) no está alineado con el nombre (76rem).',''],
+ ['a','A · Llenar el pantallazo','<b>A · Llenar el pantallazo.</b> El hero ocupa todo el primer pantallazo (hasta 64rem), el retrato crece con él y el texto sube un escalón: nombre hasta 6rem, rol más grande, párrafo a 1,125rem y botones más altos. Solo cambia el hero.',FILL],
+ ['b','B · Una sola rejilla','<b>B · Una sola rejilla.</b> La A y, además, la cabecera usa la misma columna de 76rem que el resto de la página: el logo cae sobre el nombre y la bandera sobre «Ver todos los casos». Es el arreglo de cohesión.',FILL+GRID],
+ ['c','C · Escala fluida','<b>C · Escala fluida.</b> En vez de agrandar solo el hero, toda la web pasa del 90 % en 1440 px al 100 % hacia 1900 px. Todo crece en proporción (texto, iconos, botones), sin cambiar la composición. Afecta a todas las páginas.',FLUID],
+ ['d','D · Todo junto ✓','<b>D · Todo junto (mi recomendación).</b> Escala fluida para toda la web, hero que llena el pantallazo y una sola rejilla. Resuelve el problema de raíz (pantallas grandes) en lugar de solo en el hero.',FILL+GRID+FLUID],
+ ['e','E · C + D','<b>E · C + D.</b> La escala fluida de C marca el tamaño de todo, también del texto del hero: no hay escalón extra solo para la portada. De D se queda lo que no es tipografía: el hero llena el primer pantallazo, el retrato crece con él y la cabecera comparte columna con el contenido. El hero sigue la misma escala que el resto de la página.',FLUID+GRID+FILL_LAYOUT],
+];
+// Encuadre del retrato (≥ 761 px). Recorte fuente: 1254 px; por debajo del ~74 % de su alto aparece el arco del círculo original.
+const P=[
+ ['p0','Actual','Encuadre actual: imagen al 124 % del marco; se ve del 12 % al 76 % del alto y del 8 % al 88 % del ancho.',''],
+ ['p1','Menos zoom','<b>Retrato · menos zoom.</b> Imagen al 108 % del marco: se ve del 9 % al 75 % del alto y casi todo el ancho; la figura es un 13 % más pequeña y entra la mano entera.',`
+@media (min-width:761px){
+ .hero-cutout{aspect-ratio:1/.713;width:min(48rem,42vw,calc(var(--hero-h)*1.3))}
+ .hero-portrait{width:108%;left:-4%;top:-13.6%}
+}`],
+ ['p2','Busto entero','<b>Retrato · busto entero.</b> Imagen al 100 % del marco: se ve del 5 % al 74 % del alto y todo el ancho; la figura es un 20 % más pequeña y respira dentro del hero.',`
+@media (min-width:761px){
+ .hero-cutout{aspect-ratio:1/.69;width:min(44rem,38vw,calc(var(--hero-h)*1.3))}
+ .hero-portrait{width:100%;left:0;top:-7.2%}
+}`],
+];
+// Composición vertical (≥ 761 px): cómo se reparten texto y retrato en el alto del hero.
+const K=[
+ ['k0','Centrado','',''],
+ ['k1','Misma base','<b>Composición · misma base.</b> El texto baja y se apoya cerca de la base, como el retrato: los dos bloques comparten centro y el nombre queda a la altura de la cara. El aire sobra arriba, donde la firma lo ocupa.',`
+@media (min-width:761px){
+ .hero{align-content:end;padding-bottom:clamp(2.5rem,7svh,4.5rem)}
+ .hero-signature{top:46%}
+}`],
+ ['k2','Base + hero corto','<b>Composición · base y hero más corto.</b> Igual que «misma base», pero el hero mide 7rem menos que la pantalla: asoma el título «Proyectos» debajo, que invita a bajar, y desaparece el vacío de arriba.',`
+@media (min-width:761px){
+ .hero{--hero-h:min(calc(100svh - var(--nav-height) - 7rem),56rem);align-content:end;padding-bottom:clamp(2.5rem,7svh,4.5rem)}
+ .hero-signature{top:48%}
+}`],
+ ['k3','Retrato en alto','<b>Composición · retrato en alto.</b> El texto sigue centrado y es el retrato el que sube hasta compartir centro con él; la camiseta se funde antes de llegar a la base. Cuesta: el retrato deja de apoyarse en la línea y queda flotando.',`
+@media (min-width:761px){
+ .hero-cutout{bottom:calc(var(--hero-h)*.14)}
+ .hero-cutout{-webkit-mask-image:linear-gradient(to top,transparent,#000 22%);mask-image:linear-gradient(to top,transparent,#000 22%)}
+}`],
+];
+// Firma de fondo (≥ 761 px). El retrato manda: la firma se apaga en un halo alrededor del cuerpo
+// (máscara radial con hueco en la posición del retrato, que con «Retrato en alto» se funde y dejaba ver los trazos).
+const HOLE=(dx,dy)=>`
+ .hero{--cw:min(48rem,42vw,calc(var(--hero-h)*1.3));--cr:max(0px,calc(max(1.5rem,calc((100vw - 76rem)/2)) - 14rem));--cb:calc(var(--hero-h)*.14)}
+ .hero-signature{mask-image:radial-gradient(calc(var(--cw)*.56) calc(var(--cw)*.713*.68) at right calc(var(--cr) + ${dx} + var(--cw)*.5) bottom calc(var(--cb) + ${dy} + var(--cw)*.713*.38),transparent 62%,#000)}`;
+const S=[
+ ['s0','Actual','',''],
+ ['s1','Grande','<b>Firma · grande.</b> Ocupa todo el hueco del hero con la misma opacidad; el trazo se afina para que en píxeles pese como ahora. Alrededor del cuerpo se apaga: el retrato manda.',`
+@media (min-width:761px){
+ .hero-signature{inset:0;width:100%;height:100%;translate:none;stroke-width:.6}${HOLE('0px','0px')}
+}`],
+ ['s2','Grande, sangrando','<b>Firma · sangrando.</b> Más grande que el hero, recortada por sus bordes: se lee como textura más que como letras. Misma opacidad y halo alrededor del retrato.',`
+@media (min-width:761px){
+ .hero-signature{inset:-14% -16% -14% -4%;width:auto;height:auto;translate:none;stroke-width:.5}${HOLE('16vw','calc(var(--hero-h)*.14)')}
+}`],
+ ['s3','Grande y tenue','<b>Firma · grande y tenue.</b> Como «grande», pero más suave y de trazo más fino: llena el hueco sin competir con el nombre.',`
+@media (min-width:761px){
+ .hero-signature{inset:0;width:100%;height:100%;translate:none;stroke-width:.45;stroke:hsl(var(--primary) / .085)}${HOLE('0px','0px')}
+}`],
+];
+const SIZES=[['real','Tu pantalla'],['1920','1920'],['1440','1440'],['1280','1280']];
+const bar=document.getElementById('bar'),cap=document.getElementById('cap'),stage=document.getElementById('stage'),f=document.getElementById('f');
+const h=()=>new URLSearchParams(location.hash.slice(1));
+let sv=S.some(x=>x[0]===h().get('s'))?h().get('s'):'s0';
+let kv=K.some(x=>x[0]===h().get('k'))?h().get('k'):'k0';
+let pv=P.some(x=>x[0]===h().get('p'))?h().get('p'):'p0';
+let v=V.some(x=>x[0]===h().get('v'))?h().get('v'):'d',w=SIZES.some(x=>x[0]===h().get('w'))?h().get('w'):'real';
+bar.innerHTML='<div><span>Hero</span>'+V.map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join('')+'</div><div><span>Composición</span>'+K.map(x=>`<button data-k="${x[0]}">${x[1]}</button>`).join('')+'</div><div><span>Firma</span>'+S.map(x=>`<button data-s="${x[0]}">${x[1]}</button>`).join('')+'</div><div><span>Retrato</span>'+P.map(x=>`<button data-p="${x[0]}">${x[1]}</button>`).join('')+'</div><div><span>Ancho</span>'+SIZES.map(x=>`<button data-w="${x[0]}">${x[1]}</button>`).join('')+'<button data-r="1">Repetir entrada</button></div>';
+function inject(){const d=f.contentDocument;if(!d||!d.head)return;let s=d.getElementById('mk');if(!s){s=d.createElement('style');s.id='mk';d.head.appendChild(s)}s.textContent=V.find(x=>x[0]===v)[3]+P.find(x=>x[0]===pv)[3]+K.find(x=>x[0]===kv)[3]+S.find(x=>x[0]===sv)[3]}
+function size(){const top=bar.offsetHeight+cap.offsetHeight,sw=innerWidth,sh=innerHeight-top;stage.style.height=sh+'px';
+ if(w==='real'){f.style.width=sw+'px';f.style.height=sh+'px';f.style.transform=''}
+ else{const k=sw/+w;f.style.width=w+'px';f.style.height=(sh/k)+'px';f.style.transform=`scale(${k})`}}
+function draw(){cap.innerHTML=V.find(x=>x[0]===v)[2]+(pv==='p0'?'':' '+P.find(x=>x[0]===pv)[2])+(kv==='k0'?'':' '+K.find(x=>x[0]===kv)[2])+(sv==='s0'?'':' '+S.find(x=>x[0]===sv)[2]);bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v||b.dataset.w===w||b.dataset.p===pv||b.dataset.k===kv||b.dataset.s===sv)));size();inject();history.replaceState(null,'','#v='+v+'&p='+pv+'&k='+kv+'&s='+sv+'&w='+w)}
+bar.addEventListener('click',e=>{const d=e.target.dataset;if(d.v)v=d.v;if(d.w)w=d.w;if(d.p)pv=d.p;if(d.k)kv=d.k;if(d.s)sv=d.s;if(d.r){f.contentWindow.location.reload();return}if(d.v||d.w||d.p||d.k||d.s)draw()});
+f.addEventListener('load',()=>{inject();setTimeout(inject,50)});
+addEventListener('resize',size);draw();
+</script>
+</body>
+</html>
