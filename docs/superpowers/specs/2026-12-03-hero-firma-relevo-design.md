@@ -1,6 +1,6 @@
 # Hero «Firma» con relevo a la cabecera: diseño
 
-Fecha: 3 de diciembre de 2026. Estado: **pendiente de aprobación**.
+Fecha: 3 de diciembre de 2026. Estado: **sustituido** por [2026-12-03-hero-firma-fondo-design.md](2026-12-03-hero-firma-fondo-design.md) (variante S).
 
 Maqueta interactiva (abrir en el navegador, no necesita servidor):
 [2026-12-02-hero-maquetas.html](2026-12-02-hero-maquetas.html), vista `#v=n3a`.

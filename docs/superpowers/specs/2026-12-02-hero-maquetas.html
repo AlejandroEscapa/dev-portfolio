@@ -218,26 +218,26 @@ body[data-v=l] #vl,body[data-v=m] #vm,body[data-v=n] :is(#vn,#vn2){display:grid}
 :is(#vn,#vn2) .sg{stroke-width:1.25;width:min(60%,44rem,calc((var(--h) - 27rem)*2.15))}:is(#vn,#vn2) .cut{right:calc(-1*min(6rem,(100vw - 100%)/2))}
 @media(min-width:761px) and (max-width:1024px){#vl,#vm,:is(#vn,#vn2){--h:min(calc(100svh - var(--nav) - var(--bar,0px)),34rem)}#vm h1{font-size:2.6rem}#vm h1{max-width:14em}#vm p.big{font-size:1.45rem}:is(#vn,#vn2){--h:min(calc(100svh - var(--nav) - var(--bar,0px)),40rem)}#vm .in{--cw:min(44%,24rem)}}
 #vm h1 span{white-space:nowrap}
-body:is([data-v=n2],[data-v^=n3]) #vn2{display:grid}body:is([data-v=n2],[data-v^=n3]) .next{border-top:0;min-height:90svh}
+body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])) #vn2{display:grid}body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])) .next{border-top:0;min-height:90svh}
 #vn2 .sg{stroke:var(--ink);--k:.75}
 #vn2 .cut{aspect-ratio:1010/750;right:calc(-1*min(6rem,(100vw - 100%)/2) + 2rem);width:min(46rem,50.5vw,calc(var(--h)*1.02))}
 #vn2 .cut img{top:-20%}#vn2 .btns{gap:.7rem}#vn2 .btns .soc{gap:.7rem}
-body:is([data-v=n2],[data-v^=n3]) .top{position:sticky;top:var(--bb,0px);z-index:20;box-sizing:border-box;transition:height .3s ease,background-color .3s ease}
-body:is([data-v=n2],[data-v^=n3]).sc .top{height:3.5rem;background:hsl(45 28.57% 97.25%/.85);backdrop-filter:blur(12px)}
-body:is([data-v=n2],[data-v^=n3]).sc{--nav2:3.5rem}
-body:is([data-v=n2],[data-v^=n3]) .top>a{visibility:hidden;opacity:0;transition:opacity .2s ease,visibility 0s .2s}
-body:is([data-v=n2],[data-v^=n3]).hd .top>a{visibility:visible;opacity:1;transition:opacity .15s ease}
-body:is([data-v=n2],[data-v^=n3]) .top svg path{stroke-dasharray:1 1.2;stroke-dashoffset:1.08;transition:stroke-dashoffset .18s ease}
-body:is([data-v=n2],[data-v^=n3]).hd .top svg path{stroke-dashoffset:0;transition:stroke-dashoffset .3s cubic-bezier(.22,1,.36,1) calc(var(--o,0)*.07s)}
+body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])) .top{position:sticky;top:var(--bb,0px);z-index:20;box-sizing:border-box;transition:height .3s ease,background-color .3s ease}
+body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])).sc .top{height:3.5rem;background:hsl(45 28.57% 97.25%/.85);backdrop-filter:blur(12px)}
+body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])).sc{--nav2:3.5rem}
+body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])) .top>a{visibility:hidden;opacity:0;transition:opacity .2s ease,visibility 0s .2s}
+body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])).hd .top>a{visibility:visible;opacity:1;transition:opacity .15s ease}
+body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])) .top svg path{stroke-dasharray:1 1.2;stroke-dashoffset:1.08;transition:stroke-dashoffset .18s ease}
+body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])).hd .top svg path{stroke-dashoffset:0;transition:stroke-dashoffset .3s cubic-bezier(.22,1,.36,1) calc(var(--o,0)*.07s)}
 @media(prefers-reduced-motion:no-preference){
 #vn2 .sg path{stroke-dasharray:1 1.2;animation:wr calc(var(--d)*.75) var(--eio) calc(var(--s)*.75) backwards}
 #vn2.us .sg path{animation:none}
 #vn2 .cut img{animation:up .8s var(--eo) .05s backwards}#vn2 .rb{animation:rb .6s var(--eio) 1.3s backwards}}
-@media(prefers-reduced-motion:reduce){#vn2 .sg path{stroke-dashoffset:0!important;stroke-dasharray:none}#vn2 .sg{transition:opacity .2s ease}body.hd #vn2 .sg{opacity:0}body:is([data-v=n2],[data-v^=n3]) .top,body:is([data-v=n2],[data-v^=n3]) .top svg path,body:is([data-v=n2],[data-v^=n3]).hd .top svg path{transition:none;stroke-dashoffset:0}}
-body[data-v^=n3]{--nav:3.5rem}
-body[data-v^=n3] #vn2 .cut{-webkit-mask-image:linear-gradient(to top,transparent,#000 9%);mask-image:linear-gradient(to top,transparent,#000 9%)}
-body[data-v^=n3] .top{transition:background-color .25s ease,box-shadow .25s ease,transform .32s cubic-bezier(.23,1,.32,1)}
-body[data-v^=n3].hd .top{background:hsl(45 28.57% 97.25%/.88);backdrop-filter:blur(12px);box-shadow:inset 0 -1px hsl(128 11% 85%)}
+@media(prefers-reduced-motion:reduce){#vn2 .sg path{stroke-dashoffset:0!important;stroke-dasharray:none}#vn2 .sg{transition:opacity .2s ease}body.hd #vn2 .sg{opacity:0}body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])) .top,body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])) .top svg path,body:is([data-v=n2],:is([data-v^=n3],[data-v^=n4])).hd .top svg path{transition:none;stroke-dashoffset:0}}
+body:is([data-v^=n3],[data-v^=n4]){--nav:3.5rem}
+body:is([data-v^=n3],[data-v^=n4]) #vn2 .cut{-webkit-mask-image:linear-gradient(to top,transparent,#000 9%);mask-image:linear-gradient(to top,transparent,#000 9%)}
+body:is([data-v^=n3],[data-v^=n4]) .top{transition:background-color .25s ease,box-shadow .25s ease,transform .32s cubic-bezier(.23,1,.32,1)}
+body:is([data-v^=n3],[data-v^=n4]).hd .top{background:hsl(45 28.57% 97.25%/.88);backdrop-filter:blur(12px);box-shadow:inset 0 -1px hsl(128 11% 85%)}
 /* A · dos estados: sin barra hasta que la firma llega */
 body[data-v=n3a] .top,body[data-v=n3a].sc:not(.hd) .top{background:transparent;backdrop-filter:none;box-shadow:none}
 /* A elegida · retrato más a la izquierda, más arriba y con más cuerpo */
@@ -284,6 +284,47 @@ body[data-v=n3c].hd .top svg path:last-child{opacity:1}
 body.bare #bar,body.bare #cap{display:none}
 #phone{display:none;border:0;width:390px;height:min(844px,calc(100svh - var(--bar,0px) - 24px));max-width:calc(100% - 16px);margin:12px auto;box-shadow:0 0 0 1px var(--line),0 12px 40px hsl(168 25% 11%/.15);background:var(--bg)}
 body.m>:not(#phone):not(#bar):not(#cap):not(script):not(.aurora){display:none!important}body.m #phone{display:block}
+
+/* ===== Ronda 6 · sobre N3a ===== */
+body:is([data-v=n4o],[data-v=n4p]) .top,body:is([data-v=n4o],[data-v=n4p]).sc:not(.hd) .top{background:transparent;backdrop-filter:none;box-shadow:none}
+body[data-v^=n4] #vn2 .soc{gap:.5rem;margin-left:.15rem}
+body[data-v^=n4] #vn2 .l{font-size:0;gap:0;width:max(44px,3rem);min-height:max(44px,3rem);justify-content:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);transition:color .2s,border-color .2s}
+body[data-v^=n4] #vn2 .l svg{width:19px;height:19px}
+body[data-v^=n4] #vn2 .l:hover{color:var(--pri);border-color:var(--pri)}
+body[data-v^=n4] #vn2 .sg{position:relative;top:auto;left:auto;width:clamp(10rem,15vw,15.5rem);stroke-width:1.5;margin:0 0 1rem -.35rem}
+@media(min-width:761px){
+body[data-v^=n4] #vn2 .in{align-content:center;padding-block:2rem 3.5rem}
+body[data-v^=n4] #vn2 .in>h1{max-width:min(32rem,46%)}
+body[data-v^=n4] #vn2 .in>.lede{max-width:min(28rem,42%)}
+body[data-v^=n4] #vn2 .in>.btns{max-width:none}
+body[data-v^=n4] #vn2 .cut{right:calc(-1*min(9rem,(100vw - 100%)/2));width:min(44rem,46vw,var(--h));aspect-ratio:1010/810;-webkit-mask-image:linear-gradient(to top,transparent,#000 13%);mask-image:linear-gradient(to top,transparent,#000 13%)}
+body[data-v^=n4] #vn2 .cut img{top:-18.5%}}
+@media(max-width:760px){body[data-v^=n4] #vn2 .sg{width:min(12.5rem,56%);margin:.75rem 0 0 -.25rem}}
+/* P · la firma viaja hasta la cabecera */
+body[data-v=n4p] #vn2 .sg{transform-origin:0 0;will-change:transform;stroke-width:1.7}
+body[data-v=n4p] .top>a,body[data-v=n4p] .top svg path{transition:none!important}
+body[data-v=n4p] .top svg path{stroke-dashoffset:0!important}
+/* R · autógrafo sobre el retrato */
+body[data-v=n4r] #vn2 h1,body[data-v=n4s] #vn2 h1{font-size:clamp(2.5rem,min(5.2vw,9svh),5rem);line-height:.98}
+body[data-v=n4r] #vn2 h1 span,body[data-v=n4s] #vn2 h1 span{margin-top:1rem}
+@media(min-width:761px){
+body[data-v=n4r] #vn2 .sg{position:absolute;z-index:2;top:auto;left:auto;right:calc(-1*min(9rem,(100vw - 100%)/2) + min(44rem,46vw,var(--h))*.12);bottom:clamp(2.5rem,9svh,5.5rem);width:min(21rem,23vw);margin:0;transform:rotate(-8deg);stroke-width:1.45}
+body[data-v=n4r] #vn2 .in>h1{max-width:min(36rem,48%)}}
+@media(max-width:760px){
+body[data-v=n4r] #vn2 .cut{order:-2;margin-top:.5rem}
+body[data-v=n4r] #vn2 .sg{order:-1;width:58%;margin:-7.5rem .5rem 1.75rem auto;transform:rotate(-8deg);z-index:2}}
+@media(prefers-reduced-motion:no-preference){
+body[data-v=n4r] #vn2 .sg path{animation-delay:calc(var(--s)*.75 + .65s)!important}
+body[data-v=n4s] #vn2 .sg path{animation-duration:calc(var(--d)*1.35)!important;animation-delay:calc(var(--s)*1.35 + .1s)!important}}
+/* S · la firma es el fondo */
+body[data-v=n4s] #vn2 .sg{position:absolute;z-index:0;top:50%;left:62%;width:min(100vw - 2rem,80rem);translate:-50% -50%;margin:0;stroke:hsl(175 55% 32%/.115);stroke-width:.85}
+body[data-v=n4s] .aurora{opacity:.72}
+body[data-v=n4s] .top>a{visibility:visible;opacity:1;transition:none!important}
+body[data-v=n4s] .top svg path{stroke-dashoffset:0!important;transition:none!important}
+@media(min-width:761px){body[data-v=n4s] #vn2 .in>h1{max-width:min(36rem,48%)}}
+body[data-v=n4s] #vn2 .cut{z-index:1}
+body[data-v=n4s] #vn2 .in>:is(h1,.lede,.btns){z-index:2}
+@media(max-width:760px){body[data-v=n4s] #vn2 .sg{position:absolute;order:0;top:.5rem;left:-30%;width:170%;translate:none;stroke-width:.7}body[data-v=n4s] #vn2 .cut{margin-top:1.5rem}}
 </style>
 </head>
 <body data-v="a">
@@ -344,15 +385,20 @@ const V=[['0','Actual','Lo que hay hoy en producción de esta rama. El título e
 ['m','M · Subrayado','<b>M · Subrayado.</b> Tu texto en grande, rodeando la silueta, y cuatro subrayados que se trazan al entrar. Cuesta: hay que leer; menos impacto a primera vista.'],
 ['n','N · Firma','<b>N · Firma.</b> Tu firma AOE se escribe en grande y una línea cierra el bloque. Cuesta: la firma se repite en la cabecera y compite con el nombre.'],
 ['n2','N2 · Firma con relevo','<b>N2 · Firma con relevo.</b> Firma en negro y más rápida; la cabecera va sin firma en el hero. Baja: la firma grande se borra con tu scroll y la pequeña se escribe arriba. Sube y se deshace.'],
+['n4o','O · N3a ajustada','<b>O · N3a ajustada.</b> Tus tres cambios: retrato más a la derecha con más aire respecto al texto, firma a un tercio de su altura y GitHub y LinkedIn solo con icono. El relevo sigue igual: la firma se borra al subir y se escribe en la cabecera.'],
+['n4p','P · La firma viaja','<b>P · La firma viaja.</b> La firma no se borra: al bajar se encoge y se desliza hasta su sitio en la cabecera, y la cabecera se ancla justo cuando llega. Es la misma firma de principio a fin. Cuesta: el movimiento va pegado al scroll, así que hay que pulirlo para que no tiemble.'],
+['n4q','Q · Pasa por debajo','<b>Q · Pasa por debajo.</b> Nada se borra ni se escribe al bajar: la barra aparece con fondo y la firma grande se esconde debajo con el scroll normal; cuando ya no se ve, se escribe la pequeña. Es lo más tranquilo. Cuesta: menos sensación de relevo.'],
+['n4r','R · Autógrafo','<b>R · Autógrafo (rompedora).</b> La firma deja de ser un título: se escribe encima del retrato, inclinada, como una foto firmada, justo después de que suba la imagen. El nombre gana tamaño. Al bajar, el retrato se va con su firma y la cabecera firma cuando desaparece.'],
+['n4s','S · Firma de fondo','<b>S · Firma de fondo (rompedora).</b> La firma ocupa todo el hero en trazo petróleo muy suave, por detrás del retrato y del texto, y se escribe despacio. Es el fondo, no un elemento más. La firma de la cabecera está fija desde el principio, sin animación: enlace a inicio siempre visible y sin relevo. Cuesta: el trazo pasa por detrás del texto, así que no puede ganar contraste.'],
 ['n3a','N3a · Dos estados ✓','<b>N3a · Dos estados (elegida).</b> Retrato desplazado a la izquierda y subido para recortar menos. Sobre el hero no hay barra: solo flotan el menú y el idioma. Cuando la firma llega arriba, la cabecera se ancla con fondo, borde y firma a la vez. El borrado acaba justo cuando la firma toca la cabecera y el retrato se funde en la base.'],
 ['n3b','N3b · Cabecera que vuelve','<b>N3b · Cabecera que vuelve.</b> Al empezar a bajar, la cabecera se aparta; cuando la firma del hero se ha ido, vuelve ya anclada y firmada. El borrado acaba justo cuando la firma toca la cabecera y el retrato se funde en la base.'],
 ['n3c','N3c · Línea de firma','<b>N3c · Línea de firma.</b> La cabecera reserva el sitio con la línea de firma, como un documento por firmar; la firma pequeña se escribe sobre ella. El enlace a inicio existe siempre. El borrado acaba justo cuando la firma toca la cabecera y el retrato se funde en la base.']];
 const bar=document.getElementById('bar'),cap=document.getElementById('cap'),phone=document.getElementById('phone');
 if(new URLSearchParams(location.search).has('bare'))document.body.classList.add('bare');
 const hash=()=>new URLSearchParams(location.hash.slice(1));
-let v=V.some(x=>x[0]===hash().get('v'))?hash().get('v'):'n3a',m=hash().get('w')==='m';
-bar.innerHTML=[['Ronda 5',17,20],['Ronda 4',16,17],['Ronda 3',13,16],['Ronda 2',7,13],['Ronda 1',0,7]].map(g=>'<div><span>'+g[0]+'</span>'+V.slice(g[1],g[2]).map(x=>'<button data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>').join('')+'<div><span>Vista</span><button data-w="d">Escritorio</button><button data-w="m">Móvil 390</button><button data-r="1">Repetir entrada</button></div>';
-function draw(){document.body.dataset.v=v;document.body.classList.toggle('m',m);cap.innerHTML=V.find(x=>x[0]===v)[2];
+let v=V.some(x=>x[0]===hash().get('v'))?hash().get('v'):'n4o',m=hash().get('w')==='m';
+bar.innerHTML=[['Ronda 6',17,22],['Ronda 5',22,25],['Ronda 4',16,17],['Ronda 3',13,16],['Ronda 2',7,13],['Ronda 1',0,7]].map(g=>'<div><span>'+g[0]+'</span>'+V.slice(g[1],g[2]).map(x=>'<button data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>').join('')+'<div><span>Vista</span><button data-w="d">Escritorio</button><button data-w="m">Móvil 390</button><button data-r="1">Repetir entrada</button></div>';
+function draw(){scrollTo(0,0);document.body.dataset.v=v;document.body.classList.toggle('m',m);cap.innerHTML=V.find(x=>x[0]===v)[2];
 bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===v||b.dataset.w===(m?'m':'d'))));
 document.documentElement.style.setProperty('--bar',bar.offsetHeight+cap.offsetHeight+'px');document.documentElement.style.setProperty('--bb',bar.offsetHeight+'px');sigReset();
 if(m){const s=location.pathname+'?bare='+v+'#v='+v;if(phone.getAttribute('src')!==s)phone.src=s}
@@ -366,8 +412,16 @@ addEventListener('resize',draw);
 var sgS=document.querySelector('#vn2'),sgP=[...document.querySelectorAll('#vn2 .sg path')],hdP=[...document.querySelectorAll('.top svg path')];
 hdP.forEach((p,i)=>{p.setAttribute('pathLength',1);p.style.setProperty('--o',i)});
 var raf=0;
-const RL=()=>/^n[23]/.test(v);
+const RL=()=>/^n[234]/.test(v);
+const MODE=()=>v==='n4p'&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'travel':/^n4[qrs]/.test(v)?'under':'erase';
+document.querySelectorAll('#vn2 .soc .l').forEach(a=>a.setAttribute('aria-label',a.textContent.trim()));
 function sig(){raf=0;if(!RL()||m)return;
+ const mode=MODE(),sv=sgS.querySelector('.sg'),yy=scrollY-(sig.y0||0);
+ if(mode!=='erase'){let on;
+  if(mode==='travel'){const t=Math.min(1,Math.max(0,scrollY/Math.max(1,sig.D)));on=t>=1;
+   sv.style.transform=on||!t?'':'translate('+(sig.dx*t)+'px,0) scale('+(1+(sig.k-1)*t)+')';sv.style.visibility=on?'hidden':''}
+  else{const g=sv.getBoundingClientRect(),nb=document.querySelector('.top').getBoundingClientRect().bottom;on=(v==='n4s'?g.top+g.height*.55:g.bottom)<=nb+2}
+  document.body.classList.toggle('sc',yy>8);document.body.classList.toggle('hd',on);if(yy>4)sgS.classList.add('us');return}
  const nb=sig.nb||document.querySelector('.top').getBoundingClientRect().bottom,g=sgS.querySelector('.sg').getBoundingClientRect(),y=scrollY-(sig.y0||0);
  // N2: por píxeles de scroll. N3: por distancia entre el centro de la firma y el borde de la cabecera
  let p=v==='n2'?(y-12)/Math.max(80,sig.span||200):1-(g.top+g.height/2-nb)/Math.max(40,sig.d0||200);
@@ -375,8 +429,9 @@ function sig(){raf=0;if(!RL()||m)return;
  document.body.classList.toggle('sc',y>8);document.body.classList.toggle('hd',p>=.8);
  if(y>4)sgS.classList.add('us');
  const n=sgP.length;sgP.forEach((q,i)=>{const k=Math.min(1,Math.max(0,p*n-(n-1-i)));q.style.strokeDashoffset=p>0?1.08*k:''})}
-function sigReset(){sgS=document.querySelector('#vn2');if(!sgP)return;document.body.classList.remove('sc','hd');sgS.classList.remove('us');sgP.forEach(q=>q.style.strokeDashoffset='');
+function sigReset(){sgS=document.querySelector('#vn2');if(!sgP)return;document.body.classList.remove('sc','hd');sgS.classList.remove('us');sgP.forEach(q=>q.style.strokeDashoffset='');const sv=sgS.querySelector('.sg');sv.style.transform='';sv.style.visibility='';
  if(RL()&&!m){const g=sgS.querySelector('.sg').getBoundingClientRect(),n=document.querySelector('.top').getBoundingClientRect();sig.y0=cap.offsetHeight;sig.span=(g.bottom-n.bottom)*.75;
+  const hs=document.querySelector('.top svg').getBoundingClientRect();sig.k=hs.width/g.width;sig.dx=hs.left-g.left;sig.D=g.top-(hs.top-sig.y0);
   sig.nb=n.bottom;sig.d0=g.top+g.height/2+(scrollY-sig.y0)-n.bottom;requestAnimationFrame(sig)}}
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(sig)},{passive:true});
 draw();
