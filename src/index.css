@@ -57,7 +57,7 @@
 .hero-cutout { position: absolute; z-index: 1; bottom: 0; right: max(0px, calc(var(--hero-gutter) - 9rem)); width: min(44rem, 46vw, var(--hero-h)); aspect-ratio: 1010 / 810; overflow: hidden; -webkit-mask-image: linear-gradient(to top, transparent, #000 13%); mask-image: linear-gradient(to top, transparent, #000 13%); }
 .hero-portrait { position: absolute; left: -9.9%; top: -18.5%; display: block; width: 124.16%; max-width: none; height: auto; }
 .hero-baseline { position: absolute; inset: auto 0 0 0; height: 1px; background: hsl(var(--primary)); transform-origin: 0 0; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1.3rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; max-width: min(36rem, 46%); margin-top: 1.3rem; }
 .hero-socials { display: flex; gap: .5rem; }
 .hero-socials .button { width: max(44px, 3rem); height: max(44px, 3rem); padding: 0; }
 .button { display: inline-flex; min-height: max(44px, 3rem); align-items: center; justify-content: center; gap: .65rem; padding: .8rem 1.1rem; border: 1px solid transparent; border-radius: var(--radius-sm); font-weight: 600; transition: transform .18s ease, background .18s ease; }
@@ -371,7 +371,7 @@ h2 { font-size: var(--text-section-title); line-height: 1.1; }
   .desktop-nav { display: none; }.mobile-nav { display: block; }
   .hero { --hero-gutter: 1rem; display: flex; flex-direction: column; min-height: 0; padding-block: 1rem 2.5rem; }
   .hero h1 { max-width: none; font-size: 2.5rem; }
-  .hero-lede { max-width: none; }
+  .hero-lede, .hero-actions { max-width: none; }
   .hero-signature { top: .5rem; left: -30%; width: 170%; translate: none; stroke-width: .7; }
   .hero-cutout { position: relative; right: auto; bottom: auto; width: calc(100% + 1rem); margin: 1.5rem 0 1.25rem -.9rem; aspect-ratio: 1010 / 750; border-bottom: 1px solid hsl(var(--primary)); -webkit-mask-image: linear-gradient(to top, transparent, #000 9%); mask-image: linear-gradient(to top, transparent, #000 9%); }
   .hero-cutout .hero-portrait { top: -20%; }

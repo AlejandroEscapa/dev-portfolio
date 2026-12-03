@@ -42,7 +42,7 @@ test("trailing slashes keep the metadata of known routes", async ({ page }) => {
 });
 
 for (const lang of ["es", "en"]) test(`signature hero composition (${lang})`, async ({ page }) => {
-  for (const width of [1024, 1440]) {
+  for (const width of [768, 800, 900, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(lang === "es" ? "/es" : "/");
     const actionsRight = await page.locator(".hero-actions").evaluate(row => Math.max(...[...row.querySelectorAll("a")].map(a => a.getBoundingClientRect().right)));
