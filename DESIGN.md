@@ -16,7 +16,7 @@ Un acento petróleo; texto claro en CTA de fondo acento. Los ratios históricos 
 
 ## Composición actual
 
-- Portada: identidad y acciones con retrato; catálogo único filtrable por plataforma; herramientas; experiencia; formación/certificaciones; contacto.
+- Portada: hero «Firma de fondo»: la firma AOE en trazo petróleo muy suave detrás del retrato recortado y del texto (se escribe al cargar), nombre, rol, lede y acciones a la izquierda; la cabecera mantiene su firma fija, sin relevo. [Diseño](docs/superpowers/specs/2026-12-03-hero-firma-fondo-design.md). Después: catálogo único filtrable por plataforma; herramientas; experiencia; formación/certificaciones; contacto.
 - Proyectos: la portada filtra el catálogo por plataforma; el archivo organiza los casos en grupos de móvil, personales e IA. Ambas vistas usan filas horizontales uniformes que se apilan en móvil.
 - Fichas en `codex/project-detail-showcase`: cabecera editorial, acciones reales, galería protagonista de ancho completo y relato siempre abierto: qué permite a la izquierda y, en un panel petróleo, cómo funciona con los datos del proyecto. Paleta y tipografía conservadas; [decisiones y verificación](docs/design/2026-11-24-project-showcase.md).
 - Cómo uso IA: flujo de tres pasos sobre una línea, método en tres bandas de petróleo y enlaces a los casos donde se adapta. [Diseño y alternativas](docs/superpowers/specs/2026-12-02-ia-ficha-escala-design.md).

@@ -48,7 +48,7 @@ const Index = () => {
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a>
     <Nav />
     <main id="main" tabIndex={-1}>
-      <section className="hero section-wrap" id="home">
+      <section className="hero" id="home">
         <HeroSignature />
         <div className="hero-cutout">
           <img className="hero-portrait" src="/images/alejandro-hero-cut-960.webp" srcSet="/images/alejandro-hero-cut-640.webp 640w, /images/alejandro-hero-cut-960.webp 960w, /images/alejandro-hero-cut-1280.webp 1254w" sizes="(max-width: 760px) 100vw, 46vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />

@@ -8,7 +8,7 @@ index.html → src/main.tsx → LanguageProvider → App.tsx.
 
 | Ruta | Página | Función |
 | --- | --- | --- |
-| / y /es | pages/Index.tsx | Hero, catálogo con BD Películas después de Casa Húmedo y filtros por plataforma en URL, herramientas, experiencia, formación y contacto. |
+| / y /es | pages/Index.tsx | Hero «Firma de fondo» (`components/HeroSignature.tsx` y el retrato recortado `public/images/alejandro-hero-cut-*.webp`), catálogo con BD Películas después de Casa Húmedo y filtros por plataforma en URL, herramientas, experiencia, formación y contacto. |
 | /projects y /es/projects | pages/ProjectsArchive.tsx | Filas comparativas por móvil, personales e IA, con resumen ampliado, dos aspectos y hasta tres tecnologías; filtros solo en portada. |
 | /projects/:id y /es/projects/:id | pages/ProjectCase.tsx | Showcase vertical: cabecera editorial, acciones, galería y relato con panel «Cómo funciona». |
 | Resto / ID desconocido | pages/NotFound.tsx | Estado no encontrado. |

@@ -6,5 +6,8 @@
   "duration-base": { "$value": "500ms", "$type": "duration", "$description": "Window reveal (the chrome entry moment)." },
   "duration-slow": { "$value": "700ms", "$type": "duration", "$description": "Section header / card-grid stagger steps." },
 
+  "duration-hero-portrait": { "$value": "800ms", "$type": "duration", "$description": "Hero portrait rising into place on load." },
+  "ease-in-out-strong": { "$value": "cubic-bezier(0.77, 0, 0.175, 1)", "$type": "cubicBezier", "$description": "Hand-written strokes of the hero signature: slow start and finish, fast middle." },
+
   "ease-out-expo": { "$value": "cubic-bezier(0.22, 1, 0.36, 1)", "$type": "cubicBezier", "$description": "The single easing of the motion system; replaces the [0.22,1,0.36,1] literals that were hand-duplicated across WindowChrome, About, Dock and CliTerminal." }
 }

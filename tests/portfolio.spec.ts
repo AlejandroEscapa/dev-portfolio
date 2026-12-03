@@ -41,13 +41,20 @@ test("trailing slashes keep the metadata of known routes", async ({ page }) => {
   }
 });
 
-test("the hero alias preserves the desktop composition", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#hero");
-  const copy = await page.locator(".hero-copy").boundingBox();
-  const art = await page.locator(".hero-portrait").boundingBox();
-  expect(copy!.x).toBeLessThan(art!.x);
-  expect(Math.abs(copy!.y - art!.y)).toBeLessThan(art!.height);
+for (const lang of ["es", "en"]) test(`signature hero composition (${lang})`, async ({ page }) => {
+  for (const width of [1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(lang === "es" ? "/es" : "/");
+    const actionsRight = await page.locator(".hero-actions").evaluate(row => Math.max(...[...row.querySelectorAll("a")].map(a => a.getBoundingClientRect().right)));
+    const art = (await page.locator(".hero-cutout").boundingBox())!;
+    expect(actionsRight + 64, `${width}`).toBeLessThan(art.x);
+    const hero = (await page.locator("section.hero").boundingBox())!;
+    expect(Math.abs(art.y + art.height - (hero.y + hero.height)), `${width}`).toBeLessThan(2);
+    await expect(page.locator(".site-header .wordmark")).toBeVisible();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".site-header .wordmark")).toBeFocused();
+  }
 });
 
 test("public pages reflow in both languages at supported widths", async ({ page }, testInfo) => {
@@ -273,6 +280,9 @@ test("reduced motion keeps the portrait static and the experience readable", asy
   await page.goto("/#experience");
   await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
   expect(await page.locator(".hero-portrait").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+  const stroke = page.locator(".hero-signature path").first();
+  expect(await stroke.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+  expect(await stroke.evaluate(element => getComputedStyle(element).strokeDashoffset)).toMatch(/^0(px)?$/);
   await expect(page.getByRole("list", { name: "Software development" }).locator(":scope > li")).toHaveCount(3);
 });
 
