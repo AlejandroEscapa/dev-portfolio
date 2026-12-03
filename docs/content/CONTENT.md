@@ -48,6 +48,8 @@ Inventario activo y orden en el [mapa](../CODEBASE-MAP.md). Material auxiliar y 
 
 Retrato del hero recortado (`public/images/alejandro-hero-cut-{640,960,1280}.webp`): recorte con alfa del retrato aprobado `alejandro-hero-1280.webp`, mismo encuadre y sin el círculo de fondo. Lo aprobó el dueño el 3 de diciembre de 2026 para el hero «Firma de fondo».
 
+Máscara de la firma (`public/images/alejandro-hero-mask.webp`): silueta negra derivada del alfa de `alejandro-hero-cut-960.webp` (480 px, ensanchada y suavizada con sharp). No se ve: solo recorta la firma del hero donde está el retrato.
+
 No recuperar capturas antiguas por su apariencia. Comprobar datos personales y autorización concreta de cualquier recurso nuevo. La optimización no acredita permiso ni exactitud funcional.
 
 ## Mantenimiento

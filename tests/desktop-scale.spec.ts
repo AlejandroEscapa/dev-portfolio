@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const rootSize = (page: Page) => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
 
-for (const [width, size] of [[1440, 14.4], [1025, 14.4], [1024, 16], [390, 16]] as const) {
+for (const [width, size] of [[1920, 16], [1440, 14.4], [1025, 14.4], [1024, 16], [390, 16]] as const) {
   test(`root size at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
@@ -41,5 +41,6 @@ test("the scale is relative to the browser font size", async ({ page }) => {
   const declared = await page.evaluate(() => [...document.styleSheets].flatMap(s => [...s.cssRules])
     .filter((r): r is CSSMediaRule => r instanceof CSSMediaRule && /min-width: ?1025px|width >= ?1025px/.test(r.conditionText))
     .flatMap(r => [...r.cssRules] as CSSStyleRule[]).find(r => r.selectorText === "html")?.style.fontSize);
-  expect(declared).toBe("90%");
+  // Fluid between 90 % and 100 % of the visitor's own size; both bounds stay relative.
+  expect(declared).toMatch(/^clamp\(90%, .+, 100%\)$/);
 });

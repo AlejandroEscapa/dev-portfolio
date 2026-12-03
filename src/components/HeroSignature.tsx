@@ -10,9 +10,13 @@ const strokes = [
   [".7s", "1.75s", "M11 47c17-4 47-7 78-5 6 0 12-1 17-3"],
 ] as const;
 
-/** The AOE signature drawn behind the hero; decorative, written stroke by stroke in CSS. */
+/**
+ * The AOE signature drawn behind the hero; decorative, written stroke by stroke in CSS.
+ * Its layer is masked with the portrait's silhouette so the strokes never cross the portrait.
+ */
 export function HeroSignature() {
   return (
+    <div className="hero-signature-layer" aria-hidden="true">
     <svg className="hero-signature" viewBox="0 0 112 52" aria-hidden="true" focusable="false">
       {strokes.map(([duration, delay, d], i) => (
         <path
@@ -24,5 +28,6 @@ export function HeroSignature() {
         />
       ))}
     </svg>
+    </div>
   );
 }

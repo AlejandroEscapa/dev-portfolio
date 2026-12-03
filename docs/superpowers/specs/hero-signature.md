@@ -107,5 +107,33 @@ se lee como textura, y «tenue» es la alternativa si la grande compite con el n
 
 ## Cambio ya aplicado (sin maqueta)
 
-Panel de herramientas: iconos de 22 a 26 px, texto de 0,9 a 1rem y etiquetas de sección de 0,75 a 0,8rem.
+Panel de herramientas: iconos de 22 a 26 px (luego vueltos a 22 px a petición del dueño), texto de 0,9 a 1rem y etiquetas de sección de 0,75 a 0,8rem.
 Ningún elemento se sale del panel en los cuatro grupos a 1910 px.
+
+## Implementación
+
+- La subida del retrato no es un 14 % fijo: su centro se alinea con el del hero (`--cut-lift`), que es donde queda el
+  texto. En 1903 px da lo mismo que la maqueta; en tableta evita que el retrato quede 127 px por debajo del texto.
+- Tableta (761–1024 px): retrato a `min(44vw, 29rem, alto × 1,3)` para dejar al menos 64 px junto a los botones en inglés.
+- Firma sangrando con opacidad 0,065 (antes 0,085, rebajada a petición del dueño) y trazo 0,5.
+- **La firma se recorta con la silueta real del retrato**, no con un halo elíptico (el halo dejaba trazos cruzando el
+  brazo, el hombro y el fundido). La capa `.hero-signature-layer` lleva tres máscaras: todo, menos la silueta
+  (`alejandro-hero-mask.webp`, derivada del alfa del recorte, ensanchada unos píxeles) colocada igual que el retrato, y
+  limitada a la caja del retrato más un 6 % por debajo, donde los trazos reaparecen ya fuera de la imagen.
+- Comprobado píxel a píxel (captura con y sin firma, y sin retrato para saber qué es imagen): de 5 a 27 píxeles sueltos
+  en el contorno (halo de alfa casi invisible del recorte) en 768, 900, 1024, 1280, 1440 y 1903 px; ningún trazo cruza.
+- Medido: centros de texto y retrato a 0 px en 768, 1024, 1440 y 1903; sin desbordamiento horizontal.
+- Desde 1025 px el retrato se aparta del borde derecho (`--cut-right` con −12rem en lugar de −14rem, mínimo 1,5rem):
+  unos 22 px en 1440 y 32 px en 1903. En tableta no cambia (dejaría menos de 64 px junto a los botones) ni en móvil
+  (cortaría la mano). La máscara de la firma usa la misma variable, así que sigue alineada.
+
+## Panel «Cómo trabajo» (mismo encargo)
+
+- Escritorio: el panel abierto llena la tarjeta y coloca una columna de 23rem a un cuarto del espacio libre desde la etiqueta (entre pegada a la izquierda y centrada) (el ancho de reposo, para no
+  cambiar la altura al abrir); las descripciones siguen empezando a la misma altura en las cuatro categorías.
+- Móvil: en reposo solo se ve la categoría, sin la vista previa de herramientas. Las tarjetas reservan la altura del
+  panel más alto (`--tools-panel-h`, medido en `Tools.tsx`) y al abrir solo se desplaza la galería en horizontal: la
+  página ya no se mueve.
+- Ajuste posterior: columna a un octavo del espacio libre (casi pegada a la etiqueta), contenido centrado en vertical
+  (sustituye a la alineación superior común), espaciados más compactos entre herramientas
+  y bloques. Títulos: «Cómo uso la IA» y «Ejemplos de adaptación y ejecución» (EN: «Examples of adaptation and execution»).

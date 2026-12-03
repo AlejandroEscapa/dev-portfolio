@@ -19,7 +19,7 @@ describe("AI workflow", () => {
 
   it("links the adaptation to the published cases and marks the unfinished one", () => {
     renderWorkflow();
-    const list = screen.getByRole("list", { name: "I adapt it to the context" });
+    const list = screen.getByRole("list", { name: "Examples of adaptation and execution" });
     expect(within(list).getAllByRole("link").map(a => a.getAttribute("href"))).toEqual(["/projects/copiloto-cerebro", "/projects/agent-harness"]);
     const [copilot, harness] = within(list).getAllByRole("listitem");
     expect(within(copilot).queryByText("(In development)")).toBeNull();

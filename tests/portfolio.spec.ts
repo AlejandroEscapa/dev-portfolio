@@ -42,14 +42,18 @@ test("trailing slashes keep the metadata of known routes", async ({ page }) => {
 });
 
 for (const lang of ["es", "en"]) test(`signature hero composition (${lang})`, async ({ page }) => {
-  for (const width of [768, 800, 900, 1024, 1440]) {
+  for (const width of [768, 800, 900, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(lang === "es" ? "/es" : "/");
     const actionsRight = await page.locator(".hero-actions").evaluate(row => Math.max(...[...row.querySelectorAll("a")].map(a => a.getBoundingClientRect().right)));
     const art = (await page.locator(".hero-cutout").boundingBox())!;
     expect(actionsRight + 64, `${width}`).toBeLessThan(art.x);
     const hero = (await page.locator("section.hero").boundingBox())!;
-    expect(Math.abs(art.y + art.height - (hero.y + hero.height)), `${width}`).toBeLessThan(2);
+    const lift = hero.y + hero.height - (art.y + art.height);
+    expect(lift, `${width} portrait raised off the base`).toBeGreaterThan(hero.height * .1);
+    const copy = (await page.locator(".hero-copy").boundingBox())!;
+    expect(Math.abs(copy.y + copy.height / 2 - (art.y + art.height / 2)), `${width} copy and portrait share a centre`).toBeLessThan(hero.height * .08);
+    expect(await page.locator(".hero-signature-layer").evaluate(el => getComputedStyle(el).maskImage), `${width} signature cut-out mask`).toContain("alejandro-hero-mask");
     await expect(page.locator(".site-header .wordmark")).toBeVisible();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");

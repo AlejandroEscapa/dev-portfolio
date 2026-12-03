@@ -86,20 +86,19 @@ test("reduced motion removes the gallery animation", async ({ page }) => {
   expect(await card.evaluate(element => getComputedStyle(element).transitionDuration)).toBe("0s");
 });
 
-test("tool descriptions share the same top alignment across categories", async ({ page }) => {
+test("each open category centres its content vertically in the card", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#stack");
-  const offsets: number[] = [];
   for (const name of ["Mobile", "Frontend", "Backend & data", "Applied AI"]) {
     await page.getByRole("button", { name, exact: true }).focus();
-    const offset = await page.getByRole("region", { name, exact: true }).locator("p").evaluate(element => {
-      const card = element.closest(".tools-card")!;
-      return element.getBoundingClientRect().top - card.getBoundingClientRect().top;
+    const [top, bottom] = await page.getByRole("region", { name, exact: true }).evaluate(panel => {
+      const card = panel.closest(".tools-card")!.getBoundingClientRect();
+      const blocks = [...panel.children].map(child => child.getBoundingClientRect());
+      return [blocks[0].top - card.top, card.bottom - blocks[blocks.length - 1].bottom];
     });
-    offsets.push(offset);
+    expect(Math.abs(top - bottom), name).toBeLessThanOrEqual(4);
   }
-  expect(Math.max(...offsets) - Math.min(...offsets)).toBeLessThanOrEqual(1);
 });
 
 test("the first opening does not show both title orientations together", async ({ page }) => {
@@ -185,4 +184,22 @@ test("titles remain anchored while they are visible during the first opening", a
   });
   expect(movement.horizontal).toBeLessThan(2);
   expect(movement.vertical).toBeLessThan(2);
+});
+
+test("on phones the idle cards show only the category and opening one never moves the page", async ({ page }) => {
+  for (const [width, lang] of [[320, "es"], [375, "es"], [375, "en"], [390, "en"]] as const) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto(lang === "es" ? "/es" : "/");
+    const gallery = page.locator(".tools-grid");
+    await gallery.scrollIntoViewIfNeeded();
+    for (const preview of await page.locator(".tools-preview").all()) await expect(preview, `${width} ${lang}`).toBeHidden();
+    const before = { height: (await gallery.boundingBox())!.height, y: await page.evaluate(() => scrollY) };
+    for (const id of ["mobile", "web", "data", "ai"]) {
+      await page.locator(`#tools-button-${id}`).dispatchEvent("click");
+      await page.waitForTimeout(700);
+      expect((await gallery.boundingBox())!.height, `${width} ${lang} ${id} height`).toBeCloseTo(before.height, 0);
+      expect(await page.evaluate(() => scrollY), `${width} ${lang} ${id} scroll`).toBe(before.y);
+      await expect(page.locator(`#tools-panel-${id} li`).last(), `${width} ${lang} ${id}`).toBeInViewport();
+    }
+  }
 });
