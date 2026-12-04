@@ -3,11 +3,11 @@ import { Link } from "@/components/LocaleLink";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { useLanguage } from "@/context/LanguageContext";
 import { featuredCaseStudies, type CaseStudy } from "@/data/case-studies";
+import { projectNumber } from "@/lib/project-number";
 
 const ROTATIONS = [-1.2, 0.8, -0.6, 1.3, -0.9, 0.5, -0.4];
 const ASPECTS = ["4/5", "1/1", "4/5", "1/1", "4/3", "4/5", "1/1"];
 
-const number = (project: CaseStudy) => `Nº ${String(featuredCaseStudies.findIndex(item => item.id === project.id) + 1).padStart(2, "0")}`;
 
 // A sheet of project "pieces": a framed picture with a gothic number and a meta line.
 // Numbers and tilt follow the catalogue position so a filtered wall keeps each piece's identity.
@@ -35,7 +35,7 @@ export function ProjectWall({ projects, title, origin, filter, signed = false, c
         const style = { "--rot": `${ROTATIONS[index % 7]}deg`, "--ar": ASPECTS[index % 7] } as CSSProperties;
         return <Link className="piece" key={project.id} to={`/projects/${project.id}`} viewTransition={origin === "home"} state={{ projectOrigin: origin, projectFilter: filter }} style={style}>
           <span className="piece-frame"><span className={contain ? "piece-image contain" : "piece-image"}><ProjectMedia project={project} preview /></span></span>
-          <span className="piece-caption"><h3>{t(project.nameKey)}</h3><span className="piece-number">{number(project)}</span></span>
+          <span className="piece-caption"><h3>{t(project.nameKey)}</h3><span className="piece-number">{projectNumber(project)}</span></span>
           <span className="piece-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {project.technologies.slice(0, 2).join(", ")}{project.status && ` · ${t("case.status.development")}`}</span>
         </Link>;
       })}
