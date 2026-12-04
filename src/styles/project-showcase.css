@@ -1,5 +1,4 @@
 /* Project detail only: shared navigation, archive and home keep their composition. */
-body:has(.project-showcase) .aurora-background { opacity: .4; }
 .project-showcase.section-wrap { width: calc(100% - clamp(2rem, 5vw, 4rem)); max-width: 75rem; padding-block: 3rem 4rem; }
 .project-showcase > .back-link { margin-bottom: 2rem; }
 .project-header { margin-bottom: 2.25rem; }
