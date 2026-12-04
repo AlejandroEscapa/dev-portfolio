@@ -47,7 +47,7 @@ test("project gallery shows only available slides and supports keyboard navigati
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/projects/gamevision");
   const gallery = page.getByRole("region", { name: "Project gallery" });
-  await expect(gallery.getByRole("button", { name: /Go to slide/ })).toHaveCount(5);
+  await expect(gallery.getByRole("button", { name: /Go to slide/ })).toHaveCount(4);
   await page.goto("/projects/bd-peliculas");
   await expect(gallery.getByRole("img")).toHaveAttribute("src", "/images/projects/bd-peliculas-catalogo.webp");
   await expect(gallery.getByRole("img")).toHaveCSS("object-fit", "contain");
@@ -57,7 +57,7 @@ test("project gallery shows only available slides and supports keyboard navigati
   await gallery.getByRole("button", { name: "Go to slide 2" }).press("ArrowRight");
   await expect(gallery.getByRole("button", { name: "Go to slide 3" })).toHaveAttribute("aria-current", "true");
   await page.goto("/projects/gamevision");
-  await gallery.getByRole("button", { name: "Go to slide 5" }).click();
+  await gallery.getByRole("button", { name: "Go to slide 4" }).click();
   await expect(gallery.getByRole("img")).toHaveCSS("clip-path", "none");
   await expect(gallery.getByRole("img")).toHaveCSS("filter", "none");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
