@@ -30,18 +30,26 @@ La misma identidad llevada al límite.
 - **Se gana:** mucha más presencia sin perder reconocimiento.
 - **Cuesta:** el carril fijado necesita cuidado en móvil (allí pasa a lista vertical) y en movimiento reducido (también lista vertical).
 
-## C · Hoja 001 (urbana, territorio FLASH)
+## C · Hoja 001 (urbana, territorio FLASH) · elegida
 
-Aplica la decisión D-014 del kit de marca (`Desktop/brand`, territorio FLASH con la disciplina CINTA) sin el nombre de la marca.
+Aplica la decisión D-014 del kit de marca (`Desktop/brand`, territorio FLASH con la disciplina CINTA) sin el nombre de la marca. Es la dirección elegida el 04/12/2026; la maqueta ya recoge las correcciones del propietario.
 
-- La cinta repite tu nombre como la goma de una prenda.
+- Las cintas repiten tu nombre como la goma de una prenda, con todas las palabras en Grenze Gotisch.
 - Los proyectos son una hoja de flash de tatuaje: piezas de autor numeradas, en blanco y negro, que recuperan el color al pasar el cursor.
-- Lo vivo: eliges piezas de la pared y el correo sale con tu selección.
-- Herramientas como tarifa de estudio, IA como "normas del estudio", trayectoria como recibo y contacto como "pedir cita".
-- Tipografías: Bricolage Grotesque 250 con el final que se desvanece, Grenze Gotisch solo en números y hojas, Mrs Saint Delafield para la firma, Inter y JetBrains Mono.
+- Cada sección muestra solo su título, sin copy a la derecha.
+- "Cómo trabajo" son cuatro celdas simétricas (mismo alto y ancho) con un máximo de tres herramientas por lista.
+- IA en bloque oscuro: tres pasos, tres piezas del método (MCP en dos líneas) y la frase firmada.
+- Trayectoria en dos columnas de igual altura, con "ahora" junto a Creators Co.
+- Formación y Certificaciones son secciones separadas; cada certificación enlaza a su credencial.
+- Contacto con el botón "Contáctame" y un pie de una línea con firma, nombre y enlaces.
+- Tipografías: Bricolage Grotesque 250 con el final que se desvanece, Grenze Gotisch en cintas y números, Mrs Saint Delafield para la firma, Inter y JetBrains Mono.
 - Colores: niebla `#E6E3DD`, tinta `#111` y rojo flash `#C8102E` solo en la acción.
-- **Se gana:** identidad propia e inconfundible, coherente con tu marca personal.
-- **Cuesta:** puede despistar a un reclutador muy corporativo. La gótica tiene que seguir "a dieta" (aviso de la propia investigación de marca).
+
+### Correcciones del 04/12
+
+- Es un portfolio, no una tienda: se retiran la selección de piezas, los sellos "elegida", la bandeja, la tarifa con puntos guía, el "recibo" y el "pedir cita".
+- La cabecera dice "escapa". El hero pierde "Hoja 001" y el retrato baja y se centra en su celda.
+- La credencial de BIG School no tiene URL verificada: la maqueta lo marca en rojo hasta que el propietario la aporte.
 
 ## D · Editorial
 
@@ -65,7 +73,11 @@ La idea sale de tu trabajo real: haces apps para terminales industriales de alma
 - **Se gana:** el concepto más memorable y más tuyo; ningún otro portfolio de desarrollador lo tiene.
 - **Cuesta:** es la más ruidosa. Hay que vigilar la fatiga visual del naranja y el rendimiento del texto de ancho variable.
 
-## Recomendación
+## Decisión
+
+Se eligió **C · Hoja 001** con las correcciones de arriba. Se implementará en una rama propia (`feat/hoja-001`), en un worktree aparte, sin tocar `main`.
+
+## Recomendación previa
 
 **B como base, con dos piezas de las otras:** el carril y la línea de tiempo de B, más la elección de piezas de C como acción de contacto, sobre la paleta petróleo.
 
