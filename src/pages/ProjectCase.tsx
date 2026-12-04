@@ -3,7 +3,9 @@ import { Link } from "@/components/LocaleLink";
 import type { MouseEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Nav } from "@/components/Nav";
-import { caseStudies } from "@/data/case-studies";
+import { SiteFooter } from "@/components/SiteFooter";
+import { projectNumber } from "@/lib/project-number";
+import { caseStudies, featuredCaseStudies } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
 import NotFound from "./NotFound";
 import { ProjectGallery } from "@/components/ProjectGallery";
@@ -29,23 +31,31 @@ export default function ProjectCase() {
   };
   const project = caseStudies.find((item) => item.id === id);
   if (!project) return <NotFound />;
+  const position = featuredCaseStudies.findIndex((item) => item.id === project.id);
+  const next = featuredCaseStudies[(position + 1) % featuredCaseStudies.length];
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
-    <main id="main" tabIndex={-1} className="section-wrap case-page project-showcase">
-      <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
-      <header className="project-header">
-        <p className="project-kicker">{t(`case.platform.${project.platform}`)} · {t(`case.category.${project.category}`)}{project.status === "in-development" && <> · {t("case.status.development")}</>}</p>
-        <h1>{t(project.nameKey)}</h1>
-        <p className="project-value">{t(project.summaryKey)}</p>
-        <p className="project-introduction">{t(`case.intro.${project.id}`)}</p>
-        <ProjectActions project={project} />
-      </header>
-      <div className="project-visual">
-        <ProjectGallery key={project.id} project={project} />
-        {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
+    <main id="main" tabIndex={-1} className="case-page project-showcase">
+      <div className="case-top">
+        <header className="project-header">
+          <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
+          <span className="project-number">{projectNumber(project)}</span>
+          <p className="project-kicker">{t(`case.platform.${project.platform}`)} · {t(`case.category.${project.category}`)}{project.status === "in-development" && <> · {t("case.status.development")}</>}</p>
+          <h1>{t(project.nameKey)}</h1>
+          <p className="project-value">{t(project.summaryKey)}</p>
+          <p className="project-introduction">{t(`case.intro.${project.id}`)}</p>
+          <ProjectActions project={project} />
+        </header>
+        <div className="project-visual">
+          <ProjectGallery key={project.id} project={project} />
+          {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
+        </div>
       </div>
-      <ProjectStory key={project.id} project={project} />
+      <div className="wrap case-rest">
+        <ProjectStory key={project.id} project={project} />
+        <Link className="project-next" to={`/projects/${next.id}`}><span className="label">{t("case.next")} · {projectNumber(next)}</span><b>{t(next.nameKey)}</b></Link>
+      </div>
     </main>
-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to={backTo} onClick={goBack}>{backLabel}</Link></footer>
+    <SiteFooter />
   </>;
 }

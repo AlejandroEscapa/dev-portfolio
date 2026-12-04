@@ -1,56 +1,36 @@
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const experience = [
-  { id: "creators", organization: "Creators Co.", technologies: ["PHP", "Laravel", "Android", "SQL Server", "MySQL"], software: true },
-  { id: "mas", organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"], software: true },
-  { id: "udon", organization: "Udon Asian Food", technologies: [], software: false },
-  { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false },
-  { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL", "Java"], software: true },
-  { id: "alsea", organization: "Alsea", technologies: [], software: false },
-  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false },
+  { id: "creators", organization: "Creators Co.", technologies: ["PHP", "Laravel", "Android", "SQL Server", "MySQL"], software: true, current: true },
+  { id: "mas", organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"], software: true, current: false },
+  { id: "udon", organization: "Udon Asian Food", technologies: [], software: false, current: false },
+  { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false, current: false },
+  { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL", "Java"], software: true, current: false },
+  { id: "alsea", organization: "Alsea", technologies: [], software: false, current: false },
+  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false, current: false },
 ];
 
-function ExperienceList({ items, label, compact = false }: { items: typeof experience; label: string; compact?: boolean }) {
+function Column({ title, items }: { title: string; items: typeof experience }) {
   const { t } = useLanguage();
-  return <ol className={compact ? "experience-list experience-list--previous" : "experience-list"} aria-label={label}>{items.map(item => <li key={item.id} className={`experience-entry${item.id === "creators" ? " experience-entry--featured" : ""}`}>
-    <article><div className="experience-entry-header"><h4>{t(`experience.${item.id}.role`)}</h4><div className="experience-entry-meta"><p className="experience-organization">{item.organization}</p><p className="experience-period">{t(`experience.${item.id}.period`)}</p></div></div><p>{t(`experience.${item.id}.detail`)}</p>
-      {item.technologies.length > 0 && <ul className="technology-list">{item.technologies.map(technology => <li key={technology}>{item.software ? technology : t(`experience.skill.${technology}`)}</li>)}</ul>}
-    </article>
-  </li>)}</ol>;
+  return <div>
+    <h3>{title}</h3>
+    <ol aria-label={title}>{items.map(item => <li key={item.id}>
+      <time>{t(`experience.${item.id}.period`)}</time>
+      <h4>{item.organization}{item.current && <span className="now">{t("experience.now")}</span>}</h4>
+      <span className="role">{t(`experience.${item.id}.role`)}</span>
+      <p>{t(`experience.${item.id}.detail`)}</p>
+      {item.software && <div className="t">{item.technologies.join(" · ").toLowerCase()}</div>}
+    </li>)}</ol>
+  </div>;
 }
 
 export function Experience() {
   const { t } = useLanguage();
-  const [developmentOpen, setDevelopmentOpen] = useState(true);
-  const [previousOpen, setPreviousOpen] = useState(true);
   return <>
-    <div className="section-heading experience-heading"><h2>{t("story.heading")}</h2></div>
-    <p className="section-intro">{t("experience.intro")}</p>
-    <div className="experience-chapters" onKeyDown={event => {
-      if (!(event.target instanceof HTMLButtonElement) || !event.target.classList.contains("experience-chapter-trigger")) return;
-      const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".experience-chapter-trigger"));
-      const index = buttons.indexOf(event.target);
-      const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : event.key === "ArrowDown" ? (index + 1) % buttons.length : event.key === "ArrowUp" ? (index + buttons.length - 1) % buttons.length : -1;
-      if (next >= 0) { event.preventDefault(); buttons[next].focus(); }
-    }}>
-      <div className="experience-chapter">
-        <h3><button type="button" className="experience-chapter-trigger" aria-expanded={developmentOpen} aria-controls="experience-development" data-state={developmentOpen ? "open" : "closed"} onClick={() => setDevelopmentOpen(open => !open)}>
-          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.development")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.development.summary")}</span><span className="experience-chapter-preview" aria-hidden="true">Creators Co. · MAS Ingeniería · Leasba</span></span><ChevronDown size={22} aria-hidden="true" />
-        </button></h3>
-        <div id="experience-development" className="experience-chapter-content" data-state={developmentOpen ? "open" : "closed"} hidden={!developmentOpen}>
-          <ExperienceList items={experience.filter(item => item.software)} label={t("experience.development")} />
-        </div>
-      </div>
-      <div className="experience-chapter">
-        <h3><button type="button" className="experience-chapter-trigger" aria-expanded={previousOpen} aria-controls="experience-previous" data-state={previousOpen ? "open" : "closed"} onClick={() => setPreviousOpen(open => !open)}>
-          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">Udon · Pez Tomillo · Alsea · Hilton Foods</span></span><ChevronDown size={22} aria-hidden="true" />
-        </button></h3>
-        <div id="experience-previous" className="experience-chapter-content experience-chapter-content--previous" data-state={previousOpen ? "open" : "closed"} hidden={!previousOpen}>
-          <ExperienceList items={experience.filter(item => !item.software)} label={t("experience.previous")} compact />
-        </div>
-      </div>
+    <h2 className="section-title">{t("story.heading")}</h2>
+    <div className="rec">
+      <Column title={t("experience.development")} items={experience.filter(item => item.software)} />
+      <Column title={t("experience.previous")} items={experience.filter(item => !item.software)} />
     </div>
   </>;
 }

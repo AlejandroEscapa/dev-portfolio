@@ -1,38 +1,24 @@
 import { useSearchParams } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { featuredCaseStudies, projectGroup, projectGroupTitleKey } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
-import { ProjectMedia } from "@/components/ProjectMedia";
-import { caseStoryTranslations } from "@/i18n/case-story-translations";
+import { ProjectWall } from "@/components/ProjectWall";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function ProjectsArchive() {
-  const { lang, t } = useLanguage();
-  const storyT = (key: string) => caseStoryTranslations[lang][key] ?? key;
+  const { t } = useLanguage();
   const [params] = useSearchParams();
-  // Same order as the home gallery; groups are consecutive runs of that order.
+  // Same order as the home wall; groups are consecutive runs of that order.
   const groups = (["mobile", "personal", "ai"] as const).map(id => ({ id, title: projectGroupTitleKey[id], projects: featuredCaseStudies.filter(project => projectGroup(project) === id) }));
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
-    <main id="main" tabIndex={-1} className="section-wrap archive-page archive-page--detailed">
+    <main id="main" tabIndex={-1} className="wrap archive-page">
       <Link className="back-link" to={params.get("area") === "ai" ? "/#ai-ecosystem" : "/#projects"}><ArrowLeft size={17} />{t("case.home")}</Link>
-      <h1>{t("archive.detail_title")}</h1>
-      {groups.map(group => <section className="archive-project-group" key={group.id}>
-        <h2>{t(group.title)}</h2>
-        <div className="archive-list">{group.projects.map(project => <Link className="archive-row" key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: "archive" }}>
-          <ProjectMedia project={project} preview />
-          <div className="archive-copy">
-            <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && ` · ${t(`case.status.development`)}`}</p>
-            <h3>{t(project.nameKey)}</h3>
-            <p>{t(project.detailKey ?? project.summaryKey)}</p>
-            <ul className="archive-highlights">{[1, 2].map(number => <li key={number}>{storyT(`case.study.${project.id}.feature${number}.title`)}</li>)}</ul>
-            <ul className="technology-list archive-technologies">{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
-            <span className="archive-case-action">{t("archive.open_case")}<ArrowRight size={17} aria-hidden="true" /></span>
-          </div>
-        </Link>)}</div>
-      </section>)}
+      <h1 className="section-title">{t("archive.detail_title")}</h1>
+      {groups.map(group => <ProjectWall key={group.id} projects={group.projects} title={t(group.title)} origin="archive" />)}
     </main>
-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to="/">{t("case.home")}</Link></footer>
+    <SiteFooter />
   </>;
 }

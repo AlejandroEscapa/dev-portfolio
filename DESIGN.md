@@ -1,27 +1,37 @@
 # Diseño del portfolio
 
-Actualizado el 15 de noviembre de 2026. Guía del estado actual y decisiones vigentes; las propuestas pendientes viven únicamente en el [roadmap](docs/design/2026-11-11-roadmap-anti-slop.md).
+Actualizado el 4 de diciembre de 2026. Guía del estado actual y decisiones vigentes; las propuestas pendientes viven únicamente en el [roadmap](docs/design/2026-11-11-roadmap-anti-slop.md).
 
 ## Dirección
 
-Portfolio editorial luminoso y geométrico. Modo Experience: el trabajo, los medios y la trayectoria llevan el peso. Usar alineación, escala y espacio para ordenar; evitar decoración que compita con el contenido. Conservar retrato, aurora tenue, paleta Porcelana/Petróleo y navegación directa como base.
+«Hoja 001»: web editorial de papel plano, con líneas de 1 px en tinta, sin radios ni sombras difusas. Dirección elegida el 4 de diciembre de 2026; la [especificación](docs/superpowers/specs/2026-12-04-hoja-001-design.md) manda sobre lo anterior y la [maqueta](docs/maquetas/2026-12-04-web-completa-maquetas.html) (`#c/portada`, `#c/archivo`, `#c/ficha/<id>`) es su referencia visual. Modo Experience: el trabajo, los medios y la trayectoria llevan el peso; la decoración (cintas) no compite con el contenido.
+
+## Paleta y tipografías
+
+- Niebla `#E6E3DD` (fondo), papel `#EFEDE8` (superficies), tinta `#111111` (texto y líneas), humo `#A7A39B`, humo oscuro `#5E5A53` (texto secundario).
+- Rojo flash `#C8102E` (`--primary`), solo en acciones y en el distintivo «ahora». El marco blanco de la galería de ficha es deliberado: las capturas conservan su propio blanco.
+- Bricolage Grotesque (titulares y logotipo, peso 250–500), Grenze Gotisch (cintas y numeración), Mrs Saint Delafield (la firma «Alejandro»), Inter (texto) y JetBrains Mono (etiquetas).
 
 ## Implementación y valores
 
 Los tokens de src/styles/tokens/ y las reglas efectivas de src/index.css describen los valores implementados. No reconstruir la escala a partir de propuestas históricas. Regenerar mediante npm run tokens; no editar src/styles/generated a mano.
 
-La dirección tipográfica usa Space Grotesk para encabezados y Geist para cuerpo/UI, con mono puntual. Comprobar tokens y carga en index.html antes de cambiar familias, pesos o tamaños. Usar ancho de lectura moderado y revisar ES/EN, zoom de texto y fallback.
+Comprobar tokens y carga en index.html antes de cambiar familias, pesos o tamaños. Usar ancho de lectura moderado y revisar ES/EN, zoom de texto y fallback.
 
-Un acento petróleo; texto claro en CTA de fondo acento. Los ratios históricos de muestras de paleta no certifican los estados actuales: medir texto, hover, foco y controles con los colores realmente aplicados.
+Los ratios históricos de muestras de paleta no certifican los estados actuales: medir texto, hover, foco y controles con los colores realmente aplicados.
 
 ## Composición actual
 
-- Portada: hero «Firma de fondo»: la firma AOE en trazo petróleo muy suave detrás del retrato recortado y del texto (se escribe al cargar), nombre, rol, lede y acciones a la izquierda; la cabecera mantiene su firma fija, sin relevo. En escritorio y tableta la firma es más grande que el hero y sangra por sus bordes, y se recorta con la silueta del retrato, así que nunca lo cruza: el avatar manda. El retrato sube hasta compartir centro con el texto y se funde antes de la base. Desde 1025 px la escala de la web es fluida (90 % en 1440 px, 100 % hacia 1900 px), el hero llena el primer pantallazo y la cabecera comparte la columna de 76rem. [Diseño](docs/superpowers/specs/2026-12-03-hero-firma-fondo-design.md) · [gran escala y firma](docs/superpowers/specs/hero-signature.md). Después: catálogo único filtrable por plataforma; herramientas; experiencia; formación/certificaciones; contacto.
-- Proyectos: la portada filtra el catálogo por plataforma y lo presenta en capítulos (01 móvil, 02 personales, 03 IA): etiqueta lateral fija con número, título y recuento, y filas horizontales compactas que alternan el lado de la imagen. Bajo 1025 px la etiqueta pasa arriba; bajo 641 px cada fila apila imagen y texto. Un filtro oculta los capítulos vacíos. El archivo organiza los mismos grupos con filas detalladas. [Maquetas](docs/maquetas/2026-12-04-proyectos-portada-maquetas.html) (opción 3).
-- Fichas en `codex/project-detail-showcase`: cabecera editorial, acciones reales, galería protagonista de ancho completo y relato siempre abierto: qué permite a la izquierda y, en un panel petróleo, cómo funciona con los datos del proyecto. Paleta y tipografía conservadas; [decisiones y verificación](docs/design/2026-11-24-project-showcase.md).
-- Cómo uso IA: flujo de tres pasos sobre una línea, método en tres bandas de petróleo y enlaces a los casos donde se adapta. [Diseño y alternativas](docs/superpowers/specs/2026-12-02-ia-ficha-escala-design.md).
-- Experiencia: dos bloques editoriales desplegables: ambos abiertos inicialmente y plegables de forma independiente, con Creators destacado y trayectoria anterior compacta. No hay selector de cronología alternativa.
-- Certificaciones: bento 2×2 adaptable; una columna en tamaños estrechos.
+- Cabecera: cinta bajo la barra, logotipo «aoe» (final desvanecido), navegación (Proyectos, Cómo trabajo, Trayectoria, Hablemos) y el idioma como texto «es / en», sin banderas; en móvil, menú `details`.
+- Portada: hero con etiqueta «León · desarrollo de software», la firma «Alejandro» sobre «Olivares Escapa», línea de rol y botón rojo «Ver proyectos»; el retrato va en blanco y negro, apoyado en la base de su celda. Desde 1025 px la escala de la web es fluida (90 % en 1440 px, 100 % hacia 1900 px). Después: proyectos, cinta, Cómo trabajo, Cómo uso la IA, Trayectoria, Formación, Certificaciones y Hablemos. Los títulos de sección son solo el `h2`.
+- Proyectos: una «hoja» (`ProjectWall`) con las siete piezas numeradas (Nº 01–07), en blanco y negro y ligeramente giradas; recuperan el color y se enderezan al pasar el cursor o con el foco. Una celda firmada cierra la hoja de la portada, que conserva los filtros por plataforma en la URL. El archivo repite la hoja, una por grupo (móvil, personales, IA).
+- Fichas: columna de datos (Nº, nombre, resumen, introducción y acciones; la ficha técnica va en el relato) junto a la galería con marco de hoja; debajo, el relato y un enlace grande «Siguiente proyecto». [Decisiones y verificación](docs/design/2026-11-24-project-showcase.md).
+- Cómo trabajo: rejilla estática 2×2 de cuatro celdas del mismo alto, cada una con descripción corta y dos listas («en el trabajo», «en proyectos») de tres herramientas como máximo. No es interactiva.
+- Cómo uso la IA: bloque oscuro con tres pasos (I–III), tres piezas de método y la frase firmada «la evidencia y la decisión final son mías». No enlaza los casos.
+- Trayectoria: dos columnas abiertas de igual altura (desarrollo de software / antes del desarrollo), sin acordeones; el distintivo «ahora» va en la línea de Creators Co.
+- Formación y Certificaciones: dos secciones con su `h2`; cada certificación enlaza a «Ver credencial», salvo BIG School (sin URL verificada: estado no disponible).
+- Hablemos: formulario de 3 filas que prepara un borrador `mailto:` («Contáctame»), con la nota de que no envía nada. Pie de una línea: firma, nombre, rol · León y enlaces.
+- Cintas: tres bandas negras en Grenze Gotisch con rombos rojos (bajo la cabecera, antes de Cómo trabajo y en el pie); decorativas y quietas con movimiento reducido.
 
 ## Medios y encuadres
 
@@ -37,13 +47,13 @@ No simular capturas de productos inexistentes. Sync muestra demo con datos ficti
 
 ## Movimiento y accesibilidad
 
-Aurora compartida entre rutas desde App, con listener pasivo y rAF; movimiento reducido desactiva sus transformaciones. El estado estático debe conservar lectura y acciones. No secuestrar scroll ni exigir hover para información esencial.
+Las cintas son decorativas (`aria-hidden`) y se detienen con `prefers-reduced-motion`; el estado estático conserva lectura y acciones. No secuestrar scroll ni exigir hover para información esencial.
 
 Preservar teclado, foco visible, controles semánticos, textos alternativos y tamaños desde 320 px. Comprobar alturas bajas y contenido largo: el objetivo de primer viewport nunca justifica recortar información.
 
 ## Cambios de diseño pendientes
 
-Consultar fases 1–6 del roadmap. La dirección de experiencia ya está implementada; las verificaciones y revisiones restantes están en el roadmap.
+Consultar el roadmap para las verificaciones y revisiones restantes. Queda por aportar la URL verificada de la credencial de BIG School.
 
 ## Escala de escritorio — 2 de diciembre de 2026
 
@@ -51,20 +61,10 @@ Desde 1025 px la base es el 90 % de la letra del navegador, en porcentaje para r
 
 ## Escala tipográfica compartida — 15 de noviembre de 2026
 
-Roles en src/styles/tokens/semantic/typography.json: page-title (36–80 px), section-title (32–48 px), chapter-title (24–32 px), item-title (21–28 px), detail-title (19–22 px) e intro (17–18 px). Space Grotesk conserva títulos; Geist, lectura e interfaz. No añadir clamps locales para estos mismos roles.
+Roles en src/styles/tokens/semantic/typography.json: page-title, section-title, chapter-title, item-title, detail-title e intro. Los valores efectivos de Hoja 001 están en src/index.css (tipografías de la sección anterior); no añadir clamps locales para estos mismos roles.
 
-Proyectos, stack y experiencia comparten introducción de 65ch como límite, interlineado 1.65 y margen superior de 1.25rem. El ancho efectivo se limita al contenedor en móvil. Contacto aprovecha su columna; el hero y el resumen de ficha mantienen sus funciones particulares. No añadir introducciones de relleno a formación.
-
-Títulos balanceados y párrafos con ajuste pretty. Tracking de display -0.03em y títulos pequeños -0.025em. El puesto actual destaca por peso dentro de la escala de puestos. Formación comparte escala con los títulos de proyecto y certificaciones usa detail-title.
-
-Verificación de esta pasada: build y 145 pruebas unitarias correctas; 14 comprobaciones de tokens correctas; detector de tipografía sin hallazgos. Portada EN medida a 1440, 902, 768, 390 y 320 px; revisión ES móvil en experiencia y ficha, archivo sin desbordamiento. Esta pasada no acredita una auditoría completa de zoom ni todos los proyectos en ambos idiomas.
+Títulos balanceados y párrafos con ajuste pretty. Tracking de display -0.03em y títulos pequeños -0.025em. No añadir introducciones de relleno a formación.
 
 ## Flujo de proyectos consolidado
 
-Portada para descubrir y filtrar, archivo para comparar por contexto y ficha
-para profundizar. Acceso directo a cada ficha desde ambas listas. Filtro en URL;
-retorno contextual y restauración mediante RouteScroll, con fallback al archivo.
-Archivo: resumen ampliado, dos aspectos, hasta tres tecnologías y una única fila
-enlazada sin controles anidados. Conservar geometría compartida, orden y lectura
-completa; no usar recorte de texto para forzar igualdad de alturas. El contenido
-específico de las fichas sigue pendiente según el roadmap.
+Portada para descubrir y filtrar, archivo para comparar por grupo y ficha para profundizar. Acceso directo a cada ficha desde ambas hojas. Filtro en URL; retorno contextual y restauración mediante RouteScroll, con fallback al archivo. Conservar el orden del catálogo y la lectura completa; no usar recorte de texto para forzar igualdad de alturas.

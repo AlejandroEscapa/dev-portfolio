@@ -3,7 +3,6 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { LanguageProvider } from "@/context/LanguageContext";
 import ProjectsArchive from "./ProjectsArchive";
-import { caseStoryTranslations } from "@/i18n/case-story-translations";
 import { caseStudies } from "@/data/case-studies";
 import ProjectCase from "./ProjectCase";
 import NotFound from "./NotFound";
@@ -103,22 +102,6 @@ describe("project routes", () => {
     expect(screen.getByRole("heading", { name: /Personal projects/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /AI ecosystem/ })).toBeInTheDocument();
     expect(screen.getAllByRole("link").filter(link => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(7);
-  });
-
-  it("shows translated feature titles for every archive row in both languages", () => {
-    renderRoute("/projects");
-    const checkHighlights = (locale: "en" | "es") => {
-      for (const project of caseStudies) {
-        const row = screen.getAllByRole("link").find(link => (link as HTMLAnchorElement).pathname === `${locale === "es" ? "/es" : ""}/projects/${project.id}`);
-        expect(row).toBeDefined();
-        expect(row).toHaveTextContent(caseStoryTranslations[locale][`case.study.${project.id}.feature1.title`]);
-        expect(row).toHaveTextContent(caseStoryTranslations[locale][`case.study.${project.id}.feature2.title`]);
-      }
-    };
-
-    checkHighlights("en");
-    fireEvent.click(screen.getByRole("button", { name: "Switch to Spanish" }));
-    checkHighlights("es");
   });
 
   it("lists the masters first, then Sync, web, and AI, and never previews a logo", () => {

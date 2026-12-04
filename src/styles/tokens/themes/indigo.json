@@ -1,6 +1,53 @@
 {
-  "$description": "Indigo (default) theme. NO overrides — defaults live in semantic/colors.json. This file remains as a placeholder so the build script indexes all four themes; future indigo tweaks should be added here as { overrides: { ... } } and the semantic baseline stays untouched.",
-
-
-  "overrides": {}
+  "$description": "Default theme (Hoja 001). Overrides repeat the semantic Hoja 001 colour values.",
+  "overrides": {
+    "background": {
+      "$value": "40 15.25% 88.43%",
+      "$type": "color",
+      "$description": "Fog page surface (#E6E3DD)."
+    },
+    "foreground": {
+      "$value": "0 0% 6.67%",
+      "$type": "color",
+      "$description": "Ink text (#111111)."
+    },
+    "card": {
+      "$value": "42.86 17.95% 92.35%",
+      "$type": "color",
+      "$description": "Paper surface (#EFEDE8)."
+    },
+    "card-foreground": {
+      "$value": "0 0% 6.67%",
+      "$type": "color"
+    },
+    "primary": {
+      "$value": "350.22 85.19% 42.35%",
+      "$type": "color",
+      "$description": "Red accent (#C8102E)."
+    },
+    "accent": {
+      "$value": "350.22 85.19% 42.35%",
+      "$type": "color",
+      "$description": "Red accent (#C8102E)."
+    },
+    "ring": {
+      "$value": "350.22 85.19% 42.35%",
+      "$type": "color",
+      "$description": "Red focus ring."
+    },
+    "muted-foreground": {
+      "$value": "38.18 6.21% 34.71%",
+      "$type": "color",
+      "$description": "Smoke-ink secondary text (#5E5A53); AA on fog and paper."
+    },
+    "border": {
+      "$value": "0 0% 6.67%",
+      "$type": "color",
+      "$description": "Ink border."
+    },
+    "input": {
+      "$value": "0 0% 6.67%",
+      "$type": "color"
+    }
+  }
 }

@@ -1,0 +1,498 @@
+# Review package: a98ebe4..HEAD
+
+## Commits
+7b4b87e Añade cinta, cabecera escapa y pie de una línea
+
+## Files changed
+ src/App.tsx                                    |  3 +-
+ src/components/Cinta.test.tsx                  | 23 ++++++++++++++
+ src/components/Cinta.tsx                       | 12 ++++++++
+ src/components/Nav.tsx                         | 37 ++++++-----------------
+ src/components/SiteFooter.test.tsx             | 28 +++++++++++++++++
+ src/components/SiteFooter.tsx                  | 23 ++++++++++++++
+ src/components/background/AuroraBackground.tsx | 36 ----------------------
+ src/i18n/translations.ts                       |  2 ++
+ src/index.css                                  | 42 +++++++++++++++++++++++++-
+ src/pages/NotFound.tsx                         |  2 ++
+ src/styles/tokens/semantic/colors.json         |  9 +++---
+ tests/aurora.spec.ts                           | 17 -----------
+ 12 files changed, 146 insertions(+), 88 deletions(-)
+
+## Diff
+diff --git a/src/App.tsx b/src/App.tsx
+index 1e8ae18..93fb093 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,20 +1,19 @@
+ import { Route, Routes, useLocation } from "react-router-dom";
+ import { lazy, Suspense, useEffect } from "react";
+ import Index from "./pages/Index";
+ const ProjectsArchive = lazy(() => import("./pages/ProjectsArchive"));
+ const ProjectCase = lazy(() => import("./pages/ProjectCase"));
+ import NotFound from "./pages/NotFound";
+ import { getRouteMetadata } from "@/lib/route-metadata";
+ import { useLanguage } from "@/context/LanguageContext";
+ import { RouteScroll } from "@/components/RouteScroll";
+-import { AuroraBackground } from "@/components/background/AuroraBackground";
+ 
+ function RouteLoading() {
+   const { lang } = useLanguage();
+   return <p role="status" className="section-wrap">{lang === "es" ? "Cargando página…" : "Loading page…"}</p>;
+ }
+ 
+ function RouteMetadata() {
+   const { pathname } = useLocation();
+   const { lang } = useLanguage();
+   useEffect(() => {
+@@ -34,20 +33,20 @@ function RouteMetadata() {
+       link.rel = "alternate";
+       link.hreflang = hreflang;
+       link.href = href;
+       document.head.appendChild(link);
+     }
+   }, [pathname, lang]);
+   return null;
+ }
+ 
+ export default function App() {
+-  return <><AuroraBackground /><RouteScroll /><RouteMetadata /><Suspense fallback={<RouteLoading />}><Routes>
++  return <><RouteScroll /><RouteMetadata /><Suspense fallback={<RouteLoading />}><Routes>
+     <Route path="/" element={<Index />} />
+     <Route path="/projects" element={<ProjectsArchive />} />
+     <Route path="/projects/:id" element={<ProjectCase />} />
+     <Route path="/es" element={<Index />} />
+     <Route path="/es/projects" element={<ProjectsArchive />} />
+     <Route path="/es/projects/:id" element={<ProjectCase />} />
+     <Route path="*" element={<NotFound />} />
+   </Routes></Suspense></>;
+ }
+diff --git a/src/components/Cinta.test.tsx b/src/components/Cinta.test.tsx
+new file mode 100644
+index 0000000..f02e398
+--- /dev/null
++++ b/src/components/Cinta.test.tsx
+@@ -0,0 +1,23 @@
++import { render } from "@testing-library/react";
++import { describe, expect, it } from "vitest";
++import { Cinta } from "./Cinta";
++
++describe("Cinta", () => {
++  it("is hidden from assistive tech and carries its variant", () => {
++    const { container } = render(<Cinta words={["a", "b"]} variant="slow-reverse" />);
++    const root = container.firstElementChild as HTMLElement;
++    expect(root).toHaveAttribute("aria-hidden", "true");
++    expect(root.className).toContain("slow-reverse");
++  });
++
++  it("cycles words across 8 slots, rendered twice", () => {
++    const words = ["a", "b", "c"];
++    const { container } = render(<Cinta words={words} />);
++    const spans = [...container.querySelectorAll("span")];
++    expect(spans).toHaveLength(16);
++    words.forEach((w, k) => {
++      const slots = [0, 1, 2, 3, 4, 5, 6, 7].filter(i => i % words.length === k).length;
++      expect(spans.filter(s => s.textContent === w)).toHaveLength(2 * slots);
++    });
++  });
++});
+diff --git a/src/components/Cinta.tsx b/src/components/Cinta.tsx
+new file mode 100644
+index 0000000..df94002
+--- /dev/null
++++ b/src/components/Cinta.tsx
+@@ -0,0 +1,12 @@
++const SLOTS = 8;
++
++export function Cinta({ words, variant = "fast" }: { words: string[]; variant?: "fast" | "slow-reverse" | "slow" }) {
++  const run = Array.from({ length: SLOTS }, (_, i) => words[i % words.length]);
++  return (
++    <div className={`cinta ${variant}`} aria-hidden="true">
++      <div className="run">
++        {[0, 1].flatMap(copy => run.map((word, i) => <span key={`${copy}-${i}`}>{word}</span>))}
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/Nav.tsx b/src/components/Nav.tsx
+index 68394d4..45b2a5d 100644
+--- a/src/components/Nav.tsx
++++ b/src/components/Nav.tsx
+@@ -1,69 +1,50 @@
+-import { useEffect, useState } from "react";
+ import { Link, NavLink } from "@/components/LocaleLink";
++import { Cinta } from "@/components/Cinta";
+ import { useLanguage } from "@/context/LanguageContext";
+ 
+ const links = [
+   ["nav.projects", "/projects"],
+   ["nav.stack", "/#stack"],
+   ["nav.experience", "/#experience"],
+   ["nav.contact", "/#contact"],
+ ] as const;
+ 
+ export function Nav() {
+   const { lang, toggleLang, t } = useLanguage();
+-  const [scrolled, setScrolled] = useState(false);
+-  useEffect(() => {
+-    let frame = 0;
+-    const update = () => {
+-      frame = 0;
+-      setScrolled(window.scrollY > 8);
+-    };
+-    const onScroll = () => {
+-      if (!frame) frame = requestAnimationFrame(update);
+-    };
+-    update();
+-    window.addEventListener("scroll", onScroll, { passive: true });
+-    return () => {
+-      window.removeEventListener("scroll", onScroll);
+-      cancelAnimationFrame(frame);
+-    };
+-  }, []);
+   return (
+-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+-      <Link className="wordmark" to="/" aria-label={t("nav.home")}>
+-        <svg className="wordmark-signature" viewBox="0 0 112 52" aria-hidden="true" focusable="false">
+-          <path d="M3 43C12 39 20 20 28 10c3-4 5-4 5 0 0 7-5 22-4 29 1 5 5 2 10-3M14 31c5-2 12-4 19-3" />
+-          <path d="M56 13c-7-5-16 3-19 12-4 9-1 16 5 16 7 0 13-7 16-14 3-8 1-13-3-14-3-1-3 3 0 5 3 2 7 2 12 0" />
+-          <path d="M91 10c-5-3-15-1-21 5-7 7-11 17-9 22 3 7 16 3 27-4M69 27c4-3 10-5 15-5M70 15c7-4 16-6 22-4" />
+-          <path className="wordmark-flourish" d="M11 47c17-4 47-7 78-5 6 0 12-1 17-3" />
+-        </svg>
+-      </Link>
++    <>
++    <Cinta words={["Olivares Escapa", t("cinta.software"), "Full-stack", t("footer.location")]} />
++    <header className="site-header">
++      <div className="wrap site-header-inner">
++      <Link className="wordmark" to="/" aria-label={t("nav.home")}>escapa</Link>
+       <nav aria-label={t("nav.primary")} className="desktop-nav">
+         {links.map(([label, href]) => href.startsWith("/#")
+           ? <Link key={href} to={href}>{t(label)}</Link>
+           : <NavLink key={href} to={href}>{t(label)}</NavLink>)}
+       </nav>
+       <div className="header-actions">
+         <button className="language-toggle" type="button" onClick={toggleLang} aria-label={t(lang === "en" ? "nav.switch_to_spanish" : "nav.switch_to_english")}>
+-          <img src={lang === "en" ? "/icons/flags/es.svg" : "/icons/flags/gb.svg"} alt="" width="30" height="30" />
++          <span className={lang === "es" ? "is-current" : undefined}>es</span> / <span className={lang === "en" ? "is-current" : undefined}>en</span>
+         </button>
+         <details className="mobile-nav" onKeyDown={event => {
+           if (event.key === "Escape" && event.currentTarget.open) {
+             event.preventDefault();
+             event.currentTarget.open = false;
+             event.currentTarget.querySelector("summary")?.focus();
+           }
+         }} onClick={(event) => {
+           if ((event.target as HTMLElement).closest("nav a")) event.currentTarget.open = false;
+         }}>
+           <summary aria-label={t("nav.open_menu")}><span></span><span></span></summary>
+           <nav aria-label={t("nav.primary")}>
+             {links.map(([label, href]) => href.startsWith("/#")
+               ? <Link key={href} to={href}>{t(label)}</Link>
+               : <Link key={href} to={href}>{t(label)}</Link>)}
+           </nav>
+         </details>
+       </div>
++      </div>
+     </header>
++    </>
+   );
+ }
+diff --git a/src/components/SiteFooter.test.tsx b/src/components/SiteFooter.test.tsx
+new file mode 100644
+index 0000000..bfe9db0
+--- /dev/null
++++ b/src/components/SiteFooter.test.tsx
+@@ -0,0 +1,28 @@
++import { render, screen } from "@testing-library/react";
++import { MemoryRouter } from "react-router-dom";
++import { describe, expect, it } from "vitest";
++import { LanguageProvider } from "@/context/LanguageContext";
++import { translations } from "@/i18n/translations";
++import { SiteFooter } from "./SiteFooter";
++
++const renderFooter = () => render(<MemoryRouter><LanguageProvider><SiteFooter /></LanguageProvider></MemoryRouter>);
++
++describe("SiteFooter", () => {
++  it("shows name, role and location", () => {
++    renderFooter();
++    expect(screen.getByText("Alejandro Olivares Escapa", { exact: false })).toBeInTheDocument();
++    const en = translations.en;
++    expect(screen.getByText(`${en["home.role"]} · ${en["footer.location"]}`)).toBeInTheDocument();
++  });
++  it("links GitHub, LinkedIn and Email", () => {
++    renderFooter();
++    expect(screen.getByRole("link", { name: "GitHub" })).toBeInTheDocument();
++    expect(screen.getByRole("link", { name: "LinkedIn" })).toBeInTheDocument();
++    expect(screen.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:/);
++  });
++  it("hides the signature and renders a cinta", () => {
++    const { container } = renderFooter();
++    expect(screen.getByText("Alejandro", { selector: ".footer-signature" })).toHaveAttribute("aria-hidden", "true");
++    expect(container.querySelector(".cinta")).not.toBeNull();
++  });
++});
+diff --git a/src/components/SiteFooter.tsx b/src/components/SiteFooter.tsx
+new file mode 100644
+index 0000000..bf09e1f
+--- /dev/null
++++ b/src/components/SiteFooter.tsx
+@@ -0,0 +1,23 @@
++import { Cinta } from "@/components/Cinta";
++import { useLanguage } from "@/context/LanguageContext";
++import { portfolioConfig } from "@/lib/config";
++
++export function SiteFooter() {
++  const { t } = useLanguage();
++  return (
++    <footer className="site-footer">
++      <Cinta words={[t("nav.contact"), "Olivares Escapa", t("cinta.software"), t("footer.location")]} variant="slow-reverse" />
++      <div className="wrap footer-end">
++        <div className="footer-who">
++          <span className="footer-signature" aria-hidden="true">Alejandro</span>
++          <span className="footer-name">{portfolioConfig.name}<small className="label">{t("home.role")} · {t("footer.location")}</small></span>
++        </div>
++        <nav className="footer-links" aria-label="Links">
++          <a href={portfolioConfig.github} target="_blank" rel="noreferrer">GitHub</a>
++          <a href={portfolioConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
++          <a href={`mailto:${portfolioConfig.email}`}>Email</a>
++        </nav>
++      </div>
++    </footer>
++  );
++}
+diff --git a/src/components/background/AuroraBackground.tsx b/src/components/background/AuroraBackground.tsx
+deleted file mode 100644
+index f1e39ef..0000000
+--- a/src/components/background/AuroraBackground.tsx
++++ /dev/null
+@@ -1,36 +0,0 @@
+-import { useEffect, useRef } from 'react';
+-import { useReducedMotion } from '@/hooks/useReducedMotion';
+-
+-export function AuroraBackground() {
+-  const first = useRef<HTMLDivElement>(null);
+-  const second = useRef<HTMLDivElement>(null);
+-  const reducedMotion = useReducedMotion();
+-
+-  useEffect(() => {
+-    if (reducedMotion) {
+-      first.current?.style.removeProperty('transform');
+-      second.current?.style.removeProperty('transform');
+-      return;
+-    }
+-    let frame = 0;
+-    const paint = () => {
+-      frame = 0;
+-      const progress = window.scrollY / 1000;
+-      // Bounded travel keeps the composition changing throughout long pages.
+-      if (first.current) first.current.style.transform = `translate(${Math.sin(progress) * 8}%, ${Math.cos(progress * .7) * 5}%) rotate(${Math.sin(progress * .6) * 12}deg) scale(${1.05 + Math.sin(progress * .8) * .05})`;
+-      if (second.current) second.current.style.transform = `translate(${Math.cos(progress * .8) * -9}%, ${Math.sin(progress * .6) * 7}%) rotate(${Math.cos(progress * .5) * -10}deg) scale(${1.08 + Math.cos(progress * .7) * .06})`;
+-    };
+-    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+-    paint();
+-    window.addEventListener('scroll', schedule, { passive: true });
+-    return () => {
+-      window.removeEventListener('scroll', schedule);
+-      cancelAnimationFrame(frame);
+-    };
+-  }, [reducedMotion]);
+-
+-  return <div className="aurora-background" data-testid="aurora-background" aria-hidden="true">
+-    <div ref={first} className="aurora-veil aurora-veil-primary" />
+-    <div ref={second} className="aurora-veil aurora-veil-secondary" />
+-  </div>;
+-}
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index 89a66f0..2d16a48 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -166,20 +166,21 @@ export const translations: Record<Lang, Translations> = {
+     "case.category.professional": "Professional context",
+     "case.status.development": "In development",
+     "case.technologies": "Technologies",
+     "case.repository": "View repository",
+     "case.ask": "Ask about this project",
+     "case.back": "All projects",
+     "not_found.message": "This page doesn't exist.",
+     "not_found.home": "Back to home",
+     "not_found.projects": "View projects",
+     "footer.location": "León",
++    "cinta.software": "Software development",
+     "experience.skill.teamwork": "Teamwork",
+     "experience.skill.discipline": "Discipline",
+     "experience.skill.pressure": "Working under pressure",
+     "experience.skill.warehouse": "Warehouse",
+     "experience.skill.logistics": "Logistics",
+     "experience.development": "Software development",
+     "experience.previous": "Before software",
+     "experience.intro": "Three stages in software: ERP with Business Central, Angular frontend and a warehouse system in production. Before that, three years in hospitality while funding my education.",
+     "experience.category.development": "Development",
+     "experience.category.development.summary": "Software, interfaces and integrations.",
+@@ -425,20 +426,21 @@ export const translations: Record<Lang, Translations> = {
+     "case.category.professional": "Contexto profesional",
+     "case.status.development": "En desarrollo",
+     "case.technologies": "Tecnologías",
+     "case.repository": "Ver repositorio",
+     "case.ask": "Consultar proyecto",
+     "case.back": "Todos los proyectos",
+     "not_found.message": "Esta página no existe.",
+     "not_found.home": "Volver al inicio",
+     "not_found.projects": "Ver proyectos",
+     "footer.location": "León",
++    "cinta.software": "Desarrollo de software",
+     "experience.skill.teamwork": "Trabajo en equipo",
+     "experience.skill.discipline": "Disciplina",
+     "experience.skill.pressure": "Trabajo bajo presión",
+     "experience.skill.warehouse": "Almacén",
+     "experience.skill.logistics": "Logística",
+     "experience.development": "Desarrollo de software",
+     "experience.previous": "Antes del desarrollo",
+     "experience.intro": "Tres etapas en desarrollo: ERP con Business Central, frontend con Angular y un sistema de almacén en producción. Antes, tres años en hostelería mientras financiaba mi formación.",
+     "experience.category.development": "Desarrollo",
+     "experience.category.development.summary": "Software, interfaces e integraciones.",
+diff --git a/src/index.css b/src/index.css
+index dbb522f..bd5aa00 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -13,16 +13,56 @@
+   img, video { max-width: 100%; }
+   ::selection { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+   :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+ }
+ /* Escritorio: la web se ve como con el zoom del navegador al 90 %. En %, para respetar la letra de cada visitante. */
+ /* Desktop scale: 90 % at 1440 px, growing to 100 % around 1900 px. */
+ @media (min-width: 1025px) { html { font-size: clamp(90%, calc(90% + (100vw - 1440px) * .0034), 100%); } }
+ #root { isolation: isolate; }
+ .wrap { max-width: 88rem; margin-inline: auto; padding-inline: clamp(16px, 3.5vw, 48px); }
+ .label { font-family: var(--font-mono); font-size: .875rem; font-weight: 500; line-height: 1.3; letter-spacing: .02em; color: hsl(var(--muted-foreground)); }
+-.skip-link { position: fixed; z-index: 100; top: 1rem; left: 1rem; transform: translateY(-200%); background: hsl(var(--foreground)); color: hsl(var(--background)); padding: .75rem 1rem; border-radius: var(--radius-sm); }
++.skip-link { position: fixed; z-index: 100; top: 1rem; left: 1rem; transform: translateY(-200%); background: hsl(var(--foreground)); color: hsl(var(--background)); padding: .75rem 1rem; }
+ .skip-link:focus { transform: none; }
+ .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+ @media (prefers-reduced-motion: reduce) {
+   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+ }
++
++/* ── Shell ── */
++.cinta { background: hsl(var(--foreground)); color: hsl(var(--background)); overflow: hidden; height: 46px; display: flex; align-items: center; }
++.cinta .run { display: flex; white-space: nowrap; animation: cinta-run 38s linear infinite; will-change: transform; }
++.cinta span { font: 600 21px/1 var(--font-gothic); letter-spacing: .01em; padding: 0 22px; display: flex; align-items: center; gap: 44px; }
++.cinta span::after { content: ""; width: 5px; height: 5px; background: hsl(var(--primary)); transform: rotate(45deg); margin-right: -24px; }
++.cinta.slow .run, .cinta.slow-reverse .run { animation-duration: 60s; }
++.cinta.slow-reverse .run { animation-direction: reverse; }
++@keyframes cinta-run { to { transform: translateX(-50%); } }
++@media (prefers-reduced-motion: reduce) { .cinta .run { animation: none; } }
++
++.site-header { position: sticky; top: 0; z-index: 20; background: hsl(var(--background)); }
++.site-header-inner { display: flex; align-items: center; gap: 28px; height: 64px; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++.wordmark { font: 250 30px/1 var(--font-display); letter-spacing: -.04em; padding-right: 12px; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%); }
++.desktop-nav { display: flex; gap: 24px; margin-left: auto; font: 500 .9375rem/1 var(--font-sans); }
++.desktop-nav a:hover, .desktop-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
++.header-actions { display: flex; align-items: center; gap: 16px; }
++.language-toggle { background: none; border: 0; padding: .5rem; cursor: pointer; color: hsl(var(--muted-foreground)); font: 500 .875rem/1 var(--font-mono); }
++.language-toggle .is-current { color: hsl(var(--foreground)); font-weight: 800; }
++.mobile-nav { display: none; position: relative; }
++.mobile-nav summary { list-style: none; cursor: pointer; display: grid; gap: 6px; padding: 12px 8px; }
++.mobile-nav summary::-webkit-details-marker { display: none; }
++.mobile-nav summary span { display: block; width: 22px; height: 2px; background: hsl(var(--foreground)); }
++.mobile-nav nav { position: absolute; right: 0; top: 100%; display: grid; gap: 4px; min-width: 12rem; padding: 12px; background: hsl(var(--card)); border: 1px solid hsl(var(--foreground)); }
++.mobile-nav nav a { padding: .625rem .5rem; font: 500 1rem/1.2 var(--font-sans); }
++@media (max-width: 860px) {
++  .desktop-nav { display: none; }
++  .mobile-nav { display: block; }
++  .header-actions { margin-left: auto; }
++}
++
++.footer-end { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; padding-block: 24px; }
++.footer-who { display: flex; align-items: center; gap: 16px; }
++.footer-signature { font: 400 2.6rem/2.4rem var(--font-signature); display: block; height: 2.4rem; transform: translateY(-.1em); }
++.footer-name { font: 500 .9375rem/1.35 var(--font-sans); }
++.footer-name small { display: block; }
++.footer-links { display: flex; gap: 20px; font: 500 .9375rem/1 var(--font-sans); }
++.footer-links a { text-decoration: underline; text-underline-offset: 4px; }
++.footer-links a:hover { color: hsl(var(--primary)); }
++@media (max-width: 559px) { .footer-signature { display: none; } }
+diff --git a/src/pages/NotFound.tsx b/src/pages/NotFound.tsx
+index 913d4e9..a83d8b1 100644
+--- a/src/pages/NotFound.tsx
++++ b/src/pages/NotFound.tsx
+@@ -1,11 +1,13 @@
+ import { Link } from "@/components/LocaleLink";
+ import { Nav } from "@/components/Nav";
++import { SiteFooter } from "@/components/SiteFooter";
+ import { useLanguage } from "@/context/LanguageContext";
+ 
+ export default function NotFound() {
+   const { t } = useLanguage();
+   return <>
+     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
+     <main id="main" tabIndex={-1} className="section-wrap archive-page"><h1>404</h1><p className="archive-intro">{t("not_found.message")}</p><Link className="button button-primary" to="/">{t("not_found.home")}</Link> <Link className="button button-quiet" to="/projects">{t("not_found.projects")}</Link></main>
++    <SiteFooter />
+   </>;
+ }
+diff --git a/src/styles/tokens/semantic/colors.json b/src/styles/tokens/semantic/colors.json
+index ad1feb9..e24c746 100644
+--- a/src/styles/tokens/semantic/colors.json
++++ b/src/styles/tokens/semantic/colors.json
+@@ -1,34 +1,35 @@
+ {
+-  "$description": "Semantic color tier. Raw HSL triples — consumers compose with `hsl(var(--token) / <alpha>)`. Values here ARE the Indigo / default theme runtime values (mesh-4 is green-teal to harmonize with pexels background, matching the themes/indigo.json override — repeated here so no [data-theme=\"indigo\"] block is needed for users with no data-theme attr). Per-theme overrides live in themes/*.json. Two extra groups live here: `surface-glass*` (the consolidated window/popover material, replacing the six ad-hoc glass recipes) and `icon-*` (the dock's app-icon hues).",
++  "$description": "Semantic colour tier (Hoja 001). Raw HSL triples; consumers compose with `hsl(var(--token) / <alpha>)`. Fog/paper/ink/red/smoke palette; per-theme overrides live in themes/*.json. Also holds `surface-glass*` and `icon-*` groups.",
+ 
+ 
+   "background":            { "$value": "40 15.25% 88.43%", "$type": "color", "$description": "Fog page surface (#E6E3DD)." },
+   "foreground":            { "$value": "0 0% 6.67%", "$type": "color", "$description": "Ink text (#111111)." },
+   "media-bd-surface":      { "$value": "240 11.11% 96.47%", "$type": "color", "$description": "Background matched to BD Películas screenshots (#F5F5F7)." },
+   "card":                  { "$value": "42.86 17.95% 92.35%",    "$type": "color", "$description": "Paper surface (#EFEDE8)." },
+   "card-foreground":       { "$value": "0 0% 6.67%", "$type": "color" },
+   "popover":               { "$value": "230 35% 7%",   "$type": "color", "$description": "Popover / dialog surface." },
+   "popover-foreground":    { "$value": "210 40% 98%",  "$type": "color" },
+ 
+ 
+   "primary":               { "$value": "350.22 85.19% 42.35%",   "$type": "color", "$description": "Red accent (#C8102E)." },
+   "primary-foreground":    { "$value": "0 0% 100%",             "$type": "color" },
+   "primary-glow":          { "$value": "{palette.indigo.300}",  "$type": "color", "$description": "Brighter primary used for glow gradients." },
+ 
+   "accent":                { "$value": "350.22 85.19% 42.35%",   "$type": "color", "$description": "Red accent (#C8102E)." },
+   "accent-foreground":     { "$value": "0 0% 100%",              "$type": "color" },
+ 
+ 
+-  "secondary":             { "$value": "100 10.34% 94.31%", "$type": "color" },
+-  "secondary-foreground":  { "$value": "168 25.42% 11.57%", "$type": "color" },
+-  "muted":                 { "$value": "100 10.34% 94.31%", "$type": "color" },
++  "secondary":             { "$value": "42.86 17.95% 92.35%", "$type": "color", "$description": "Paper (#EFEDE8)." },
++  "secondary-foreground":  { "$value": "0 0% 6.67%", "$type": "color", "$description": "Ink (#111111)." },
++  "muted":                 { "$value": "42.86 17.95% 92.35%", "$type": "color", "$description": "Paper (#EFEDE8)." },
++  "smoke":                 { "$value": "40 6.38% 63.14%", "$type": "color", "$description": "Smoke (#A7A39B); decorative only, not for text." },
+   "muted-foreground":      { "$value": "38.18 6.21% 34.71%", "$type": "color", "$description": "Smoke-ink secondary text (#5E5A53); AA on fog and paper." },
+ 
+ 
+   "destructive":            { "$value": "{status.destructive}",            "$type": "color" },
+   "destructive-foreground": { "$value": "{status.destructive-foreground}", "$type": "color" },
+   "success":                { "$value": "{palette.green.500}",             "$type": "color", "$description": "Positive status tone (the footer's availability dot is its sole consumer)." },
+ 
+ 
+   "border": { "$value": "0 0% 6.67%", "$type": "color", "$description": "Ink border." },
+   "input":  { "$value": "0 0% 6.67%", "$type": "color" },
+diff --git a/tests/aurora.spec.ts b/tests/aurora.spec.ts
+deleted file mode 100644
+index 7b3ae75..0000000
+--- a/tests/aurora.spec.ts
++++ /dev/null
+@@ -1,17 +0,0 @@
+-import { test, expect } from '@playwright/test';
+-
+-test('la aurora responde al scroll y se detiene con movimiento reducido', async ({ page }) => {
+-  await page.goto('/');
+-  const background = page.getByTestId('aurora-background');
+-  await expect(background).toHaveAttribute('aria-hidden', 'true');
+-  await expect(background).toHaveCSS('pointer-events', 'none');
+-  const layer = background.locator('div').first();
+-  const start = await layer.evaluate(el => getComputedStyle(el).transform);
+-  await page.evaluate(() => window.scrollTo(0, 900));
+-  await expect.poll(() => layer.evaluate(el => getComputedStyle(el).transform)).not.toBe(start);
+-  await page.emulateMedia({ reducedMotion: 'reduce' });
+-  await expect(layer).toHaveCSS('transform', 'none');
+-  await page.evaluate(() => window.scrollTo(0, 1800));
+-  await expect(layer).toHaveCSS('transform', 'none');
+-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+-});

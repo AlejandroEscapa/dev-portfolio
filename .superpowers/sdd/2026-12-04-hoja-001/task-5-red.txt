@@ -1,0 +1,12 @@
+     × renders four static cells in order with numerals I-IV 104ms
+     × lists work and project tools, at most three each 113ms
+     × has no buttons and no expandable state 33ms
+     × uses the singular count label when there is one project 10ms
+     × shows the signed cell only without a platform filter, with a translated mark 11ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/ProjectWall.test.tsx > ProjectWall > uses the singular count label when there is one project
+ FAIL  src/components/ProjectWall.test.tsx > ProjectWall > shows the signed cell only without a platform filter, with a translated mark
+ FAIL  src/components/Tools.test.tsx > tools cells > renders four static cells in order with numerals I-IV
+ FAIL  src/components/Tools.test.tsx > tools cells > lists work and project tools, at most three each
+ FAIL  src/components/Tools.test.tsx > tools cells > has no buttons and no expandable state
+      Tests  5 failed | 6 passed (11)

@@ -16,8 +16,11 @@ for (const width of [1920, 1440, 1024, 768, 390, 320]) for (const lang of ["en",
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const frame = await main.boundingBox();
       const media = await gallery.boundingBox();
-      expect(Math.abs(frame!.x - media!.x)).toBeLessThan(1);
-      expect(Math.abs(frame!.width - media!.width)).toBeLessThan(1);
+      // Two columns (header + gallery) above 860px; a single full-width column below.
+      expect(media!.x).toBeGreaterThanOrEqual(frame!.x - 1);
+      expect(media!.x + media!.width).toBeLessThanOrEqual(frame!.x + frame!.width + 1);
+      if (width <= 860) expect(frame!.width - media!.width).toBeLessThan(100); // full-width column minus the paper padding
+      else expect(media!.width).toBeLessThan(frame!.width / 2 + 1);
       const total = project.gallery?.length ?? (project.media ? 1 : 0);
       await expect(gallery.getByRole("button", { name: /Go to slide|Ir a la diapositiva/ })).toHaveCount(total > 1 ? total : 0);
       await expect(main.locator(".project-actions button:disabled")).toHaveCount(0);

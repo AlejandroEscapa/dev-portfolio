@@ -1,28 +1,29 @@
 {
-  "$description": "Semantic color tier. Raw HSL triples — consumers compose with `hsl(var(--token) / <alpha>)`. Values here ARE the Indigo / default theme runtime values (mesh-4 is green-teal to harmonize with pexels background, matching the themes/indigo.json override — repeated here so no [data-theme=\"indigo\"] block is needed for users with no data-theme attr). Per-theme overrides live in themes/*.json. Two extra groups live here: `surface-glass*` (the consolidated window/popover material, replacing the six ad-hoc glass recipes) and `icon-*` (the dock's app-icon hues).",
+  "$description": "Semantic colour tier (Hoja 001). Raw HSL triples; consumers compose with `hsl(var(--token) / <alpha>)`. Fog/paper/ink/red/smoke palette; per-theme overrides live in themes/*.json. Also holds `surface-glass*` and `icon-*` groups.",
 
 
-  "background":            { "$value": "45 28.57% 97.25%", "$type": "color", "$description": "Porcelain page surface (#FAF9F6)." },
-  "foreground":            { "$value": "168 25.42% 11.57%", "$type": "color", "$description": "Petrol text on porcelain (#162522)." },
+  "background":            { "$value": "40 15.25% 88.43%", "$type": "color", "$description": "Fog page surface (#E6E3DD)." },
+  "foreground":            { "$value": "0 0% 6.67%", "$type": "color", "$description": "Ink text (#111111)." },
   "media-bd-surface":      { "$value": "240 11.11% 96.47%", "$type": "color", "$description": "Background matched to BD Películas screenshots (#F5F5F7)." },
-  "card":                  { "$value": "0 0% 100%",    "$type": "color", "$description": "Editorial card surface." },
-  "card-foreground":       { "$value": "168 25.42% 11.57%", "$type": "color" },
+  "card":                  { "$value": "42.86 17.95% 92.35%",    "$type": "color", "$description": "Paper surface (#EFEDE8)." },
+  "card-foreground":       { "$value": "0 0% 6.67%", "$type": "color" },
   "popover":               { "$value": "230 35% 7%",   "$type": "color", "$description": "Popover / dialog surface." },
   "popover-foreground":    { "$value": "210 40% 98%",  "$type": "color" },
 
 
-  "primary":               { "$value": "175.38 78.79% 25.88%",   "$type": "color", "$description": "Petrol accent (#0E766E)." },
+  "primary":               { "$value": "350.22 85.19% 42.35%",   "$type": "color", "$description": "Red accent (#C8102E)." },
   "primary-foreground":    { "$value": "0 0% 100%",             "$type": "color" },
   "primary-glow":          { "$value": "{palette.indigo.300}",  "$type": "color", "$description": "Brighter primary used for glow gradients." },
 
-  "accent":                { "$value": "175.38 78.79% 25.88%",   "$type": "color", "$description": "Petrol accent (#0E766E)." },
+  "accent":                { "$value": "350.22 85.19% 42.35%",   "$type": "color", "$description": "Red accent (#C8102E)." },
   "accent-foreground":     { "$value": "0 0% 100%",              "$type": "color" },
 
 
-  "secondary":             { "$value": "100 10.34% 94.31%", "$type": "color" },
-  "secondary-foreground":  { "$value": "168 25.42% 11.57%", "$type": "color" },
-  "muted":                 { "$value": "100 10.34% 94.31%", "$type": "color" },
-  "muted-foreground":      { "$value": "158.18 5.95% 36.27%", "$type": "color", "$description": "Petrol secondary text (#57625E); AA on porcelain and white." },
+  "secondary":             { "$value": "42.86 17.95% 92.35%", "$type": "color", "$description": "Paper (#EFEDE8)." },
+  "secondary-foreground":  { "$value": "0 0% 6.67%", "$type": "color", "$description": "Ink (#111111)." },
+  "muted":                 { "$value": "42.86 17.95% 92.35%", "$type": "color", "$description": "Paper (#EFEDE8)." },
+  "smoke":                 { "$value": "40 6.38% 63.14%", "$type": "color", "$description": "Smoke (#A7A39B); decorative only, not for text." },
+  "muted-foreground":      { "$value": "38.18 6.21% 34.71%", "$type": "color", "$description": "Smoke-ink secondary text (#5E5A53); AA on fog and paper." },
 
 
   "destructive":            { "$value": "{status.destructive}",            "$type": "color" },
@@ -30,9 +31,9 @@
   "success":                { "$value": "{palette.green.500}",             "$type": "color", "$description": "Positive status tone (the footer's availability dot is its sole consumer)." },
 
 
-  "border": { "$value": "128.57 11.11% 87.65%", "$type": "color", "$description": "Porcelain border (#DCE3DD)." },
-  "input":  { "$value": "128.57 11.11% 87.65%", "$type": "color" },
-  "ring":   { "$value": "175.38 78.79% 25.88%", "$type": "color", "$description": "Petrol focus ring." },
+  "border": { "$value": "0 0% 6.67%", "$type": "color", "$description": "Ink border." },
+  "input":  { "$value": "0 0% 6.67%", "$type": "color" },
+  "ring":   { "$value": "350.22 85.19% 42.35%", "$type": "color", "$description": "Red focus ring." },
 
 
   "mesh-1": { "$value": "{palette.indigo.500}",  "$type": "color", "$description": "Background mesh blob 1 — violet by default." },

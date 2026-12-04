@@ -20,7 +20,7 @@ for (const [width, height] of sizes) for (const lang of ["en", "es"]) {
         const issues: string[] = [];
         for (const item of main.querySelectorAll<HTMLElement>("h1,h2,h3,h4,p,li,a.button,button")) {
           if (item.closest('[aria-hidden="true"]')) continue;
-          // Horizontal scrollers (the mobile tools gallery) keep cards past the edge on purpose: they are reached by scrolling.
+          // Horizontal scrollers keep cards past the edge on purpose: they are reached by scrolling.
           let scroller = item.parentElement;
           while (scroller && scroller !== main && !(["auto", "scroll"].includes(getComputedStyle(scroller).overflowX) && scroller.scrollWidth > scroller.clientWidth)) scroller = scroller.parentElement;
           if (scroller && scroller !== main) continue;
@@ -81,3 +81,35 @@ test("mobile menu can be dismissed with Escape without losing keyboard focus", a
   await expect(toggle).toBeFocused();
 });
 
+
+for (const width of [1440, 390]) {
+  test(`hero signature clears the surname at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/es");
+    await page.evaluate(() => document.fonts.ready);
+    const { sigBottom, capTop } = await page.evaluate(() => {
+      // Baseline from a zero-size inline marker; glyph extents from canvas metrics of the computed font.
+      const baseline = (el: Element) => {
+        const marker = document.createElement("span");
+        marker.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+        el.prepend(marker);
+        const y = marker.getBoundingClientRect().bottom;
+        marker.remove();
+        return y;
+      };
+      const metrics = (el: Element, text: string) => {
+        const cs = getComputedStyle(el);
+        const ctx = document.createElement("canvas").getContext("2d")!;
+        ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        return ctx.measureText(text);
+      };
+      const first = document.querySelector(".hero-first")!;
+      const last = document.querySelector(".hero-last")!;
+      return {
+        sigBottom: baseline(first) + metrics(first, "Alejandro").actualBoundingBoxDescent,
+        capTop: baseline(last) - metrics(last, "O").actualBoundingBoxAscent,
+      };
+    });
+    expect(sigBottom).toBeLessThanOrEqual(capTop + 2);
+  });
+}

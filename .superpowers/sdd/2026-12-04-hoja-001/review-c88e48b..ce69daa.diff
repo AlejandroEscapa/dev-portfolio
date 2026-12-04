@@ -1,0 +1,714 @@
+# Review package: c88e48b..HEAD
+
+## Commits
+ce69daa Iguala las cuatro áreas de Cómo trabajo
+
+## Files changed
+ src/components/ProjectWall.test.tsx |  17 ++-
+ src/components/ProjectWall.tsx      |   6 +-
+ src/components/Tools.test.tsx       |  68 ++++++------
+ src/components/Tools.tsx            |  94 +++--------------
+ src/i18n/translations.ts            |  26 ++---
+ src/index.css                       |  18 ++++
+ src/pages/Index.tsx                 |   7 +-
+ tests/tools-gallery.spec.ts         | 205 ------------------------------------
+ 8 files changed, 104 insertions(+), 337 deletions(-)
+
+## Diff
+diff --git a/src/components/ProjectWall.test.tsx b/src/components/ProjectWall.test.tsx
+index 8819ba6..e92ca46 100644
+--- a/src/components/ProjectWall.test.tsx
++++ b/src/components/ProjectWall.test.tsx
+@@ -30,22 +30,37 @@ describe("ProjectWall", () => {
+     const numbers = screen.getAllByRole("link").map(link => within(link).getByText(/^Nº \d\d$/).textContent);
+     expect(numbers).toEqual(filtered.map(project => `Nº ${String(featuredCaseStudies.indexOf(project) + 1).padStart(2, "0")}`));
+     expect(numbers[0]).not.toBe("Nº 01");
+   });
+ 
+   it("shows the project count in the header", () => {
+     renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="archive" />);
+     expect(screen.getByText(`7 ${en["projects.count_other"]}`)).toBeInTheDocument();
+   });
+ 
++  it("uses the singular count label when there is one project", () => {
++    renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 1)} title="Sheet" origin="archive" />);
++    expect(screen.getByText(`1 ${en["projects.count_one"]}`)).toBeInTheDocument();
++  });
++
++  it("shows the signed cell only without a platform filter, with a translated mark", () => {
++    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="all" signed />);
++    expect(screen.getByText(en["projects.sheet_mark"])).toBeInTheDocument();
++    expect(en["projects.sheet_mark"]).toBe("Sheet 001");
++    expect(translations.es["projects.sheet_mark"]).toBe("Hoja 001");
++    unmount();
++    renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 2)} title="Sheet" origin="home" filter="iOS" signed />);
++    expect(screen.queryByText(en["projects.sheet_note"])).not.toBeInTheDocument();
++  });
++
+   it("renders children in the header and the signed cell only when signed", () => {
+-    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" signed><button>filter</button></ProjectWall>);
++    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="all" signed><button>filter</button></ProjectWall>);
+     expect(screen.getByRole("button", { name: "filter" })).toBeInTheDocument();
+     expect(screen.getByText(en["projects.sheet_note"])).toBeInTheDocument();
+     unmount();
+     renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" />);
+     expect(screen.queryByText(en["projects.sheet_note"])).not.toBeInTheDocument();
+   });
+ 
+   it("keeps the sheet note counts in line with the catalogue groups", () => {
+     const size = (group: string) => featuredCaseStudies.filter(project => projectGroup(project) === group).length;
+     expect([size("mobile"), size("personal"), size("ai")]).toEqual([2, 3, 2]);
+diff --git a/src/components/ProjectWall.tsx b/src/components/ProjectWall.tsx
+index a659e0a..e7a80a2 100644
+--- a/src/components/ProjectWall.tsx
++++ b/src/components/ProjectWall.tsx
+@@ -17,33 +17,33 @@ export function ProjectWall({ projects, title, origin, filter, signed = false, c
+   origin: "home" | "archive";
+   filter?: string;
+   signed?: boolean;
+   children?: ReactNode;
+ }) {
+   const { t } = useLanguage();
+   const Title = origin === "archive" ? "h2" : "p";
+   return <div className="wall">
+     <div className="wall-head">
+       <Title className="wall-title">{title}</Title>
+-      <span className="label">{projects.length} {t("projects.count_other")}</span>
++      <span className="label">{projects.length} {t(projects.length === 1 ? "projects.count_one" : "projects.count_other")}</span>
+       {children}
+     </div>
+     <div className="pieces">
+       {projects.map(project => {
+         const index = Math.max(0, featuredCaseStudies.findIndex(item => item.id === project.id));
+         const media = project.media;
+         const contain = !media || media.type !== "image" || media.shape === "mobile" || media.src.endsWith(".svg");
+         const style = { "--rot": `${ROTATIONS[index % 7]}deg`, "--ar": ASPECTS[index % 7] } as CSSProperties;
+         return <Link className="piece" key={project.id} to={`/projects/${project.id}`} viewTransition={origin === "home"} state={{ projectOrigin: origin, projectFilter: filter }} style={style}>
+           <span className="piece-frame"><span className={contain ? "piece-image contain" : "piece-image"}><ProjectMedia project={project} preview /></span></span>
+           <span className="piece-caption"><h3>{t(project.nameKey)}</h3><span className="piece-number">{number(project)}</span></span>
+           <span className="piece-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {project.technologies.slice(0, 2).join(", ")}{project.status && ` · ${t("case.status.development")}`}</span>
+         </Link>;
+       })}
+-      {signed && <div className="piece-signed">
+-        <span className="piece-signed-title">Hoja 001</span>
++      {signed && filter === "all" && <div className="piece-signed">
++        <span className="piece-signed-title">{t("projects.sheet_mark")}</span>
+         <p>{t("projects.sheet_note")}</p>
+         <span className="piece-signed-signature" aria-hidden="true">Alejandro</span>
+       </div>}
+     </div>
+   </div>;
+ }
+diff --git a/src/components/Tools.test.tsx b/src/components/Tools.test.tsx
+index 703eade..9ee2192 100644
+--- a/src/components/Tools.test.tsx
++++ b/src/components/Tools.test.tsx
+@@ -1,46 +1,46 @@
+-import { act, fireEvent, render, screen, within } from "@testing-library/react";
++import { render, screen, within } from "@testing-library/react";
+ import { describe, expect, it } from "vitest";
+ import { LanguageProvider } from "@/context/LanguageContext";
+ import { Tools } from "./Tools";
+ 
+-function mousePointer(target: Element, type: "pointermove" | "pointerout", x = 0, y = 0) {
+-  const event = new MouseEvent(type, { bubbles: true, clientX: x, clientY: y, relatedTarget: type === "pointerout" ? document.body : null });
+-  Object.defineProperty(event, "pointerType", { value: "mouse" });
+-  fireEvent(target, event);
+-}
++const expected = [
++  { title: "Mobile", numeral: "I", work: ["Kotlin", "Android"], projects: ["Jetpack Compose", "SwiftUI"] },
++  { title: "Frontend", numeral: "II", work: ["Angular", "TypeScript"], projects: ["React", "Tailwind CSS"] },
++  { title: "Backend & data", numeral: "III", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite"] },
++  { title: "Applied AI", numeral: "IV", work: ["Cursor", "Gemini"], projects: ["Claude Code", "Ollama"] },
++];
+ 
+-describe("tools gallery", () => {
+-  it("starts with all categories closed and opens by click or focus", () => {
++describe("tools cells", () => {
++  it("renders four static cells in order with numerals I-IV", () => {
+     render(<LanguageProvider><Tools /></LanguageProvider>);
+-    const mobile = screen.getByRole("button", { name: "Mobile" });
+-    const web = screen.getByRole("button", { name: "Frontend" });
+-    expect(mobile).toHaveAttribute("aria-expanded", "false");
+-    expect(web).toHaveAttribute("aria-expanded", "false");
+-    fireEvent.click(web);
+-    expect(web).toHaveAttribute("aria-expanded", "true");
+-    expect(screen.getByText("React")).toBeVisible();
+-    act(() => screen.getByRole("button", { name: "Applied AI" }).focus());
+-    expect(screen.getByRole("button", { name: "Applied AI" })).toHaveAttribute("aria-expanded", "true");
+-    expect(within(screen.getByRole("region", { name: "Applied AI" })).getByText("Claude Code")).toBeVisible();
++    const cells = screen.getAllByRole("article");
++    expect(cells).toHaveLength(4);
++    cells.forEach((cell, index) => {
++      const heading = within(cell).getByRole("heading", { level: 3 });
++      expect(heading).toHaveTextContent(expected[index].title);
++      expect(heading).toHaveTextContent(expected[index].numeral);
++    });
+   });
+-  it("does not switch categories when cards move under a stationary pointer", () => {
++
++  it("lists work and project tools, at most three each", () => {
+     render(<LanguageProvider><Tools /></LanguageProvider>);
+-    const frontend = screen.getByRole("button", { name: "Frontend" });
+-    const backend = screen.getByRole("button", { name: "Backend & data" });
+-    mousePointer(frontend.closest("article")!, "pointermove", 300, 200);
+-    mousePointer(backend.closest("article")!, "pointermove", 300, 200);
+-    expect(frontend).toHaveAttribute("aria-expanded", "true");
+-    expect(backend).toHaveAttribute("aria-expanded", "false");
+-    mousePointer(backend.closest("article")!, "pointermove", 301, 200);
+-    expect(backend).toHaveAttribute("aria-expanded", "true");
++    screen.getAllByRole("article").forEach((cell, index) => {
++      const lists = within(cell).getAllByRole("list");
++      expect(lists).toHaveLength(2);
++      const [work, projects] = lists;
++      expect(work).toHaveAccessibleName("at work");
++      expect(projects).toHaveAccessibleName("in projects");
++      const names = (list: HTMLElement) => within(list).getAllByRole("listitem").map(item => item.textContent);
++      expect(names(work)).toEqual(expected[index].work);
++      expect(names(projects)).toEqual(expected[index].projects);
++      expect(names(work).length).toBeLessThanOrEqual(3);
++      expect(names(projects).length).toBeLessThanOrEqual(3);
++    });
+   });
+-  it("returns to rest when the mouse leaves the gallery", () => {
++
++  it("has no buttons and no expandable state", () => {
+     const { container } = render(<LanguageProvider><Tools /></LanguageProvider>);
+-    const gallery = container.querySelector(".tools-grid")!;
+-    const card = screen.getByRole("button", { name: "Frontend" }).closest("article")!;
+-    mousePointer(card, "pointermove");
+-    expect(screen.getByRole("button", { name: "Frontend" })).toHaveAttribute("aria-expanded", "true");
+-    mousePointer(gallery, "pointerout");
+-    expect(screen.getByRole("button", { name: "Frontend" })).toHaveAttribute("aria-expanded", "false");
++    expect(screen.queryAllByRole("button")).toHaveLength(0);
++    expect(container.querySelector("[aria-expanded]")).toBeNull();
+   });
+ });
+diff --git a/src/components/Tools.tsx b/src/components/Tools.tsx
+index 6af3aaf..0a7d612 100644
+--- a/src/components/Tools.tsx
++++ b/src/components/Tools.tsx
+@@ -1,85 +1,21 @@
+-import { useEffect, useRef, useState, type CSSProperties } from "react";
+ import { useLanguage } from "@/context/LanguageContext";
+ 
+-const groups = [
+-  { id: "mobile", sections: [
+-    { context: "work", tools: [["Kotlin", "kotlin"], ["Android", "android"]] },
+-    { context: "projects", tools: [["Jetpack Compose", "jetpack-compose"], ["Swift / Swift UI", "swift"]] },
+-  ] },
+-  { id: "web", sections: [
+-    { context: "work", tools: [["Angular", "angular"], ["TypeScript", "typescript"], ["JavaScript", "javascript"]] },
+-    { context: "projects", tools: [["React", "react"], ["Tailwind CSS", "tailwindcss"]] },
+-  ] },
+-  { id: "data", sections: [
+-    { context: "work", tools: [["PHP", "php"], ["Laravel", "laravel"], ["SQL Server", "sql-server"], ["MySQL", "mysql"], ["Java", "java"]] },
+-    { context: "projects", tools: [["Python", "python"], ["SQLite", "sqlite"]] },
+-  ] },
+-  { id: "ai", sections: [
+-    { context: "work", tools: [["Cursor", "cursor"], ["Gemini", "gemini"], ["Grok", "grok"]] },
+-    { context: "projects", tools: [["Claude Code", "claude-code"], ["ChatGPT", "chatgpt"], ["Ollama", "ollama"]] },
+-  ] },
++const NUMERALS = ["I", "II", "III", "IV"];
++const cells = [
++  { id: "mobile", work: ["Kotlin", "Android"], projects: ["Jetpack Compose", "SwiftUI"] },
++  { id: "web", work: ["Angular", "TypeScript"], projects: ["React", "Tailwind CSS"] },
++  { id: "data", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite"] },
++  { id: "ai", work: ["Cursor", "Gemini"], projects: ["Claude Code", "Ollama"] },
+ ];
++
+ export function Tools() {
+   const { t } = useLanguage();
+-  const [active, setActive] = useState<string | null>(null);
+-  const track = useRef<HTMLDivElement>(null);
+-  const [scroll, setScroll] = useState({ position: 0, visible: 1 });
+-  useEffect(() => {
+-    const element = track.current;
+-    if (!element) return;
+-    let frame = 0;
+-    const measure = () => {
+-      const maximum = element.scrollWidth - element.clientWidth;
+-      const position = maximum > 0 ? Math.max(0, Math.min(1, element.scrollLeft / maximum)) : 0;
+-      const visible = element.scrollWidth > 0 ? Math.min(1, element.clientWidth / element.scrollWidth) : 1;
+-      setScroll(previous => previous.position === position && previous.visible === visible ? previous : { position, visible });
+-      // Phones reserve the height of the tallest open card, so opening one never pushes the page.
+-      const tallest = Math.max(0, ...[...element.querySelectorAll<HTMLElement>(".tools-panel")].map(panel => panel.offsetHeight));
+-      element.style.setProperty("--tools-panel-h", `${tallest}px`);
+-    };
+-    const schedule = () => {
+-      cancelAnimationFrame(frame);
+-      frame = requestAnimationFrame(measure);
+-    };
+-    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(schedule);
+-    observer?.observe(element);
+-    for (const card of element.children) observer?.observe(card);
+-    for (const panel of element.querySelectorAll(".tools-panel")) observer?.observe(panel);
+-    element.addEventListener("scroll", schedule, { passive: true });
+-    window.addEventListener("resize", schedule);
+-    measure();
+-    return () => {
+-      observer?.disconnect();
+-      element.removeEventListener("scroll", schedule);
+-      window.removeEventListener("resize", schedule);
+-      cancelAnimationFrame(frame);
+-    };
+-  }, []);
+-  const pointer = useRef<{ x: number; y: number } | null>(null);
+-  const pendingScroll = useRef<HTMLElement | null>(null);
+-  // Brings a card to the start of the gallery by scrolling the gallery only, never the page.
+-  const reveal = (card: HTMLElement | null) => {
+-    const element = track.current;
+-    if (!card || !element) return;
+-    const offset = card.getBoundingClientRect().left - element.getBoundingClientRect().left - element.clientLeft;
+-    element.scrollTo?.({ left: element.scrollLeft + offset });
+-  };
+-  return <div className="tools-gallery"><div ref={track} id="tools-track" className={`tools-grid${active === null ? " is-idle" : ""}`} onPointerLeave={event => { if (event.pointerType !== "mouse") return; pointer.current = null; if (!event.currentTarget.querySelector(":focus-visible")) setActive(null); }} onBlur={event => { if (!event.currentTarget.parentElement?.contains(event.relatedTarget)) setActive(null); }}>{groups.map(group => {
+-    const open = active === group.id;
+-    return <article className={`tools-card tools-card--${group.id}${open ? " is-open" : ""}`} key={group.id} onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === "flex-basis" && pendingScroll.current === event.currentTarget) { pendingScroll.current = null; if (open) reveal(event.currentTarget); } }} onPointerMove={event => { if (event.pointerType !== "mouse") return; const previous = pointer.current; if (previous?.x === event.clientX && previous.y === event.clientY) return; pointer.current = { x: event.clientX, y: event.clientY }; if (!event.currentTarget.parentElement?.querySelector(":focus-visible")) setActive(group.id); }}>
+-      <h3><button id={`tools-button-${group.id}`} type="button" aria-label={t(`tools.${group.id}`)} aria-expanded={open} aria-controls={`tools-panel-${group.id}`} onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setActive(group.id); }} onClick={event => { const card = event.currentTarget.closest("article"); pointer.current = { x: event.clientX, y: event.clientY }; pendingScroll.current = window.innerWidth <= 760 ? card : null; setActive(group.id); requestAnimationFrame(() => reveal(card)); }}><span className="tools-label-idle" aria-hidden="true"><span>{t(`tools.${group.id}`)}</span><span className="tools-preview">{`${group.sections[0].tools.slice(0, 2).map(([name]) => name).join(" · ")}…`}</span></span><span className="tools-label-active" aria-hidden="true">{t(`tools.${group.id}`)}</span></button></h3>
+-      <div className="tools-panel" id={`tools-panel-${group.id}`} role="region" aria-labelledby={`tools-button-${group.id}`} aria-hidden={!open}>
+-        <p>{t(`tools.${group.id}.desc`)}</p>
+-        {group.sections.map(section => <section className="tools-context" key={section.context} aria-labelledby={`tools-${group.id}-${section.context}`}>
+-          <h4 id={`tools-${group.id}-${section.context}`}>{t(`tools.context.${section.context}`)}</h4>
+-          <ul>{section.tools.map(([name, icon]) => <li key={name}><span className="tools-icon" aria-hidden="true" style={{ maskImage: `url(/icons/${icon}.svg)`, WebkitMaskImage: `url(/icons/${icon}.svg)` }} /><span>{name}</span></li>)}</ul>
+-        </section>)}
+-      </div>
+-    </article>;
+-  })}</div>
+-    {scroll.visible < 1 && <input className="tools-scrollbar" type="range" min="0" max="100" step="any" value={scroll.position * 100} aria-label={t("tools.scroll_label")} aria-controls="tools-track" style={{ "--scroll-thumb-width": `${scroll.visible * 100}%` } as CSSProperties} onChange={event => {
+-      const element = track.current;
+-      if (element) element.scrollLeft = Number(event.currentTarget.value) / 100 * (element.scrollWidth - element.clientWidth);
+-    }} />}
+-  </div>;
++  return <div className="cells">{cells.map((cell, index) => <article className="cell" key={cell.id}>
++    <h3>{t(`tools.${cell.id}`)}<span className="cell-numeral">{NUMERALS[index]}</span></h3>
++    <p>{t(`tools.${cell.id}.desc`)}</p>
++    <div className="cell-tools">{(["work", "projects"] as const).map(context => <div key={context}>
++      <span className="label" id={`tools-${cell.id}-${context}`}>{t(`tools.context.${context}`)}</span>
++      <ul aria-labelledby={`tools-${cell.id}-${context}`}>{cell[context].map(name => <li key={name}>{name}</li>)}</ul>
++    </div>)}</div>
++  </article>)}</div>;
+ }
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index 00e7f01..e9c6d17 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -1,20 +1,21 @@
+ export type Lang = "en" | "es";
+ export type Translations = Record<string, string>;
+ 
+ export const translations: Record<Lang, Translations> = {
+   en: {
+     "projects.group.mobile": "Mobile development · Master’s projects",
+     "projects.group.personal": "Personal projects",
+     "projects.count_one": "project",
+     "projects.count_other": "projects",
+     "projects.sheet": "Sheet 001 · projects",
++    "projects.sheet_mark": "Sheet 001",
+     "projects.sheet_note": "Two master's apps, three personal projects and two AI systems, each with its own case page.",
+     "case.study.title": "About the project",
+     "case.study.features": "What it does",
+     "case.study.details": "How it works",
+     "aria.skip_to_main": "Skip to main content",
+     "nav.home": "Home",
+     "nav.primary": "Main navigation",
+     "nav.projects": "Projects",
+     "nav.stack": "How I work",
+     "nav.experience": "Experience",
+@@ -198,31 +199,31 @@ export const translations: Record<Lang, Translations> = {
+     "experience.hilton.detail": "My first professional experience took me to Zaandam, the Netherlands, where I worked in a warehouse.",
+     "experience.full": "View full experience",
+     "experience.full_label": "Full experience",
+     "experience.categories": "Back to categories",
+     "experience.present": "Present",
+     "experience.education": "Education",
+     "case.demo": "View demo",
+     "case.bdpeliculas.detail": "I built a tool that imports IMDb ratings, fills in missing details with TMDB and OMDb, and generates a web dashboard from SQLite. In the demo, you can browse sample titles and see what drives each recommendation.",
+     "case.casahumedo.detail": "Casa Húmedo is a personal restaurant website concept bringing together an introduction, a food philosophy, a menu and a location. It includes a form for selecting a date, time and party size, built with Next.js and TypeScript.",
+     "case.sync.detail": "Sync is a personal Android application in development that brings Health Connect data together in dashboards, trends and weekly summaries. It uses a local rule engine to analyse activity and rest patterns. AI coaching is planned for a later phase.",
+-    "tools.context.work": "Professional work",
+-    "tools.context.projects": "Projects & education",
++    "tools.context.work": "at work",
++    "tools.context.projects": "in projects",
+     "tools.scroll_label": "Scroll technologies",
+     "tools.mobile": "Mobile",
+     "tools.web": "Frontend",
+     "tools.data": "Backend & data",
+     "tools.ai": "Applied AI",
+-    "tools.mobile.desc": "Native Android and iOS apps, from personal projects to Android handhelds used in warehouses.",
+-    "tools.web.desc": "Web interfaces with Angular and React. I connect flows, components and APIs, from a kiosk to my own projects.",
+-    "tools.data.desc": "Business logic, database queries and integrations that connect applications and business processes.",
+-    "tools.ai.desc": "Agents for research, development and documentation, using skills and MCP connectors with human review.",
++    "tools.mobile.desc": "Native Android and iOS apps, from personal projects to warehouse handhelds.",
++    "tools.web.desc": "Angular and React interfaces that connect flows, components and APIs.",
++    "tools.data.desc": "Business logic, databases and integrations between applications.",
++    "tools.ai.desc": "Agents to research, build and document, with human review.",
+     "education.mobile": "Android & iOS Development · Tokio School",
+     "education.heading": "Education & certifications",
+     "education.intro": "Training in software and mobile development.",
+     "education.certifications_intro": "Further learning in AI, development and agile practices.",
+     "education.mobile.title": "Master's in Android and Swift Application Development",
+     "education.mobile.institution": "Tokio School · Online",
+     "education.mobile.description": "Training in native Android and iOS development with Kotlin, Jetpack Compose, Swift and SwiftUI, with a final project for each platform.",
+     "education.dam.title": "Higher Technician in Multiplatform Application Development",
+     "education.dam.institution": "IES San Andrés · León",
+     "education.dam.description": "Training in programming, databases and application development, with a placement working on Microsoft Dynamics 365 Business Central, AL and occasional integrations in Java.",
+@@ -266,20 +267,21 @@ export const translations: Record<Lang, Translations> = {
+     "experience.alsea.role": "Cook",
+     "experience.alsea.period": "06/2019 — 05/2020",
+     "experience.alsea.detail": "Worked part-time as a cook in León, gaining experience in hospitality and working as part of a team.",
+   },
+   es: {
+     "projects.group.mobile": "Desarrollo móvil · Máster",
+     "projects.group.personal": "Proyectos personales",
+     "projects.count_one": "proyecto",
+     "projects.count_other": "proyectos",
+     "projects.sheet": "Hoja 001 · proyectos",
++    "projects.sheet_mark": "Hoja 001",
+     "projects.sheet_note": "Dos apps del máster, tres proyectos personales y dos sistemas de IA, cada uno con su ficha.",
+     "case.study.title": "Sobre el proyecto",
+     "case.study.features": "Qué permite",
+     "case.study.details": "Cómo funciona",
+     "aria.skip_to_main": "Saltar al contenido principal",
+     "nav.home": "Inicio",
+     "nav.primary": "Navegación principal",
+     "nav.projects": "Proyectos",
+     "nav.stack": "Cómo trabajo",
+     "nav.experience": "Trayectoria",
+@@ -463,31 +465,31 @@ export const translations: Record<Lang, Translations> = {
+     "experience.hilton.detail": "Mi primera experiencia laboral me llevó a Zaandam, Países Bajos, donde trabajé en un almacén.",
+     "experience.full": "Ver experiencia completa",
+     "experience.full_label": "Experiencia completa",
+     "experience.categories": "Volver a categorías",
+     "experience.present": "Actualidad",
+     "experience.education": "Formación",
+     "case.demo": "Ver demo",
+     "case.bdpeliculas.detail": "Creé una herramienta que importa valoraciones de IMDb, completa las fichas con TMDB y OMDb y genera un panel web desde SQLite. En la demo puedes explorar un catálogo de ejemplo y ver en qué se basa cada recomendación.",
+     "case.casahumedo.detail": "Casa Húmedo es un concepto personal de web de restaurante que reúne presentación, filosofía gastronómica, carta y ubicación. Incluye un formulario para seleccionar fecha, hora y número de comensales, desarrollado con Next.js y TypeScript.",
+     "case.sync.detail": "Sync es una aplicación Android personal en desarrollo que reúne datos de Health Connect en paneles, tendencias y resúmenes semanales. Utiliza un motor local de reglas para analizar patrones de actividad y descanso. El coaching con IA está previsto para una fase posterior.",
+-    "tools.context.work": "Trabajo profesional",
+-    "tools.context.projects": "Proyectos y formación",
++    "tools.context.work": "en el trabajo",
++    "tools.context.projects": "en proyectos",
+     "tools.scroll_label": "Desplazar tecnologías",
+     "tools.mobile": "Móvil",
+     "tools.web": "Frontend",
+     "tools.data": "Backend y datos",
+     "tools.ai": "IA aplicada",
+-    "tools.mobile.desc": "Aplicaciones nativas para Android e iOS, desde proyectos propios hasta terminales Android de almacén.",
+-    "tools.web.desc": "Interfaces web con Angular y React. Conecto flujos, componentes y APIs, desde un kiosco hasta proyectos propios.",
+-    "tools.data.desc": "Lógica de negocio, consultas a bases de datos e integraciones que conectan aplicaciones y procesos.",
+-    "tools.ai.desc": "Agentes para investigar, desarrollar y documentar, con skills, conectores MCP y revisión humana.",
++    "tools.mobile.desc": "Apps nativas para Android e iOS, de proyectos propios a terminales de almacén.",
++    "tools.web.desc": "Interfaces con Angular y React que conectan flujos, componentes y APIs.",
++    "tools.data.desc": "Lógica de negocio, bases de datos e integraciones entre aplicaciones.",
++    "tools.ai.desc": "Agentes para investigar, desarrollar y documentar, con revisión humana.",
+     "education.mobile": "Desarrollo Android e iOS · Tokio School",
+     "education.heading": "Formación y certificaciones",
+     "education.intro": "Formación en software y desarrollo móvil.",
+     "education.certifications_intro": "Aprendizaje complementario en IA, desarrollo y metodologías ágiles.",
+     "education.mobile.title": "Máster en Desarrollo de Aplicaciones Android y Swift",
+     "education.mobile.institution": "Tokio School · Online",
+     "education.mobile.description": "Formación en desarrollo nativo para Android e iOS con Kotlin, Jetpack Compose, Swift y SwiftUI, con un proyecto final para cada plataforma.",
+     "education.dam.title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma",
+     "education.dam.institution": "IES San Andrés · León",
+     "education.dam.description": "Formación en programación, bases de datos y desarrollo de aplicaciones, con prácticas en Microsoft Dynamics 365 Business Central y AL, e integraciones puntuales en Java.",
+diff --git a/src/index.css b/src/index.css
+index 43931e8..41718af 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -118,10 +118,28 @@
+ @media (max-width: 1024px) {
+   .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .piece:nth-child(n), .piece-signed { margin-top: 0; }
+ }
+ @media (max-width: 560px) { .pieces { grid-template-columns: minmax(0, 1fr); } }
+ @media (prefers-reduced-motion: reduce) { .piece, .piece-image img { transition: none; } .piece:hover, .piece:focus-visible { transform: rotate(var(--rot, 0deg)); } }
+ .projects-section { padding-block: clamp(48px, 7vw, 96px); display: grid; gap: 24px; }
+ .archive-page { padding-block: 32px 80px; display: grid; gap: 32px; }
+ .archive-page .wall { margin-top: 0; }
+ .back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 .9375rem/1 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
++
++/* ── Cómo trabajo ── */
++.como-section { padding-block: clamp(48px, 7vw, 96px); display: grid; gap: clamp(24px, 3vw, 44px); }
++.cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
++.cell { display: flex; flex-direction: column; padding: clamp(22px, 3vw, 40px); box-shadow: inset -1px -1px 0 hsl(var(--foreground)); }
++.cell:nth-child(2n) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++.cell:nth-last-child(-n+2) { box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
++.cell:last-child { box-shadow: none; }
++.cell h3 { font-weight: 300; font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.05em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
++.cell-numeral { font: 600 .55em/1 var(--font-gothic); letter-spacing: 0; }
++.cell > p { margin: 12px 0 24px; color: hsl(var(--muted-foreground)); max-width: 44ch; }
++.cell-tools { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; box-shadow: inset 0 1px 0 hsl(var(--muted-foreground) / .4); }
++.cell ul { list-style: none; margin: 6px 0 0; padding: 0; font-weight: 500; font-size: .9375rem; line-height: 1.7; min-height: calc(3 * 1.7em); }
++@media (max-width: 860px) {
++  .cells { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
++  .cell:nth-child(n) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++  .cell:last-child { box-shadow: none; }
++}
+diff --git a/src/pages/Index.tsx b/src/pages/Index.tsx
+index ee5f331..f6f6346 100644
+--- a/src/pages/Index.tsx
++++ b/src/pages/Index.tsx
+@@ -1,19 +1,20 @@
+ import { useLocation, useNavigate } from "react-router-dom";
+ import { Link } from "@/components/LocaleLink";
+ import type { FormEvent } from "react";
+ import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
+ import { Nav } from "@/components/Nav";
+ import { useLanguage } from "@/context/LanguageContext";
+ import { featuredCaseStudies } from "@/data/case-studies";
+ import { ProjectWall } from "@/components/ProjectWall";
+ import { Experience } from "@/components/Experience";
++import { Cinta } from "@/components/Cinta";
+ import { Tools } from "@/components/Tools";
+ import { AiWorkflow } from "@/components/AiWorkflow";
+ import { SiteFooter } from "@/components/SiteFooter";
+ import { Education } from "@/components/Education";
+ import { portfolioConfig } from "@/lib/config";
+ import { contactMailto } from "@/lib/contact-mailto";
+ 
+ const Index = () => {
+   const { t } = useLanguage();
+   const location = useLocation();
+@@ -52,26 +53,26 @@ const Index = () => {
+       <section className="wrap projects-section" id="projects">
+         <h2>{t("section.my_projects")}</h2>
+         <span id="ai-ecosystem" />
+         <ProjectWall signed title={t("projects.sheet")} origin="home" filter={platform} projects={visibleProjects}>
+         <div className="archive-filters" role="group" aria-label={t("archive.filter_label")}>
+           {filters.map(filter => <button key={filter} type="button" aria-pressed={platform === filter} onClick={() => setPlatform(filter)}>{filter === "all" ? t("archive.filter_all") : filter === "AI" ? t("archive.filter_ai") : filter}</button>)}
+         </div>
+         </ProjectWall>
+       </section>
+ 
+-      <section className="section-wrap split-section" id="stack">
++      <Cinta words={[t("section.stack"), "Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server"]} variant="slow" />
++      <section className="wrap como-section" id="stack">
+         <h2>{t("section.stack")}</h2>
+-        <p className="section-intro">{t("stack.intro")}</p>
+         <Tools />
+-        <AiWorkflow />
+       </section>
++      <AiWorkflow />
+ 
+       <section className="section-wrap story-section" id="experience">
+         <Experience />
+       </section>
+ 
+       <section className="section-wrap section-block education-section" id="education">
+         <Education />
+       </section>
+ 
+       <section className="section-wrap contact-section" id="contact">
+diff --git a/tests/tools-gallery.spec.ts b/tests/tools-gallery.spec.ts
+deleted file mode 100644
+index 15a16b7..0000000
+--- a/tests/tools-gallery.spec.ts
++++ /dev/null
+@@ -1,205 +0,0 @@
+-import { expect, test } from "@playwright/test";
+-
+-test("the mobile scrollbar follows scrolling, supports keyboard control and updates after resizing", async ({ page }) => {
+-  await page.setViewportSize({ width: 390, height: 844 });
+-  await page.goto("/#stack");
+-  const scrollbar = page.getByRole("slider", { name: "Scroll technologies" });
+-  const gallery = page.locator(".tools-grid");
+-  await expect(scrollbar).toBeVisible();
+-  if (process.env.RESPONSIVE_CAPTURE) await page.locator(".tools-gallery").screenshot({ path: ".taste-skill/stack-scrollbar.png" });
+-  await scrollbar.focus();
+-  await scrollbar.press("End");
+-  await expect.poll(() => gallery.evaluate(element => element.scrollLeft / (element.scrollWidth - element.clientWidth))).toBeGreaterThan(.99);
+-  await scrollbar.press("Home");
+-  await expect.poll(() => gallery.evaluate(element => element.scrollLeft)).toBeLessThan(1);
+-  await gallery.evaluate(element => { element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2; });
+-  await expect.poll(async () => Number(await scrollbar.inputValue())).toBeGreaterThan(45);
+-  await expect.poll(async () => Number(await scrollbar.inputValue())).toBeLessThan(55);
+-  await page.setViewportSize({ width: 1440, height: 900 });
+-  await expect(scrollbar).not.toBeVisible();
+-});
+-
+-test("opening cards keeps the gallery at its resting height throughout the transition", async ({ page }) => {
+-  for (const width of [768, 1081, 1440]) {
+-    await page.setViewportSize({ width, height: 939 });
+-    await page.goto("/#stack");
+-    await page.evaluate(() => document.fonts.ready);
+-    for (const name of ["Mobile", "Frontend", "Backend & data", "Applied AI"]) {
+-      const button = page.getByRole("button", { name, exact: true });
+-      await button.scrollIntoViewIfNeeded();
+-      const heights = await button.evaluate(async element => {
+-        const gallery = element.closest(".tools-grid")!;
+-        const values: number[] = [gallery.getBoundingClientRect().height];
+-        (element as HTMLButtonElement).focus();
+-        const start = performance.now();
+-        while (performance.now() - start < 800) {
+-          await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+-          values.push(gallery.getBoundingClientRect().height);
+-        }
+-        return values;
+-      });
+-      expect(Math.max(...heights) - Math.min(...heights), `${name} at ${width}px`).toBeLessThanOrEqual(2);
+-    }
+-  }
+-});
+-
+-test("a stationary pointer does not select another moving card", async ({ page }) => {
+-  await page.setViewportSize({ width: 1440, height: 900 });
+-  await page.goto("/#stack");
+-  const frontend = page.getByRole("button", { name: "Frontend" });
+-  await frontend.scrollIntoViewIfNeeded();
+-  const box = await frontend.boundingBox();
+-  if (!box) throw new Error("Frontend card is not visible");
+-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-  await expect(frontend).toHaveAttribute("aria-expanded", "true");
+-  await page.waitForTimeout(750);
+-  await expect(frontend).toHaveAttribute("aria-expanded", "true");
+-  await expect(page.getByRole("region", { name: "Frontend" })).toBeVisible();
+-});
+-
+-test("mobile interaction opens the chosen card without clipping its contents", async ({ browser }) => {
+-  const context = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+-  const page = await context.newPage();
+-  await page.goto("/#stack");
+-  const frontend = page.getByRole("button", { name: "Frontend" });
+-  await frontend.tap();
+-  await expect(frontend).toHaveAttribute("aria-expanded", "true");
+-  await page.locator(".tools-grid").dispatchEvent("mouseout", { relatedTarget: null });
+-  await expect(frontend).toHaveAttribute("aria-expanded", "true");
+-  const panel = page.getByRole("region", { name: "Frontend" });
+-  await expect(panel.getByText("Tailwind CSS")).toBeVisible();
+-  const visible = await panel.getByText("Tailwind CSS").evaluate(element => {
+-    const item = element.getBoundingClientRect();
+-    const gallery = element.closest(".tools-grid")!.getBoundingClientRect();
+-    return item.left >= gallery.left && item.right <= gallery.right;
+-  });
+-  expect(visible).toBe(true);
+-  await context.close();
+-});
+-
+-test("reduced motion removes the gallery animation", async ({ page }) => {
+-  await page.emulateMedia({ reducedMotion: "reduce" });
+-  await page.goto("/#stack");
+-  await page.getByRole("button", { name: "Backend & data" }).focus();
+-  const card = page.getByRole("button", { name: "Backend & data" }).locator("..", {}).locator("..", {});
+-  await expect(page.getByRole("region", { name: "Backend & data" })).toBeVisible();
+-  expect(await card.evaluate(element => getComputedStyle(element).transitionDuration)).toBe("0s");
+-});
+-
+-test("each open category centres its content vertically in the card", async ({ page }) => {
+-  await page.emulateMedia({ reducedMotion: "reduce" });
+-  await page.setViewportSize({ width: 1440, height: 900 });
+-  await page.goto("/#stack");
+-  for (const name of ["Mobile", "Frontend", "Backend & data", "Applied AI"]) {
+-    await page.getByRole("button", { name, exact: true }).focus();
+-    const [top, bottom] = await page.getByRole("region", { name, exact: true }).evaluate(panel => {
+-      const card = panel.closest(".tools-card")!.getBoundingClientRect();
+-      const blocks = [...panel.children].map(child => child.getBoundingClientRect());
+-      return [blocks[0].top - card.top, card.bottom - blocks[blocks.length - 1].bottom];
+-    });
+-    expect(Math.abs(top - bottom), name).toBeLessThanOrEqual(4);
+-  }
+-});
+-
+-test("the first opening does not show both title orientations together", async ({ page }) => {
+-  await page.setViewportSize({ width: 1440, height: 900 });
+-  await page.goto("/#stack");
+-  const button = page.getByRole("button", { name: "Frontend", exact: true });
+-  await button.scrollIntoViewIfNeeded();
+-  const box = await button.boundingBox();
+-  if (!box) throw new Error("Frontend card is not visible");
+-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-  await expect(button).toHaveAttribute("aria-expanded", "true");
+-  await page.waitForTimeout(80);
+-  const visibility = await button.evaluate(element => ({
+-    horizontal: Number(getComputedStyle(element.querySelector(".tools-label-idle")!).opacity),
+-    vertical: Number(getComputedStyle(element.querySelector(".tools-label-active")!).opacity),
+-  }));
+-  expect(visibility.horizontal < .05 || visibility.vertical < .05).toBe(true);
+-});
+-
+-test("first opening keeps visible titles and content clear throughout the transition", async ({ page }) => {
+-  for (const width of [768, 1440]) {
+-    await page.setViewportSize({ width, height: 900 });
+-    await page.goto("/#stack");
+-    const button = page.getByRole("button", { name: "Frontend", exact: true });
+-    await button.scrollIntoViewIfNeeded();
+-    const box = await button.boundingBox();
+-    if (!box) throw new Error("Frontend card is not visible");
+-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-    await expect(button).toHaveAttribute("aria-expanded", "true");
+-    const issues = await button.evaluate(async element => {
+-      const card = element.closest(".tools-card")!;
+-      const horizontal = element.querySelector(".tools-label-idle")!;
+-      const vertical = element.querySelector(".tools-label-active")!;
+-      const panel = card.querySelector(".tools-panel")!;
+-      const found: string[] = [];
+-      const start = performance.now();
+-      while (performance.now() - start < 720) {
+-        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+-        const a = Number(getComputedStyle(horizontal).opacity);
+-        const b = Number(getComputedStyle(vertical).opacity);
+-        if (a > .08 && b > .08) found.push("both titles visible");
+-        if (Number(getComputedStyle(panel).opacity) > .2) {
+-          const boundary = card.getBoundingClientRect();
+-          for (const item of panel.querySelectorAll("p, li span")) {
+-            const rect = item.getBoundingClientRect();
+-            if (rect.left < boundary.left - 1 || rect.right > boundary.right + 1) found.push("content clipped");
+-          }
+-        }
+-      }
+-      return [...new Set(found)];
+-    });
+-    expect(issues, `viewport ${width}px`).toEqual([]);
+-    await page.mouse.move(0, 0);
+-  }
+-});
+-
+-test("titles remain anchored while they are visible during the first opening", async ({ page }) => {
+-  await page.setViewportSize({ width: 1440, height: 900 });
+-  await page.goto("/#stack");
+-  const button = page.getByRole("button", { name: "Frontend", exact: true });
+-  await button.scrollIntoViewIfNeeded();
+-  const box = await button.boundingBox();
+-  if (!box) throw new Error("Frontend card is not visible");
+-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-  await expect(button).toHaveAttribute("aria-expanded", "true");
+-  const movement = await button.evaluate(async element => {
+-    const card = element.closest(".tools-card")!;
+-    const horizontal = element.querySelector(".tools-label-idle")!;
+-    const vertical = element.querySelector(".tools-label-active")!;
+-    const positions: Record<string, number[]> = { horizontal: [], vertical: [] };
+-    const start = performance.now();
+-    while (performance.now() - start < 900) {
+-      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+-      const cardRect = card.getBoundingClientRect();
+-      for (const [name, label] of [["horizontal", horizontal], ["vertical", vertical]] as const) {
+-        if (Number(getComputedStyle(label).opacity) > .15) {
+-          const rect = label.getBoundingClientRect();
+-          positions[name].push(rect.left + rect.width / 2 - cardRect.left);
+-        }
+-      }
+-    }
+-    return Object.fromEntries(Object.entries(positions).map(([key, values]) => [key, values.length ? Math.max(...values) - Math.min(...values) : 0]));
+-  });
+-  expect(movement.horizontal).toBeLessThan(2);
+-  expect(movement.vertical).toBeLessThan(2);
+-});
+-
+-test("on phones the idle cards show only the category and opening one never moves the page", async ({ page }) => {
+-  for (const [width, lang] of [[320, "es"], [375, "es"], [375, "en"], [390, "en"]] as const) {
+-    await page.setViewportSize({ width, height: 812 });
+-    await page.goto(lang === "es" ? "/es" : "/");
+-    const gallery = page.locator(".tools-grid");
+-    await gallery.scrollIntoViewIfNeeded();
+-    for (const preview of await page.locator(".tools-preview").all()) await expect(preview, `${width} ${lang}`).toBeHidden();
+-    const before = { height: (await gallery.boundingBox())!.height, y: await page.evaluate(() => scrollY) };
+-    for (const id of ["mobile", "web", "data", "ai"]) {
+-      await page.locator(`#tools-button-${id}`).dispatchEvent("click");
+-      await page.waitForTimeout(700);
+-      expect((await gallery.boundingBox())!.height, `${width} ${lang} ${id} height`).toBeCloseTo(before.height, 0);
+-      expect(await page.evaluate(() => scrollY), `${width} ${lang} ${id} scroll`).toBe(before.y);
+-      await expect(page.locator(`#tools-panel-${id} li`).last(), `${width} ${lang} ${id}`).toBeInViewport();
+-    }
+-  }
+-});

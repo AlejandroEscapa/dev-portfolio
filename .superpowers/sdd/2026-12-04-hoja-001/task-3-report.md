@@ -1,0 +1,5 @@
+# Task 3 report: Hero
+Implemented hero (kicker, h1 with aria-hidden spans + sr-only name per R2, role_line, red button, portrait column with flash), SiteFooter in Index, i18n keys (home.kicker, home.role_line, home.projects EN "View projects"), CSS under `/* ── Hero ── */` incl. `.button`/`.button-primary`, wordmark padding-right kept only on inner span. Deleted HeroSignature + test. Dropped the old secondary "Contactar" button and social icons from hero (brief lists only the red CTA).
+TDD: RED `npx vitest run src/pages/Index.anchors.test.tsx` failed: "Expected element to have text content: León · software development". GREEN: `npm test` 109 passed; typecheck clean; lint 0 errors (2 pre-existing warnings).
+Files: src/pages/Index.tsx, Index.anchors.test.tsx, src/index.css, src/i18n/translations.ts; deleted HeroSignature.tsx/.test.tsx.
+Concerns: e2e specs not touched (Task 10). `#hero` anchor id removed (test now uses #home). Old `.button-quiet`/hero CSS not restored; later sections unstyled until later tasks. Mockup .lab "retrato · flash" caption not ported.

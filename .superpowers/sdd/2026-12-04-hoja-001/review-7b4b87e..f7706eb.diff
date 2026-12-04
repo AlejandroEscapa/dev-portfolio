@@ -1,0 +1,168 @@
+# Review package: 7b4b87e..HEAD
+
+## Commits
+f7706eb Corrige áreas táctiles de 44px, CSS de Aurora muerto y etiqueta del pie
+
+## Files changed
+ src/components/Nav.tsx          | 2 +-
+ src/components/SiteFooter.tsx   | 2 +-
+ src/i18n/translations.ts        | 2 ++
+ src/index.css                   | 7 ++++---
+ src/styles/project-showcase.css | 1 -
+ 5 files changed, 8 insertions(+), 6 deletions(-)
+
+## Diff
+diff --git a/src/components/Nav.tsx b/src/components/Nav.tsx
+index 45b2a5d..91cdb2e 100644
+--- a/src/components/Nav.tsx
++++ b/src/components/Nav.tsx
+@@ -9,21 +9,21 @@ const links = [
+   ["nav.contact", "/#contact"],
+ ] as const;
+ 
+ export function Nav() {
+   const { lang, toggleLang, t } = useLanguage();
+   return (
+     <>
+     <Cinta words={["Olivares Escapa", t("cinta.software"), "Full-stack", t("footer.location")]} />
+     <header className="site-header">
+       <div className="wrap site-header-inner">
+-      <Link className="wordmark" to="/" aria-label={t("nav.home")}>escapa</Link>
++      <Link className="wordmark" to="/" aria-label={t("nav.home")}><span>escapa</span></Link>
+       <nav aria-label={t("nav.primary")} className="desktop-nav">
+         {links.map(([label, href]) => href.startsWith("/#")
+           ? <Link key={href} to={href}>{t(label)}</Link>
+           : <NavLink key={href} to={href}>{t(label)}</NavLink>)}
+       </nav>
+       <div className="header-actions">
+         <button className="language-toggle" type="button" onClick={toggleLang} aria-label={t(lang === "en" ? "nav.switch_to_spanish" : "nav.switch_to_english")}>
+           <span className={lang === "es" ? "is-current" : undefined}>es</span> / <span className={lang === "en" ? "is-current" : undefined}>en</span>
+         </button>
+         <details className="mobile-nav" onKeyDown={event => {
+diff --git a/src/components/SiteFooter.tsx b/src/components/SiteFooter.tsx
+index bf09e1f..bc265b3 100644
+--- a/src/components/SiteFooter.tsx
++++ b/src/components/SiteFooter.tsx
+@@ -5,19 +5,19 @@ import { portfolioConfig } from "@/lib/config";
+ export function SiteFooter() {
+   const { t } = useLanguage();
+   return (
+     <footer className="site-footer">
+       <Cinta words={[t("nav.contact"), "Olivares Escapa", t("cinta.software"), t("footer.location")]} variant="slow-reverse" />
+       <div className="wrap footer-end">
+         <div className="footer-who">
+           <span className="footer-signature" aria-hidden="true">Alejandro</span>
+           <span className="footer-name">{portfolioConfig.name}<small className="label">{t("home.role")} · {t("footer.location")}</small></span>
+         </div>
+-        <nav className="footer-links" aria-label="Links">
++        <nav className="footer-links" aria-label={t("footer.links")}>
+           <a href={portfolioConfig.github} target="_blank" rel="noreferrer">GitHub</a>
+           <a href={portfolioConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+           <a href={`mailto:${portfolioConfig.email}`}>Email</a>
+         </nav>
+       </div>
+     </footer>
+   );
+ }
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index 2d16a48..5935dbf 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -167,20 +167,21 @@ export const translations: Record<Lang, Translations> = {
+     "case.status.development": "In development",
+     "case.technologies": "Technologies",
+     "case.repository": "View repository",
+     "case.ask": "Ask about this project",
+     "case.back": "All projects",
+     "not_found.message": "This page doesn't exist.",
+     "not_found.home": "Back to home",
+     "not_found.projects": "View projects",
+     "footer.location": "León",
+     "cinta.software": "Software development",
++    "footer.links": "Links",
+     "experience.skill.teamwork": "Teamwork",
+     "experience.skill.discipline": "Discipline",
+     "experience.skill.pressure": "Working under pressure",
+     "experience.skill.warehouse": "Warehouse",
+     "experience.skill.logistics": "Logistics",
+     "experience.development": "Software development",
+     "experience.previous": "Before software",
+     "experience.intro": "Three stages in software: ERP with Business Central, Angular frontend and a warehouse system in production. Before that, three years in hospitality while funding my education.",
+     "experience.category.development": "Development",
+     "experience.category.development.summary": "Software, interfaces and integrations.",
+@@ -427,20 +428,21 @@ export const translations: Record<Lang, Translations> = {
+     "case.status.development": "En desarrollo",
+     "case.technologies": "Tecnologías",
+     "case.repository": "Ver repositorio",
+     "case.ask": "Consultar proyecto",
+     "case.back": "Todos los proyectos",
+     "not_found.message": "Esta página no existe.",
+     "not_found.home": "Volver al inicio",
+     "not_found.projects": "Ver proyectos",
+     "footer.location": "León",
+     "cinta.software": "Desarrollo de software",
++    "footer.links": "Enlaces",
+     "experience.skill.teamwork": "Trabajo en equipo",
+     "experience.skill.discipline": "Disciplina",
+     "experience.skill.pressure": "Trabajo bajo presión",
+     "experience.skill.warehouse": "Almacén",
+     "experience.skill.logistics": "Logística",
+     "experience.development": "Desarrollo de software",
+     "experience.previous": "Antes del desarrollo",
+     "experience.intro": "Tres etapas en desarrollo: ERP con Business Central, frontend con Angular y un sistema de almacén en producción. Antes, tres años en hostelería mientras financiaba mi formación.",
+     "experience.category.development": "Desarrollo",
+     "experience.category.development.summary": "Software, interfaces e integraciones.",
+diff --git a/src/index.css b/src/index.css
+index bd5aa00..0458baf 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -32,28 +32,29 @@
+ .cinta .run { display: flex; white-space: nowrap; animation: cinta-run 38s linear infinite; will-change: transform; }
+ .cinta span { font: 600 21px/1 var(--font-gothic); letter-spacing: .01em; padding: 0 22px; display: flex; align-items: center; gap: 44px; }
+ .cinta span::after { content: ""; width: 5px; height: 5px; background: hsl(var(--primary)); transform: rotate(45deg); margin-right: -24px; }
+ .cinta.slow .run, .cinta.slow-reverse .run { animation-duration: 60s; }
+ .cinta.slow-reverse .run { animation-direction: reverse; }
+ @keyframes cinta-run { to { transform: translateX(-50%); } }
+ @media (prefers-reduced-motion: reduce) { .cinta .run { animation: none; } }
+ 
+ .site-header { position: sticky; top: 0; z-index: 20; background: hsl(var(--background)); }
+ .site-header-inner { display: flex; align-items: center; gap: 28px; height: 64px; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+-.wordmark { font: 250 30px/1 var(--font-display); letter-spacing: -.04em; padding-right: 12px; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%); }
++.wordmark { font: 250 30px/1 var(--font-display); letter-spacing: -.04em; padding-right: 12px; display: inline-block; }
++.wordmark span { display: inline-block; padding-right: 12px; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%); }
+ .desktop-nav { display: flex; gap: 24px; margin-left: auto; font: 500 .9375rem/1 var(--font-sans); }
+ .desktop-nav a:hover, .desktop-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
+ .header-actions { display: flex; align-items: center; gap: 16px; }
+-.language-toggle { background: none; border: 0; padding: .5rem; cursor: pointer; color: hsl(var(--muted-foreground)); font: 500 .875rem/1 var(--font-mono); }
++.language-toggle { background: none; border: 0; padding: .5rem; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: hsl(var(--muted-foreground)); font: 500 .875rem/1 var(--font-mono); }
+ .language-toggle .is-current { color: hsl(var(--foreground)); font-weight: 800; }
+ .mobile-nav { display: none; position: relative; }
+-.mobile-nav summary { list-style: none; cursor: pointer; display: grid; gap: 6px; padding: 12px 8px; }
++.mobile-nav summary { list-style: none; cursor: pointer; display: grid; gap: 6px; align-content: center; justify-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; }
+ .mobile-nav summary::-webkit-details-marker { display: none; }
+ .mobile-nav summary span { display: block; width: 22px; height: 2px; background: hsl(var(--foreground)); }
+ .mobile-nav nav { position: absolute; right: 0; top: 100%; display: grid; gap: 4px; min-width: 12rem; padding: 12px; background: hsl(var(--card)); border: 1px solid hsl(var(--foreground)); }
+ .mobile-nav nav a { padding: .625rem .5rem; font: 500 1rem/1.2 var(--font-sans); }
+ @media (max-width: 860px) {
+   .desktop-nav { display: none; }
+   .mobile-nav { display: block; }
+   .header-actions { margin-left: auto; }
+ }
+ 
+diff --git a/src/styles/project-showcase.css b/src/styles/project-showcase.css
+index da916d0..135c737 100644
+--- a/src/styles/project-showcase.css
++++ b/src/styles/project-showcase.css
+@@ -1,12 +1,11 @@
+ /* Project detail only: shared navigation, archive and home keep their composition. */
+-body:has(.project-showcase) .aurora-background { opacity: .4; }
+ .project-showcase.section-wrap { width: calc(100% - clamp(2rem, 5vw, 4rem)); max-width: 75rem; padding-block: 3rem 4rem; }
+ .project-showcase > .back-link { margin-bottom: 2rem; }
+ .project-header { margin-bottom: 2.25rem; }
+ .project-kicker { margin: 0 0 .625rem; color: hsl(var(--muted-foreground)); font-size: max(12px, .75rem); line-height: 1.6; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+ .project-showcase h1 { max-width: 24ch; margin: 0; font-size: var(--text-page-title); font-weight: 400; line-height: 1.08; }
+ .project-value { max-width: 48rem; margin-top: 1rem; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.45; text-wrap: pretty; }
+ .project-introduction { max-width: 45rem; margin-top: .75rem; color: hsl(var(--muted-foreground)); font-size: var(--text-body); line-height: 1.65; }
+ .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+ .project-actions .button { min-height: max(44px, 3rem); padding: .7rem 1.25rem; font-size: .9375rem; line-height: 1.4; }
+ 

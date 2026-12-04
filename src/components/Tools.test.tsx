@@ -1,46 +1,46 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { Tools } from "./Tools";
 
-function mousePointer(target: Element, type: "pointermove" | "pointerout", x = 0, y = 0) {
-  const event = new MouseEvent(type, { bubbles: true, clientX: x, clientY: y, relatedTarget: type === "pointerout" ? document.body : null });
-  Object.defineProperty(event, "pointerType", { value: "mouse" });
-  fireEvent(target, event);
-}
+const expected = [
+  { title: "Mobile", numeral: "I", work: ["Kotlin", "Android", "Jetpack Compose"], projects: ["Swift", "SwiftUI", "Firebase"] },
+  { title: "Frontend", numeral: "II", work: ["Angular", "TypeScript", "RxJS"], projects: ["React", "Next.js", "Tailwind CSS"] },
+  { title: "Backend & data", numeral: "III", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite", "Supabase"] },
+  { title: "Applied AI", numeral: "IV", work: ["Cursor", "Gemini", "MCP"], projects: ["Claude Code", "Ollama", "CodeGraph"] },
+];
 
-describe("tools gallery", () => {
-  it("starts with all categories closed and opens by click or focus", () => {
+describe("tools cells", () => {
+  it("renders four static cells in order with numerals I-IV", () => {
     render(<LanguageProvider><Tools /></LanguageProvider>);
-    const mobile = screen.getByRole("button", { name: "Mobile" });
-    const web = screen.getByRole("button", { name: "Frontend" });
-    expect(mobile).toHaveAttribute("aria-expanded", "false");
-    expect(web).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(web);
-    expect(web).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText("React")).toBeVisible();
-    act(() => screen.getByRole("button", { name: "Applied AI" }).focus());
-    expect(screen.getByRole("button", { name: "Applied AI" })).toHaveAttribute("aria-expanded", "true");
-    expect(within(screen.getByRole("region", { name: "Applied AI" })).getByText("Claude Code")).toBeVisible();
+    const cells = screen.getAllByRole("article");
+    expect(cells).toHaveLength(4);
+    cells.forEach((cell, index) => {
+      const heading = within(cell).getByRole("heading", { level: 3 });
+      expect(heading).toHaveTextContent(expected[index].title);
+      expect(heading).toHaveTextContent(expected[index].numeral);
+    });
   });
-  it("does not switch categories when cards move under a stationary pointer", () => {
+
+  it("lists exactly three work and three project tools", () => {
     render(<LanguageProvider><Tools /></LanguageProvider>);
-    const frontend = screen.getByRole("button", { name: "Frontend" });
-    const backend = screen.getByRole("button", { name: "Backend & data" });
-    mousePointer(frontend.closest("article")!, "pointermove", 300, 200);
-    mousePointer(backend.closest("article")!, "pointermove", 300, 200);
-    expect(frontend).toHaveAttribute("aria-expanded", "true");
-    expect(backend).toHaveAttribute("aria-expanded", "false");
-    mousePointer(backend.closest("article")!, "pointermove", 301, 200);
-    expect(backend).toHaveAttribute("aria-expanded", "true");
+    screen.getAllByRole("article").forEach((cell, index) => {
+      const lists = within(cell).getAllByRole("list");
+      expect(lists).toHaveLength(2);
+      const [work, projects] = lists;
+      expect(work).toHaveAccessibleName("at work");
+      expect(projects).toHaveAccessibleName("in projects");
+      const names = (list: HTMLElement) => within(list).getAllByRole("listitem").map(item => item.textContent);
+      expect(names(work)).toEqual(expected[index].work);
+      expect(names(projects)).toEqual(expected[index].projects);
+      expect(names(work)).toHaveLength(3);
+      expect(names(projects)).toHaveLength(3);
+    });
   });
-  it("returns to rest when the mouse leaves the gallery", () => {
+
+  it("has no buttons and no expandable state", () => {
     const { container } = render(<LanguageProvider><Tools /></LanguageProvider>);
-    const gallery = container.querySelector(".tools-grid")!;
-    const card = screen.getByRole("button", { name: "Frontend" }).closest("article")!;
-    mousePointer(card, "pointermove");
-    expect(screen.getByRole("button", { name: "Frontend" })).toHaveAttribute("aria-expanded", "true");
-    mousePointer(gallery, "pointerout");
-    expect(screen.getByRole("button", { name: "Frontend" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
+    expect(container.querySelector("[aria-expanded]")).toBeNull();
   });
 });

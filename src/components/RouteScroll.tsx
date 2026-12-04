@@ -18,6 +18,9 @@ export function RouteScroll() {
     previousLocation.current = location;
     const filterChange = previousLocationValue.pathname === location.pathname && previousLocationValue.search !== location.search && previousLocationValue.hash === location.hash;
     const remember = () => {
+      // A shorter destination (lazy route fallback) clamps the scroll after the URL changed: that is not this entry's position.
+      const entryKey = history.state?.key;
+      if (entryKey && entryKey !== location.key) return;
       positions.current.set(location.key, { x: window.scrollX, y: window.scrollY });
       if (positions.current.size > 100) positions.current.delete(positions.current.keys().next().value!);
     };
