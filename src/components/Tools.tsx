@@ -11,7 +11,7 @@ const cells = [
 export function Tools() {
   const { t } = useLanguage();
   return <div className="cells">{cells.map((cell, index) => <article className="cell" key={cell.id}>
-    <h3>{t(`tools.${cell.id}`)}<span className="cell-numeral">{NUMERALS[index]}</span></h3>
+    <h3>{t(`tools.${cell.id}`)}<span className="cell-numeral" aria-hidden="true">{NUMERALS[index]}</span></h3>
     <p>{t(`tools.${cell.id}.desc`)}</p>
     <div className="cell-tools">{(["work", "projects"] as const).map(context => <div key={context}>
       <span className="label" id={`tools-${cell.id}-${context}`}>{t(`tools.context.${context}`)}</span>
