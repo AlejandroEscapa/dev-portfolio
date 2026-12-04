@@ -51,4 +51,15 @@ describe("home page navigation", () => {
     expect(screen.getAllByText(/Alejandro Olivares Escapa/).length).toBeGreaterThan(0);
     expect(screen.getByRole("list", { name: "Before software" })).toBeInTheDocument();
   });
+
+  it("renders the contact form as a draft-only mailto form", () => {
+    const { container } = render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+    const contact = container.querySelector("section#contact") as HTMLElement;
+    expect(within(contact).getByRole("button", { name: "Contact me" })).toHaveTextContent("Contact me");
+    expect(contact.querySelector("textarea")).toHaveAttribute("rows", "3");
+    expect(within(contact).getByLabelText("Email")).toBeRequired();
+    expect(within(contact).getByLabelText("Message")).toBeRequired();
+    expect(within(contact).getByText("The email link opens your email app. It does not send a message automatically.")).toBeVisible();
+    expect(within(contact).queryByRole("link", { name: /GitHub|LinkedIn/ })).not.toBeInTheDocument();
+  });
 });

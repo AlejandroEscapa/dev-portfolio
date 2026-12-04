@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
 import type { FormEvent } from "react";
-import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
 import { featuredCaseStudies } from "@/data/case-studies";
@@ -71,21 +71,24 @@ const Index = () => {
         <Experience />
       </section>
 
-      <section className="section-wrap section-block education-section" id="education">
+      <section className="wrap education-section" id="education">
         <Education />
       </section>
 
-      <section className="section-wrap contact-section" id="contact">
-        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><div className="contact-actions">
-          <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={19} aria-hidden="true" />GitHub</a>
-          <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19} aria-hidden="true" />LinkedIn</a>
-        </div></div>
-        <form className="contact-form" onSubmit={prepareContact}>
-          <label className="contact-form-email"><span className="sr-only">{t("contact.form_email")}</span><input name="email" type="email" autoComplete="email" placeholder={t("contact.form_email")} required /></label>
-          <label className="contact-form-message"><span className="sr-only">{t("contact.form_message")}</span><textarea name="message" rows={4} placeholder={t("contact.form_message")} onInput={event => { if (window.matchMedia("(max-width: 760px)").matches) { event.currentTarget.style.height = "auto"; event.currentTarget.style.height = `${event.currentTarget.scrollHeight}px`; } }} required /></label>
-          <button className="button button-primary contact-form-button" type="submit" aria-describedby="contact-email-behavior" title={t("contact.form_hint")}><Mail size={18} aria-hidden="true" />{t("contact.form_action")}</button>
-          <span className="sr-only" id="contact-email-behavior">{t("contact.form_hint")}</span>
-        </form>
+      <section className="contact-section" id="contact">
+        <div className="wrap cita">
+          <div>
+            <h2>{t("home.contact_heading")}</h2>
+            <p className="inv">{t("contact.invitation")}</p>
+            <p className="label contact-email"><a href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email}</a></p>
+          </div>
+          <form onSubmit={prepareContact}>
+            <label>{t("contact.form_email")}<input name="email" type="email" autoComplete="email" required /></label>
+            <label>{t("contact.form_message")}<textarea name="message" rows={3} required /></label>
+            <button className="button button-primary" type="submit" aria-describedby="contact-email-behavior"><Mail size={18} aria-hidden="true" />{t("contact.form_action")}</button>
+            <span className="label" id="contact-email-behavior">{t("contact.note")}</span>
+          </form>
+        </div>
       </section>
     </main>
     <SiteFooter />

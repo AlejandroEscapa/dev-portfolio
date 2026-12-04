@@ -3,17 +3,42 @@ import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { Education } from "./Education";
 
+const urls: Record<string, string> = {
+  elev8: "https://aula.elev8.school/cert/1940306502CF",
+  scrum: "https://www.credly.com/badges/faea52d0-ff95-4dcb-87c6-6aba4e7e51bc",
+  ibm: "https://www.credly.com/badges/1965d5c5-2593-47ca-bed5-a5190bfa7667",
+};
+
 describe("education and certifications", () => {
-  it("shows studies and four credentials, without linking the broken BIG School certificate", () => {
+  it("splits Education and Certifications into two h2 in order", () => {
+    render(<LanguageProvider><Education /></LanguageProvider>);
+    const headings = screen.getAllByRole("heading", { level: 2 }).map(h => h.textContent);
+    expect(headings).toEqual(["Education", "Certifications"]);
+  });
+
+  it("lists Tokio School before IES San Andrés", () => {
     const { container } = render(<LanguageProvider><Education /></LanguageProvider>);
-    expect(screen.getByText(/Tokio School/)).toBeVisible();
-    expect(screen.getByText(/IES San Andrés/)).toBeVisible();
+    const degrees = [...container.querySelectorAll(".education-card")].map(c => c.textContent ?? "");
+    expect(degrees).toHaveLength(2);
+    expect(degrees[0]).toMatch(/Tokio School/);
+    expect(degrees[1]).toMatch(/IES San Andrés/);
     expect(screen.queryByText(/IES Juan de la Enzina/)).not.toBeInTheDocument();
-    const cards = container.querySelectorAll(".credential-card");
-    expect(cards).toHaveLength(4);
-    const bigSchool = screen.getByText("BIG School").closest("article")!;
-    expect(within(bigSchool).queryByRole("link")).not.toBeInTheDocument();
-    expect(within(bigSchool).getByRole("note", { name: "Credential unavailable" })).toBeVisible();
-    expect(container.querySelectorAll('.credential-card a[href^="https://"]')).toHaveLength(3);
+  });
+
+  it("orders credentials elev8, big, scrum, ibm with dates and real links only", () => {
+    const { container } = render(<LanguageProvider><Education /></LanguageProvider>);
+    const cards = [...container.querySelectorAll(".credential-card")];
+    expect(cards.map(c => c.className.match(/credential-card--(\w+)/)![1])).toEqual(["elev8", "big", "scrum", "ibm"]);
+    for (const [id, href] of Object.entries(urls)) {
+      const card = container.querySelector(`.credential-card--${id}`) as HTMLElement;
+      const link = within(card).getByRole("link", { name: /View credential/ });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+    }
+    const dates = cards.map(c => c.querySelector(".experience-period")?.textContent);
+    expect(dates).toEqual(["09/2026", "06/2026", "03/2026", "02/2026"]);
+    const big = container.querySelector(".credential-card--big") as HTMLElement;
+    expect(within(big).queryByRole("link")).not.toBeInTheDocument();
+    expect(within(big).getByRole("note", { name: "Credential unavailable" })).toBeVisible();
   });
 });
