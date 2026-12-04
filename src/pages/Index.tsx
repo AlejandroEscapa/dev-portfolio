@@ -4,7 +4,7 @@ import type { FormEvent } from "react";
 import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
-import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy } from "@/data/case-studies";
+import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy, type ProjectGroup } from "@/data/case-studies";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
@@ -14,18 +14,32 @@ import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
 
-function ProjectGrid({ projects, origin, filter }: { projects: CaseStudy[]; origin: "home" | "home-ai"; filter: string }) {
+const chapterOrder: ProjectGroup[] = ["mobile", "personal", "ai"];
+
+// Home catalogue: one chapter per context (same groups as the archive), each with
+// a fixed number and a sticky label beside compact horizontal rows.
+function ProjectChapters({ projects, origin, filter }: { projects: CaseStudy[]; origin: "home" | "home-ai"; filter: string }) {
   const { t } = useLanguage();
-  return <div className="project-grid editorial-projects">
-    {projects.map(project => <Link className="project-card" key={project.id} viewTransition to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
-      <ProjectMedia project={project} preview />
-      <div className="project-card-copy">
-        <p className="project-meta">{t(projectGroupTitleKey[projectGroup(project)])}{project.status && <span> · {t("case.status.development")}</span>}</p>
-        <h3>{t(project.nameKey)}<ArrowRight aria-hidden="true" className="card-arrow" size={18} /></h3>
-        <p className="project-card-line">{t(project.summaryKey)}</p>
-        <ul className="project-card-tech" aria-label={t("case.technologies")}>{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
+  const chapters = chapterOrder.map(group => ({ group, items: projects.filter(project => projectGroup(project) === group) })).filter(chapter => chapter.items.length > 0);
+  return <div className="project-chapters editorial-projects">
+    {chapters.map(({ group, items }) => <section className="project-chapter" key={group} aria-labelledby={`project-chapter-${group}`}>
+      <header className="project-chapter-label">
+        <span className="project-chapter-number" aria-hidden="true">{String(chapterOrder.indexOf(group) + 1).padStart(2, "0")}</span>
+        <h3 id={`project-chapter-${group}`}>{t(projectGroupTitleKey[group])}</h3>
+        <p>{items.length} {t(items.length === 1 ? "projects.count_one" : "projects.count_other")}</p>
+      </header>
+      <div className="project-chapter-rows">
+        {items.map(project => <Link className="project-card project-row" key={project.id} viewTransition to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
+          <ProjectMedia project={project} preview />
+          <div className="project-card-copy">
+            <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && <span> · {t("case.status.development")}</span>}</p>
+            <h4>{t(project.nameKey)}<ArrowRight aria-hidden="true" className="card-arrow" size={18} /></h4>
+            <p className="project-card-line">{t(project.summaryKey)}</p>
+            <ul className="project-card-tech" aria-label={t("case.technologies")}>{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
+          </div>
+        </Link>)}
       </div>
-    </Link>)}
+    </section>)}
   </div>;
 }
 
@@ -75,7 +89,7 @@ const Index = () => {
           {filters.map(filter => <button key={filter} type="button" aria-pressed={platform === filter} onClick={() => setPlatform(filter)}>{filter === "all" ? t("archive.filter_all") : filter === "AI" ? t("archive.filter_ai") : filter}</button>)}
         </div>
         <span id="ai-ecosystem" />
-        <ProjectGrid projects={visibleProjects} origin="home" filter={platform} />
+        <ProjectChapters projects={visibleProjects} origin="home" filter={platform} />
       </section>
 
       <section className="section-wrap split-section" id="stack">

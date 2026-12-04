@@ -12,8 +12,8 @@ Fecha: 3 de diciembre de 2026. Estado: **decidido; en implementación**.
 
 Todas las opciones siguen en la maqueta para compararlas.
 
-Maqueta: [hero-signature-maquetas.html](hero-signature-maquetas.html). Ábrela con el servidor
-de desarrollo (`http://localhost:8080/docs/superpowers/specs/hero-signature-maquetas.html`): carga la portada
+Maqueta: [hero-signature-maquetas.html](../../maquetas/hero-signature-maquetas.html). Ábrela con el servidor
+de desarrollo (`http://localhost:8080/docs/maquetas/hero-signature-maquetas.html`): carga la portada
 real (`/es`) en un marco y le aplica el CSS de cada variante, con anchos de 1920, 1440 y 1280 y el de tu pantalla.
 
 ## Diagnóstico (1910 × 960, rama `feat/hero-firma`)

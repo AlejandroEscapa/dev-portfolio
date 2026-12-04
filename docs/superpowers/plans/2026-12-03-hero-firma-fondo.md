@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 18, TypeScript, CSS (Tailwind 4 con tokens generados), Vitest + Testing Library, Playwright, sharp (ya en devDependencies).
 
-**Spec:** `docs/superpowers/specs/2026-12-03-hero-firma-fondo-design.md` (referencia visual: `docs/superpowers/specs/2026-12-02-hero-maquetas.html#v=n4s`).
+**Spec:** `docs/superpowers/specs/2026-12-03-hero-firma-fondo-design.md` (referencia visual: `docs/maquetas/2026-12-02-hero-maquetas.html#v=n4s`).
 
 ## Global Constraints
 
@@ -46,7 +46,7 @@ Expected: `Switched to a new branch 'feat/hero-firma'`
 
 - [ ] **Step 2: Extraer el recorte de la maqueta y exportar los tres tamaños**
 
-La maqueta lleva el recorte aprobado en `const CUT="data:image/webp;base64,…"`. Con sharp: leer ese base64 de `docs/superpowers/specs/2026-12-02-hero-maquetas.html`, escribir 1254 px (sin redimensionar), 960 y 640 px de ancho, `webp({ quality: 82, alphaQuality: 90 })`. Script de un solo uso en el scratchpad, no en el repo.
+La maqueta lleva el recorte aprobado en `const CUT="data:image/webp;base64,…"`. Con sharp: leer ese base64 de `docs/maquetas/2026-12-02-hero-maquetas.html`, escribir 1254 px (sin redimensionar), 960 y 640 px de ancho, `webp({ quality: 82, alphaQuality: 90 })`. Script de un solo uso en el scratchpad, no en el repo.
 
 - [ ] **Step 3: Verificar los archivos**
 

@@ -3,7 +3,7 @@
 Fecha: 2 de diciembre de 2026. Estado: **implementado (C + E) el 2 de diciembre de 2026 en `feat/ia-ficha-escala`, sin commit**.
 
 Maqueta interactiva (abrir en el navegador, no necesita servidor):
-[2026-12-02-ia-ficha-escala-maquetas.html](2026-12-02-ia-ficha-escala-maquetas.html).
+[2026-12-02-ia-ficha-escala-maquetas.html](../../maquetas/2026-12-02-ia-ficha-escala-maquetas.html).
 Es la referencia visual de todas las opciones; este documento fija lo que la maqueta no dice.
 
 ## Elección actual

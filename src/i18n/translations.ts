@@ -5,6 +5,8 @@ export const translations: Record<Lang, Translations> = {
   en: {
     "projects.group.mobile": "Mobile development · Master’s projects",
     "projects.group.personal": "Personal projects",
+    "projects.count_one": "project",
+    "projects.count_other": "projects",
     "case.study.title": "About the project",
     "case.study.features": "What it does",
     "case.study.details": "How it works",
@@ -262,6 +264,8 @@ export const translations: Record<Lang, Translations> = {
   es: {
     "projects.group.mobile": "Desarrollo móvil · Máster",
     "projects.group.personal": "Proyectos personales",
+    "projects.count_one": "proyecto",
+    "projects.count_other": "proyectos",
     "case.study.title": "Sobre el proyecto",
     "case.study.features": "Qué permite",
     "case.study.details": "Cómo funciona",

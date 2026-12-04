@@ -2,7 +2,7 @@
 
 Fecha: 3 de diciembre de 2026. Estado: **propuestas para elegir**.
 
-Maqueta: [2026-12-02-hero-maquetas.html](2026-12-02-hero-maquetas.html), fila «Ronda 6»
+Maqueta: [2026-12-02-hero-maquetas.html](../../maquetas/2026-12-02-hero-maquetas.html), fila «Ronda 6»
 (`#v=n4o` … `#v=n4s`). Las rondas anteriores siguen en la maqueta.
 
 ## Petición del dueño

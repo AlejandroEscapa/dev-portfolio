@@ -3,7 +3,7 @@
 Fecha: 3 de diciembre de 2026. Estado: **aprobado por el dueño**. Sustituye a
 [2026-12-03-hero-firma-relevo-design.md](2026-12-03-hero-firma-relevo-design.md) (N3a).
 
-Referencia visual: [2026-12-02-hero-maquetas.html](2026-12-02-hero-maquetas.html), vista `#v=n4s`
+Referencia visual: [2026-12-02-hero-maquetas.html](../../maquetas/2026-12-02-hero-maquetas.html), vista `#v=n4s`
 (fila «Ronda 6»). Alternativas y motivo de la elección:
 [2026-12-03-hero-firma-ronda6.md](2026-12-03-hero-firma-ronda6.md).
 

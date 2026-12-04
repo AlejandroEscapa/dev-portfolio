@@ -6,7 +6,7 @@ Fecha: 3 de diciembre de 2026. Rama: `feat/ia-ficha-escala` (el hero debería ir
 
 - Elegido: composición **L · Firma** + relevo **N3a · Dos estados**.
 - Design doc (pendiente de aprobación): [../specs/2026-12-03-hero-firma-relevo-design.md](../specs/2026-12-03-hero-firma-relevo-design.md).
-- Maqueta interactiva: [../specs/2026-12-02-hero-maquetas.html](../specs/2026-12-02-hero-maquetas.html), vista `#v=n3a&w=d` (`&w=m` para móvil 390).
+- Maqueta interactiva: [../../maquetas/2026-12-02-hero-maquetas.html](../../maquetas/2026-12-02-hero-maquetas.html), vista `#v=n3a&w=d` (`&w=m` para móvil 390).
 - Código del producto: **sin tocar**.
 
 ## Bloqueantes antes del plan
