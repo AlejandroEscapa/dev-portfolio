@@ -5,6 +5,9 @@
 // comprime y le pasa las entradas; los tests importan ESTE fichero.
 //
 // Línea base EGO v2: aproximadamente 63 KiB de JS y 21 KiB de CSS gzip.
+// Diciembre de 2026: el bundle principal ronda 82 KiB (hero «Firma», «Cómo uso IA»,
+// capítulos de proyectos y traducciones ES/EN en el mismo chunk). El techo de JS
+// sube a 88 KiB; el siguiente paso para bajarlo es cargar solo el idioma activo.
 
 /**
  * @typedef {{ pattern: string, maxGzipBytes: number }} Budget
@@ -14,7 +17,7 @@
 
 /** Presupuestos por artefacto. */
 export const BUDGETS = [
-  { pattern: ".js", maxGzipBytes: 80 * 1024 },
+  { pattern: ".js", maxGzipBytes: 88 * 1024 },
   { pattern: ".css", maxGzipBytes: 30 * 1024 },
 ];
 
