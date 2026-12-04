@@ -13,13 +13,13 @@ const credentials: Credential[] = [
 export function Education() {
   const { t } = useLanguage();
   return <>
-    <h2>{t("education.training")}</h2>
+    <h2 className="section-title section-title--sm">{t("education.training")}</h2>
     <div className="edu2">{["mobile", "dam"].map(id => <article className="education-card" key={id}>
       <div className="education-card-header"><span className="lab">{t(`education.${id}.institution`)} · {t(`education.${id}.period`)}</span><img className="education-logo" src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" /></div>
       <h3>{t(`education.${id}.title`)}</h3>
       <p>{t(`education.${id}.description`)}</p>
     </article>)}</div>
-    <h2 className="certs-heading" id="certifications-heading">{t("education.certifications")}</h2>
+    <h2 className="section-title section-title--sm certs-heading" id="certifications-heading">{t("education.certifications")}</h2>
     <div className="stubs" role="region" aria-labelledby="certifications-heading">{credentials.map(item => <article className={`stub credential-card credential-card--${item.id}`} key={item.id}>
       {item.logo && <img src={item.logo} alt="" />}
       <h3>{t(`credential.${item.id}.title`)}</h3>

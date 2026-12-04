@@ -51,7 +51,7 @@ const Index = () => {
       </section>
 
       <section className="wrap projects-section" id="projects">
-        <h2>{t("section.my_projects")}</h2>
+        <h2 className="section-title">{t("section.my_projects")}</h2>
         <span id="ai-ecosystem" />
         <ProjectWall signed title={t("projects.sheet")} origin="home" filter={platform} projects={visibleProjects}>
         <div className="archive-filters" role="group" aria-label={t("archive.filter_label")}>
@@ -62,7 +62,7 @@ const Index = () => {
 
       <Cinta words={[t("section.stack"), "Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server"]} variant="slow" />
       <section className="wrap como-section" id="stack">
-        <h2>{t("section.stack")}</h2>
+        <h2 className="section-title">{t("section.stack")}</h2>
         <Tools />
       </section>
       <AiWorkflow />

@@ -16,7 +16,7 @@ project IDs render a not-found page.
   `src/pages/ProjectCase.tsx`
 - Project catalog: `src/data/case-studies.ts`
 - Public copy: `src/i18n/translations.ts`
-- Current state and code map: `docs/CODEBASE-MAP.md`.
+- Current state, code map, verification limits and media provenance: `docs/CODEBASE-MAP.md`.
 - Active completion roadmap: `docs/ROADMAP.md`,
   It lists only remaining work.
 - Visual direction: `DESIGN.md`; content provenance: `docs/content/CONTENT.md`.
@@ -105,5 +105,3 @@ portfolio owner asks to change that configuration.
 The valid design is Hoja 001, developed on `feat/hoja-001` (dev server on port 8081; `main` keeps 8080) until the owner
 decides how to integrate it. Check the active branch before editing or launching dev. Releases must follow the scope of
 the owner's authorization; do not infer permission from a historical plan.
-
-Current verification limits and media provenance are in `docs/CODEBASE-MAP.md`.

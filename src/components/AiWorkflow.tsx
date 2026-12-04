@@ -9,7 +9,7 @@ export function AiWorkflow() {
   const { t } = useLanguage();
   return <section className="rules" id="ai-workflow">
     <div className="wrap">
-      <h2>{t("ai_workflow.title")}</h2>
+      <h2 className="section-title">{t("ai_workflow.title")}</h2>
       <ol className="rules-flow">
         {flow.map((key, index) => <li key={key}>
           <span className="numeral" aria-hidden="true">{NUMERALS[index]}</span>

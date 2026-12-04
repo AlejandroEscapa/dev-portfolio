@@ -16,7 +16,7 @@ export default function ProjectsArchive() {
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
     <main id="main" tabIndex={-1} className="wrap archive-page">
       <Link className="back-link" to={params.get("area") === "ai" ? "/#ai-ecosystem" : "/#projects"}><ArrowLeft size={17} />{t("case.home")}</Link>
-      <h1>{t("archive.detail_title")}</h1>
+      <h1 className="section-title">{t("archive.detail_title")}</h1>
       {groups.map(group => <ProjectWall key={group.id} projects={group.projects} title={t(group.title)} origin="archive" />)}
     </main>
     <SiteFooter />

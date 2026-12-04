@@ -27,7 +27,7 @@ function Column({ title, items }: { title: string; items: typeof experience }) {
 export function Experience() {
   const { t } = useLanguage();
   return <>
-    <h2>{t("story.heading")}</h2>
+    <h2 className="section-title">{t("story.heading")}</h2>
     <div className="rec">
       <Column title={t("experience.development")} items={experience.filter(item => item.software)} />
       <Column title={t("experience.previous")} items={experience.filter(item => !item.software)} />

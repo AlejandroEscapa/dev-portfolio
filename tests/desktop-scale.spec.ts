@@ -44,3 +44,21 @@ test("the scale is relative to the browser font size", async ({ page }) => {
   // Fluid between 90 % and 100 % of the visitor's own size; both bounds stay relative.
   expect(declared).toMatch(/^clamp\(90%, .+, 100%\)$/);
 });
+
+test("section headings use the large editorial scale at 1440px", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/es");
+  const metrics = (selector: string) => page.locator(selector).first().evaluate(e => {
+    const s = getComputedStyle(e);
+    return { size: parseFloat(s.fontSize), weight: s.fontWeight };
+  });
+  for (const selector of ["#projects h2", "#stack h2", "#ai-workflow h2", "#experience h2"]) {
+    const m = await metrics(selector);
+    expect(m.size, selector).toBeGreaterThanOrEqual(48);
+    expect(m.weight, selector).toBe("300");
+  }
+  expect((await metrics("#education h2")).size).toBeGreaterThanOrEqual(38);
+  expect((await metrics("#certifications-heading")).size).toBeGreaterThanOrEqual(38);
+  await page.goto("/es/projects");
+  expect((await metrics("main h1")).size).toBeGreaterThanOrEqual(48);
+});
