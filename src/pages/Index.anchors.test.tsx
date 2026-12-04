@@ -56,10 +56,12 @@ describe("home page navigation", () => {
     const { container } = render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
     const contact = container.querySelector("section#contact") as HTMLElement;
     expect(within(contact).getByRole("button", { name: "Contact me" })).toHaveTextContent("Contact me");
-    expect(contact.querySelector("textarea")).toHaveAttribute("rows", "3");
+    expect(contact.querySelector("textarea")).toHaveAttribute("rows", "2");
     expect(within(contact).getByLabelText("Email")).toBeRequired();
     expect(within(contact).getByLabelText("Message")).toBeRequired();
     expect(within(contact).getByText("The email link opens your email app. It does not send a message automatically.")).toBeVisible();
-    expect(within(contact).queryByRole("link", { name: /GitHub|LinkedIn/ })).not.toBeInTheDocument();
+    expect(within(contact).getByRole("link", { name: "GitHub (opens in a new tab)" })).toHaveAttribute("rel", "noreferrer");
+    expect(within(contact).getByRole("link", { name: "LinkedIn (opens in a new tab)" })).toHaveAttribute("target", "_blank");
+    expect(within(contact).getByRole("link", { name: "Write an email" }).getAttribute("href")).toMatch(/^mailto:/);
   });
 });

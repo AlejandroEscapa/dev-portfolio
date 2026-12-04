@@ -13,7 +13,7 @@ index.html → src/main.tsx → LanguageProvider → App.tsx.
 | /projects/:id y /es/projects/:id | pages/ProjectCase.tsx | Ficha: columna de datos (Nº, kicker, nombre, resumen, acciones) junto a la galería con marco de hoja; debajo, relato con panel «Cómo funciona», enlace «Siguiente proyecto» y `SiteFooter`. |
 | Resto / ID desconocido | pages/NotFound.tsx | Estado no encontrado. |
 
-App monta RouteScroll y metadatos de ruta; no hay fondo compartido (Aurora se retiró con Hoja 001). Nav (cinta, cabecera con «escapa», navegación y alternador de idioma «es / en») gestiona navegación e idioma. El retorno de detalle depende de origen home/home-ai/archive; entrada directa vuelve al archivo. Revisar restauración/foco al cambiar esos flujos.
+App monta RouteScroll y metadatos de ruta; no hay fondo compartido (Aurora se retiró con Hoja 001). Nav (cinta, cabecera con «aoe», navegación y alternador de idioma «es / en») gestiona navegación e idioma. El retorno de detalle depende de origen home/home-ai/archive; entrada directa vuelve al archivo. Revisar restauración/foco al cambiar esos flujos.
 
 ## Responsabilidades
 

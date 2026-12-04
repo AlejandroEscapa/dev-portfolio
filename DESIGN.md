@@ -22,7 +22,7 @@ Los ratios históricos de muestras de paleta no certifican los estados actuales:
 
 ## Composición actual
 
-- Cabecera: cinta bajo la barra, logotipo «escapa» (final desvanecido), navegación (Proyectos, Cómo trabajo, Trayectoria, Hablemos) y el idioma como texto «es / en», sin banderas; en móvil, menú `details`.
+- Cabecera: cinta bajo la barra, logotipo «aoe» (final desvanecido), navegación (Proyectos, Cómo trabajo, Trayectoria, Hablemos) y el idioma como texto «es / en», sin banderas; en móvil, menú `details`.
 - Portada: hero con etiqueta «León · desarrollo de software», la firma «Alejandro» sobre «Olivares Escapa», línea de rol y botón rojo «Ver proyectos»; el retrato va en blanco y negro, apoyado en la base de su celda. Desde 1025 px la escala de la web es fluida (90 % en 1440 px, 100 % hacia 1900 px). Después: proyectos, cinta, Cómo trabajo, Cómo uso la IA, Trayectoria, Formación, Certificaciones y Hablemos. Los títulos de sección son solo el `h2`.
 - Proyectos: una «hoja» (`ProjectWall`) con las siete piezas numeradas (Nº 01–07), en blanco y negro y ligeramente giradas; recuperan el color y se enderezan al pasar el cursor o con el foco. Una celda firmada cierra la hoja de la portada, que conserva los filtros por plataforma en la URL. El archivo repite la hoja, una por grupo (móvil, personales, IA).
 - Fichas: columna de datos (Nº, nombre, resumen, introducción y acciones; la ficha técnica va en el relato) junto a la galería con marco de hoja; debajo, el relato y un enlace grande «Siguiente proyecto». [Decisiones y verificación](docs/design/2026-11-24-project-showcase.md).

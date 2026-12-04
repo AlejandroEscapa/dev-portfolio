@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
 import type { FormEvent } from "react";
-import { ArrowDownRight, Mail } from "lucide-react";
+import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
 import { featuredCaseStudies } from "@/data/case-studies";
@@ -81,10 +81,15 @@ const Index = () => {
             <h2>{t("home.contact_heading")}</h2>
             <p className="inv">{t("contact.invitation")}</p>
             <p className="label contact-email"><a href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email}</a></p>
+            <div className="contact-icons">
+              <a href={portfolioConfig.github} target="_blank" rel="noreferrer" aria-label={t("contact.icon_github")}><Github size={18} strokeWidth={1.5} aria-hidden="true" /></a>
+              <a href={portfolioConfig.linkedin} target="_blank" rel="noreferrer" aria-label={t("contact.icon_linkedin")}><Linkedin size={18} strokeWidth={1.5} aria-hidden="true" /></a>
+              <a href={`mailto:${portfolioConfig.email}`} aria-label={t("contact.icon_email")}><Mail size={18} strokeWidth={1.5} aria-hidden="true" /></a>
+            </div>
           </div>
           <form onSubmit={prepareContact}>
             <label>{t("contact.form_email")}<input name="email" type="email" autoComplete="email" required /></label>
-            <label>{t("contact.form_message")}<textarea name="message" rows={3} required /></label>
+            <label>{t("contact.form_message")}<textarea name="message" rows={2} required /></label>
             <button className="button button-primary" type="submit" aria-describedby="contact-email-behavior"><Mail size={18} aria-hidden="true" />{t("contact.form_action")}</button>
             <span className="label" id="contact-email-behavior">{t("contact.note")}</span>
           </form>
