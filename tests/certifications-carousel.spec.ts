@@ -1,11 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-test("certifications form a two by two grid on desktop", async ({ page }) => {
-  await page.setViewportSize({ width: 900, height: 800 });
+test("certifications sit in one row on wide screens and in two by two on tablets", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#education");
-  const grid = page.locator(".credential-grid");
+  const grid = page.locator(".stubs");
   const cards = grid.locator("article");
   await expect(cards).toHaveCount(4);
+  const wide = await cards.evaluateAll(items => items.map(item => { const { x, y } = item.getBoundingClientRect(); return { x, y }; }));
+  expect(wide.every(box => box.y === wide[0].y)).toBeTruthy();
+  expect(wide[3].x).toBeGreaterThan(wide[0].x);
+  await page.setViewportSize({ width: 900, height: 800 });
   const boxes = await cards.evaluateAll(items => items.map(item => { const { x, y } = item.getBoundingClientRect(); return { x, y }; }));
   expect(boxes[0].y).toBe(boxes[1].y);
   expect(boxes[2].y).toBe(boxes[3].y);
@@ -16,10 +20,16 @@ test("certifications form a two by two grid on desktop", async ({ page }) => {
   await expect(grid.getByRole("note", { name: "Credential unavailable" })).toBeVisible();
 });
 
+test("education and certifications are separate sections with their own heading", async ({ page }) => {
+  await page.goto("/#education");
+  await expect(page.locator("#education").getByRole("heading", { level: 2 })).toHaveText(["Education", "Certifications"]);
+  await expect(page.getByRole("region", { name: "Certifications" })).toBeVisible();
+});
+
 test("certifications stack without horizontal overflow on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/#education");
-  const cards = page.locator(".credential-grid article");
+  const cards = page.locator(".stubs article");
   const boxes = await cards.evaluateAll(items => items.map(item => { const { x, y } = item.getBoundingClientRect(); return { x, y }; }));
   expect(boxes).toHaveLength(4);
   expect(boxes.every(box => box.x === boxes[0].x)).toBeTruthy();
@@ -29,7 +39,7 @@ test("certifications stack without horizontal overflow on mobile", async ({ page
 
 test("credential logos load", async ({ page }) => {
   await page.goto("/#education");
-  const images = page.locator(".credential-card img");
+  const images = page.locator(".stub img");
   await expect(images).toHaveCount(4);
   await expect.poll(() => images.evaluateAll(items => items.every(item => (item as HTMLImageElement).complete && (item as HTMLImageElement).naturalWidth > 0))).toBeTruthy();
 });

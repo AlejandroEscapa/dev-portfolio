@@ -41,26 +41,6 @@ test("trailing slashes keep the metadata of known routes", async ({ page }) => {
   }
 });
 
-for (const lang of ["es", "en"]) test(`signature hero composition (${lang})`, async ({ page }) => {
-  for (const width of [768, 800, 900, 1024, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto(lang === "es" ? "/es" : "/");
-    const actionsRight = await page.locator(".hero-actions").evaluate(row => Math.max(...[...row.querySelectorAll("a")].map(a => a.getBoundingClientRect().right)));
-    const art = (await page.locator(".hero-cutout").boundingBox())!;
-    expect(actionsRight + 64, `${width}`).toBeLessThan(art.x);
-    const hero = (await page.locator("section.hero").boundingBox())!;
-    const lift = hero.y + hero.height - (art.y + art.height);
-    expect(lift, `${width} portrait raised off the base`).toBeGreaterThan(hero.height * .1);
-    const copy = (await page.locator(".hero-copy").boundingBox())!;
-    expect(Math.abs(copy.y + copy.height / 2 - (art.y + art.height / 2)), `${width} copy and portrait share a centre`).toBeLessThan(hero.height * .08);
-    expect(await page.locator(".hero-signature-layer").evaluate(el => getComputedStyle(el).maskImage), `${width} signature cut-out mask`).toContain("alejandro-hero-mask");
-    await expect(page.locator(".site-header .wordmark")).toBeVisible();
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
-    await expect(page.locator(".site-header .wordmark")).toBeFocused();
-  }
-});
-
 test("public pages reflow in both languages at supported widths", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
   const paths = ["/", "/projects", ...caseStudies.map(({ id }) => `/projects/${id}`), "/missing"];
@@ -85,18 +65,18 @@ test("public pages reflow in both languages at supported widths", async ({ page 
 
 test("home exposes the approved identity, content and contact path", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alejandro Olivares Escapa");
-  await expect(page.getByText("Alejandro Olivares Escapa").first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Before software" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Prepare email" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Prepare email" })).toHaveAttribute("aria-describedby", "contact-email-behavior");
-  await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9\/10/i);
-  await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Alejandro Olivares Escapa" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View projects", exact: true })).toHaveAttribute("href", "/#projects");
+  await expect(page.getByRole("button", { name: "Contact me" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Contact me" })).toHaveAttribute("aria-describedby", "contact-email-behavior");
+  await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9[/]10/i);
+  await expect(page.getByRole("heading", { name: /Creators Co./ })).toBeVisible();
+  await expect(page.locator("#education").getByRole("heading", { level: 2 })).toHaveText(["Education", "Certifications"]);
 });
 
 test("project routes survive direct navigation, reload and browser history", async ({ page }) => {
   await page.goto("/projects");
-  await expect(page.getByRole("heading", { name: "My projects in detail", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Project archive", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("link", { name: /GameVision/ })).toHaveAttribute("href", "/projects/gamevision");
   await page.goto("/projects/gamevision");
@@ -131,7 +111,7 @@ test("unknown project IDs render the localized NotFound page", async ({ page }) 
 test("language switch keeps project URLs stable", async ({ page }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: "Switch to Spanish" }).click();
-  await expect(page.getByRole("heading", { name: "Mis proyectos en detalle", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Archivo de proyectos", exact: true })).toBeVisible();
   await page.getByRole("link", { name: /GameVision/ }).click();
   await expect(page).toHaveURL(/\/projects\/gamevision$/);
   await expect(page.getByRole("heading", { name: "GameVision" })).toBeVisible();
@@ -145,7 +125,7 @@ test("mobile reflows at 320px and reduced motion disables smooth scrolling", asy
   await page.goto("/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  const primaryAction = page.getByRole("link", { name: "Explore projects", exact: true });
+  const primaryAction = page.getByRole("link", { name: "View projects", exact: true });
   const primaryBox = await primaryAction.boundingBox();
   expect(primaryBox?.height).toBeLessThan(60);
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
@@ -166,10 +146,15 @@ test("keyboard users can skip navigation and focus the main content", async ({ p
 
 test("archive navigation starts at the top and Back restores the project section", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Explore projects", exact: true }).click();
+  // Settle the layout first: the saved position is taken at navigation time.
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => page.locator(".hero-portrait").evaluate(image => (image as HTMLImageElement).complete)).toBe(true);
+  await page.getByRole("link", { name: "View projects", exact: true }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
   const previousScroll = await page.evaluate(() => window.scrollY);
-  await page.getByRole("link", { name: "All case studies" }).click();
+  // A real mouse click: Playwright's own click may scroll the page first, which would change the position being saved.
+  const nav = await page.locator(".desktop-nav").getByRole("link", { name: "Projects", exact: true }).boundingBox();
+  await page.mouse.click(nav!.x + nav!.width / 2, nav!.y + nav!.height / 2);
   await expect(page).toHaveURL(/\/projects$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("main")).toBeFocused();
@@ -192,7 +177,7 @@ test("all cases identify their category and offer available actions", async ({ p
   }
 });
 
-test("project showcases align the header, gallery and story vertically", async ({ page }) => {
+test("project showcases place the header beside the gallery and the story below", async ({ page }) => {
   for (const width of [1024, 1440]) for (const lang of ["en", "es"]) {
     await page.setViewportSize({ width, height: 939 });
     await page.goto("/");
@@ -201,12 +186,11 @@ test("project showcases align the header, gallery and story vertically", async (
       await page.goto(`/projects/${project.id}`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.locator(".project-value")).toBeVisible();
-      const blocks = await Promise.all([".project-header", ".project-visual", ".case-story"].map(selector => page.locator(selector).boundingBox()));
-      for (let index = 1; index < blocks.length; index++) {
-        expect(Math.abs(blocks[index]!.x - blocks[0]!.x)).toBeLessThan(1);
-        expect(Math.abs(blocks[index]!.width - blocks[0]!.width)).toBeLessThan(1);
-        expect(blocks[index]!.y).toBeGreaterThanOrEqual(blocks[index - 1]!.y + blocks[index - 1]!.height);
-      }
+      await expect(page.locator(".project-number")).toBeVisible();
+      const [header, visual, story] = await Promise.all([".project-header", ".project-visual", ".case-story"].map(selector => page.locator(selector).boundingBox()));
+      expect(Math.abs(header!.y - visual!.y), `${project.id} ${width} columns share their top`).toBeLessThan(1);
+      expect(visual!.x, `${project.id} ${width} gallery sits to the right`).toBeGreaterThanOrEqual(header!.x + header!.width - 1);
+      expect(story!.y).toBeGreaterThanOrEqual(Math.max(header!.y + header!.height, visual!.y + visual!.height) - 1);
       const features = await page.locator(".case-story-features").boundingBox();
       const panel = await page.locator(".case-story-panel").boundingBox();
       if (width > 1024) expect(panel!.x).toBeGreaterThan(features!.x + features!.width);
@@ -214,6 +198,7 @@ test("project showcases align the header, gallery and story vertically", async (
       await expect(page.locator(".project-metadata")).toHaveCount(1);
       await expect(page.locator(".case-story .technology-list")).toHaveCount(0);
       await expect(page.locator(".project-actions a").first()).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
+      await expect(page.getByRole("link", { name: /^(Next project|Siguiente proyecto)/ })).toBeVisible();
       if (project.id === "sync-app" || project.id === "casahumedo") {
         await expect(page.locator(".project-media-note")).toBeVisible();
       }
@@ -248,7 +233,8 @@ test("showcase headers accommodate longer copy without clipping or overlapping t
       await page.locator(".project-introduction").evaluate((element, copy) => { element.textContent = copy; }, text);
       const header = await page.locator(".project-header").boundingBox();
       const gallery = await page.locator(".project-visual").boundingBox();
-      expect(gallery!.y).toBeGreaterThan(header!.y + header!.height);
+      if (width > 860) expect(gallery!.x).toBeGreaterThanOrEqual(header!.x + header!.width - 1);
+      else expect(gallery!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
       expect(await page.locator(".project-introduction").evaluate(element => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
       await expect(page.locator(".project-actions a").first()).toBeVisible();
     }
@@ -279,14 +265,13 @@ test("Back restores an archive entry that was never scrolled", async ({ page }) 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
-test("reduced motion keeps the portrait static and the experience readable", async ({ page }) => {
+test("reduced motion stops the cintas and keeps the experience readable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#experience");
-  await expect(page.getByText("Creators Co.", { exact: true })).toBeVisible();
-  expect(await page.locator(".hero-portrait").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  const stroke = page.locator(".hero-signature path").first();
-  expect(await stroke.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  expect(await stroke.evaluate(element => getComputedStyle(element).strokeDashoffset)).toMatch(/^0(px)?$/);
+  await expect(page.getByRole("heading", { name: /Creators Co./ })).toBeVisible();
+  const runs = page.locator(".cinta .run");
+  expect(await runs.count()).toBeGreaterThanOrEqual(3);
+  for (const run of await runs.all()) expect(await run.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
   await expect(page.getByRole("list", { name: "Software development" }).locator(":scope > li")).toHaveCount(3);
 });
 
@@ -300,24 +285,19 @@ test("Back preserves manual scrolling after arriving at a home anchor", async ({
   await expect(page).toHaveURL(/\/projects$/);
   await page.goBack();
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(Math.round(previous));
-});
-
-test("AI section links lead to a case with a working return", async ({ page }) => {
-  await page.goto("/");
-  await page.locator(".ai-adapt").getByRole("link", { name: "Incident Copilot" }).click();
-  await expect(page).toHaveURL(/\/projects\/copiloto-cerebro$/);
-  await page.locator(".back-link").click();
-  await expect(page).toHaveURL(/\/projects$/);
+  // The restored position must hold: a shorter archive page clamps the scroll while it replaces the home.
+  await page.waitForTimeout(300);
+  expect(Math.round(await page.evaluate(() => window.scrollY))).toBe(Math.round(previous));
 });
 
 test("AI section reflows around the desktop breakpoint and on narrow screens", async ({ page }) => {
   for (const width of [1025, 1024, 320]) for (const route of ["/", "/es"]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(route);
-    const section = page.locator(".ai-workflow");
-    await expect(section.locator(".ai-layers > li")).toHaveCount(3);
+    const section = page.locator(".rules");
+    await expect(section.locator(".rules-flow > li")).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `${route} ${width}`).toBeLessThanOrEqual(width);
-    const outside = await section.evaluate(root => [...root.querySelectorAll("h3,h4,h5,p,span,li")].filter(e => {
+    const outside = await section.evaluate(root => [...root.querySelectorAll("h2,h3,b,p,span,li")].filter(e => {
       const rect = e.getBoundingClientRect();
       return rect.left < -1 || rect.right > innerWidth + 1;
     }).length);
@@ -329,13 +309,13 @@ test("AI section keeps its words inside every block with enlarged text", async (
   for (const width of [320, 768, 1025]) for (const route of ["/", "/es"]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(route);
-    await page.locator(".ai-layers").waitFor();
+    await page.locator(".rules-flow").waitFor();
     await page.addStyleTag({ content: "html { font-size: 200%; }" });
-    const cut = await page.locator(".ai-workflow").evaluate(root => {
+    const cut = await page.locator(".rules").evaluate(root => {
       const words: string[] = [];
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const limit = node.parentElement!.closest("li, .ai-section, .ai-workflow")!.getBoundingClientRect();
+        const limit = node.parentElement!.closest("li, .rules-method > div, .rules")!.getBoundingClientRect();
         const range = document.createRange();
         range.selectNodeContents(node);
         if ([...range.getClientRects()].some(r => r.right > limit.right + 1 || r.left < limit.left - 1)) words.push(node.textContent!.slice(0, 40));
@@ -351,26 +331,20 @@ test("experience remains readable on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/#experience");
   await expect(page.getByRole("list", { name: "Software development" }).locator(":scope > li")).toHaveCount(3);
-  const previous = page.getByRole("button", { name: "Before software" });
-  await expect(previous).toHaveAttribute("aria-expanded", "true");
-  await previous.focus();
-  await page.keyboard.press("Enter");
-  await expect(previous).toHaveAttribute("aria-expanded", "false");
-  await page.keyboard.press("Enter");
   await expect(page.getByRole("list", { name: "Before software" }).locator(":scope > li")).toHaveCount(4);
   await expect(page.getByText("Hilton Foods", { exact: true })).toBeVisible();
+  await expect(page.locator("#experience button, #experience [aria-expanded]")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test("detail return follows its origin and direct links fall back to the archive", async ({ page }) => {
   await page.goto("/#projects");
-  await page.locator(".project-chapters").getByRole("link", { name: /GameVision/ }).click();
-  await expect(page.locator(".case-page .project-meta")).toHaveCount(0);
+  await page.locator("#projects .piece").filter({ hasText: "GameVision" }).click();
   await page.locator(".case-page .back-link").click();
   await expect(page).toHaveURL(/\/#projects$/);
   await expect(page.locator("#projects")).toBeInViewport();
   await page.goto("/projects");
-  await page.locator(".archive-list").getByRole("link", { name: /GameVision/ }).click();
+  await page.locator(".archive-page .piece").filter({ hasText: "GameVision" }).click();
   await page.locator(".case-page .back-link").click();
   await expect(page).toHaveURL(/\/projects$/);
   await page.goto("/projects/gamevision");
@@ -421,4 +395,15 @@ test.describe("spanish routes", () => {
     expect((await request.get("/sitemap.xml")).status()).toBe(200);
     expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
   });
+});
+
+test("Hoja 001 grids stay even at 1440px: four equal cells and two trayectoria columns ending together", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/es");
+  const cells = await page.locator("#stack article.cell").evaluateAll(items => items.map(item => item.getBoundingClientRect().height));
+  expect(cells).toHaveLength(4);
+  for (const height of cells) expect(Math.abs(height - cells[0])).toBeLessThanOrEqual(1);
+  const bottoms = await page.locator("#experience .rec > div").evaluateAll(items => items.map(item => item.getBoundingClientRect().bottom));
+  expect(bottoms).toHaveLength(2);
+  expect(Math.abs(bottoms[0] - bottoms[1])).toBeLessThanOrEqual(1);
 });

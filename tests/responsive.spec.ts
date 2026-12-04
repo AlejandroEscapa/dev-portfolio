@@ -20,7 +20,7 @@ for (const [width, height] of sizes) for (const lang of ["en", "es"]) {
         const issues: string[] = [];
         for (const item of main.querySelectorAll<HTMLElement>("h1,h2,h3,h4,p,li,a.button,button")) {
           if (item.closest('[aria-hidden="true"]')) continue;
-          // Horizontal scrollers (the mobile tools gallery) keep cards past the edge on purpose: they are reached by scrolling.
+          // Horizontal scrollers keep cards past the edge on purpose: they are reached by scrolling.
           let scroller = item.parentElement;
           while (scroller && scroller !== main && !(["auto", "scroll"].includes(getComputedStyle(scroller).overflowX) && scroller.scrollWidth > scroller.clientWidth)) scroller = scroller.parentElement;
           if (scroller && scroller !== main) continue;

@@ -14,7 +14,7 @@
 .button-quiet:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 
 .project-visual { min-width: 0; align-self: stretch; display: grid; align-content: center; gap: .75rem; padding: clamp(20px, 3vw, 48px); background: hsl(var(--card)); }
-.project-showcase .case-gallery { min-width: 0; overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: #fff; touch-action: pan-y; }
+.project-showcase .case-gallery { min-width: 0; overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: #fff; /* white on purpose: screenshots keep their own white page, not Hoja paper */ touch-action: pan-y; }
 .project-showcase .case-gallery:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
 .project-media-note { max-width: 65ch; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; }
 .gallery-slide { width: 100%; }
@@ -53,10 +53,10 @@
 .project-diagram svg { display: block; width: 100%; height: auto; }
 .project-diagram-tall { display: none !important; max-width: 24rem; margin-inline: auto; }
 .diagram-box { rx: 0; fill: hsl(var(--card)); stroke: hsl(var(--foreground)); stroke-width: 1; }
-.diagram-box--copilot { stroke: hsl(var(--primary)); stroke-width: 1.5; }
+.diagram-box--copilot { stroke: hsl(var(--foreground)); stroke-width: 1.5; }
 .diagram-title { fill: hsl(var(--foreground)); font: 600 17px/1 var(--font-sans); }
 .diagram-line { fill: hsl(var(--muted-foreground)); font: 400 14px/1 var(--font-sans); }
-.diagram-arrow { fill: none; stroke: hsl(var(--primary)); stroke-width: 1.6; stroke-linecap: round; }
+.diagram-arrow { fill: none; stroke: hsl(var(--foreground)); stroke-width: 1.6; stroke-linecap: round; }
 @container (max-width: 34rem) {
   .project-diagram-wide { display: none !important; }
   .project-diagram-tall { display: block !important; }
@@ -72,7 +72,7 @@
 .project-metadata dt, .project-metadata dd { margin: 0; padding: 10px 0; box-shadow: inset 0 -1px 0 hsl(var(--smoke)); }
 .project-metadata dt { padding-right: 1.5rem; color: hsl(var(--muted-foreground)); font: 500 .875rem/1.6 var(--font-mono); }
 .project-metadata dd { min-width: 0; font-weight: 500; line-height: 1.6; overflow-wrap: anywhere; }
-.project-showcase .case-story { margin: 0; }
+.project-showcase .case-story { margin: 0; overflow-wrap: anywhere; }
 .project-showcase .case-story > h2 { font-size: min(var(--text-section-title), 2.4rem); font-weight: 400; }
 .case-story-intro { max-width: 62ch; margin-top: 1rem; font-size: 1.25rem; line-height: 1.6; text-wrap: pretty; }
 .case-story-note { max-width: 62ch; margin-top: 1rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
@@ -95,7 +95,7 @@
 .case-story-panel .project-metadata dt, .case-story-panel .project-metadata dd { box-shadow: inset 0 -1px 0 hsl(var(--background) / .35); }
 
 .project-next { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: clamp(56px, 8vw, 112px); padding-block: 40px; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
-.project-next b { font: 250 clamp(2.6rem, 7vw, 6rem)/.9 var(--font-display); letter-spacing: -.055em; transition: letter-spacing .4s; }
+.project-next b { overflow-wrap: anywhere; font: 250 clamp(2.6rem, 7vw, 6rem)/.9 var(--font-display); letter-spacing: -.055em; transition: letter-spacing .4s; }
 .project-next:hover b, .project-next:focus-visible b { letter-spacing: -.035em; }
 
 @media (min-width: 1025px) {

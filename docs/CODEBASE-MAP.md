@@ -8,12 +8,12 @@ index.html → src/main.tsx → LanguageProvider → App.tsx.
 
 | Ruta | Página | Función |
 | --- | --- | --- |
-| / y /es | pages/Index.tsx | Hero «Firma de fondo» (`components/HeroSignature.tsx`, que en ≥ 761 px sangra por los bordes y se recorta con la silueta del retrato (`alejandro-hero-mask.webp`), y el retrato recortado `public/images/alejandro-hero-cut-*.webp`; decisiones en `docs/superpowers/specs/hero-signature.md`), catálogo en capítulos (`ProjectChapters`: 01 móvil, 02 personales, 03 IA, con etiqueta lateral fija y filas horizontales) con BD Películas después de Casa Húmedo y filtros por plataforma en URL, herramientas, experiencia, formación y contacto. |
-| /projects y /es/projects | pages/ProjectsArchive.tsx | Filas comparativas por móvil, personales e IA, con resumen ampliado, dos aspectos y hasta tres tecnologías; filtros solo en portada. |
-| /projects/:id y /es/projects/:id | pages/ProjectCase.tsx | Showcase vertical: cabecera editorial, acciones, galería y relato con panel «Cómo funciona». |
+| / y /es | pages/Index.tsx | Diseño «Hoja 001» (spec en `docs/superpowers/specs/2026-12-04-hoja-001-design.md`). Hero con firma tipográfica «Alejandro» sobre «Olivares Escapa», rol y botón «Ver proyectos» (retrato recortado `public/images/alejandro-hero-cut-*.webp`); hoja de proyectos (`ProjectWall`: siete piezas Nº 01–07, filtros por plataforma en URL `?platform=`, celda firmada y ancla `#ai-ecosystem`); `Cinta`; Cómo trabajo (`Tools`, rejilla 2×2, id `stack`); Cómo uso la IA (`AiWorkflow`, bloque `.rules`); Trayectoria (`Experience`, dos columnas); Formación y Certificaciones (`Education`); Hablemos (formulario `mailto:`); `SiteFooter`. |
+| /projects y /es/projects | pages/ProjectsArchive.tsx | Una `ProjectWall` por grupo (móvil, personales, IA) con el mismo orden del catálogo; filtros solo en portada. |
+| /projects/:id y /es/projects/:id | pages/ProjectCase.tsx | Ficha: columna de datos (Nº, kicker, nombre, resumen, acciones) junto a la galería con marco de hoja; debajo, relato con panel «Cómo funciona», enlace «Siguiente proyecto» y `SiteFooter`. |
 | Resto / ID desconocido | pages/NotFound.tsx | Estado no encontrado. |
 
-App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navegación e idioma. El retorno de detalle depende de origen home/home-ai/archive; entrada directa vuelve al archivo. Revisar restauración/foco al cambiar esos flujos.
+App monta RouteScroll y metadatos de ruta; no hay fondo compartido (Aurora se retiró con Hoja 001). Nav (cinta, cabecera con «escapa», navegación y alternador de idioma «es / en») gestiona navegación e idioma. El retorno de detalle depende de origen home/home-ai/archive; entrada directa vuelve al archivo. Revisar restauración/foco al cambiar esos flujos.
 
 ## Responsabilidades
 
@@ -26,12 +26,15 @@ App monta AuroraBackground, RouteScroll y metadatos de ruta. Nav gestiona navega
 - ProjectGallery.tsx: galería de ancho completo con marco estable, controles integrados, teclado, gesto táctil y preload adyacente; sin controles con cero/un medio. Los logos llevan `role: logo`; la ausencia de medios usa un mensaje honesto.
 - ProjectMedia.tsx: el modo showcase respeta el archivo completo, colores y tamaño nativo; vídeo con controles y sin autoplay. La representación de tarjetas/archivo conserva su comportamiento previo.
 - ProjectStory.tsx: relato estático con descripción, funciones y un panel con la implementación y los datos; dos columnas desde 1025 px, una si falta un grupo. `story.features`, `story.details` y `story.noteKey` determinan las entradas; se omiten grupos vacíos. Añadir títulos y cuerpos en ambos idiomas; no reintroducir contracción.
-- AiWorkflow.tsx: «Cómo uso IA» con flujo, método en tres bandas y enlaces a Copiloto Incidencias y Agent Harness (este con su estado).
-- Tools.tsx: cuatro grupos (móvil/frontend/backend/IA) en rejilla estática con trabajo profesional y proyectos/formación; sin carrusel ni acordeón.
-- Experience.tsx: siete empleos en dos bloques desplegables independientes, ambos abiertos inicialmente, con descripciones bilingües en ambos; desarrollo destacado y trayectoria anterior compacta. Cada empleo lleva un nodo en una línea vertical: verde oscuro los completados y, el actual (`experience-entry--featured`), en `--primary` con halo pulsante solo con movimiento permitido.
-- Education.tsx: dos titulaciones y cuatro credenciales en bento adaptable.
+- ProjectWall.tsx: hoja de piezas numeradas (imagen enmarcada, número gótico y línea de metadatos) usada por portada y archivo; número e inclinación siguen la posición en el catálogo. Los filtros de portada llegan como `children` en su cabecera.
+- Cinta.tsx: banda decorativa (`aria-hidden`) con palabras en Grenze Gotisch; se monta en Nav, antes de Cómo trabajo y en SiteFooter, y se detiene con movimiento reducido.
+- SiteFooter.tsx: pie de una línea con firma, nombre, rol · León y enlaces GitHub, LinkedIn y Email.
+- AiWorkflow.tsx: «Cómo uso la IA»: bloque oscuro con flujo de tres pasos, tres piezas de método y frase firmada. No enlaza casos.
+- Tools.tsx: «Cómo trabajo»: cuatro celdas (móvil, web, datos, IA) en rejilla 2×2 del mismo alto, estática, con listas «en el trabajo» y «en proyectos».
+- Experience.tsx: siete empleos en dos columnas abiertas de igual altura (desarrollo de software y antes del desarrollo), sin acordeones; el empleo actual lleva el distintivo «ahora» en la línea del nombre.
+- Education.tsx: Formación (dos titulaciones) y Certificaciones (cuatro credenciales, cada una con su `h2`); cada una enlaza a «Ver credencial» salvo BIG School, sin URL verificada.
 - index.css y styles/tokens/: presentación y valores fuente. Desde 1025 px, `html` usa una base del 90 %; textos de 12 px o más y botones de 44 px o más (`tests/desktop-scale.spec.ts`). scripts/build-tokens.mjs genera styles/generated; no editar artefactos a mano.
-- styles/project-showcase.css: estilos cargados con la ruta de detalle y limitados a `.project-showcase`; reduce Aurora solo en esa vista y elimina filtros/recortes heredados sobre sus imágenes.
+- styles/project-showcase.css: estilos cargados con la ruta de detalle y limitados a `.project-showcase`; eliminan filtros/recortes heredados sobre sus imágenes y fijan el marco de hoja de la galería.
 - lib/route-metadata.ts, App.tsx, index.html y vite.config.ts: metadatos y HTML por ruta generado en build. `og:image`/`twitter:image` = `public/og-image.jpg`. Las tarjetas de portada navegan con `viewTransition`; el CSS la anula con reduced-motion.
 - Favicon: `public/favicon.png`, exportado de la firma vectorial `public/favicon.svg`, solo trazos sobre fondo transparente. Los títulos de pestaña y metadatos usan un guion corto como separador.
 - La credencial de Elev8 utiliza `aula.elev8.school/cert/1940306502CF`.

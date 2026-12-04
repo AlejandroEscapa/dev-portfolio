@@ -78,26 +78,32 @@ portfolio owner asks to change that configuration.
   layouts down to 320px, and `prefers-reduced-motion` behavior.
 - Keep route and locale state usable on direct navigation, reload, and browser
   history.
-- The archive uses rectangular editorial rows. Preserve catalog and keyboard
-  order, filters, incomplete groups, and the responsive layout.
-- Experience uses two independent editorial accordion chapters, both initially open,
-  with featured development and compact previous experience; each job has a node on a
-  vertical line (current job highlighted); certifications use a two-column grid that stacks on narrow screens.
+- Visual direction is «Hoja 001» (spec: `docs/superpowers/specs/2026-12-04-hoja-001-design.md`): flat paper, 1 px ink
+  lines, no radii and no blurred shadows. Red (`--primary`) is reserved for actions and the «ahora» badge.
+- Projects are a «sheet» (`ProjectWall`): numbered pieces (Nº 01–07) in black and white, slightly tilted, that regain
+  color and straighten on hover or focus. The home closes the sheet with a signed cell and keeps the platform filters in
+  the URL (`?platform=`); `/projects` shows one sheet per group (mobile, personal, AI). Preserve catalog and keyboard
+  order, filters, and the layout down to 320px.
+- Three decorative cintas (`Cinta`, `aria-hidden`) run under the top bar, before «Cómo trabajo» and in the footer; they
+  stop under `prefers-reduced-motion`.
+- «Cómo trabajo» is a static 2×2 grid of four equal cells, not interactive. «Cómo uso la IA» is a dark block with three
+  steps and three method pieces; it does not link to project cases.
+- Experience («Trayectoria») is two open columns of equal height, software development and before software, with no
+  accordions; each job has a node on a vertical line and the «ahora» badge sits on the same line as Creators Co.
+- Education and Certifications are two sections, each with its own `h2`. Every certification links to «Ver credencial»
+  except BIG School, which has no verified URL: it shows the unavailable state until the owner provides one.
+- The language is switched with the text «es / en», without flags. Section titles are only the `h2`, with no copy beside them.
 - Project detail back navigation depends on its origin; preserve the direct-link
   fallback to the archive and the scroll restoration in `RouteScroll`.
 - Do not reintroduce the former desktop-shell portfolio (dock, terminal,
   Spotlight, CRT overlay, 3D hero, or window chrome) unless the owner requests
-  it.
+  it. Aurora and the signature hero were retired with Hoja 001; unused assets in
+  `public/` stay.
 
 ## Release boundary
 
-Only the green editorial design (audit phases F1–F4) is valid. Check the active
-branch before editing or launching dev. Releases must follow the scope of the
-owner's authorization; do not infer permission from a historical plan.
+The valid design is Hoja 001, developed on `feat/hoja-001` (dev server on port 8081; `main` keeps 8080) until the owner
+decides how to integrate it. Check the active branch before editing or launching dev. Releases must follow the scope of
+the owner's authorization; do not infer permission from a historical plan.
 
-## Shared background
-
-`src/components/background/AuroraBackground.tsx` is mounted by App across routes.
-Its decorative layers use semantic primary colors, passive scroll coalesced via
-requestAnimationFrame, and respect reduced motion. Styles live in `src/index.css`.
 Current verification limits and media provenance are in `docs/CODEBASE-MAP.md`.
