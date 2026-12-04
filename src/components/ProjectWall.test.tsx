@@ -37,8 +37,23 @@ describe("ProjectWall", () => {
     expect(screen.getByText(`7 ${en["projects.count_other"]}`)).toBeInTheDocument();
   });
 
+  it("uses the singular count label when there is one project", () => {
+    renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 1)} title="Sheet" origin="archive" />);
+    expect(screen.getByText(`1 ${en["projects.count_one"]}`)).toBeInTheDocument();
+  });
+
+  it("shows the signed cell only without a platform filter, with a translated mark", () => {
+    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="all" signed />);
+    expect(screen.getByText(en["projects.sheet_mark"])).toBeInTheDocument();
+    expect(en["projects.sheet_mark"]).toBe("Sheet 001");
+    expect(translations.es["projects.sheet_mark"]).toBe("Hoja 001");
+    unmount();
+    renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 2)} title="Sheet" origin="home" filter="iOS" signed />);
+    expect(screen.queryByText(en["projects.sheet_note"])).not.toBeInTheDocument();
+  });
+
   it("renders children in the header and the signed cell only when signed", () => {
-    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" signed><button>filter</button></ProjectWall>);
+    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="all" signed><button>filter</button></ProjectWall>);
     expect(screen.getByRole("button", { name: "filter" })).toBeInTheDocument();
     expect(screen.getByText(en["projects.sheet_note"])).toBeInTheDocument();
     unmount();

@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { featuredCaseStudies } from "@/data/case-studies";
 import { ProjectWall } from "@/components/ProjectWall";
 import { Experience } from "@/components/Experience";
+import { Cinta } from "@/components/Cinta";
 import { Tools } from "@/components/Tools";
 import { AiWorkflow } from "@/components/AiWorkflow";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -59,12 +60,12 @@ const Index = () => {
         </ProjectWall>
       </section>
 
-      <section className="section-wrap split-section" id="stack">
+      <Cinta words={[t("section.stack"), "Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server"]} variant="slow" />
+      <section className="wrap como-section" id="stack">
         <h2>{t("section.stack")}</h2>
-        <p className="section-intro">{t("stack.intro")}</p>
         <Tools />
-        <AiWorkflow />
       </section>
+      <AiWorkflow />
 
       <section className="section-wrap story-section" id="experience">
         <Experience />

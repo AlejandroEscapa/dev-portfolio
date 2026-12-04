@@ -24,7 +24,7 @@ export function ProjectWall({ projects, title, origin, filter, signed = false, c
   return <div className="wall">
     <div className="wall-head">
       <Title className="wall-title">{title}</Title>
-      <span className="label">{projects.length} {t("projects.count_other")}</span>
+      <span className="label">{projects.length} {t(projects.length === 1 ? "projects.count_one" : "projects.count_other")}</span>
       {children}
     </div>
     <div className="pieces">
@@ -39,8 +39,8 @@ export function ProjectWall({ projects, title, origin, filter, signed = false, c
           <span className="piece-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {project.technologies.slice(0, 2).join(", ")}{project.status && ` · ${t("case.status.development")}`}</span>
         </Link>;
       })}
-      {signed && <div className="piece-signed">
-        <span className="piece-signed-title">Hoja 001</span>
+      {signed && filter === "all" && <div className="piece-signed">
+        <span className="piece-signed-title">{t("projects.sheet_mark")}</span>
         <p>{t("projects.sheet_note")}</p>
         <span className="piece-signed-signature" aria-hidden="true">Alejandro</span>
       </div>}
