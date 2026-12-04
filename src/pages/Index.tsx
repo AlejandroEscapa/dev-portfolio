@@ -1,11 +1,11 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
 import type { FormEvent } from "react";
-import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
-import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy, type ProjectGroup } from "@/data/case-studies";
-import { ProjectMedia } from "@/components/ProjectMedia";
+import { featuredCaseStudies } from "@/data/case-studies";
+import { ProjectWall } from "@/components/ProjectWall";
 import { Experience } from "@/components/Experience";
 import { Tools } from "@/components/Tools";
 import { AiWorkflow } from "@/components/AiWorkflow";
@@ -13,36 +13,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
-
-const chapterOrder: ProjectGroup[] = ["mobile", "personal", "ai"];
-
-// Home catalogue: one chapter per context (same groups as the archive), each with
-// a fixed number and a sticky label beside compact horizontal rows.
-function ProjectChapters({ projects, origin, filter }: { projects: CaseStudy[]; origin: "home" | "home-ai"; filter: string }) {
-  const { t } = useLanguage();
-  const chapters = chapterOrder.map(group => ({ group, items: projects.filter(project => projectGroup(project) === group) })).filter(chapter => chapter.items.length > 0);
-  return <div className="project-chapters editorial-projects">
-    {chapters.map(({ group, items }) => <section className="project-chapter" key={group} aria-labelledby={`project-chapter-${group}`}>
-      <header className="project-chapter-label">
-        <span className="project-chapter-number" aria-hidden="true">{String(chapterOrder.indexOf(group) + 1).padStart(2, "0")}</span>
-        <h3 id={`project-chapter-${group}`}>{t(projectGroupTitleKey[group])}</h3>
-        <p>{items.length} {t(items.length === 1 ? "projects.count_one" : "projects.count_other")}</p>
-      </header>
-      <div className="project-chapter-rows">
-        {items.map(project => <Link className="project-card project-row" key={project.id} viewTransition to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
-          <ProjectMedia project={project} preview />
-          <div className="project-card-copy">
-            <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && <span> · {t("case.status.development")}</span>}</p>
-            <h4>{t(project.nameKey)}<ArrowRight aria-hidden="true" className="card-arrow" size={18} /></h4>
-            <p className="project-card-line">{t(project.summaryKey)}</p>
-            <ul className="project-card-tech" aria-label={t("case.technologies")}>{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
-          </div>
-        </Link>)}
-      </div>
-    </section>)}
-  </div>;
-}
-
 
 const Index = () => {
   const { t } = useLanguage();
@@ -79,13 +49,14 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="section-wrap section-block projects-section" id="projects">
-        <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects">{t("section.view_projects")}<ArrowRight size={17} /></Link></div>
+      <section className="wrap projects-section" id="projects">
+        <h2>{t("section.my_projects")}</h2>
+        <span id="ai-ecosystem" />
+        <ProjectWall signed title={t("projects.sheet")} origin="home" filter={platform} projects={visibleProjects}>
         <div className="archive-filters" role="group" aria-label={t("archive.filter_label")}>
           {filters.map(filter => <button key={filter} type="button" aria-pressed={platform === filter} onClick={() => setPlatform(filter)}>{filter === "all" ? t("archive.filter_all") : filter === "AI" ? t("archive.filter_ai") : filter}</button>)}
         </div>
-        <span id="ai-ecosystem" />
-        <ProjectChapters projects={visibleProjects} origin="home" filter={platform} />
+        </ProjectWall>
       </section>
 
       <section className="section-wrap split-section" id="stack">
