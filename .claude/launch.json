@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 8080 },
+    { "name": "hoja-001", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "../dev-portfolio-hoja-001", "run", "dev", "--", "--port", "8081", "--strictPort"], "port": 8081 },
+    { "name": "maquetas", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8091", "--bind", "127.0.0.1"], "port": 8091 }
+  ]
+}
