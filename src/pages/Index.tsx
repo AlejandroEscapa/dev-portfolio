@@ -67,7 +67,7 @@ const Index = () => {
       </section>
       <AiWorkflow />
 
-      <section className="section-wrap story-section" id="experience">
+      <section className="wrap story-section" id="experience">
         <Experience />
       </section>
 

@@ -162,3 +162,22 @@
   .rules-flow, .rules-method { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .rules-flow li { box-shadow: none; margin: 0; padding: 0; }
 }
+
+/* ── Trayectoria ── */
+.story-section { padding-block: clamp(48px, 7vw, 96px); display: grid; gap: clamp(24px, 3vw, 44px); }
+.rec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: stretch; }
+.rec > div { display: flex; flex-direction: column; }
+.rec h3 { font-weight: 400; font-size: 1.7rem; letter-spacing: -.035em; padding-bottom: 12px; box-shadow: inset 0 -2px 0 hsl(var(--foreground)); }
+.rec ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; flex: 1; }
+.rec li { flex: 1; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 4px 20px; align-content: start; padding: 18px 0; box-shadow: inset 0 -1px 0 hsl(var(--smoke)); }
+.rec time { font: 500 .875rem/1.6 var(--font-mono); color: hsl(var(--muted-foreground)); padding-top: 4px; }
+.rec h4 { font: 500 1.25rem/1.15 var(--font-display); letter-spacing: -.025em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rec .now { font: 600 .875rem/1 var(--font-mono); letter-spacing: .02em; color: #fff; background: hsl(var(--primary)); padding: 4px 6px; }
+.rec .role { grid-column: 2; font-size: 1rem; color: hsl(var(--muted-foreground)); }
+.rec li p { grid-column: 2; font-size: 1rem; margin-top: 6px; }
+.rec li .t { grid-column: 2; font: 500 .875rem/1.5 var(--font-mono); color: hsl(var(--muted-foreground)); margin-top: 6px; }
+@media (max-width: 860px) { .rec { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .rec li { grid-template-columns: minmax(0, 1fr); }
+  .rec li p, .rec li .t, .rec .role { grid-column: 1; }
+}
