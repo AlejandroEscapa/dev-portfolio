@@ -364,7 +364,7 @@ test("experience remains readable on a narrow screen", async ({ page }) => {
 
 test("detail return follows its origin and direct links fall back to the archive", async ({ page }) => {
   await page.goto("/#projects");
-  await page.locator(".project-grid").getByRole("link", { name: /GameVision/ }).click();
+  await page.locator(".project-chapters").getByRole("link", { name: /GameVision/ }).click();
   await expect(page.locator(".case-page .project-meta")).toHaveCount(0);
   await page.locator(".case-page .back-link").click();
   await expect(page).toHaveURL(/\/#projects$/);

@@ -14,7 +14,7 @@ Quedan **marcados, no en curso**. No se abren fases nuevas ni se amplía el alca
 ## Decisiones vigentes (no reabrir)
 
 - Ecosistema IA = Copiloto + AE Agent Harness. Orden común home y archivo: `displayOrder` en `src/data/case-studies.ts`.
-- Tarjeta estándar única, 2 columnas, 1 en móvil. Casos sin captura usan `ProjectDiagram`.
+- Portada: catálogo en capítulos (móvil, personales, IA) con filas horizontales; el archivo mantiene filas detalladas. Casos sin captura usan `ProjectDiagram`. Maquetas en `docs/maquetas/`.
 - `shape: "mobile"` en `ProjectMedia`; el CSS depende de `data-shape="mobile"`, no de nombres de fichero.
 - Los logos siguen siendo la primera diapositiva de las galerías de las tres apps (los tests lo esperan). Decisión abierta: empezar por una captura.
 
