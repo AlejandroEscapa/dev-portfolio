@@ -1,19 +1,29 @@
 {
   "$description": "Theme-invariant typography: font families + the display scale + tracking. Fonts self-hosted via @fontsource-variable (imported in main.tsx). The scale exists so sections stop inventing their own clamp(): text-* tokens are emitted into Tailwind's --text-* namespace (utilities text-display/text-h1/...) and tracking-* into --tracking-*. Line-heights stay utilities on purpose.",
   "font-display": {
-    "$value": "\"Space Grotesk Variable\", \"Space Grotesk\", system-ui, sans-serif",
+    "$value": "\"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", system-ui, sans-serif",
     "$type": "fontFamily",
-    "$description": "Editorial headings and display text."
+    "$description": "Wordmark and headings."
   },
   "font-sans": {
-    "$value": "\"Geist Variable\", \"Geist\", system-ui, sans-serif",
+    "$value": "\"Inter Variable\", \"Inter\", system-ui, sans-serif",
     "$type": "fontFamily",
-    "$description": "Body, navigation and interface text."
+    "$description": "Body and interface text."
   },
   "font-mono": {
-    "$value": "\"Geist Mono Variable\", \"Geist Mono\", ui-monospace, monospace",
+    "$value": "\"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, monospace",
     "$type": "fontFamily",
-    "$description": "Technical labels and compact metadata."
+    "$description": "Technical labels and metadata."
+  },
+  "font-gothic": {
+    "$value": "\"Grenze Gotisch\", serif",
+    "$type": "fontFamily",
+    "$description": "Blackletter accents (weight 600 only)."
+  },
+  "font-signature": {
+    "$value": "\"Mrs Saint Delafield\", cursive",
+    "$type": "fontFamily",
+    "$description": "Handwritten signature."
   },
   "text-display": {
     "$value": "clamp(3rem, 7.5vw, 4.25rem)",

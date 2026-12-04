@@ -2,9 +2,11 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import "./index.css";
-import "@fontsource-variable/geist";
-import "@fontsource-variable/geist-mono";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/grenze-gotisch/600.css";
+import "@fontsource/mrs-saint-delafield";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { browserLanguages, readStoredLang, resolveEntryPath } from "@/lib/locale";
 
