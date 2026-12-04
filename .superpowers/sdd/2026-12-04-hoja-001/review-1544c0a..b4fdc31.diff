@@ -1,0 +1,390 @@
+# Review package: 1544c0a..HEAD
+
+## Commits
+b4fdc31 Pasa la trayectoria a dos columnas iguales
+
+## Files changed
+ src/components/Experience.test.tsx | 66 ++++++++++++++++++++++----------------
+ src/components/Experience.tsx      | 64 +++++++++++++-----------------------
+ src/i18n/translations.ts           | 30 +++++++++--------
+ src/index.css                      | 19 +++++++++++
+ src/pages/Index.tsx                |  2 +-
+ 5 files changed, 96 insertions(+), 85 deletions(-)
+
+## Diff
+diff --git a/src/components/Experience.test.tsx b/src/components/Experience.test.tsx
+index cf8682c..568f600 100644
+--- a/src/components/Experience.test.tsx
++++ b/src/components/Experience.test.tsx
+@@ -1,37 +1,47 @@
+-import { fireEvent, render, screen, within } from "@testing-library/react";
++import { render, screen, within } from "@testing-library/react";
+ import { describe, expect, it } from "vitest";
+ import { LanguageProvider } from "@/context/LanguageContext";
++import { translations } from "@/i18n/translations";
+ import { Experience } from "./Experience";
+ 
++const t = (key: string) => translations.en[key];
++const setup = () => render(<LanguageProvider><Experience /></LanguageProvider>);
++
+ describe("experience", () => {
+-  it("starts both chapters open and toggles each independently", () => {
+-    render(<LanguageProvider><Experience /></LanguageProvider>);
+-    const development = screen.getByRole("button", { name: "Software development" });
+-    const previous = screen.getByRole("button", { name: "Before software" });
+-    expect(development).toHaveAttribute("aria-expanded", "true");
+-    expect(previous).toHaveAttribute("aria-expanded", "true");
+-    expect(within(screen.getByRole("list", { name: "Software development" })).getAllByRole("article")).toHaveLength(3);
+-    expect(within(screen.getByRole("list", { name: "Before software" })).getAllByRole("article")).toHaveLength(4);
+-    fireEvent.click(previous);
+-    expect(previous).toHaveAttribute("aria-expanded", "false");
+-    expect(development).toHaveAttribute("aria-expanded", "true");
+-    fireEvent.click(previous);
+-    fireEvent.click(development);
+-    expect(previous).toHaveAttribute("aria-expanded", "true");
+-    expect(development).toHaveAttribute("aria-expanded", "false");
++  it("shows the heading without an intro", () => {
++    setup();
++    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(t("story.heading"));
++    expect(screen.queryByText(t("experience.intro"))).toBeNull();
++  });
++  it("has two column headings in order", () => {
++    setup();
++    const h3 = screen.getAllByRole("heading", { level: 3 });
++    expect(h3.map(h => h.textContent)).toEqual([t("experience.development"), t("experience.previous")]);
++  });
++  it("splits jobs into two ordered lists", () => {
++    const { container } = setup();
++    const [dev, prev] = Array.from(container.querySelectorAll("ol"));
++    const orgs = (ol: Element) => Array.from(ol.querySelectorAll("h4")).map(h => h.firstChild?.textContent);
++    expect(orgs(dev)).toEqual(["Creators Co.", "MAS Ingeniería", "Leasba"]);
++    expect(orgs(prev)).toEqual(["Udon Asian Food", "Pez Tomillo SL", "Alsea", "Hilton Foods"]);
++  });
++  it("marks the current job with a now badge", () => {
++    const { container } = setup();
++    const h4 = container.querySelector("ol h4") as HTMLElement;
++    expect(h4).toHaveTextContent("Creators Co.");
++    expect(h4.querySelector(".now")).toHaveTextContent(t("experience.now"));
++    expect(container.querySelectorAll(".now")).toHaveLength(1);
+   });
+-  it("shows no skill badges for previous roles", () => {
+-    render(<LanguageProvider><Experience /></LanguageProvider>);
+-    for (const article of within(screen.getByRole("list", { name: "Before software" })).getAllByRole("article")) expect(within(article).queryByRole("list")).toBeNull();
++  it("has no buttons or hidden content", () => {
++    const { container } = setup();
++    expect(screen.queryAllByRole("button")).toHaveLength(0);
++    expect(container.querySelector("[hidden]")).toBeNull();
+   });
+-  it("moves focus between chapter buttons with arrow keys", () => {
+-    render(<LanguageProvider><Experience /></LanguageProvider>);
+-    const development = screen.getByRole("button", { name: "Software development" });
+-    const previous = screen.getByRole("button", { name: "Before software" });
+-    development.focus();
+-    fireEvent.keyDown(development, { key: "ArrowDown" });
+-    expect(previous).toHaveFocus();
+-    fireEvent.keyDown(previous, { key: "Home" });
+-    expect(development).toHaveFocus();
++  it("lists development technologies lowercased and joined", () => {
++    const { container } = setup();
++    const [dev, prev] = Array.from(container.querySelectorAll("ol"));
++    const first = within(dev as HTMLElement).getAllByRole("listitem")[0];
++    expect(first).toHaveTextContent("php · laravel · android · sql server · mysql");
++    expect(prev.querySelectorAll(".t")).toHaveLength(0);
+   });
+ });
+diff --git a/src/components/Experience.tsx b/src/components/Experience.tsx
+index 02bf3c5..d69f0fb 100644
+--- a/src/components/Experience.tsx
++++ b/src/components/Experience.tsx
+@@ -1,56 +1,36 @@
+-import { useState } from "react";
+-import { ChevronDown } from "lucide-react";
+ import { useLanguage } from "@/context/LanguageContext";
+ 
+ const experience = [
+-  { id: "creators", organization: "Creators Co.", technologies: ["PHP", "Laravel", "Android", "SQL Server", "MySQL"], software: true },
+-  { id: "mas", organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"], software: true },
+-  { id: "udon", organization: "Udon Asian Food", technologies: [], software: false },
+-  { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false },
+-  { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL", "Java"], software: true },
+-  { id: "alsea", organization: "Alsea", technologies: [], software: false },
+-  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false },
++  { id: "creators", organization: "Creators Co.", technologies: ["PHP", "Laravel", "Android", "SQL Server", "MySQL"], software: true, current: true },
++  { id: "mas", organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"], software: true, current: false },
++  { id: "udon", organization: "Udon Asian Food", technologies: [], software: false, current: false },
++  { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false, current: false },
++  { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL", "Java"], software: true, current: false },
++  { id: "alsea", organization: "Alsea", technologies: [], software: false, current: false },
++  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false, current: false },
+ ];
+ 
+-function ExperienceList({ items, label, compact = false }: { items: typeof experience; label: string; compact?: boolean }) {
++function Column({ title, items }: { title: string; items: typeof experience }) {
+   const { t } = useLanguage();
+-  return <ol className={compact ? "experience-list experience-list--previous" : "experience-list"} aria-label={label}>{items.map(item => <li key={item.id} className={`experience-entry${item.id === "creators" ? " experience-entry--featured" : ""}`}>
+-    <article><div className="experience-entry-header"><h4>{t(`experience.${item.id}.role`)}</h4><div className="experience-entry-meta"><p className="experience-organization">{item.organization}</p><p className="experience-period">{t(`experience.${item.id}.period`)}</p></div></div><p>{t(`experience.${item.id}.detail`)}</p>
+-      {item.technologies.length > 0 && <ul className="technology-list">{item.technologies.map(technology => <li key={technology}>{item.software ? technology : t(`experience.skill.${technology}`)}</li>)}</ul>}
+-    </article>
+-  </li>)}</ol>;
++  return <div>
++    <h3>{title}</h3>
++    <ol aria-label={title}>{items.map(item => <li key={item.id}>
++      <time>{t(`experience.${item.id}.period`)}</time>
++      <h4>{item.organization}{item.current && <span className="now">{t("experience.now")}</span>}</h4>
++      <span className="role">{t(`experience.${item.id}.role`)}</span>
++      <p>{t(`experience.${item.id}.detail`)}</p>
++      {item.software && <div className="t">{item.technologies.join(" · ").toLowerCase()}</div>}
++    </li>)}</ol>
++  </div>;
+ }
+ 
+ export function Experience() {
+   const { t } = useLanguage();
+-  const [developmentOpen, setDevelopmentOpen] = useState(true);
+-  const [previousOpen, setPreviousOpen] = useState(true);
+   return <>
+-    <div className="section-heading experience-heading"><h2>{t("story.heading")}</h2></div>
+-    <p className="section-intro">{t("experience.intro")}</p>
+-    <div className="experience-chapters" onKeyDown={event => {
+-      if (!(event.target instanceof HTMLButtonElement) || !event.target.classList.contains("experience-chapter-trigger")) return;
+-      const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".experience-chapter-trigger"));
+-      const index = buttons.indexOf(event.target);
+-      const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : event.key === "ArrowDown" ? (index + 1) % buttons.length : event.key === "ArrowUp" ? (index + buttons.length - 1) % buttons.length : -1;
+-      if (next >= 0) { event.preventDefault(); buttons[next].focus(); }
+-    }}>
+-      <div className="experience-chapter">
+-        <h3><button type="button" className="experience-chapter-trigger" aria-expanded={developmentOpen} aria-controls="experience-development" data-state={developmentOpen ? "open" : "closed"} onClick={() => setDevelopmentOpen(open => !open)}>
+-          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.development")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.development.summary")}</span><span className="experience-chapter-preview" aria-hidden="true">Creators Co. · MAS Ingeniería · Leasba</span></span><ChevronDown size={22} aria-hidden="true" />
+-        </button></h3>
+-        <div id="experience-development" className="experience-chapter-content" data-state={developmentOpen ? "open" : "closed"} hidden={!developmentOpen}>
+-          <ExperienceList items={experience.filter(item => item.software)} label={t("experience.development")} />
+-        </div>
+-      </div>
+-      <div className="experience-chapter">
+-        <h3><button type="button" className="experience-chapter-trigger" aria-expanded={previousOpen} aria-controls="experience-previous" data-state={previousOpen ? "open" : "closed"} onClick={() => setPreviousOpen(open => !open)}>
+-          <span className="experience-chapter-copy"><span className="experience-chapter-title">{t("experience.previous")}</span><span className="experience-chapter-summary" aria-hidden="true">{t("experience.category.kitchen")} · {t("experience.category.logistics")}</span><span className="experience-chapter-preview" aria-hidden="true">Udon · Pez Tomillo · Alsea · Hilton Foods</span></span><ChevronDown size={22} aria-hidden="true" />
+-        </button></h3>
+-        <div id="experience-previous" className="experience-chapter-content experience-chapter-content--previous" data-state={previousOpen ? "open" : "closed"} hidden={!previousOpen}>
+-          <ExperienceList items={experience.filter(item => !item.software)} label={t("experience.previous")} compact />
+-        </div>
+-      </div>
++    <h2>{t("story.heading")}</h2>
++    <div className="rec">
++      <Column title={t("experience.development")} items={experience.filter(item => item.software)} />
++      <Column title={t("experience.previous")} items={experience.filter(item => !item.software)} />
+     </div>
+   </>;
+ }
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index bd7fdfc..002a73c 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -173,32 +173,33 @@ export const translations: Record<Lang, Translations> = {
+     "not_found.home": "Back to home",
+     "not_found.projects": "View projects",
+     "footer.location": "León",
+     "cinta.software": "Software development",
+     "footer.links": "Links",
+     "experience.skill.teamwork": "Teamwork",
+     "experience.skill.discipline": "Discipline",
+     "experience.skill.pressure": "Working under pressure",
+     "experience.skill.warehouse": "Warehouse",
+     "experience.skill.logistics": "Logistics",
++    "experience.now": "now",
+     "experience.development": "Software development",
+     "experience.previous": "Before software",
+     "experience.intro": "Three stages in software: ERP with Business Central, Angular frontend and a warehouse system in production. Before that, three years in hospitality while funding my education.",
+     "experience.category.development": "Development",
+     "experience.category.development.summary": "Software, interfaces and integrations.",
+     "experience.category.kitchen": "Kitchen",
+     "experience.category.kitchen.summary": "Three years alongside my studies.",
+     "experience.category.logistics": "Logistics",
+     "experience.category.logistics.summary": "Warehouse work in the Netherlands.",
+     "experience.hilton.role": "Warehouse worker",
+     "experience.hilton.period": "10/2018 — 01/2019",
+-    "experience.hilton.detail": "My first professional experience took me to Zaandam, the Netherlands, where I worked in a warehouse.",
++    "experience.hilton.detail": "My first job, in a warehouse in Zaandam (Netherlands).",
+     "experience.full": "View full experience",
+     "experience.full_label": "Full experience",
+     "experience.categories": "Back to categories",
+     "experience.present": "Present",
+     "experience.education": "Education",
+     "case.demo": "View demo",
+     "case.bdpeliculas.detail": "I built a tool that imports IMDb ratings, fills in missing details with TMDB and OMDb, and generates a web dashboard from SQLite. In the demo, you can browse sample titles and see what drives each recommendation.",
+     "case.casahumedo.detail": "Casa Húmedo is a personal restaurant website concept bringing together an introduction, a food philosophy, a menu and a location. It includes a form for selecting a date, time and party size, built with Next.js and TypeScript.",
+     "case.sync.detail": "Sync is a personal Android application in development that brings Health Connect data together in dashboards, trends and weekly summaries. It uses a local rule engine to analyse activity and rest patterns. AI coaching is planned for a later phase.",
+     "tools.context.work": "at work",
+@@ -239,36 +240,36 @@ export const translations: Record<Lang, Translations> = {
+     "credential.scrum.date": "03/2026",
+     "credential.scrum.description": "User stories, backlog management and sprint planning with Agile and Scrum.",
+     "credential.ibm.title": "Artificial Intelligence Fundamentals",
+     "credential.ibm.date": "02/2026",
+     "credential.ibm.description": "Foundations of machine learning, neural networks, language processing, computer vision and AI ethics.",
+     "education.mobile.period": "01/2024 — 03/2026",
+     "education.dam": "Multiplatform Application Development · IES San Andrés",
+     "education.dam.period": "11/2021 — 05/2023",
+     "experience.creators.role": "Software Developer",
+     "experience.creators.period": "07/2026 — Present",
+-    "experience.creators.detail": "I maintain the warehouse system with PHP and Laravel, work with SQL Server and MySQL, and develop apps for industrial Android handhelds. I investigate incidents by tracing what happens between the terminal, the web panel and the database.",
++    "experience.creators.detail": "I maintain the warehouse system with Laravel and SQL Server and build apps for industrial Android handhelds.",
+     "experience.mas.role": "Frontend Developer · Internship",
+     "experience.mas.period": "03/2026 — 06/2026",
+-    "experience.mas.detail": "I built the Angular interface for a touchscreen vending kiosk. I worked with the backend team on API contracts and with the product team on how people would use the kiosk.",
++    "experience.mas.detail": "Angular interface for a touchscreen vending kiosk, with API contracts agreed with backend.",
+     "experience.udon.role": "Sous chef",
+     "experience.udon.period": "03/2025 — 01/2026",
+-    "experience.udon.detail": "Worked as sous chef in León while completing my master's in mobile development, balancing both commitments.",
++    "experience.udon.detail": "In León, while finishing my master's.",
+     "experience.pez.role": "Sous chef",
+     "experience.pez.period": "03/2024 — 08/2024",
+-    "experience.pez.detail": "Worked as sous chef in Málaga while studying for my master's in mobile development, balancing work and study.",
++    "experience.pez.detail": "In Málaga, while studying for my master's.",
+     "experience.leasba.role": "Backend Developer · Internship",
+     "experience.leasba.period": "03/2023 — 05/2023",
+-    "experience.leasba.detail": "Adapted invoicing and business workflows in Business Central with AL, including occasional Java integrations during my placement.",
++    "experience.leasba.detail": "Invoicing and business flows in Business Central with AL, plus Java integrations.",
+     "experience.alsea.role": "Cook",
+     "experience.alsea.period": "06/2019 — 05/2020",
+-    "experience.alsea.detail": "Worked part-time as a cook in León, gaining experience in hospitality and working as part of a team.",
++    "experience.alsea.detail": "Part-time in León.",
+   },
+   es: {
+     "projects.group.mobile": "Desarrollo móvil · Máster",
+     "projects.group.personal": "Proyectos personales",
+     "projects.count_one": "proyecto",
+     "projects.count_other": "proyectos",
+     "projects.sheet": "Hoja 001 · proyectos",
+     "projects.sheet_mark": "Hoja 001",
+     "projects.sheet_note": "Dos apps del máster, tres proyectos personales y dos sistemas de IA, cada uno con su ficha.",
+     "case.study.title": "Sobre el proyecto",
+@@ -434,32 +435,33 @@ export const translations: Record<Lang, Translations> = {
+     "not_found.home": "Volver al inicio",
+     "not_found.projects": "Ver proyectos",
+     "footer.location": "León",
+     "cinta.software": "Desarrollo de software",
+     "footer.links": "Enlaces",
+     "experience.skill.teamwork": "Trabajo en equipo",
+     "experience.skill.discipline": "Disciplina",
+     "experience.skill.pressure": "Trabajo bajo presión",
+     "experience.skill.warehouse": "Almacén",
+     "experience.skill.logistics": "Logística",
++    "experience.now": "ahora",
+     "experience.development": "Desarrollo de software",
+     "experience.previous": "Antes del desarrollo",
+     "experience.intro": "Tres etapas en desarrollo: ERP con Business Central, frontend con Angular y un sistema de almacén en producción. Antes, tres años en hostelería mientras financiaba mi formación.",
+     "experience.category.development": "Desarrollo",
+     "experience.category.development.summary": "Software, interfaces e integraciones.",
+     "experience.category.kitchen": "Cocina",
+     "experience.category.kitchen.summary": "Tres años compaginando mis estudios.",
+     "experience.category.logistics": "Logística",
+     "experience.category.logistics.summary": "Trabajo de almacén en Holanda.",
+     "experience.hilton.role": "Mozo de almacén",
+     "experience.hilton.period": "10/2018 — 01/2019",
+-    "experience.hilton.detail": "Mi primera experiencia laboral me llevó a Zaandam, Países Bajos, donde trabajé en un almacén.",
++    "experience.hilton.detail": "Mi primer trabajo, en un almacén de Zaandam (Países Bajos).",
+     "experience.full": "Ver experiencia completa",
+     "experience.full_label": "Experiencia completa",
+     "experience.categories": "Volver a categorías",
+     "experience.present": "Actualidad",
+     "experience.education": "Formación",
+     "case.demo": "Ver demo",
+     "case.bdpeliculas.detail": "Creé una herramienta que importa valoraciones de IMDb, completa las fichas con TMDB y OMDb y genera un panel web desde SQLite. En la demo puedes explorar un catálogo de ejemplo y ver en qué se basa cada recomendación.",
+     "case.casahumedo.detail": "Casa Húmedo es un concepto personal de web de restaurante que reúne presentación, filosofía gastronómica, carta y ubicación. Incluye un formulario para seleccionar fecha, hora y número de comensales, desarrollado con Next.js y TypeScript.",
+     "case.sync.detail": "Sync es una aplicación Android personal en desarrollo que reúne datos de Health Connect en paneles, tendencias y resúmenes semanales. Utiliza un motor local de reglas para analizar patrones de actividad y descanso. El coaching con IA está previsto para una fase posterior.",
+     "tools.context.work": "en el trabajo",
+@@ -500,28 +502,28 @@ export const translations: Record<Lang, Translations> = {
+     "credential.scrum.date": "03/2026",
+     "credential.scrum.description": "Historias de usuario, gestión del backlog y planificación de sprints con Agile y Scrum.",
+     "credential.ibm.title": "Artificial Intelligence Fundamentals",
+     "credential.ibm.date": "02/2026",
+     "credential.ibm.description": "Fundamentos de aprendizaje automático, redes neuronales, procesamiento del lenguaje, visión y ética de la IA.",
+     "education.mobile.period": "01/2024 — 03/2026",
+     "education.dam": "Desarrollo de Aplicaciones Multiplataforma · IES San Andrés",
+     "education.dam.period": "11/2021 — 05/2023",
+     "experience.creators.role": "Desarrollador de software",
+     "experience.creators.period": "07/2026 — actualidad",
+-    "experience.creators.detail": "Mantengo el sistema de almacén con PHP y Laravel, trabajo con SQL Server y MySQL y desarrollo aplicaciones para terminales Android industriales. Para investigar una incidencia, sigo lo que ocurre entre el terminal, el panel web y la base de datos.",
++    "experience.creators.detail": "Mantengo el sistema de almacén con Laravel y SQL Server y desarrollo apps para terminales Android industriales.",
+     "experience.mas.role": "Desarrollador frontend · Prácticas",
+     "experience.mas.period": "03/2026 — 06/2026",
+-    "experience.mas.detail": "Desarrollé la interfaz Angular de un kiosco táctil de vending. Colaboré con backend en los contratos de API y con producto en los recorridos de uso del kiosco.",
++    "experience.mas.detail": "Interfaz Angular de un kiosco táctil de vending, con los contratos de API junto a backend.",
+     "experience.udon.role": "Segundo de cocina",
+     "experience.udon.period": "03/2025 — 01/2026",
+-    "experience.udon.detail": "Trabajé como segundo de cocina en León mientras terminaba el máster de desarrollo móvil y compaginaba ambas responsabilidades.",
++    "experience.udon.detail": "En León, mientras terminaba el máster.",
+     "experience.pez.role": "Segundo de cocina",
+     "experience.pez.period": "03/2024 — 08/2024",
+-    "experience.pez.detail": "Fui segundo de cocina en Málaga mientras cursaba el máster de desarrollo móvil, compaginando el trabajo con los estudios.",
++    "experience.pez.detail": "En Málaga, mientras cursaba el máster.",
+     "experience.leasba.role": "Desarrollador backend · Prácticas",
+     "experience.leasba.period": "03/2023 — 05/2023",
+-    "experience.leasba.detail": "Adapté facturación y flujos de negocio en Business Central con AL, incluyendo integraciones puntuales en Java durante mis prácticas.",
++    "experience.leasba.detail": "Facturación y flujos de negocio en Business Central con AL, e integraciones en Java.",
+     "experience.alsea.role": "Cocinero",
+     "experience.alsea.period": "06/2019 — 05/2020",
+-    "experience.alsea.detail": "Trabajé a tiempo parcial como cocinero en León, donde adquirí experiencia en hostelería y en el trabajo en equipo.",
++    "experience.alsea.detail": "A tiempo parcial en León.",
+   },
+ };
+diff --git a/src/index.css b/src/index.css
+index 74ba40f..36c32e4 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -155,10 +155,29 @@
+ .rules-flow p { color: #CFCBC3; font-size: 1rem; }
+ .rules-method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); margin-top: clamp(48px, 7vw, 96px); padding-top: 28px; box-shadow: inset 0 1px 0 #3A3835; }
+ .rules-method b { display: block; font: 500 1.2rem/1.2 var(--font-display); letter-spacing: -.02em; margin: 6px 0 8px; }
+ .rules-method p { color: #CFCBC3; font-size: .9375rem; max-width: 40ch; }
+ .rules .lab { display: block; font: 500 .875rem/1.3 var(--font-mono); letter-spacing: .02em; color: hsl(var(--smoke)); }
+ .rules-quote { font: 400 clamp(2.4rem, 5vw, 4.6rem)/1 var(--font-signature); color: hsl(var(--background)); margin-top: clamp(40px, 6vw, 72px); max-width: 22ch; }
+ @media (max-width: 860px) {
+   .rules-flow, .rules-method { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+   .rules-flow li { box-shadow: none; margin: 0; padding: 0; }
+ }
++
++/* ── Trayectoria ── */
++.story-section { padding-block: clamp(48px, 7vw, 96px); display: grid; gap: clamp(24px, 3vw, 44px); }
++.rec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: stretch; }
++.rec > div { display: flex; flex-direction: column; }
++.rec h3 { font-weight: 400; font-size: 1.7rem; letter-spacing: -.035em; padding-bottom: 12px; box-shadow: inset 0 -2px 0 hsl(var(--foreground)); }
++.rec ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; flex: 1; }
++.rec li { flex: 1; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 4px 20px; align-content: start; padding: 18px 0; box-shadow: inset 0 -1px 0 hsl(var(--smoke)); }
++.rec time { font: 500 .875rem/1.6 var(--font-mono); color: hsl(var(--muted-foreground)); padding-top: 4px; }
++.rec h4 { font: 500 1.25rem/1.15 var(--font-display); letter-spacing: -.025em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
++.rec .now { font: 600 .875rem/1 var(--font-mono); letter-spacing: .02em; color: #fff; background: hsl(var(--primary)); padding: 4px 6px; }
++.rec .role { grid-column: 2; font-size: 1rem; color: hsl(var(--muted-foreground)); }
++.rec li p { grid-column: 2; font-size: 1rem; margin-top: 6px; }
++.rec li .t { grid-column: 2; font: 500 .875rem/1.5 var(--font-mono); color: hsl(var(--muted-foreground)); margin-top: 6px; }
++@media (max-width: 860px) { .rec { grid-template-columns: minmax(0, 1fr); } }
++@media (max-width: 560px) {
++  .rec li { grid-template-columns: minmax(0, 1fr); }
++  .rec li p, .rec li .t, .rec .role { grid-column: 1; }
++}
+diff --git a/src/pages/Index.tsx b/src/pages/Index.tsx
+index f6f6346..e6b957f 100644
+--- a/src/pages/Index.tsx
++++ b/src/pages/Index.tsx
+@@ -60,21 +60,21 @@ const Index = () => {
+         </ProjectWall>
+       </section>
+ 
+       <Cinta words={[t("section.stack"), "Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server"]} variant="slow" />
+       <section className="wrap como-section" id="stack">
+         <h2>{t("section.stack")}</h2>
+         <Tools />
+       </section>
+       <AiWorkflow />
+ 
+-      <section className="section-wrap story-section" id="experience">
++      <section className="wrap story-section" id="experience">
+         <Experience />
+       </section>
+ 
+       <section className="section-wrap section-block education-section" id="education">
+         <Education />
+       </section>
+ 
+       <section className="section-wrap contact-section" id="contact">
+         <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><div className="contact-actions">
+           <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={19} aria-hidden="true" />GitHub</a>

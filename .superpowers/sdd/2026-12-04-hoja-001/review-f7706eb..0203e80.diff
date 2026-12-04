@@ -1,0 +1,358 @@
+# Review package: f7706eb..HEAD
+
+## Commits
+0203e80 Rehace el hero como Hoja 001
+
+## Files changed
+ src/components/HeroSignature.test.tsx | 25 -------------------------
+ src/components/HeroSignature.tsx      | 33 ---------------------------------
+ src/i18n/translations.ts              |  6 +++++-
+ src/index.css                         | 23 ++++++++++++++++++++++-
+ src/pages/Index.anchors.test.tsx      | 20 +++++++++++---------
+ src/pages/Index.tsx                   | 30 +++++++++++++-----------------
+ 6 files changed, 51 insertions(+), 86 deletions(-)
+
+## Diff
+diff --git a/src/components/HeroSignature.test.tsx b/src/components/HeroSignature.test.tsx
+deleted file mode 100644
+index 2d93e0e..0000000
+--- a/src/components/HeroSignature.test.tsx
++++ /dev/null
+@@ -1,25 +0,0 @@
+-import { render } from "@testing-library/react";
+-import { describe, expect, it } from "vitest";
+-import { HeroSignature } from "./HeroSignature";
+-
+-describe("hero signature", () => {
+-  it("draws the AOE signature as seven decorative strokes", () => {
+-    const { container } = render(<HeroSignature />);
+-    const svg = container.querySelector("svg.hero-signature")!;
+-    expect(svg).toHaveAttribute("aria-hidden", "true");
+-    expect(svg).toHaveAttribute("viewBox", "0 0 112 52");
+-    const paths = svg.querySelectorAll("path");
+-    expect(paths).toHaveLength(7);
+-    paths.forEach(path => expect(path).toHaveAttribute("pathLength", "1"));
+-    expect((paths[0] as SVGPathElement).style.getPropertyValue("--d")).toBe(".6s");
+-    expect((paths[6] as SVGPathElement).style.getPropertyValue("--s")).toBe("1.75s");
+-  });
+-
+-  it("sits in a decorative layer that carries the portrait cut-out mask", () => {
+-    const { container } = render(<HeroSignature />);
+-    const layer = container.firstElementChild!;
+-    expect(layer).toHaveClass("hero-signature-layer");
+-    expect(layer).toHaveAttribute("aria-hidden", "true");
+-    expect(layer.querySelector("svg.hero-signature")).not.toBeNull();
+-  });
+-});
+diff --git a/src/components/HeroSignature.tsx b/src/components/HeroSignature.tsx
+deleted file mode 100644
+index 1a06ca5..0000000
+--- a/src/components/HeroSignature.tsx
++++ /dev/null
+@@ -1,33 +0,0 @@
+-import type { CSSProperties } from "react";
+-
+-const strokes = [
+-  [".6s", ".15s", "M3 43C12 39 20 20 28 10c3-4 5-4 5 0 0 7-5 22-4 29 1 5 5 2 10-3"],
+-  [".2s", ".7s", "M14 31c5-2 12-4 19-3"],
+-  [".5s", ".8s", "M56 13c-7-5-16 3-19 12-4 9-1 16 5 16 7 0 13-7 16-14 3-8 1-13-3-14-3-1-3 3 0 5 3 2 7 2 12 0"],
+-  [".4s", "1.2s", "M91 10c-5-3-15-1-21 5-7 7-11 17-9 22 3 7 16 3 27-4"],
+-  [".18s", "1.55s", "M69 27c4-3 10-5 15-5"],
+-  [".2s", "1.65s", "M70 15c7-4 16-6 22-4"],
+-  [".7s", "1.75s", "M11 47c17-4 47-7 78-5 6 0 12-1 17-3"],
+-] as const;
+-
+-/**
+- * The AOE signature drawn behind the hero; decorative, written stroke by stroke in CSS.
+- * Its layer is masked with the portrait's silhouette so the strokes never cross the portrait.
+- */
+-export function HeroSignature() {
+-  return (
+-    <div className="hero-signature-layer" aria-hidden="true">
+-    <svg className="hero-signature" viewBox="0 0 112 52" aria-hidden="true" focusable="false">
+-      {strokes.map(([duration, delay, d], i) => (
+-        <path
+-          key={d}
+-          className={i === strokes.length - 1 ? "hero-signature-flourish" : undefined}
+-          pathLength={1}
+-          style={{ "--d": duration, "--s": delay } as CSSProperties}
+-          d={d}
+-        />
+-      ))}
+-    </svg>
+-    </div>
+-  );
+-}
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index 5935dbf..b93da33 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -19,21 +19,23 @@ export const translations: Record<Lang, Translations> = {
+     "nav.contact": "Let's talk",
+     "nav.switch_to_spanish": "Switch to Spanish",
+     "nav.switch_to_english": "Switch to English",
+     "nav.open_menu": "Open navigation menu",
+     "home.identity": "Alejandro Olivares Escapa",
+     "home.role": "Full-Stack Developer",
+     "home.role_secondary": "Systems, integrations & applied AI",
+     "home.portrait_alt": "Illustrated portrait of Alejandro Olivares Escapa",
+     "home.title": "Software, made useful.",
+     "home.lede": "I build and maintain a warehouse management system in production: business logic in Laravel and SQL Server, integrations with Magento and Odoo, and Android apps for industrial handhelds. I use AI agents to investigate incidents, always with a human review before acting.",
+-    "home.projects": "Explore projects",
++    "home.kicker": "León · software development",
++    "home.role_line": "Full-stack developer: systems, integrations and applied AI. Today I maintain a warehouse system in production.",
++    "home.projects": "View projects",
+     "home.contact": "Get in touch",
+     "section.projects": "Projects",
+     "section.my_projects": "Projects",
+     "section.ai_ecosystem": "AI ecosystem",
+     "section.view_projects": "All case studies",
+     "case.copilot.name": "Incident Copilot",
+     "case.copilot.flow_alt": "Conceptual illustration: sources feed the copilot, which separates documented methods from clues to verify, before a person reviews the proposals",
+     "case.copilot.summary": "An internal prototype I designed to gather context for incidents and separate documented fixes from leads that need checking.",
+     "case.copilot.detail": "A Cursor workflow that brings together shared cases, investigation notes and Redmine history. It distinguishes documented procedures from clues that still need checking and suggests steps for a person to review before acting.",
+     "section.stack": "How I work",
+@@ -280,20 +282,22 @@ export const translations: Record<Lang, Translations> = {
+     "nav.contact": "Hablemos",
+     "nav.switch_to_spanish": "Cambiar a español",
+     "nav.switch_to_english": "Cambiar a inglés",
+     "nav.open_menu": "Abrir menú de navegación",
+     "home.identity": "Alejandro Olivares Escapa",
+     "home.role": "Desarrollador full-stack",
+     "home.role_secondary": "Sistemas, integraciones e IA aplicada",
+     "home.portrait_alt": "Retrato ilustrado de Alejandro Olivares Escapa",
+     "home.title": "Software que resuelve.",
+     "home.lede": "Desarrollo y mantengo un sistema de gestión de almacén en producción: lógica de negocio con Laravel y SQL Server, integraciones con Magento y Odoo y apps Android para terminales industriales. Uso agentes de IA para investigar incidencias, siempre con revisión humana antes de actuar.",
++    "home.kicker": "León · desarrollo de software",
++    "home.role_line": "Desarrollador full-stack: sistemas, integraciones e IA aplicada. Hoy mantengo un sistema de almacén en producción.",
+     "home.projects": "Ver proyectos",
+     "home.contact": "Contactar",
+     "section.projects": "Proyectos",
+     "section.my_projects": "Proyectos",
+     "section.ai_ecosystem": "Ecosistema IA",
+     "section.view_projects": "Ver todos los casos",
+     "case.copilot.name": "Copiloto Incidencias",
+     "case.copilot.flow_alt": "Ilustración conceptual: las fuentes alimentan al copiloto, que separa los métodos documentados de las pistas por comprobar antes de que una persona revise las propuestas",
+     "case.copilot.summary": "Un prototipo interno que diseñé para reunir contexto sobre incidencias y distinguir los arreglos documentados de las pistas por comprobar.",
+     "case.copilot.detail": "Flujo de trabajo para Cursor que reúne casos compartidos, notas de investigación y antecedentes de Redmine. Distingue procedimientos documentados de pistas pendientes de comprobar y propone pasos para que una persona los revise antes de actuar.",
+diff --git a/src/index.css b/src/index.css
+index 0458baf..7880fb9 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -32,21 +32,21 @@
+ .cinta .run { display: flex; white-space: nowrap; animation: cinta-run 38s linear infinite; will-change: transform; }
+ .cinta span { font: 600 21px/1 var(--font-gothic); letter-spacing: .01em; padding: 0 22px; display: flex; align-items: center; gap: 44px; }
+ .cinta span::after { content: ""; width: 5px; height: 5px; background: hsl(var(--primary)); transform: rotate(45deg); margin-right: -24px; }
+ .cinta.slow .run, .cinta.slow-reverse .run { animation-duration: 60s; }
+ .cinta.slow-reverse .run { animation-direction: reverse; }
+ @keyframes cinta-run { to { transform: translateX(-50%); } }
+ @media (prefers-reduced-motion: reduce) { .cinta .run { animation: none; } }
+ 
+ .site-header { position: sticky; top: 0; z-index: 20; background: hsl(var(--background)); }
+ .site-header-inner { display: flex; align-items: center; gap: 28px; height: 64px; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+-.wordmark { font: 250 30px/1 var(--font-display); letter-spacing: -.04em; padding-right: 12px; display: inline-block; }
++.wordmark { font: 250 30px/1 var(--font-display); letter-spacing: -.04em; display: inline-block; }
+ .wordmark span { display: inline-block; padding-right: 12px; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%); }
+ .desktop-nav { display: flex; gap: 24px; margin-left: auto; font: 500 .9375rem/1 var(--font-sans); }
+ .desktop-nav a:hover, .desktop-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
+ .header-actions { display: flex; align-items: center; gap: 16px; }
+ .language-toggle { background: none; border: 0; padding: .5rem; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: hsl(var(--muted-foreground)); font: 500 .875rem/1 var(--font-mono); }
+ .language-toggle .is-current { color: hsl(var(--foreground)); font-weight: 800; }
+ .mobile-nav { display: none; position: relative; }
+ .mobile-nav summary { list-style: none; cursor: pointer; display: grid; gap: 6px; align-content: center; justify-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; }
+ .mobile-nav summary::-webkit-details-marker { display: none; }
+ .mobile-nav summary span { display: block; width: 22px; height: 2px; background: hsl(var(--foreground)); }
+@@ -60,10 +60,31 @@
+ 
+ .footer-end { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; padding-block: 24px; }
+ .footer-who { display: flex; align-items: center; gap: 16px; }
+ .footer-signature { font: 400 2.6rem/2.4rem var(--font-signature); display: block; height: 2.4rem; transform: translateY(-.1em); }
+ .footer-name { font: 500 .9375rem/1.35 var(--font-sans); }
+ .footer-name small { display: block; }
+ .footer-links { display: flex; gap: 20px; font: 500 .9375rem/1 var(--font-sans); }
+ .footer-links a { text-decoration: underline; text-underline-offset: 4px; }
+ .footer-links a:hover { color: hsl(var(--primary)); }
+ @media (max-width: 559px) { .footer-signature { display: none; } }
++
++/* ── Hero ── */
++.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); min-height: calc(100svh - 46px - 64px); box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++.hero-copy { padding: clamp(32px, 5vw, 72px) clamp(16px, 3.5vw, 48px) clamp(32px, 4vw, 56px); display: flex; flex-direction: column; align-items: flex-start; box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
++.hero h1 { margin-top: auto; padding-top: 48px; font-weight: 250; font-size: clamp(3.6rem, 8.6vw, 8.8rem); letter-spacing: -.055em; line-height: .86; }
++.hero-first { display: block; font: 400 clamp(3rem, 6vw, 6.2rem)/.8 var(--font-signature); letter-spacing: 0; margin: 0 0 -.12em .1em; transform: rotate(-4deg); transform-origin: left bottom; }
++.hero-last { display: block; }
++.hero-role { margin: 28px 0; font: 500 clamp(1.05rem, 1.4vw, 1.25rem)/1.35 var(--font-sans); max-width: 34ch; }
++.button { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; min-width: 44px; padding: 0 22px; border: 0; border-radius: 0; cursor: pointer; font: 600 .9375rem/1 var(--font-sans); transition: background .2s, transform .2s; }
++.button-primary { background: hsl(var(--primary)); color: #fff; }
++.button-primary:hover { background: hsl(var(--primary) / .82); }
++.button:active { transform: translateY(1px); }
++.hero-cutout { position: relative; overflow: hidden; background: hsl(var(--card)); display: flex; align-items: flex-end; justify-content: center; padding-top: clamp(32px, 6vw, 96px); }
++.hero-portrait { display: block; width: min(82%, 560px); height: auto; filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
++.hero-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: hero-flash 1.1s .25s ease-out both; }
++@keyframes hero-flash { 0% { opacity: 0; } 8% { opacity: .95; } 100% { opacity: 0; } }
++@media (prefers-reduced-motion: reduce) { .hero-flash { animation: none; } }
++@media (max-width: 860px) {
++  .hero { grid-template-columns: minmax(0, 1fr); }
++  .hero-copy { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++}
+diff --git a/src/pages/Index.anchors.test.tsx b/src/pages/Index.anchors.test.tsx
+index 699ce1c..364ed19 100644
+--- a/src/pages/Index.anchors.test.tsx
++++ b/src/pages/Index.anchors.test.tsx
+@@ -1,52 +1,54 @@
+-import { fireEvent, render, screen } from "@testing-library/react";
++import { fireEvent, render, screen, within } from "@testing-library/react";
+ import { describe, expect, it } from "vitest";
+ import { MemoryRouter } from "react-router-dom";
+ import { LanguageProvider } from "@/context/LanguageContext";
+ import Index from "./Index";
+ 
+ describe("home page navigation", () => {
+   it("provides a keyboard skip link to the focusable main region", () => {
+     const { container } = render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+     expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", "#main");
+     expect(container.querySelector("main#main")).toHaveAttribute("tabindex", "-1");
+   });
+ 
+   it("links each navigation item to a visible section or stable project route", () => {
+     const { container } = render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+     expect(container.querySelector("#projects")).toBeInTheDocument();
+     expect(container.querySelector("#stack")).toBeInTheDocument();
+     expect(container.querySelector("#experience")).toBeInTheDocument();
+     expect(container.querySelector("#contact")).toBeInTheDocument();
+     expect(container.querySelector('a[href="/projects"]')).toBeInTheDocument();
+-    expect(container.querySelector("#hero")).toBeInTheDocument();
++    expect(container.querySelector("#home")).toBeInTheDocument();
+   });
+ 
+   it("filters homepage projects by platform", () => {
+     render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+     fireEvent.click(screen.getByRole("button", { name: "Android" }));
+     expect(screen.getByRole("button", { name: "Android" })).toHaveAttribute("aria-pressed", "true");
+     expect(screen.getByRole("link", { name: /GameVision/i })).toBeInTheDocument();
+     expect(screen.getByRole("link", { name: /Sync/i })).toBeInTheDocument();
+     expect(screen.queryByRole("link", { name: /MatchVision/i })).not.toBeInTheDocument();
+     fireEvent.click(screen.getByRole("button", { name: "All" }));
+     expect(screen.getByRole("link", { name: /MatchVision/i })).toBeInTheDocument();
+   });
+ 
+-  it("renders the signature hero without the secondary role", () => {
++  it("renders the Hoja 001 hero", () => {
+     const { container } = render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+-    const hero = container.querySelector("section.hero")!;
+-    expect(hero.querySelector("svg.hero-signature")).toBeInTheDocument();
+-    expect(hero.querySelector(".hero-role-secondary")).toBeNull();
+-    expect(hero).not.toHaveTextContent("Systems, integrations & applied AI");
++    const hero = container.querySelector("section#home")!;
++    expect(hero).toHaveTextContent("León · software development");
++    expect(hero).not.toHaveTextContent("Hoja 001");
++    expect(screen.getByRole("heading", { level: 1, name: "Alejandro Olivares Escapa" })).toBeInTheDocument();
++    expect(hero.querySelector("h1 .hero-first")).toHaveAttribute("aria-hidden", "true");
++    expect(within(hero as HTMLElement).getByRole("link", { name: "View projects" })).toHaveAttribute("href", "/#projects");
+     const portrait = hero.querySelector("img.hero-portrait")!;
++    expect(portrait).toHaveAttribute("fetchpriority", "high");
+     expect(portrait.getAttribute("srcset")).toContain("/images/alejandro-hero-cut-1280.webp 1254w");
+-    expect(portrait.closest(".hero-cutout")).not.toBeNull();
+-    expect(screen.getByRole("heading", { level: 1, name: "Alejandro Olivares Escapa" })).toBeInTheDocument();
++    expect(hero.querySelector("svg.hero-signature")).toBeNull();
+   });
+ 
+   it("includes the public name and previous experience", () => {
+     render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+     expect(screen.getAllByText(/Alejandro Olivares Escapa/).length).toBeGreaterThan(0);
+     expect(screen.getByRole("list", { name: "Before software" })).toBeInTheDocument();
+   });
+ });
+diff --git a/src/pages/Index.tsx b/src/pages/Index.tsx
+index b3d588e..ebd36f4 100644
+--- a/src/pages/Index.tsx
++++ b/src/pages/Index.tsx
+@@ -2,21 +2,21 @@ import { useLocation, useNavigate } from "react-router-dom";
+ import { Link } from "@/components/LocaleLink";
+ import type { FormEvent } from "react";
+ import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+ import { Nav } from "@/components/Nav";
+ import { useLanguage } from "@/context/LanguageContext";
+ import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy, type ProjectGroup } from "@/data/case-studies";
+ import { ProjectMedia } from "@/components/ProjectMedia";
+ import { Experience } from "@/components/Experience";
+ import { Tools } from "@/components/Tools";
+ import { AiWorkflow } from "@/components/AiWorkflow";
+-import { HeroSignature } from "@/components/HeroSignature";
++import { SiteFooter } from "@/components/SiteFooter";
+ import { Education } from "@/components/Education";
+ import { portfolioConfig } from "@/lib/config";
+ import { contactMailto } from "@/lib/contact-mailto";
+ 
+ const chapterOrder: ProjectGroup[] = ["mobile", "personal", "ai"];
+ 
+ // Home catalogue: one chapter per context (same groups as the archive), each with
+ // a fixed number and a sticky label beside compact horizontal rows.
+ function ProjectChapters({ projects, origin, filter }: { projects: CaseStudy[]; origin: "home" | "home-ai"; filter: string }) {
+   const { t } = useLanguage();
+@@ -56,38 +56,34 @@ const Index = () => {
+   const prepareContact = (event: FormEvent<HTMLFormElement>) => {
+     event.preventDefault();
+     const values = new FormData(event.currentTarget);
+     window.location.href = contactMailto(portfolioConfig.email, t("contact.form_subject"), t("contact.form_email"), values);
+   };
+   return <>
+     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a>
+     <Nav />
+     <main id="main" tabIndex={-1}>
+       <section className="hero" id="home">
+-        <HeroSignature />
++        <div className="hero-copy">
++          <p className="label hero-kicker">{t("home.kicker")}</p>
++          <h1>
++            <span className="hero-first" aria-hidden="true">Alejandro</span>
++            <span className="hero-last" aria-hidden="true">Olivares Escapa</span>
++            <span className="sr-only">{t("home.identity")}</span>
++          </h1>
++          <p className="hero-role">{t("home.role_line")}</p>
++          <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
++        </div>
+         <div className="hero-cutout">
+           <img className="hero-portrait" src="/images/alejandro-hero-cut-960.webp" srcSet="/images/alejandro-hero-cut-640.webp 640w, /images/alejandro-hero-cut-960.webp 960w, /images/alejandro-hero-cut-1280.webp 1254w" sizes="(max-width: 760px) 100vw, 46vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />
++          <span className="hero-flash" aria-hidden="true" />
+         </div>
+-        <div className="hero-copy" id="hero">
+-          <h1>{t("home.identity")}</h1>
+-          <p className="hero-role">{t("home.role")}</p>
+-          <p className="hero-lede">{t("home.lede")}</p>
+-          <div className="hero-actions">
+-            <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} /></Link>
+-            <Link className="button button-quiet" to="/#contact">{t("home.contact")}<ArrowRight size={17} /></Link>
+-            <div className="hero-socials">
+-              <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={20} aria-hidden="true" /></a>
+-              <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={20} aria-hidden="true" /></a>
+-            </div>
+-          </div>
+-        </div>
+-        <span className="hero-baseline" aria-hidden="true" />
+       </section>
+ 
+       <section className="section-wrap section-block projects-section" id="projects">
+         <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects">{t("section.view_projects")}<ArrowRight size={17} /></Link></div>
+         <div className="archive-filters" role="group" aria-label={t("archive.filter_label")}>
+           {filters.map(filter => <button key={filter} type="button" aria-pressed={platform === filter} onClick={() => setPlatform(filter)}>{filter === "all" ? t("archive.filter_all") : filter === "AI" ? t("archive.filter_ai") : filter}</button>)}
+         </div>
+         <span id="ai-ecosystem" />
+         <ProjectChapters projects={visibleProjects} origin="home" filter={platform} />
+       </section>
+@@ -113,15 +109,15 @@ const Index = () => {
+           <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19} aria-hidden="true" />LinkedIn</a>
+         </div></div>
+         <form className="contact-form" onSubmit={prepareContact}>
+           <label className="contact-form-email"><span className="sr-only">{t("contact.form_email")}</span><input name="email" type="email" autoComplete="email" placeholder={t("contact.form_email")} required /></label>
+           <label className="contact-form-message"><span className="sr-only">{t("contact.form_message")}</span><textarea name="message" rows={4} placeholder={t("contact.form_message")} onInput={event => { if (window.matchMedia("(max-width: 760px)").matches) { event.currentTarget.style.height = "auto"; event.currentTarget.style.height = `${event.currentTarget.scrollHeight}px`; } }} required /></label>
+           <button className="button button-primary contact-form-button" type="submit" aria-describedby="contact-email-behavior" title={t("contact.form_hint")}><Mail size={18} aria-hidden="true" />{t("contact.form_action")}</button>
+           <span className="sr-only" id="contact-email-behavior">{t("contact.form_hint")}</span>
+         </form>
+       </section>
+     </main>
+-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} {portfolioConfig.name} · {t("footer.location")}</span><div className="footer-links"><a className="text-link" href={portfolioConfig.github} target="_blank" rel="noreferrer">GitHub</a><a className="text-link" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a className="text-link" href={`mailto:${portfolioConfig.email}`}>Email</a></div></footer>
++    <SiteFooter />
+   </>;
+ };
+ 
+ export default Index;

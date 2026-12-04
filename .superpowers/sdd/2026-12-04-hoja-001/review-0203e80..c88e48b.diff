@@ -1,0 +1,485 @@
+# Review package: 0203e80..HEAD
+
+## Commits
+c88e48b Muestra los proyectos como hoja de piezas
+
+## Files changed
+ src/components/ProjectWall.test.tsx | 55 +++++++++++++++++++++++++++++++++++++
+ src/components/ProjectWall.tsx      | 49 +++++++++++++++++++++++++++++++++
+ src/i18n/translations.ts            |  8 ++++--
+ src/index.css                       | 37 +++++++++++++++++++++++++
+ src/pages/Index.tsx                 | 45 ++++++------------------------
+ src/pages/ProjectsArchive.test.tsx  | 17 ------------
+ src/pages/ProjectsArchive.tsx       | 30 ++++++--------------
+ 7 files changed, 163 insertions(+), 78 deletions(-)
+
+## Diff
+diff --git a/src/components/ProjectWall.test.tsx b/src/components/ProjectWall.test.tsx
+new file mode 100644
+index 0000000..8819ba6
+--- /dev/null
++++ b/src/components/ProjectWall.test.tsx
+@@ -0,0 +1,55 @@
++import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
++import { MemoryRouter, useLocation } from "react-router-dom";
++import { describe, expect, it } from "vitest";
++import { LanguageProvider } from "@/context/LanguageContext";
++import { featuredCaseStudies, projectGroup } from "@/data/case-studies";
++import { translations } from "@/i18n/translations";
++import { ProjectWall } from "./ProjectWall";
++
++const renderWall = (ui: JSX.Element) => render(<MemoryRouter><LanguageProvider>{ui}</LanguageProvider></MemoryRouter>);
++const en = translations.en;
++
++describe("ProjectWall", () => {
++  it("renders one link per project in the given order with origin state", () => {
++    renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="archive" filter="all" />);
++    const links = screen.getAllByRole("link");
++    expect(links.map(link => link.getAttribute("href"))).toEqual(featuredCaseStudies.map(project => `/projects/${project.id}`));
++  });
++
++  it("passes projectOrigin and projectFilter as navigation state", async () => {
++    let seen: unknown;
++    const Probe = () => { seen = useLocation().state; return null; };
++    const { container } = render(<MemoryRouter><LanguageProvider><ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="iOS" /><Probe /></LanguageProvider></MemoryRouter>);
++    fireEvent.click(container.querySelector("a") as HTMLAnchorElement);
++    await waitFor(() => expect(seen).toEqual({ projectOrigin: "home", projectFilter: "iOS" }));
++  });
++
++  it("numbers pieces by catalogue index, not filtered index", () => {
++    const filtered = featuredCaseStudies.filter(project => project.platform === "AI");
++    renderWall(<ProjectWall projects={filtered} title="Sheet" origin="home" />);
++    const numbers = screen.getAllByRole("link").map(link => within(link).getByText(/^Nº \d\d$/).textContent);
++    expect(numbers).toEqual(filtered.map(project => `Nº ${String(featuredCaseStudies.indexOf(project) + 1).padStart(2, "0")}`));
++    expect(numbers[0]).not.toBe("Nº 01");
++  });
++
++  it("shows the project count in the header", () => {
++    renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="archive" />);
++    expect(screen.getByText(`7 ${en["projects.count_other"]}`)).toBeInTheDocument();
++  });
++
++  it("renders children in the header and the signed cell only when signed", () => {
++    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" signed><button>filter</button></ProjectWall>);
++    expect(screen.getByRole("button", { name: "filter" })).toBeInTheDocument();
++    expect(screen.getByText(en["projects.sheet_note"])).toBeInTheDocument();
++    unmount();
++    renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" />);
++    expect(screen.queryByText(en["projects.sheet_note"])).not.toBeInTheDocument();
++  });
++
++  it("keeps the sheet note counts in line with the catalogue groups", () => {
++    const size = (group: string) => featuredCaseStudies.filter(project => projectGroup(project) === group).length;
++    expect([size("mobile"), size("personal"), size("ai")]).toEqual([2, 3, 2]);
++    expect(en["projects.sheet_note"]).toMatch(/^Two master's apps, three personal projects and two AI systems/);
++    expect(translations.es["projects.sheet_note"]).toMatch(/^Dos apps del máster, tres proyectos personales y dos sistemas de IA/);
++  });
++});
+diff --git a/src/components/ProjectWall.tsx b/src/components/ProjectWall.tsx
+new file mode 100644
+index 0000000..a659e0a
+--- /dev/null
++++ b/src/components/ProjectWall.tsx
+@@ -0,0 +1,49 @@
++import type { CSSProperties, ReactNode } from "react";
++import { Link } from "@/components/LocaleLink";
++import { ProjectMedia } from "@/components/ProjectMedia";
++import { useLanguage } from "@/context/LanguageContext";
++import { featuredCaseStudies, type CaseStudy } from "@/data/case-studies";
++
++const ROTATIONS = [-1.2, 0.8, -0.6, 1.3, -0.9, 0.5, -0.4];
++const ASPECTS = ["4/5", "1/1", "4/5", "1/1", "4/3", "4/5", "1/1"];
++
++const number = (project: CaseStudy) => `Nº ${String(featuredCaseStudies.findIndex(item => item.id === project.id) + 1).padStart(2, "0")}`;
++
++// A sheet of project "pieces": a framed picture with a gothic number and a meta line.
++// Numbers and tilt follow the catalogue position so a filtered wall keeps each piece's identity.
++export function ProjectWall({ projects, title, origin, filter, signed = false, children }: {
++  projects: CaseStudy[];
++  title: string;
++  origin: "home" | "archive";
++  filter?: string;
++  signed?: boolean;
++  children?: ReactNode;
++}) {
++  const { t } = useLanguage();
++  const Title = origin === "archive" ? "h2" : "p";
++  return <div className="wall">
++    <div className="wall-head">
++      <Title className="wall-title">{title}</Title>
++      <span className="label">{projects.length} {t("projects.count_other")}</span>
++      {children}
++    </div>
++    <div className="pieces">
++      {projects.map(project => {
++        const index = Math.max(0, featuredCaseStudies.findIndex(item => item.id === project.id));
++        const media = project.media;
++        const contain = !media || media.type !== "image" || media.shape === "mobile" || media.src.endsWith(".svg");
++        const style = { "--rot": `${ROTATIONS[index % 7]}deg`, "--ar": ASPECTS[index % 7] } as CSSProperties;
++        return <Link className="piece" key={project.id} to={`/projects/${project.id}`} viewTransition={origin === "home"} state={{ projectOrigin: origin, projectFilter: filter }} style={style}>
++          <span className="piece-frame"><span className={contain ? "piece-image contain" : "piece-image"}><ProjectMedia project={project} preview /></span></span>
++          <span className="piece-caption"><h3>{t(project.nameKey)}</h3><span className="piece-number">{number(project)}</span></span>
++          <span className="piece-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {project.technologies.slice(0, 2).join(", ")}{project.status && ` · ${t("case.status.development")}`}</span>
++        </Link>;
++      })}
++      {signed && <div className="piece-signed">
++        <span className="piece-signed-title">Hoja 001</span>
++        <p>{t("projects.sheet_note")}</p>
++        <span className="piece-signed-signature" aria-hidden="true">Alejandro</span>
++      </div>}
++    </div>
++  </div>;
++}
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index b93da33..00e7f01 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -1,19 +1,21 @@
+ export type Lang = "en" | "es";
+ export type Translations = Record<string, string>;
+ 
+ export const translations: Record<Lang, Translations> = {
+   en: {
+     "projects.group.mobile": "Mobile development · Master’s projects",
+     "projects.group.personal": "Personal projects",
+     "projects.count_one": "project",
+     "projects.count_other": "projects",
++    "projects.sheet": "Sheet 001 · projects",
++    "projects.sheet_note": "Two master's apps, three personal projects and two AI systems, each with its own case page.",
+     "case.study.title": "About the project",
+     "case.study.features": "What it does",
+     "case.study.details": "How it works",
+     "aria.skip_to_main": "Skip to main content",
+     "nav.home": "Home",
+     "nav.primary": "Main navigation",
+     "nav.projects": "Projects",
+     "nav.stack": "How I work",
+     "nav.experience": "Experience",
+     "nav.contact": "Let's talk",
+@@ -55,21 +57,21 @@ export const translations: Record<Lang, Translations> = {
+     "ai_flow.plan.title": "Think and specify",
+     "ai_flow.plan.desc": "I write the spec, discuss it, decide and stress-test it with grilling before touching code.",
+     "ai_flow.build.title": "Implement in phases",
+     "ai_flow.build.desc": "I build the solution one phase at a time and document each of those phases as I go along.",
+     "ai_flow.review.title": "Manual review",
+     "ai_flow.review.desc": "I review code by hand, clean up the docs and go through the PRs before I trust the result.",
+     "ai_adapt.title": "Examples of adaptation and execution",
+     "ai_adapt.copilot.desc": "An internal prototype I designed on Cursor. It gathers cases, notes and Redmine history, separates documented fixes from leads that need checking and suggests steps a person reviews before acting.",
+     "ai_adapt.harness.desc": "A framework for designing AI specialists with their own instructions, skills and evaluation criteria. It sets their duties, context and limits under a common standard, with definitions versioned in Git.",
+     "stack.intro": "When something breaks, I start by tracing what the user did and checking the data. I use AI to explore possible causes, then verify the fix and document what worked.",
+-    "archive.detail_title": "My projects in detail",
++    "archive.detail_title": "Project archive",
+     "archive.open_case": "View full case",
+     "story.heading": "Experience",
+     "home.contact_heading": "Let's talk",
+     "contact.invitation": "If your team works on web product, integrations or Android apps, write to me and tell me the context.",
+     "contact.note": "The email link opens your email app. It does not send a message automatically.",
+     "contact.form_email": "Email",
+     "contact.form_message": "Message",
+     "contact.form_subject": "Portfolio contact",
+     "contact.form_action": "Prepare email",
+     "contact.form_hint": "Opens your email app with the message ready to send.",
+@@ -263,20 +265,22 @@ export const translations: Record<Lang, Translations> = {
+     "experience.leasba.detail": "Adapted invoicing and business workflows in Business Central with AL, including occasional Java integrations during my placement.",
+     "experience.alsea.role": "Cook",
+     "experience.alsea.period": "06/2019 — 05/2020",
+     "experience.alsea.detail": "Worked part-time as a cook in León, gaining experience in hospitality and working as part of a team.",
+   },
+   es: {
+     "projects.group.mobile": "Desarrollo móvil · Máster",
+     "projects.group.personal": "Proyectos personales",
+     "projects.count_one": "proyecto",
+     "projects.count_other": "proyectos",
++    "projects.sheet": "Hoja 001 · proyectos",
++    "projects.sheet_note": "Dos apps del máster, tres proyectos personales y dos sistemas de IA, cada uno con su ficha.",
+     "case.study.title": "Sobre el proyecto",
+     "case.study.features": "Qué permite",
+     "case.study.details": "Cómo funciona",
+     "aria.skip_to_main": "Saltar al contenido principal",
+     "nav.home": "Inicio",
+     "nav.primary": "Navegación principal",
+     "nav.projects": "Proyectos",
+     "nav.stack": "Cómo trabajo",
+     "nav.experience": "Trayectoria",
+     "nav.contact": "Hablemos",
+@@ -318,21 +322,21 @@ export const translations: Record<Lang, Translations> = {
+     "ai_flow.plan.title": "Pienso y especifico",
+     "ai_flow.plan.desc": "Redacto la spec, la discuto, decido y la pongo a prueba con grilling antes de tocar código.",
+     "ai_flow.build.title": "Implemento por fases",
+     "ai_flow.build.desc": "Construyo la solución por fases y documento cada una de ellas conforme voy avanzando.",
+     "ai_flow.review.title": "Reviso a mano",
+     "ai_flow.review.desc": "Reviso el código a mano, limpio los documentos y repaso los PRs antes de darlos por buenos.",
+     "ai_adapt.title": "Ejemplos de adaptación y ejecución",
+     "ai_adapt.copilot.desc": "Un prototipo interno que diseñé sobre Cursor. Reúne casos, notas e historial de Redmine, separa arreglos documentados de pistas por comprobar y propone pasos que una persona revisa antes de actuar.",
+     "ai_adapt.harness.desc": "Marco para diseñar especialistas de IA con instrucciones, skills y criterios de evaluación propios. Fija responsabilidades, contexto y límites con un estándar común y definiciones versionadas en Git.",
+     "stack.intro": "Cuando algo falla, empiezo por seguir los pasos del usuario y comprobar los datos. Uso la IA para explorar posibles causas, después verifico el arreglo y documento lo que funcionó.",
+-    "archive.detail_title": "Mis proyectos en detalle",
++    "archive.detail_title": "Archivo de proyectos",
+     "archive.open_case": "Ver caso completo",
+     "story.heading": "Trayectoria",
+     "home.contact_heading": "Hablemos",
+     "contact.invitation": "Si tu equipo trabaja en producto web, integraciones o apps Android, escríbeme y cuéntame el contexto.",
+     "contact.note": "El enlace de correo abre tu cliente de email. No envía ningún mensaje automáticamente.",
+     "contact.form_email": "Email",
+     "contact.form_message": "Mensaje",
+     "contact.form_subject": "Contacto desde el portfolio",
+     "contact.form_action": "Preparar correo",
+     "contact.form_hint": "Abre tu aplicación de correo con el mensaje listo para enviar.",
+diff --git a/src/index.css b/src/index.css
+index 7880fb9..43931e8 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -81,10 +81,47 @@
+ .button:active { transform: translateY(1px); }
+ .hero-cutout { position: relative; overflow: hidden; background: hsl(var(--card)); display: flex; align-items: flex-end; justify-content: center; padding-top: clamp(32px, 6vw, 96px); }
+ .hero-portrait { display: block; width: min(82%, 560px); height: auto; filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+ .hero-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: hero-flash 1.1s .25s ease-out both; }
+ @keyframes hero-flash { 0% { opacity: 0; } 8% { opacity: .95; } 100% { opacity: 0; } }
+ @media (prefers-reduced-motion: reduce) { .hero-flash { animation: none; } }
+ @media (max-width: 860px) {
+   .hero { grid-template-columns: minmax(0, 1fr); }
+   .hero-copy { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+ }
++
++/* ── Project wall ── */
++.wall { overflow-x: clip; background: hsl(var(--card)); padding: clamp(24px, 4vw, 56px); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
++.wall-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: clamp(24px, 3vw, 44px); box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++.wall-title { font: 600 clamp(2rem, 3.4vw, 3rem)/1 var(--font-gothic); letter-spacing: 0; }
++.wall-head .archive-filters { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; order: 3; }
++.wall-head .archive-filters button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: none; color: hsl(var(--foreground)); font: 500 .875rem/1 var(--font-mono); cursor: pointer; }
++.wall-head .archive-filters button[aria-pressed="true"] { background: hsl(var(--foreground)); color: hsl(var(--background)); }
++.pieces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(18px, 2.2vw, 32px); align-items: start; }
++.piece { position: relative; display: block; transform: rotate(var(--rot, 0deg)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
++.piece:nth-child(4n+2) { margin-top: 44px; }
++.piece:nth-child(4n+4) { margin-top: 24px; }
++.piece:hover, .piece:focus-visible { transform: rotate(0) translateY(-4px); }
++.piece-frame { display: block; background: hsl(var(--background)); box-shadow: 0 0 0 1px hsl(var(--foreground)); padding: 10px; }
++.piece-image { display: grid; place-items: center; aspect-ratio: var(--ar, 4/3); overflow: hidden; background: #fff; }
++.piece-image .project-media { width: 100%; height: 100%; }
++.piece-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); transition: filter .5s; }
++.piece-image.contain img { object-fit: contain; padding: 6%; }
++.piece:hover .piece-image img, .piece:focus-visible .piece-image img { filter: none; }
++.piece-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 2px 2px; }
++.piece-number { font: 600 1.5rem/1 var(--font-gothic); }
++.piece-caption h3 { font-weight: 500; font-size: clamp(1.3rem, 1.9vw, 1.75rem); letter-spacing: -.035em; }
++.piece-meta { display: block; font-size: .875rem; margin-top: 6px; color: hsl(var(--muted-foreground)); }
++.piece-signed { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 22px; box-shadow: inset 0 0 0 1px hsl(var(--foreground)); background: hsl(var(--background)); margin-top: 44px; }
++.piece-signed-title { font: 600 clamp(2.2rem, 3.4vw, 3.2rem)/.95 var(--font-gothic); }
++.piece-signed-signature { font: 400 clamp(2.6rem, 4vw, 3.6rem)/.8 var(--font-signature); }
++.piece-signed p { font-size: .875rem; color: hsl(var(--muted-foreground)); }
++@media (max-width: 1024px) {
++  .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .piece:nth-child(n), .piece-signed { margin-top: 0; }
++}
++@media (max-width: 560px) { .pieces { grid-template-columns: minmax(0, 1fr); } }
++@media (prefers-reduced-motion: reduce) { .piece, .piece-image img { transition: none; } .piece:hover, .piece:focus-visible { transform: rotate(var(--rot, 0deg)); } }
++.projects-section { padding-block: clamp(48px, 7vw, 96px); display: grid; gap: 24px; }
++.archive-page { padding-block: 32px 80px; display: grid; gap: 32px; }
++.archive-page .wall { margin-top: 0; }
++.back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 .9375rem/1 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
+diff --git a/src/pages/Index.tsx b/src/pages/Index.tsx
+index ebd36f4..ee5f331 100644
+--- a/src/pages/Index.tsx
++++ b/src/pages/Index.tsx
+@@ -1,56 +1,26 @@
+ import { useLocation, useNavigate } from "react-router-dom";
+ import { Link } from "@/components/LocaleLink";
+ import type { FormEvent } from "react";
+-import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from "lucide-react";
++import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
+ import { Nav } from "@/components/Nav";
+ import { useLanguage } from "@/context/LanguageContext";
+-import { featuredCaseStudies, projectGroup, projectGroupTitleKey, type CaseStudy, type ProjectGroup } from "@/data/case-studies";
+-import { ProjectMedia } from "@/components/ProjectMedia";
++import { featuredCaseStudies } from "@/data/case-studies";
++import { ProjectWall } from "@/components/ProjectWall";
+ import { Experience } from "@/components/Experience";
+ import { Tools } from "@/components/Tools";
+ import { AiWorkflow } from "@/components/AiWorkflow";
+ import { SiteFooter } from "@/components/SiteFooter";
+ import { Education } from "@/components/Education";
+ import { portfolioConfig } from "@/lib/config";
+ import { contactMailto } from "@/lib/contact-mailto";
+ 
+-const chapterOrder: ProjectGroup[] = ["mobile", "personal", "ai"];
+-
+-// Home catalogue: one chapter per context (same groups as the archive), each with
+-// a fixed number and a sticky label beside compact horizontal rows.
+-function ProjectChapters({ projects, origin, filter }: { projects: CaseStudy[]; origin: "home" | "home-ai"; filter: string }) {
+-  const { t } = useLanguage();
+-  const chapters = chapterOrder.map(group => ({ group, items: projects.filter(project => projectGroup(project) === group) })).filter(chapter => chapter.items.length > 0);
+-  return <div className="project-chapters editorial-projects">
+-    {chapters.map(({ group, items }) => <section className="project-chapter" key={group} aria-labelledby={`project-chapter-${group}`}>
+-      <header className="project-chapter-label">
+-        <span className="project-chapter-number" aria-hidden="true">{String(chapterOrder.indexOf(group) + 1).padStart(2, "0")}</span>
+-        <h3 id={`project-chapter-${group}`}>{t(projectGroupTitleKey[group])}</h3>
+-        <p>{items.length} {t(items.length === 1 ? "projects.count_one" : "projects.count_other")}</p>
+-      </header>
+-      <div className="project-chapter-rows">
+-        {items.map(project => <Link className="project-card project-row" key={project.id} viewTransition to={`/projects/${project.id}`} state={{ projectOrigin: origin, projectFilter: filter }}>
+-          <ProjectMedia project={project} preview />
+-          <div className="project-card-copy">
+-            <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && <span> · {t("case.status.development")}</span>}</p>
+-            <h4>{t(project.nameKey)}<ArrowRight aria-hidden="true" className="card-arrow" size={18} /></h4>
+-            <p className="project-card-line">{t(project.summaryKey)}</p>
+-            <ul className="project-card-tech" aria-label={t("case.technologies")}>{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
+-          </div>
+-        </Link>)}
+-      </div>
+-    </section>)}
+-  </div>;
+-}
+-
+-
+ const Index = () => {
+   const { t } = useLanguage();
+   const location = useLocation();
+   const navigate = useNavigate();
+   const requestedPlatform = new URLSearchParams(location.search).get("platform");
+   const platform = requestedPlatform && ["Android", "iOS", "Web", "AI"].includes(requestedPlatform) ? requestedPlatform : "all";
+   const setPlatform = (filter: string) => navigate({ pathname: location.pathname, search: filter === "all" ? "" : `?platform=${filter}`, hash: location.hash });
+   const filters = ["all", "Android", "iOS", "Web", "AI"] as const;
+   const visibleProjects = platform === "all" ? featuredCaseStudies : featuredCaseStudies.filter(project => project.platform === platform);
+   const prepareContact = (event: FormEvent<HTMLFormElement>) => {
+@@ -72,27 +42,28 @@ const Index = () => {
+           </h1>
+           <p className="hero-role">{t("home.role_line")}</p>
+           <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
+         </div>
+         <div className="hero-cutout">
+           <img className="hero-portrait" src="/images/alejandro-hero-cut-960.webp" srcSet="/images/alejandro-hero-cut-640.webp 640w, /images/alejandro-hero-cut-960.webp 960w, /images/alejandro-hero-cut-1280.webp 1254w" sizes="(max-width: 760px) 100vw, 46vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />
+           <span className="hero-flash" aria-hidden="true" />
+         </div>
+       </section>
+ 
+-      <section className="section-wrap section-block projects-section" id="projects">
+-        <div className="section-heading"><h2>{t("section.my_projects")}</h2><Link className="text-link" to="/projects">{t("section.view_projects")}<ArrowRight size={17} /></Link></div>
++      <section className="wrap projects-section" id="projects">
++        <h2>{t("section.my_projects")}</h2>
++        <span id="ai-ecosystem" />
++        <ProjectWall signed title={t("projects.sheet")} origin="home" filter={platform} projects={visibleProjects}>
+         <div className="archive-filters" role="group" aria-label={t("archive.filter_label")}>
+           {filters.map(filter => <button key={filter} type="button" aria-pressed={platform === filter} onClick={() => setPlatform(filter)}>{filter === "all" ? t("archive.filter_all") : filter === "AI" ? t("archive.filter_ai") : filter}</button>)}
+         </div>
+-        <span id="ai-ecosystem" />
+-        <ProjectChapters projects={visibleProjects} origin="home" filter={platform} />
++        </ProjectWall>
+       </section>
+ 
+       <section className="section-wrap split-section" id="stack">
+         <h2>{t("section.stack")}</h2>
+         <p className="section-intro">{t("stack.intro")}</p>
+         <Tools />
+         <AiWorkflow />
+       </section>
+ 
+       <section className="section-wrap story-section" id="experience">
+diff --git a/src/pages/ProjectsArchive.test.tsx b/src/pages/ProjectsArchive.test.tsx
+index 532ce44..6a3afa7 100644
+--- a/src/pages/ProjectsArchive.test.tsx
++++ b/src/pages/ProjectsArchive.test.tsx
+@@ -1,16 +1,15 @@
+ import { describe, expect, it } from "vitest";
+ import { fireEvent, render, screen } from "@testing-library/react";
+ import { MemoryRouter, Route, Routes } from "react-router-dom";
+ import { LanguageProvider } from "@/context/LanguageContext";
+ import ProjectsArchive from "./ProjectsArchive";
+-import { caseStoryTranslations } from "@/i18n/case-story-translations";
+ import { caseStudies } from "@/data/case-studies";
+ import ProjectCase from "./ProjectCase";
+ import NotFound from "./NotFound";
+ 
+ const renderRoute = (path: string) => render(
+   <MemoryRouter initialEntries={[path]}>
+     <LanguageProvider>
+       <Routes>
+         <Route path="/projects" element={<ProjectsArchive />} />
+         <Route path="/projects/:id" element={<ProjectCase />} />
+@@ -98,36 +97,20 @@ describe("project routes", () => {
+     expect(screen.getAllByRole("link").filter((link) => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(7);
+   });
+   it("groups all projects by their original categories", () => {
+     renderRoute("/projects");
+     expect(screen.getByRole("heading", { name: /Mobile development/ })).toBeInTheDocument();
+     expect(screen.getByRole("heading", { name: /Personal projects/ })).toBeInTheDocument();
+     expect(screen.getByRole("heading", { name: /AI ecosystem/ })).toBeInTheDocument();
+     expect(screen.getAllByRole("link").filter(link => (link as HTMLAnchorElement).pathname.startsWith("/projects/"))).toHaveLength(7);
+   });
+ 
+-  it("shows translated feature titles for every archive row in both languages", () => {
+-    renderRoute("/projects");
+-    const checkHighlights = (locale: "en" | "es") => {
+-      for (const project of caseStudies) {
+-        const row = screen.getAllByRole("link").find(link => (link as HTMLAnchorElement).pathname === `${locale === "es" ? "/es" : ""}/projects/${project.id}`);
+-        expect(row).toBeDefined();
+-        expect(row).toHaveTextContent(caseStoryTranslations[locale][`case.study.${project.id}.feature1.title`]);
+-        expect(row).toHaveTextContent(caseStoryTranslations[locale][`case.study.${project.id}.feature2.title`]);
+-      }
+-    };
+-
+-    checkHighlights("en");
+-    fireEvent.click(screen.getByRole("button", { name: "Switch to Spanish" }));
+-    checkHighlights("es");
+-  });
+-
+   it("lists the masters first, then Sync, web, and AI, and never previews a logo", () => {
+     renderRoute("/projects");
+     const ids = screen.getAllByRole("link").map(link => (link as HTMLAnchorElement).pathname.replace("/projects/", "")).filter(id => caseStudies.some(project => project.id === id));
+     expect(ids).toEqual(["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "agent-harness"]);
+     expect(caseStudies.every(project => project.media?.type !== "image" || project.media.role !== "logo")).toBe(true);
+   });
+ 
+   it("shows the conceptual flow illustration on the Copilot detail", () => {
+     renderRoute("/projects/copiloto-cerebro");
+     expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/copiloto-flujo.svg");
+diff --git a/src/pages/ProjectsArchive.tsx b/src/pages/ProjectsArchive.tsx
+index 711f2e1..3995d97 100644
+--- a/src/pages/ProjectsArchive.tsx
++++ b/src/pages/ProjectsArchive.tsx
+@@ -1,38 +1,24 @@
+ import { useSearchParams } from "react-router-dom";
+ import { Link } from "@/components/LocaleLink";
+-import { ArrowLeft, ArrowRight } from "lucide-react";
++import { ArrowLeft } from "lucide-react";
+ import { Nav } from "@/components/Nav";
+ import { featuredCaseStudies, projectGroup, projectGroupTitleKey } from "@/data/case-studies";
+ import { useLanguage } from "@/context/LanguageContext";
+-import { ProjectMedia } from "@/components/ProjectMedia";
+-import { caseStoryTranslations } from "@/i18n/case-story-translations";
++import { ProjectWall } from "@/components/ProjectWall";
++import { SiteFooter } from "@/components/SiteFooter";
+ 
+ export default function ProjectsArchive() {
+-  const { lang, t } = useLanguage();
+-  const storyT = (key: string) => caseStoryTranslations[lang][key] ?? key;
++  const { t } = useLanguage();
+   const [params] = useSearchParams();
+-  // Same order as the home gallery; groups are consecutive runs of that order.
++  // Same order as the home wall; groups are consecutive runs of that order.
+   const groups = (["mobile", "personal", "ai"] as const).map(id => ({ id, title: projectGroupTitleKey[id], projects: featuredCaseStudies.filter(project => projectGroup(project) === id) }));
+   return <>
+     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
+-    <main id="main" tabIndex={-1} className="section-wrap archive-page archive-page--detailed">
++    <main id="main" tabIndex={-1} className="wrap archive-page">
+       <Link className="back-link" to={params.get("area") === "ai" ? "/#ai-ecosystem" : "/#projects"}><ArrowLeft size={17} />{t("case.home")}</Link>
+       <h1>{t("archive.detail_title")}</h1>
+-      {groups.map(group => <section className="archive-project-group" key={group.id}>
+-        <h2>{t(group.title)}</h2>
+-        <div className="archive-list">{group.projects.map(project => <Link className="archive-row" key={project.id} to={`/projects/${project.id}`} state={{ projectOrigin: "archive" }}>
+-          <ProjectMedia project={project} preview />
+-          <div className="archive-copy">
+-            <p className="project-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {t(`case.category.${project.category}`)}{project.status && ` · ${t(`case.status.development`)}`}</p>
+-            <h3>{t(project.nameKey)}</h3>
+-            <p>{t(project.detailKey ?? project.summaryKey)}</p>
+-            <ul className="archive-highlights">{[1, 2].map(number => <li key={number}>{storyT(`case.study.${project.id}.feature${number}.title`)}</li>)}</ul>
+-            <ul className="technology-list archive-technologies">{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
+-            <span className="archive-case-action">{t("archive.open_case")}<ArrowRight size={17} aria-hidden="true" /></span>
+-          </div>
+-        </Link>)}</div>
+-      </section>)}
++      {groups.map(group => <ProjectWall key={group.id} projects={group.projects} title={t(group.title)} origin="archive" />)}
+     </main>
+-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to="/">{t("case.home")}</Link></footer>
++    <SiteFooter />
+   </>;
+ }

@@ -1,0 +1,431 @@
+# Review package: cee4697..HEAD
+
+## Commits
+9f12920 Lleva la ficha de proyecto al estilo Hoja 001
+
+## Files changed
+ src/components/ProjectWall.tsx  |   4 +-
+ src/i18n/translations.ts        |   2 +
+ src/lib/project-number.ts       |   4 ++
+ src/pages/ProjectCase.test.tsx  |  30 +++++++++
+ src/pages/ProjectCase.tsx       |  40 ++++++-----
+ src/styles/project-showcase.css | 146 ++++++++++++++++++++++++++--------------
+ 6 files changed, 157 insertions(+), 69 deletions(-)
+
+## Diff
+diff --git a/src/components/ProjectWall.tsx b/src/components/ProjectWall.tsx
+index e7a80a2..26c3ae0 100644
+--- a/src/components/ProjectWall.tsx
++++ b/src/components/ProjectWall.tsx
+@@ -1,20 +1,20 @@
+ import type { CSSProperties, ReactNode } from "react";
+ import { Link } from "@/components/LocaleLink";
+ import { ProjectMedia } from "@/components/ProjectMedia";
+ import { useLanguage } from "@/context/LanguageContext";
+ import { featuredCaseStudies, type CaseStudy } from "@/data/case-studies";
++import { projectNumber } from "@/lib/project-number";
+ 
+ const ROTATIONS = [-1.2, 0.8, -0.6, 1.3, -0.9, 0.5, -0.4];
+ const ASPECTS = ["4/5", "1/1", "4/5", "1/1", "4/3", "4/5", "1/1"];
+ 
+-const number = (project: CaseStudy) => `Nº ${String(featuredCaseStudies.findIndex(item => item.id === project.id) + 1).padStart(2, "0")}`;
+ 
+ // A sheet of project "pieces": a framed picture with a gothic number and a meta line.
+ // Numbers and tilt follow the catalogue position so a filtered wall keeps each piece's identity.
+ export function ProjectWall({ projects, title, origin, filter, signed = false, children }: {
+   projects: CaseStudy[];
+   title: string;
+   origin: "home" | "archive";
+   filter?: string;
+   signed?: boolean;
+   children?: ReactNode;
+@@ -28,21 +28,21 @@ export function ProjectWall({ projects, title, origin, filter, signed = false, c
+       {children}
+     </div>
+     <div className="pieces">
+       {projects.map(project => {
+         const index = Math.max(0, featuredCaseStudies.findIndex(item => item.id === project.id));
+         const media = project.media;
+         const contain = !media || media.type !== "image" || media.shape === "mobile" || media.src.endsWith(".svg");
+         const style = { "--rot": `${ROTATIONS[index % 7]}deg`, "--ar": ASPECTS[index % 7] } as CSSProperties;
+         return <Link className="piece" key={project.id} to={`/projects/${project.id}`} viewTransition={origin === "home"} state={{ projectOrigin: origin, projectFilter: filter }} style={style}>
+           <span className="piece-frame"><span className={contain ? "piece-image contain" : "piece-image"}><ProjectMedia project={project} preview /></span></span>
+-          <span className="piece-caption"><h3>{t(project.nameKey)}</h3><span className="piece-number">{number(project)}</span></span>
++          <span className="piece-caption"><h3>{t(project.nameKey)}</h3><span className="piece-number">{projectNumber(project)}</span></span>
+           <span className="piece-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {project.technologies.slice(0, 2).join(", ")}{project.status && ` · ${t("case.status.development")}`}</span>
+         </Link>;
+       })}
+       {signed && filter === "all" && <div className="piece-signed">
+         <span className="piece-signed-title">{t("projects.sheet_mark")}</span>
+         <p>{t("projects.sheet_note")}</p>
+         <span className="piece-signed-signature" aria-hidden="true">Alejandro</span>
+       </div>}
+     </div>
+   </div>;
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index 5141e06..6328925 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -161,20 +161,21 @@ export const translations: Record<Lang, Translations> = {
+     "case.intro.copiloto-cerebro": "An internal prototype using Cursor, Markdown and Redmine history. A person reviews the suggestions and performs the actions.",
+     "case.intro.agent-harness": "A documentation framework in development, with definitions and procedures versioned in Git. The images are conceptual illustrations.",
+     "case.category.academic": "Academic project",
+     "case.category.personal": "Personal project",
+     "case.category.professional": "Professional context",
+     "case.status.development": "In development",
+     "case.technologies": "Technologies",
+     "case.repository": "View repository",
+     "case.ask": "Ask about this project",
+     "case.back": "All projects",
++    "case.next": "Next project",
+     "not_found.message": "This page doesn't exist.",
+     "not_found.home": "Back to home",
+     "not_found.projects": "View projects",
+     "footer.location": "León",
+     "cinta.software": "Software development",
+     "footer.links": "Links",
+     "experience.skill.teamwork": "Teamwork",
+     "experience.skill.discipline": "Discipline",
+     "experience.skill.pressure": "Working under pressure",
+     "experience.skill.warehouse": "Warehouse",
+@@ -422,20 +423,21 @@ export const translations: Record<Lang, Translations> = {
+     "case.intro.copiloto-cerebro": "Prototipo interno basado en Cursor, Markdown e historial de Redmine. La persona revisa las propuestas y ejecuta las acciones.",
+     "case.intro.agent-harness": "Marco documental en desarrollo, con definiciones y procedimientos versionados en Git. Las imágenes son ilustraciones conceptuales.",
+     "case.category.academic": "Proyecto académico",
+     "case.category.personal": "Proyecto personal",
+     "case.category.professional": "Contexto profesional",
+     "case.status.development": "En desarrollo",
+     "case.technologies": "Tecnologías",
+     "case.repository": "Ver repositorio",
+     "case.ask": "Consultar proyecto",
+     "case.back": "Todos los proyectos",
++    "case.next": "Siguiente proyecto",
+     "not_found.message": "Esta página no existe.",
+     "not_found.home": "Volver al inicio",
+     "not_found.projects": "Ver proyectos",
+     "footer.location": "León",
+     "cinta.software": "Desarrollo de software",
+     "footer.links": "Enlaces",
+     "experience.skill.teamwork": "Trabajo en equipo",
+     "experience.skill.discipline": "Disciplina",
+     "experience.skill.pressure": "Trabajo bajo presión",
+     "experience.skill.warehouse": "Almacén",
+diff --git a/src/lib/project-number.ts b/src/lib/project-number.ts
+new file mode 100644
+index 0000000..e1360e2
+--- /dev/null
++++ b/src/lib/project-number.ts
+@@ -0,0 +1,4 @@
++import { featuredCaseStudies, type CaseStudy } from "@/data/case-studies";
++
++/** «Nº 0x»: position in the featured catalogue, shared by the home wall and the project case. */
++export const projectNumber = (project: CaseStudy) => `Nº ${String(featuredCaseStudies.findIndex(item => item.id === project.id) + 1).padStart(2, "0")}`;
+diff --git a/src/pages/ProjectCase.test.tsx b/src/pages/ProjectCase.test.tsx
+index 622ca4d..bf24c28 100644
+--- a/src/pages/ProjectCase.test.tsx
++++ b/src/pages/ProjectCase.test.tsx
+@@ -1,16 +1,46 @@
+ import { render, screen } from "@testing-library/react";
+ import { MemoryRouter, Route, Routes } from "react-router-dom";
+ import { describe, expect, it } from "vitest";
+ import { LanguageProvider } from "@/context/LanguageContext";
+ import { translations } from "@/i18n/translations";
++import { featuredCaseStudies } from "@/data/case-studies";
+ import ProjectCase from "./ProjectCase";
+ 
++const renderCase = (id: string, lang: "en" | "es" = "en") => {
++  localStorage.setItem("portfolio-lang", lang);
++  return render(<LanguageProvider><MemoryRouter initialEntries={[`/projects/${id}`]}>
++    <Routes><Route path="/projects/:id" element={<ProjectCase />} /></Routes>
++  </MemoryRouter></LanguageProvider>);
++};
++
+ describe("project case context", () => {
+   it.each(["en", "es"] as const)("shows the concept reservation note on Casa in %s", lang => {
+     localStorage.setItem("portfolio-lang", lang);
+     render(<LanguageProvider><MemoryRouter initialEntries={["/projects/casahumedo"]}>
+       <Routes><Route path="/projects/:id" element={<ProjectCase />} /></Routes>
+     </MemoryRouter></LanguageProvider>);
+     for (const note of screen.getAllByText(translations[lang]["case.casahumedo.demo_note"])) expect(note).toBeInTheDocument();
+   });
++
++  it("shows the catalogue number of the project", () => {
++    renderCase(featuredCaseStudies[1].id);
++    expect(screen.getByText("Nº 02")).toBeInTheDocument();
++  });
++
++  it("links to the next project in catalogue order", () => {
++    renderCase(featuredCaseStudies[0].id);
++    const link = screen.getByRole("link", { name: new RegExp(translations.en["case.next"]) });
++    expect(link).toHaveAttribute("href", `/projects/${featuredCaseStudies[1].id}`);
++  });
++
++  it("wraps the next link from the last project to the first", () => {
++    renderCase(featuredCaseStudies[featuredCaseStudies.length - 1].id, "es");
++    const link = screen.getByRole("link", { name: new RegExp(translations.es["case.next"]) });
++    expect(link.getAttribute("href")).toMatch(new RegExp(`/projects/${featuredCaseStudies[0].id}$`));
++  });
++
++  it("renders the site footer instead of the old case footer", () => {
++    renderCase(featuredCaseStudies[0].id);
++    expect(screen.getByRole("navigation", { name: translations.en["footer.links"] })).toBeInTheDocument();
++  });
+ });
+diff --git a/src/pages/ProjectCase.tsx b/src/pages/ProjectCase.tsx
+index 5e4885b..74e8f7d 100644
+--- a/src/pages/ProjectCase.tsx
++++ b/src/pages/ProjectCase.tsx
+@@ -1,16 +1,18 @@
+ import { useLocation, useNavigate, useParams } from "react-router-dom";
+ import { Link } from "@/components/LocaleLink";
+ import type { MouseEvent } from "react";
+ import { ArrowLeft } from "lucide-react";
+ import { Nav } from "@/components/Nav";
+-import { caseStudies } from "@/data/case-studies";
++import { SiteFooter } from "@/components/SiteFooter";
++import { projectNumber } from "@/lib/project-number";
++import { caseStudies, featuredCaseStudies } from "@/data/case-studies";
+ import { useLanguage } from "@/context/LanguageContext";
+ import NotFound from "./NotFound";
+ import { ProjectGallery } from "@/components/ProjectGallery";
+ import { ProjectStory } from "@/components/ProjectStory";
+ import { ProjectActions } from "@/components/ProjectActions";
+ import "@/styles/project-showcase.css";
+ 
+ export default function ProjectCase() {
+   const { id } = useParams();
+   const { t, path } = useLanguage();
+@@ -22,30 +24,38 @@ export default function ProjectCase() {
+   const backLabel = t(origin === "home" || origin === "home-ai" ? "case.home" : "case.back");
+   const goBack = (event: MouseEvent<HTMLAnchorElement>) => {
+     if ((origin === "home" || origin === "home-ai" || origin === "archive") && window.history.state?.idx > 0 && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+       event.preventDefault();
+       if (origin === "home" || origin === "home-ai") navigate(path(backTo), { state: { projectFilter: location.state?.projectFilter } });
+       else navigate(-1);
+     }
+   };
+   const project = caseStudies.find((item) => item.id === id);
+   if (!project) return <NotFound />;
++  const position = featuredCaseStudies.findIndex((item) => item.id === project.id);
++  const next = featuredCaseStudies[(position + 1) % featuredCaseStudies.length];
+   return <>
+     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
+-    <main id="main" tabIndex={-1} className="section-wrap case-page project-showcase">
+-      <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
+-      <header className="project-header">
+-        <p className="project-kicker">{t(`case.platform.${project.platform}`)} · {t(`case.category.${project.category}`)}{project.status === "in-development" && <> · {t("case.status.development")}</>}</p>
+-        <h1>{t(project.nameKey)}</h1>
+-        <p className="project-value">{t(project.summaryKey)}</p>
+-        <p className="project-introduction">{t(`case.intro.${project.id}`)}</p>
+-        <ProjectActions project={project} />
+-      </header>
+-      <div className="project-visual">
+-        <ProjectGallery key={project.id} project={project} />
+-        {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
++    <main id="main" tabIndex={-1} className="case-page project-showcase">
++      <div className="case-top">
++        <header className="project-header">
++          <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
++          <span className="project-number">{projectNumber(project)}</span>
++          <p className="project-kicker">{t(`case.platform.${project.platform}`)} · {t(`case.category.${project.category}`)}{project.status === "in-development" && <> · {t("case.status.development")}</>}</p>
++          <h1>{t(project.nameKey)}</h1>
++          <p className="project-value">{t(project.summaryKey)}</p>
++          <p className="project-introduction">{t(`case.intro.${project.id}`)}</p>
++          <ProjectActions project={project} />
++        </header>
++        <div className="project-visual">
++          <ProjectGallery key={project.id} project={project} />
++          {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
++        </div>
++      </div>
++      <div className="wrap case-rest">
++        <ProjectStory key={project.id} project={project} />
++        <Link className="project-next" to={`/projects/${next.id}`}><span className="label">{t("case.next")} · {projectNumber(next)}</span><b>{t(next.nameKey)}</b></Link>
+       </div>
+-      <ProjectStory key={project.id} project={project} />
+     </main>
+-    <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} Alejandro Olivares Escapa</span><Link to={backTo} onClick={goBack}>{backLabel}</Link></footer>
++    <SiteFooter />
+   </>;
+ }
+diff --git a/src/styles/project-showcase.css b/src/styles/project-showcase.css
+index 135c737..39264ff 100644
+--- a/src/styles/project-showcase.css
++++ b/src/styles/project-showcase.css
+@@ -1,82 +1,124 @@
+-/* Project detail only: shared navigation, archive and home keep their composition. */
+-.project-showcase.section-wrap { width: calc(100% - clamp(2rem, 5vw, 4rem)); max-width: 75rem; padding-block: 3rem 4rem; }
+-.project-showcase > .back-link { margin-bottom: 2rem; }
+-.project-header { margin-bottom: 2.25rem; }
+-.project-kicker { margin: 0 0 .625rem; color: hsl(var(--muted-foreground)); font-size: max(12px, .75rem); line-height: 1.6; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+-.project-showcase h1 { max-width: 24ch; margin: 0; font-size: var(--text-page-title); font-weight: 400; line-height: 1.08; }
+-.project-value { max-width: 48rem; margin-top: 1rem; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.45; text-wrap: pretty; }
+-.project-introduction { max-width: 45rem; margin-top: .75rem; color: hsl(var(--muted-foreground)); font-size: var(--text-body); line-height: 1.65; }
+-.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+-.project-actions .button { min-height: max(44px, 3rem); padding: .7rem 1.25rem; font-size: .9375rem; line-height: 1.4; }
++/* Project case · Hoja 001. Header column + paper gallery column, story below, next-project line. */
++.project-showcase { min-height: calc(100svh - 10rem); }
++.case-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++.project-header { min-width: 0; padding: clamp(28px, 4vw, 56px) clamp(16px, 3.5vw, 48px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
++.project-header .back-link { margin-bottom: 1.5rem; }
++.project-number { display: block; margin-top: 1.5rem; font: 600 clamp(2.4rem, 4vw, 3.6rem)/1 var(--font-gothic); letter-spacing: 0; }
++.project-showcase h1 { max-width: 12ch; margin: .625rem 0 0; font-weight: 250; font-size: clamp(3rem, 6.4vw, 6.4rem); line-height: .9; letter-spacing: -.055em; overflow-wrap: anywhere; }
++.project-kicker { margin: 1rem 0 0; color: hsl(var(--muted-foreground)); font: 500 .875rem/1.5 var(--font-mono); letter-spacing: .02em; }
++.project-value { max-width: 36ch; margin-top: 1.5rem; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.45; }
++.project-introduction { max-width: 45rem; margin-top: .75rem; color: hsl(var(--muted-foreground)); line-height: 1.65; }
++.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: 2rem; }
++.project-actions .button { min-height: 44px; padding-block: .7rem; line-height: 1.3; }
++.button-quiet { background: transparent; color: hsl(var(--foreground)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
++.button-quiet:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+ 
+-.project-showcase .case-gallery { overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: var(--radius-lg, 1rem); background: hsl(var(--secondary) / .75); touch-action: pan-y; }
++.project-visual { min-width: 0; align-self: stretch; display: grid; align-content: center; gap: .75rem; padding: clamp(20px, 3vw, 48px); background: hsl(var(--card)); }
++.project-showcase .case-gallery { min-width: 0; overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: #fff; touch-action: pan-y; }
+ .project-showcase .case-gallery:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
+-.project-showcase .case-gallery[data-media-kind="logo"] { background: hsl(var(--card)); }
+-.project-showcase .case-gallery .project-media { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: clamp(24rem, 46vw, 36rem); min-height: 0; padding: 1.5rem; border: 0; border-radius: 0; background: transparent; aspect-ratio: auto; box-shadow: none; }
+-.project-showcase .case-gallery .project-media img { width: auto; height: auto; max-width: min(100%, var(--media-width, 100%)); max-height: min(100%, var(--media-height, 100%)); object-fit: contain; object-position: center; transform: none; clip-path: none; filter: none; mix-blend-mode: normal; }
+-.project-showcase .case-gallery[data-media-kind="logo"] .project-media img { max-width: min(38%, var(--media-width, 100%)); }
+-.project-showcase .case-gallery[data-media-count="1"][data-media-kind="logo"] .project-media { height: clamp(14rem, 26vw, 20rem); }
+-.project-showcase .case-gallery[data-media-count="0"] .project-media { height: clamp(12rem, 22vw, 17rem); }
++.project-media-note { max-width: 65ch; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; }
++.gallery-slide { width: 100%; }
++
++.project-showcase .project-media { position: relative; overflow: hidden; width: 100%; border-radius: 0; }
++.project-showcase .project-media img, .project-showcase .project-media video { display: block; }
++.project-showcase .case-gallery .project-media { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: clamp(22rem, 38vw, 34rem); min-height: 0; padding: 1rem; background: transparent; box-shadow: none; }
++.project-showcase .case-gallery .project-media img { width: auto; height: auto; max-width: min(100%, var(--media-width, 100%)); max-height: min(100%, var(--media-height, 100%)); object-fit: contain; object-position: center; }
+ .project-showcase .case-gallery .project-media video { width: 100%; height: 100%; max-height: 100%; object-fit: contain; background: transparent; }
+-/* Casa Húmedo: marco fijo 16:9 para todas las piezas; cada una encaja entera, sin recortes, sobre fondo oscuro. */
++.project-showcase .case-gallery[data-media-kind="logo"] .project-media img { max-width: min(38%, var(--media-width, 100%)); mix-blend-mode: darken; }
++.project-showcase .case-gallery[data-media-count="1"][data-media-kind="logo"] .project-media { height: clamp(14rem, 26vw, 20rem); }
++.project-showcase .case-gallery[data-shape="mobile"] .project-media { height: min(70vh, 40rem); }
++.project-showcase .case-gallery .project-media--bd-peliculas { background: hsl(var(--background)); }
++/* Casa Húmedo: fixed 16:9 frame, each piece fits whole on a dark ground. */
+ .project-showcase .case-gallery .project-media--casahumedo { aspect-ratio: 16 / 9; height: auto; padding: 0; background: #080808; }
+ .project-showcase .case-gallery .project-media--casahumedo img, .project-showcase .case-gallery .project-media--casahumedo video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
+-.project-media-empty { max-width: 32ch; color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.65; text-align: center; }
+-.project-showcase .gallery-controls { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0; padding: .625rem 1rem; background: hsl(var(--card) / .65); }
+-.project-showcase .gallery-controls > button { flex: 0 0 44px; border-color: transparent; background: transparent; }
+-.project-showcase .gallery-dots { flex-basis: auto; order: 0; }
+-.project-showcase .gallery-dots button { width: 44px; height: 44px; }
+-.gallery-position { min-width: 3rem; color: hsl(var(--muted-foreground)); font-size: max(12px, .75rem); text-align: center; font-variant-numeric: tabular-nums; }
+-.project-media-note { max-width: 65ch; margin-top: .75rem; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; }
++.project-media-empty { max-width: 32ch; color: hsl(var(--muted-foreground)); line-height: 1.65; text-align: center; }
++.project-video-toggle { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
++.project-video-indicator { position: absolute; inset: 50% auto auto 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: #fff; background: rgb(0 0 0 / .7); opacity: 0; transform: translate(-50%, -50%); }
++.project-video-toggle:hover .project-video-indicator, .project-video-toggle:focus-visible .project-video-indicator { opacity: 1; }
++.project-video-toggle:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: -3px; }
+ 
+-.project-metadata { display: grid; gap: .75rem; margin: 2.5rem 0 0; }
+-.project-metadata > div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+-.project-metadata dt { flex: 0 0 min(6.5rem, 100%); color: hsl(var(--muted-foreground)); font-size: .9375rem; line-height: 1.6; }
+-.project-metadata dd { flex: 1 1 7rem; min-width: 0; margin: 0; font-size: .9375rem; line-height: 1.6; font-weight: 500; overflow-wrap: anywhere; }
+-.project-showcase .case-story { margin-top: 3.5rem; padding-top: 0; border-top: 0; }
+-.project-showcase .case-story > h2 { font-size: min(var(--text-section-title), 2rem); font-weight: 400; }
++/* Gallery controls: ink lines, no radius, 44px targets. */
++.project-showcase .gallery-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin: 0; padding: .5rem 0 0; }
++.project-showcase .gallery-controls > button { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: transparent; color: hsl(var(--foreground)); cursor: pointer; }
++.project-showcase .gallery-controls > button:disabled { opacity: .4; cursor: default; }
++.project-showcase .gallery-controls > button:not(:disabled):hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
++.gallery-dots { display: flex; align-items: center; flex-basis: auto; order: 0; }
++.gallery-dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
++.gallery-dots button span { width: 8px; height: 8px; border-radius: 0; background: hsl(var(--smoke)); }
++.gallery-dots button.is-active span { background: hsl(var(--primary)); }
++.gallery-position { min-width: 3rem; color: hsl(var(--muted-foreground)); font: 500 .875rem/1 var(--font-mono); text-align: center; font-variant-numeric: tabular-nums; }
++
++/* Diagram for cases without public captures. */
++.project-diagram { container-type: inline-size; width: 100%; padding: clamp(.75rem, 2vw, 1.5rem); }
++.project-diagram svg { display: block; width: 100%; height: auto; }
++.project-diagram-tall { display: none !important; max-width: 24rem; margin-inline: auto; }
++.diagram-box { rx: 0; fill: hsl(var(--card)); stroke: hsl(var(--foreground)); stroke-width: 1; }
++.diagram-box--copilot { stroke: hsl(var(--primary)); stroke-width: 1.5; }
++.diagram-title { fill: hsl(var(--foreground)); font: 600 17px/1 var(--font-sans); }
++.diagram-line { fill: hsl(var(--muted-foreground)); font: 400 14px/1 var(--font-sans); }
++.diagram-arrow { fill: none; stroke: hsl(var(--primary)); stroke-width: 1.6; stroke-linecap: round; }
++@container (max-width: 34rem) {
++  .project-diagram-wide { display: none !important; }
++  .project-diagram-tall { display: block !important; }
++}
++.project-diagram--compact { padding: .5rem; display: grid; place-items: center; height: 100%; }
++.project-showcase .case-gallery[data-media-count="0"] .project-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; height: auto; min-height: clamp(12rem, 22vw, 17rem); padding: clamp(1.25rem, 3vw, 2rem); }
++.project-showcase .case-gallery[data-media-count="0"] .project-diagram { max-width: 54rem; }
++
++/* Story */
++.case-rest { padding-block: clamp(40px, 6vw, 80px) 0; }
++.project-metadata { display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 2rem 0 0; }
++.project-metadata > div { display: contents; }
++.project-metadata dt, .project-metadata dd { margin: 0; padding: 10px 0; box-shadow: inset 0 -1px 0 hsl(var(--smoke)); }
++.project-metadata dt { padding-right: 1.5rem; color: hsl(var(--muted-foreground)); font: 500 .875rem/1.6 var(--font-mono); }
++.project-metadata dd { min-width: 0; font-weight: 500; line-height: 1.6; overflow-wrap: anywhere; }
++.project-showcase .case-story { margin: 0; }
++.project-showcase .case-story > h2 { font-size: min(var(--text-section-title), 2.4rem); font-weight: 400; }
+ .case-story-intro { max-width: 62ch; margin-top: 1rem; font-size: 1.25rem; line-height: 1.6; text-wrap: pretty; }
++.case-story-note { max-width: 62ch; margin-top: 1rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
+ .case-story-columns { display: grid; gap: 2.5rem; margin-top: 3rem; }
+ .case-story > section { margin-top: 3rem; }
+-.case-story-heading { margin: 0; font-size: 1.375rem; line-height: 1.35; font-weight: 500; }
+-.case-story-features { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+-.case-story-feature h4, .case-story-step h4 { margin: 0 0 .25rem; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.4; font-weight: 500; letter-spacing: var(--tracking-heading); }
++.case-story-heading { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 400; }
++.case-story-features { display: grid; margin-top: 1rem; }
++.case-story-feature { padding: 18px 0; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
++.case-story-feature h4, .case-story-step h4 { margin: 0 0 .25rem; font-size: 1.2rem; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
+ .case-story-feature p { max-width: 62ch; color: hsl(var(--muted-foreground)); line-height: 1.65; text-wrap: pretty; }
+-.case-story-panel { min-width: 0; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--radius-lg); background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+-.case-story-panel ::selection { background: hsl(var(--primary-foreground) / .3); color: hsl(var(--primary-foreground)); }
++.case-story-panel { min-width: 0; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 0; background: hsl(var(--foreground)); color: hsl(var(--background)); }
++.case-story-panel ::selection { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+ .case-story-step { margin-top: 1.1rem; }
+ .case-story-step h4 { display: flex; align-items: baseline; gap: .75rem; overflow-wrap: anywhere; }
+ .case-story-step p { max-width: 62ch; line-height: 1.65; text-wrap: pretty; }
+ .case-story-step-number { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+-.case-story-panel .project-metadata { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid hsl(var(--primary-foreground) / .35); }
+-.case-story-panel .project-metadata:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+-.case-story-panel .project-metadata dt { color: inherit; }
++.case-story-panel .project-metadata { margin-top: 1.75rem; }
++.case-story-panel .project-metadata:first-child { margin-top: 0; }
++.case-story-panel .project-metadata dt { color: hsl(var(--smoke)); }
++.case-story-panel .project-metadata dt, .case-story-panel .project-metadata dd { box-shadow: inset 0 -1px 0 hsl(var(--background) / .35); }
++
++.project-next { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: clamp(56px, 8vw, 112px); padding-block: 40px; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
++.project-next b { font: 250 clamp(2.6rem, 7vw, 6rem)/.9 var(--font-display); letter-spacing: -.055em; transition: letter-spacing .4s; }
++.project-next:hover b, .project-next:focus-visible b { letter-spacing: -.035em; }
++
+ @media (min-width: 1025px) {
+   .case-story-columns { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: clamp(2rem, 5vw, 4.5rem); }
+ }
+-
+-@media (max-width: 1199px) {
+-  .project-showcase h1 { font-size: min(var(--text-page-title), 3.5rem); }
++@media (max-width: 860px) {
++  .case-top { grid-template-columns: minmax(0, 1fr); }
++  .project-header { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++  .project-showcase h1 { max-width: none; font-size: clamp(2.8rem, 15vw, 4.5rem); }
+ }
+ @media (max-width: 760px) {
+-  .project-showcase.section-wrap { padding-top: 2rem; }
+-  .project-showcase > .back-link { margin-bottom: 1.75rem; }
+-  .project-header { margin-bottom: 1.75rem; }
+-  .project-showcase h1 { font-size: min(var(--text-page-title), 2.75rem); }
+-  .project-kicker { font-size: .6875rem; letter-spacing: .045em; }
+-  .project-value { margin-top: .875rem; }
+-  .project-actions .button { padding-inline: 1rem; font-size: .875rem; white-space: normal; }
+-  .project-showcase .case-gallery .project-media { height: clamp(16rem, 76vw, 22rem); padding: 1rem; }
++  .project-actions .button { white-space: normal; }
++  .project-showcase .case-gallery .project-media { height: clamp(16rem, 76vw, 22rem); padding: .75rem; }
+   .project-showcase .case-gallery[data-media-kind="logo"] .project-media img { max-width: 58%; }
+   .project-showcase .case-gallery[data-media-count="1"][data-media-kind="logo"] .project-media { height: 14rem; }
+-  .project-showcase .case-gallery .gallery-controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; padding: .5rem .375rem; gap: 0; }
++  .project-showcase .case-gallery .gallery-controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0; }
+   .project-showcase .gallery-controls > button:first-child { grid-column: 1; grid-row: 1; }
+   .project-showcase .gallery-controls > button:last-child { grid-column: 3; grid-row: 1; }
+   .project-showcase .gallery-dots { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: center; justify-self: center; width: min(100%, 13.75rem); }
+   .project-showcase .gallery-position { grid-column: 2; grid-row: 1; }
+-  .project-showcase .case-story { margin-top: 3rem; }
+ }
+ @media (prefers-reduced-motion: no-preference) {
+   .project-showcase .gallery-slide .project-media > img, .project-showcase .gallery-slide .project-media > video { animation: showcase-reveal .25s ease-out; }
+   @keyframes showcase-reveal { from { opacity: .55; } to { opacity: 1; } }
+ }
++@media (prefers-reduced-motion: reduce) { .project-next b { transition: none; } }

@@ -1,0 +1,5 @@
+# Task 6 report
+Status: DONE. Rewrote AiWorkflow as `section.rules` (ink bg, h2 only, I-III numerals aria-hidden in gothic, 3-col steps, 3-col method with `.lab`, signature quote); CSS under `/* ── Cómo uso la IA ── */` with ≤860px 1-col rule; translations updated (new descs, `ai_workflow.signature`; removed unused intro/ai_rows/ai_adapt keys); deleted AiMotif (no other imports); Tools `.cell-numeral` aria-hidden. Index.tsx unchanged (already renders AiWorkflow after #stack).
+TDD: RED `npx vitest run src/components/AiWorkflow.test.tsx` -> 5 failed (e.g. "expected 162 to be less than or equal to 100"). GREEN -> 5 passed. Full: `npm test` 29 files / 119 tests pass; typecheck clean; lint 0 errors (2 pre-existing warnings).
+Files: AiWorkflow.tsx, AiWorkflow.test.tsx, Tools.tsx, index.css, translations.ts, AiMotif.tsx (deleted).
+Concerns: ink/fog map to --foreground/--background tokens (no --ink/--fog tokens exist); #3A3835/#CFCBC3 hard-coded as in mockup. e2e specs still reference .ai-workflow/.ai-layers/.ai-adapt (later task).

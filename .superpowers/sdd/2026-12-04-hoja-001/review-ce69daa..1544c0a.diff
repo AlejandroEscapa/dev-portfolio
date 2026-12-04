@@ -1,0 +1,351 @@
+# Review package: ce69daa..HEAD
+
+## Commits
+1544c0a Rehace Cómo uso la IA como bloque de normas
+
+## Files changed
+ src/components/AiMotif.tsx         | 32 ---------------------
+ src/components/AiWorkflow.test.tsx | 48 +++++++++++++++++++++----------
+ src/components/AiWorkflow.tsx      | 59 ++++++++++++--------------------------
+ src/components/Tools.tsx           |  2 +-
+ src/i18n/translations.ts           | 26 ++++++-----------
+ src/index.css                      | 19 ++++++++++++
+ 6 files changed, 79 insertions(+), 107 deletions(-)
+
+## Diff
+diff --git a/src/components/AiMotif.tsx b/src/components/AiMotif.tsx
+deleted file mode 100644
+index b4fc216..0000000
+--- a/src/components/AiMotif.tsx
++++ /dev/null
+@@ -1,32 +0,0 @@
+-import type { ReactNode } from "react";
+-
+-const motifs = {
+-  // Procedimientos apilados: se carga el que hace falta.
+-  skills: <>
+-    <rect x="30" y="4" width="44" height="54" rx="5" />
+-    <rect className="ai-motif-solid" x="18" y="14" width="44" height="54" rx="5" />
+-    <rect className="ai-motif-solid" x="6" y="24" width="44" height="52" rx="5" />
+-    <path d="M16 39h24M16 51h24M16 63h14" />
+-  </>,
+-  // Un centro conectado a herramientas y fuentes.
+-  mcp: <>
+-    <path d="M40 40 12 14M40 40 70 18M40 40 16 68M40 40 66 64" />
+-    <circle className="ai-motif-solid" cx="40" cy="40" r="11" />
+-    <circle className="ai-motif-solid" cx="12" cy="14" r="6" />
+-    <circle className="ai-motif-solid" cx="70" cy="18" r="6" />
+-    <circle className="ai-motif-solid" cx="16" cy="68" r="6" />
+-    <circle className="ai-motif-solid" cx="66" cy="64" r="6" />
+-  </>,
+-  // Pasos encadenados: spec, plan y handoff.
+-  docs: <>
+-    <path d="M12 24v16h14M34 49v16h14" />
+-    <rect x="4" y="6" width="30" height="18" rx="4" />
+-    <rect x="26" y="31" width="30" height="18" rx="4" />
+-    <rect x="48" y="56" width="30" height="18" rx="4" />
+-  </>,
+-} satisfies Record<string, ReactNode>;
+-
+-/** Dibujo decorativo tras el título de cada capa de «Mi método». */
+-export function AiMotif({ name }: { name: keyof typeof motifs }) {
+-  return <svg className="ai-motif" viewBox="0 0 80 80" aria-hidden="true" focusable="false">{motifs[name]}</svg>;
+-}
+diff --git a/src/components/AiWorkflow.test.tsx b/src/components/AiWorkflow.test.tsx
+index 069bc35..2be583a 100644
+--- a/src/components/AiWorkflow.test.tsx
++++ b/src/components/AiWorkflow.test.tsx
+@@ -1,30 +1,48 @@
+ import { render, screen, within } from "@testing-library/react";
+ import { MemoryRouter } from "react-router-dom";
+ import { describe, expect, it } from "vitest";
+ import { LanguageProvider } from "@/context/LanguageContext";
++import { translations } from "@/i18n/translations";
+ import { AiWorkflow } from "./AiWorkflow";
+ 
+ const renderWorkflow = () => render(<MemoryRouter><LanguageProvider><AiWorkflow /></LanguageProvider></MemoryRouter>);
+ 
+ describe("AI workflow", () => {
+-  it("shows the workflow in order before the method layers", () => {
++  it("is a rules section headed by the h2 and nothing else", () => {
+     const { container } = renderWorkflow();
+-    expect(within(screen.getByRole("list", { name: "My workflow" })).getAllByRole("heading").map(h => h.textContent))
++    expect(container.querySelector("section.rules")).not.toBeNull();
++    expect(screen.getByRole("heading", { level: 2, name: "How I use AI" })).toBeInTheDocument();
++    expect(screen.queryByText(/An agent explores and drafts/)).toBeNull();
++  });
++
++  it("lists three numbered steps with their headings", () => {
++    const { container } = renderWorkflow();
++    const steps = within(container.querySelector("ol")!).getAllByRole("listitem");
++    expect(steps).toHaveLength(3);
++    expect(steps.map(s => s.querySelector(".numeral")!.textContent)).toEqual(["I", "II", "III"]);
++    expect(steps.map(s => s.querySelector(".numeral")!.getAttribute("aria-hidden"))).toEqual(["true", "true", "true"]);
++    expect(within(container.querySelector("ol")!).getAllByRole("heading").map(h => h.textContent))
+       .toEqual(["Think and specify", "Implement in phases", "Manual review"]);
+-    expect(within(screen.getByRole("list", { name: "My method" })).getAllByRole("heading").map(h => h.textContent))
+-      .toEqual(["Own skills", "MCP and RAG", "Frameworks"]);
+-    expect([...container.querySelectorAll(".ai-layer-name")].map(n => n.textContent)).toEqual(["Knowledge", "Connection", "Method"]);
+-    expect(container.querySelector(".ai-flow")!.compareDocumentPosition(container.querySelector(".ai-layers")!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+   });
+ 
+-  it("links the adaptation to the published cases and marks the unfinished one", () => {
+-    renderWorkflow();
+-    const list = screen.getByRole("list", { name: "Examples of adaptation and execution" });
+-    expect(within(list).getAllByRole("link").map(a => a.getAttribute("href"))).toEqual(["/projects/copiloto-cerebro", "/projects/agent-harness"]);
+-    const [copilot, harness] = within(list).getAllByRole("listitem");
+-    expect(within(copilot).queryByText("(In development)")).toBeNull();
+-    expect(within(harness).getByText("(In development)")).toBeInTheDocument();
+-    expect(within(copilot).getByText(/An internal prototype I designed on Cursor/)).toBeInTheDocument();
+-    expect(within(harness).getByText(/definitions versioned in Git/)).toBeInTheDocument();
++  it("shows three method items with their layer labels", () => {
++    const { container } = renderWorkflow();
++    const items = [...container.querySelectorAll(".rules-method > div")];
++    expect(items).toHaveLength(3);
++    expect(items.map(i => i.querySelector(".lab")!.textContent)).toEqual(["Knowledge", "Connection", "Method"]);
++  });
++
++  it("ends with the signature and links to no project", () => {
++    const { container } = renderWorkflow();
++    const last = container.querySelector(".rules .wrap")!.lastElementChild!;
++    expect(last.tagName).toBe("P");
++    expect(last.textContent).toBe(translations.en["ai_workflow.signature"]);
++    expect(container.querySelectorAll('a[href*="/projects/"]')).toHaveLength(0);
++  });
++
++  it("keeps the MCP description within two lines in each locale", () => {
++    for (const locale of ["en", "es"] as const) {
++      expect(translations[locale]["ai_method.mcp.desc"].length).toBeLessThanOrEqual(100);
++    }
+   });
+ });
+diff --git a/src/components/AiWorkflow.tsx b/src/components/AiWorkflow.tsx
+index da7f64e..f31a05f 100644
+--- a/src/components/AiWorkflow.tsx
++++ b/src/components/AiWorkflow.tsx
+@@ -1,53 +1,30 @@
+-import { AiMotif } from "@/components/AiMotif";
+-import { Link } from "@/components/LocaleLink";
+ import { useLanguage } from "@/context/LanguageContext";
+-import { caseStudies } from "@/data/case-studies";
+ 
+ const flow = ["plan", "build", "review"] as const;
+ const methods = ["skills", "mcp", "docs"] as const;
+-// Texto propio de la sección: el resumen del catálogo se queda corto aquí y se usa también en tarjetas, fichas y metadatos.
+-const adaptations = ([["copiloto-cerebro", "ai_adapt.copilot.desc"], ["agent-harness", "ai_adapt.harness.desc"]] as const)
+-  .map(([id, descKey]) => ({ ...caseStudies.find(project => project.id === id)!, descKey }));
++const NUMERALS = ["I", "II", "III"];
+ 
+-/** Sección de IA por capas: flujo de trabajo, método y casos donde se adapta. Sin chatbot ni demo. */
++/** Bloque oscuro de normas: flujo de trabajo, método y firma. Sin chatbot ni demo. */
+ export function AiWorkflow() {
+   const { t } = useLanguage();
+-  return <div className="ai-workflow">
+-    <h3 id="ai-workflow-title">{t("ai_workflow.title")}</h3>
+-    <p className="ai-lead">{t("ai_workflow.intro")}</p>
+-    <section className="ai-section">
+-      <h4 id="ai-flow-title">{t("ai_rows.flow.label")}</h4>
+-      <ol className="ai-flow" aria-labelledby="ai-flow-title">
+-        {flow.map(key => <li key={key}>
+-          <h5>{t(`ai_flow.${key}.title`)}</h5>
++  return <section className="rules" id="ai-workflow">
++    <div className="wrap">
++      <h2>{t("ai_workflow.title")}</h2>
++      <ol className="rules-flow">
++        {flow.map((key, index) => <li key={key}>
++          <span className="numeral" aria-hidden="true">{NUMERALS[index]}</span>
++          <h3>{t(`ai_flow.${key}.title`)}</h3>
+           <p>{t(`ai_flow.${key}.desc`)}</p>
+         </li>)}
+       </ol>
+-    </section>
+-    <section className="ai-section ai-method">
+-      <h4 id="ai-method-title">{t("ai_rows.method.label")}</h4>
+-      <ul className="ai-layers" aria-labelledby="ai-method-title">
+-        {methods.map(key => <li key={key}>
+-          <div className="ai-layer-title">
+-            <AiMotif name={key} />
+-            <h5>{t(`ai_method.${key}.title`)}</h5>
+-          </div>
++      <div className="rules-method">
++        {methods.map(key => <div key={key}>
++          <span className="lab">{t(`ai_method.${key}.layer`)}</span>
++          <b>{t(`ai_method.${key}.title`)}</b>
+           <p>{t(`ai_method.${key}.desc`)}</p>
+-          <span className="ai-layer-name">{t(`ai_method.${key}.layer`)}</span>
+-        </li>)}
+-      </ul>
+-    </section>
+-    <section className="ai-section ai-adapt">
+-      <h4 id="ai-adapt-title">{t("ai_adapt.title")}</h4>
+-      <ul aria-labelledby="ai-adapt-title">
+-        {adaptations.map(project => <li key={project.id}>
+-          <div className="ai-adapt-head">
+-            <h5><Link to={`/projects/${project.id}`}>{t(project.nameKey)}</Link></h5>
+-            {project.status === "in-development" && <span className="ai-adapt-status">({t("case.status.development")})</span>}
+-          </div>
+-          <p>{t(project.descKey)}</p>
+-        </li>)}
+-      </ul>
+-    </section>
+-  </div>;
++        </div>)}
++      </div>
++      <p className="rules-quote">{t("ai_workflow.signature")}</p>
++    </div>
++  </section>;
+ }
+diff --git a/src/components/Tools.tsx b/src/components/Tools.tsx
+index 0a7d612..5ce1c85 100644
+--- a/src/components/Tools.tsx
++++ b/src/components/Tools.tsx
+@@ -4,18 +4,18 @@ const NUMERALS = ["I", "II", "III", "IV"];
+ const cells = [
+   { id: "mobile", work: ["Kotlin", "Android"], projects: ["Jetpack Compose", "SwiftUI"] },
+   { id: "web", work: ["Angular", "TypeScript"], projects: ["React", "Tailwind CSS"] },
+   { id: "data", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite"] },
+   { id: "ai", work: ["Cursor", "Gemini"], projects: ["Claude Code", "Ollama"] },
+ ];
+ 
+ export function Tools() {
+   const { t } = useLanguage();
+   return <div className="cells">{cells.map((cell, index) => <article className="cell" key={cell.id}>
+-    <h3>{t(`tools.${cell.id}`)}<span className="cell-numeral">{NUMERALS[index]}</span></h3>
++    <h3>{t(`tools.${cell.id}`)}<span className="cell-numeral" aria-hidden="true">{NUMERALS[index]}</span></h3>
+     <p>{t(`tools.${cell.id}.desc`)}</p>
+     <div className="cell-tools">{(["work", "projects"] as const).map(context => <div key={context}>
+       <span className="label" id={`tools-${cell.id}-${context}`}>{t(`tools.context.${context}`)}</span>
+       <ul aria-labelledby={`tools-${cell.id}-${context}`}>{cell[context].map(name => <li key={name}>{name}</li>)}</ul>
+     </div>)}</div>
+   </article>)}</div>;
+ }
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index e9c6d17..bd7fdfc 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -36,41 +36,36 @@ export const translations: Record<Lang, Translations> = {
+     "section.projects": "Projects",
+     "section.my_projects": "Projects",
+     "section.ai_ecosystem": "AI ecosystem",
+     "section.view_projects": "All case studies",
+     "case.copilot.name": "Incident Copilot",
+     "case.copilot.flow_alt": "Conceptual illustration: sources feed the copilot, which separates documented methods from clues to verify, before a person reviews the proposals",
+     "case.copilot.summary": "An internal prototype I designed to gather context for incidents and separate documented fixes from leads that need checking.",
+     "case.copilot.detail": "A Cursor workflow that brings together shared cases, investigation notes and Redmine history. It distinguishes documented procedures from clues that still need checking and suggests steps for a person to review before acting.",
+     "section.stack": "How I work",
+     "ai_workflow.title": "How I use AI",
+-    "ai_workflow.intro": "An agent explores and drafts; the evidence and the final decision stay with me.",
+-    "ai_rows.method.label": "My method",
++    "ai_workflow.signature": "the evidence and the final call are mine",
+     "ai_method.skills.layer": "Knowledge",
+     "ai_method.mcp.layer": "Connection",
+     "ai_method.docs.layer": "Method",
+     "ai_method.skills.title": "Own skills",
+-    "ai_method.skills.desc": "Procedures the agent loads only when it needs them. I have mature skills of my own for my stack, I maintain them, and I also use some third-party ones daily.",
++    "ai_method.skills.desc": "Procedures the agent loads only when it needs them, built for my stack.",
+     "ai_method.mcp.title": "MCP and RAG",
+-    "ai_method.mcp.desc": "I connect the agent to project tools and data through MCP. I retrieve context with CodeGraph and Graphify, without reading the whole repo, and control its access.",
++    "ai_method.mcp.desc": "I connect the agent to tools and data through MCP and retrieve context with CodeGraph and Graphify.",
+     "ai_method.docs.title": "Frameworks",
+-    "ai_method.docs.desc": "I organize work in phases with frameworks such as Superpowers: documented specs, plans and handoffs. I review code and PRs by hand before approving them.",
+-    "ai_rows.flow.label": "My workflow",
++    "ai_method.docs.desc": "I work in phases with Superpowers: specs, plans and handoffs. I review code and PRs by hand.",
+     "ai_flow.plan.title": "Think and specify",
+     "ai_flow.plan.desc": "I write the spec, discuss it, decide and stress-test it with grilling before touching code.",
+     "ai_flow.build.title": "Implement in phases",
+     "ai_flow.build.desc": "I build the solution one phase at a time and document each of those phases as I go along.",
+     "ai_flow.review.title": "Manual review",
+     "ai_flow.review.desc": "I review code by hand, clean up the docs and go through the PRs before I trust the result.",
+-    "ai_adapt.title": "Examples of adaptation and execution",
+-    "ai_adapt.copilot.desc": "An internal prototype I designed on Cursor. It gathers cases, notes and Redmine history, separates documented fixes from leads that need checking and suggests steps a person reviews before acting.",
+-    "ai_adapt.harness.desc": "A framework for designing AI specialists with their own instructions, skills and evaluation criteria. It sets their duties, context and limits under a common standard, with definitions versioned in Git.",
+     "stack.intro": "When something breaks, I start by tracing what the user did and checking the data. I use AI to explore possible causes, then verify the fix and document what worked.",
+     "archive.detail_title": "Project archive",
+     "archive.open_case": "View full case",
+     "story.heading": "Experience",
+     "home.contact_heading": "Let's talk",
+     "contact.invitation": "If your team works on web product, integrations or Android apps, write to me and tell me the context.",
+     "contact.note": "The email link opens your email app. It does not send a message automatically.",
+     "contact.form_email": "Email",
+     "contact.form_message": "Message",
+     "contact.form_subject": "Portfolio contact",
+@@ -302,41 +297,36 @@ export const translations: Record<Lang, Translations> = {
+     "section.projects": "Proyectos",
+     "section.my_projects": "Proyectos",
+     "section.ai_ecosystem": "Ecosistema IA",
+     "section.view_projects": "Ver todos los casos",
+     "case.copilot.name": "Copiloto Incidencias",
+     "case.copilot.flow_alt": "Ilustración conceptual: las fuentes alimentan al copiloto, que separa los métodos documentados de las pistas por comprobar antes de que una persona revise las propuestas",
+     "case.copilot.summary": "Un prototipo interno que diseñé para reunir contexto sobre incidencias y distinguir los arreglos documentados de las pistas por comprobar.",
+     "case.copilot.detail": "Flujo de trabajo para Cursor que reúne casos compartidos, notas de investigación y antecedentes de Redmine. Distingue procedimientos documentados de pistas pendientes de comprobar y propone pasos para que una persona los revise antes de actuar.",
+     "section.stack": "Cómo trabajo",
+     "ai_workflow.title": "Cómo uso la IA",
+-    "ai_workflow.intro": "Un agente explora y redacta; la evidencia y la decisión final son mías.",
+-    "ai_rows.method.label": "Mi método",
++    "ai_workflow.signature": "la evidencia y la decisión final son mías",
+     "ai_method.skills.layer": "Conocimiento",
+     "ai_method.mcp.layer": "Conexión",
+     "ai_method.docs.layer": "Método",
+     "ai_method.skills.title": "Skills propias",
+-    "ai_method.skills.desc": "Procedimientos que el agente carga solo cuando los necesita. Tengo skills propias maduradas para mi stack, las mantengo y a diario uso también algunas de terceros.",
++    "ai_method.skills.desc": "Procedimientos que el agente carga solo cuando los necesita, hechos para mi stack.",
+     "ai_method.mcp.title": "MCP y RAG",
+-    "ai_method.mcp.desc": "Conecto el agente a herramientas y datos del proyecto por MCP. Recupero contexto con CodeGraph y Graphify, sin leer el repositorio entero, y controlo sus accesos.",
++    "ai_method.mcp.desc": "Conecto el agente a herramientas y datos por MCP y recupero contexto con CodeGraph y Graphify.",
+     "ai_method.docs.title": "Frameworks",
+-    "ai_method.docs.desc": "Organizo el trabajo por fases con frameworks como Superpowers: specs, planes y handoffs documentados. Reviso código y PRs a mano antes de aprobarlos.",
+-    "ai_rows.flow.label": "Mi flujo de trabajo",
++    "ai_method.docs.desc": "Trabajo por fases con Superpowers: specs, planes y handoffs. Reviso código y PRs a mano.",
+     "ai_flow.plan.title": "Pienso y especifico",
+     "ai_flow.plan.desc": "Redacto la spec, la discuto, decido y la pongo a prueba con grilling antes de tocar código.",
+     "ai_flow.build.title": "Implemento por fases",
+     "ai_flow.build.desc": "Construyo la solución por fases y documento cada una de ellas conforme voy avanzando.",
+     "ai_flow.review.title": "Reviso a mano",
+     "ai_flow.review.desc": "Reviso el código a mano, limpio los documentos y repaso los PRs antes de darlos por buenos.",
+-    "ai_adapt.title": "Ejemplos de adaptación y ejecución",
+-    "ai_adapt.copilot.desc": "Un prototipo interno que diseñé sobre Cursor. Reúne casos, notas e historial de Redmine, separa arreglos documentados de pistas por comprobar y propone pasos que una persona revisa antes de actuar.",
+-    "ai_adapt.harness.desc": "Marco para diseñar especialistas de IA con instrucciones, skills y criterios de evaluación propios. Fija responsabilidades, contexto y límites con un estándar común y definiciones versionadas en Git.",
+     "stack.intro": "Cuando algo falla, empiezo por seguir los pasos del usuario y comprobar los datos. Uso la IA para explorar posibles causas, después verifico el arreglo y documento lo que funcionó.",
+     "archive.detail_title": "Archivo de proyectos",
+     "archive.open_case": "Ver caso completo",
+     "story.heading": "Trayectoria",
+     "home.contact_heading": "Hablemos",
+     "contact.invitation": "Si tu equipo trabaja en producto web, integraciones o apps Android, escríbeme y cuéntame el contexto.",
+     "contact.note": "El enlace de correo abre tu cliente de email. No envía ningún mensaje automáticamente.",
+     "contact.form_email": "Email",
+     "contact.form_message": "Mensaje",
+     "contact.form_subject": "Contacto desde el portfolio",
+diff --git a/src/index.css b/src/index.css
+index 41718af..74ba40f 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -136,10 +136,29 @@
+ .cell h3 { font-weight: 300; font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.05em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+ .cell-numeral { font: 600 .55em/1 var(--font-gothic); letter-spacing: 0; }
+ .cell > p { margin: 12px 0 24px; color: hsl(var(--muted-foreground)); max-width: 44ch; }
+ .cell-tools { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; box-shadow: inset 0 1px 0 hsl(var(--muted-foreground) / .4); }
+ .cell ul { list-style: none; margin: 6px 0 0; padding: 0; font-weight: 500; font-size: .9375rem; line-height: 1.7; min-height: calc(3 * 1.7em); }
+ @media (max-width: 860px) {
+   .cells { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+   .cell:nth-child(n) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+   .cell:last-child { box-shadow: none; }
+ }
++
++/* ── Cómo uso la IA ── */
++.rules { background: hsl(var(--foreground)); color: hsl(var(--background)); padding-block: clamp(48px, 7vw, 96px); }
++.rules h2 { color: hsl(var(--background)); }
++.rules-flow { list-style: none; margin: clamp(28px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
++.rules-flow li { padding-right: clamp(16px, 2.4vw, 36px); margin-right: clamp(16px, 2.4vw, 36px); box-shadow: inset -1px 0 0 #3A3835; }
++.rules-flow li:last-child { box-shadow: none; margin: 0; }
++.rules .numeral { display: block; font: 600 3.4rem/1 var(--font-gothic); color: hsl(var(--smoke)); }
++.rules-flow h3 { font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin: 14px 0 12px; letter-spacing: -.035em; }
++.rules-flow p { color: #CFCBC3; font-size: 1rem; }
++.rules-method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); margin-top: clamp(48px, 7vw, 96px); padding-top: 28px; box-shadow: inset 0 1px 0 #3A3835; }
++.rules-method b { display: block; font: 500 1.2rem/1.2 var(--font-display); letter-spacing: -.02em; margin: 6px 0 8px; }
++.rules-method p { color: #CFCBC3; font-size: .9375rem; max-width: 40ch; }
++.rules .lab { display: block; font: 500 .875rem/1.3 var(--font-mono); letter-spacing: .02em; color: hsl(var(--smoke)); }
++.rules-quote { font: 400 clamp(2.4rem, 5vw, 4.6rem)/1 var(--font-signature); color: hsl(var(--background)); margin-top: clamp(40px, 6vw, 72px); max-width: 22ch; }
++@media (max-width: 860px) {
++  .rules-flow, .rules-method { grid-template-columns: minmax(0, 1fr); gap: 32px; }
++  .rules-flow li { box-shadow: none; margin: 0; padding: 0; }
++}

@@ -1,0 +1,419 @@
+# Review package: b4fdc31..HEAD
+
+## Commits
+cee4697 Separa Formación y Certificaciones y ajusta el contacto
+
+## Files changed
+ src/components/Education.test.tsx | 43 +++++++++++++++++++++++++++--------
+ src/components/Education.tsx      | 23 ++++++++++---------
+ src/i18n/translations.ts          | 10 ++++-----
+ src/index.css                     | 47 +++++++++++++++++++++++++++++++++++++++
+ src/pages/Index.anchors.test.tsx  | 11 +++++++++
+ src/pages/Index.tsx               | 29 +++++++++++++-----------
+ 6 files changed, 124 insertions(+), 39 deletions(-)
+
+## Diff
+diff --git a/src/components/Education.test.tsx b/src/components/Education.test.tsx
+index f9ef974..76e1620 100644
+--- a/src/components/Education.test.tsx
++++ b/src/components/Education.test.tsx
+@@ -1,19 +1,44 @@
+ import { render, screen, within } from "@testing-library/react";
+ import { describe, expect, it } from "vitest";
+ import { LanguageProvider } from "@/context/LanguageContext";
+ import { Education } from "./Education";
+ 
++const urls: Record<string, string> = {
++  elev8: "https://aula.elev8.school/cert/1940306502CF",
++  scrum: "https://www.credly.com/badges/faea52d0-ff95-4dcb-87c6-6aba4e7e51bc",
++  ibm: "https://www.credly.com/badges/1965d5c5-2593-47ca-bed5-a5190bfa7667",
++};
++
+ describe("education and certifications", () => {
+-  it("shows studies and four credentials, without linking the broken BIG School certificate", () => {
++  it("splits Education and Certifications into two h2 in order", () => {
++    render(<LanguageProvider><Education /></LanguageProvider>);
++    const headings = screen.getAllByRole("heading", { level: 2 }).map(h => h.textContent);
++    expect(headings).toEqual(["Education", "Certifications"]);
++  });
++
++  it("lists Tokio School before IES San Andrés", () => {
+     const { container } = render(<LanguageProvider><Education /></LanguageProvider>);
+-    expect(screen.getByText(/Tokio School/)).toBeVisible();
+-    expect(screen.getByText(/IES San Andrés/)).toBeVisible();
++    const degrees = [...container.querySelectorAll(".education-card")].map(c => c.textContent ?? "");
++    expect(degrees).toHaveLength(2);
++    expect(degrees[0]).toMatch(/Tokio School/);
++    expect(degrees[1]).toMatch(/IES San Andrés/);
+     expect(screen.queryByText(/IES Juan de la Enzina/)).not.toBeInTheDocument();
+-    const cards = container.querySelectorAll(".credential-card");
+-    expect(cards).toHaveLength(4);
+-    const bigSchool = screen.getByText("BIG School").closest("article")!;
+-    expect(within(bigSchool).queryByRole("link")).not.toBeInTheDocument();
+-    expect(within(bigSchool).getByRole("note", { name: "Credential unavailable" })).toBeVisible();
+-    expect(container.querySelectorAll('.credential-card a[href^="https://"]')).toHaveLength(3);
++  });
++
++  it("orders credentials elev8, big, scrum, ibm with dates and real links only", () => {
++    const { container } = render(<LanguageProvider><Education /></LanguageProvider>);
++    const cards = [...container.querySelectorAll(".credential-card")];
++    expect(cards.map(c => c.className.match(/credential-card--(\w+)/)![1])).toEqual(["elev8", "big", "scrum", "ibm"]);
++    for (const [id, href] of Object.entries(urls)) {
++      const card = container.querySelector(`.credential-card--${id}`) as HTMLElement;
++      const link = within(card).getByRole("link", { name: /View credential/ });
++      expect(link).toHaveAttribute("href", href);
++      expect(link).toHaveAttribute("target", "_blank");
++    }
++    const dates = cards.map(c => c.querySelector(".experience-period")?.textContent);
++    expect(dates).toEqual(["09/2026", "06/2026", "03/2026", "02/2026"]);
++    const big = container.querySelector(".credential-card--big") as HTMLElement;
++    expect(within(big).queryByRole("link")).not.toBeInTheDocument();
++    expect(within(big).getByRole("note", { name: "Credential unavailable" })).toBeVisible();
+   });
+ });
+diff --git a/src/components/Education.tsx b/src/components/Education.tsx
+index ad9682a..9ea5f3b 100644
+--- a/src/components/Education.tsx
++++ b/src/components/Education.tsx
+@@ -1,32 +1,33 @@
+ import { ExternalLink } from "lucide-react";
+ import { useLanguage } from "@/context/LanguageContext";
+ 
+ type Credential = { id: string; issuer: string; url?: string; logo?: string; background?: string };
+ 
+ const credentials: Credential[] = [
+   { id: "elev8", issuer: "Elev8 School", logo: "/images/certifications/elev8.jpeg", url: "https://aula.elev8.school/cert/1940306502CF" },
+-  { id: "ibm", issuer: "IBM SkillsBuild", logo: "/images/certifications/ibm.jpeg", url: "https://www.credly.com/badges/1965d5c5-2593-47ca-bed5-a5190bfa7667" },
+   { id: "big", issuer: "BIG School", logo: "/images/certifications/big-school.jpeg" },
+   { id: "scrum", issuer: "Coursera · IBM", logo: "/images/certifications/ibm.jpeg", url: "https://www.credly.com/badges/faea52d0-ff95-4dcb-87c6-6aba4e7e51bc" },
++  { id: "ibm", issuer: "IBM SkillsBuild", logo: "/images/certifications/ibm.jpeg", url: "https://www.credly.com/badges/1965d5c5-2593-47ca-bed5-a5190bfa7667" },
+ ];
+ 
+ export function Education() {
+   const { t } = useLanguage();
+   return <>
+-    <h2>{t("education.heading")}</h2>
+-    <div className="education-block">{["mobile", "dam"].map(id => <article className="education-card" key={id}>
+-      <div className="education-card-header"><p className="education-institution">{t(`education.${id}.institution`)}</p><img className={`education-logo education-logo--${id}`} src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" /></div>
+-      <h3>{t(`education.${id}.title`)}</h3><p className="experience-period">{t(`education.${id}.period`)}</p>
++    <h2>{t("education.training")}</h2>
++    <div className="edu2">{["mobile", "dam"].map(id => <article className="education-card" key={id}>
++      <div className="education-card-header"><span className="lab">{t(`education.${id}.institution`)} · {t(`education.${id}.period`)}</span><img className="education-logo" src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" /></div>
++      <h3>{t(`education.${id}.title`)}</h3>
+       <p>{t(`education.${id}.description`)}</p>
+     </article>)}</div>
+-    <div className="certification-header"><h3 id="certifications-heading">{t("education.certifications")}</h3></div>
+-    <div className="credential-grid" role="region" aria-labelledby="certifications-heading">{credentials.map(item => <article className={`credential-card credential-card--${item.id}`} key={item.id}>
+-      <div className="credential-card-header"><p className="credential-issuer">{item.issuer}</p>{item.logo && <img className="credential-logo" src={item.logo} alt="" />}</div><h4>{t(`credential.${item.id}.title`)}</h4>
+-      <p className="experience-period">{t(`credential.${item.id}.date`)}</p>
++    <h2 className="certs-heading" id="certifications-heading">{t("education.certifications")}</h2>
++    <div className="stubs" role="region" aria-labelledby="certifications-heading">{credentials.map(item => <article className={`stub credential-card credential-card--${item.id}`} key={item.id}>
++      {item.logo && <img src={item.logo} alt="" />}
++      <h3>{t(`credential.${item.id}.title`)}</h3>
++      <span className="lab">{item.issuer} · <span className="experience-period">{t(`credential.${item.id}.date`)}</span></span>
+       <p className="credential-description">{t(`credential.${item.id}.description`)}</p>
+-      {item.url ? <a href={item.url} className="credential-link" target="_blank" rel="noreferrer" aria-label={`${t("credential.view")}: ${t(`credential.${item.id}.title`)}`}>
++      {item.url ? <a href={item.url} className="cred" target="_blank" rel="noreferrer" aria-label={`${t("credential.view")}: ${t(`credential.${item.id}.title`)}`}>
+         {t("credential.view")}<ExternalLink size={15} aria-hidden="true" />
+-      </a> : <span className="credential-link credential-link--disabled" role="note" aria-label={t("credential.unavailable")}>{t("credential.view")}<ExternalLink size={15} aria-hidden="true" /></span>}
++      </a> : <span className="cred pending" role="note" aria-label={t("credential.unavailable")}>{t("credential.view")}<ExternalLink size={15} aria-hidden="true" /></span>}
+     </article>)}</div>
+   </>;
+ }
+diff --git a/src/i18n/translations.ts b/src/i18n/translations.ts
+index 002a73c..5141e06 100644
+--- a/src/i18n/translations.ts
++++ b/src/i18n/translations.ts
+@@ -25,21 +25,20 @@ export const translations: Record<Lang, Translations> = {
+     "nav.open_menu": "Open navigation menu",
+     "home.identity": "Alejandro Olivares Escapa",
+     "home.role": "Full-Stack Developer",
+     "home.role_secondary": "Systems, integrations & applied AI",
+     "home.portrait_alt": "Illustrated portrait of Alejandro Olivares Escapa",
+     "home.title": "Software, made useful.",
+     "home.lede": "I build and maintain a warehouse management system in production: business logic in Laravel and SQL Server, integrations with Magento and Odoo, and Android apps for industrial handhelds. I use AI agents to investigate incidents, always with a human review before acting.",
+     "home.kicker": "León · software development",
+     "home.role_line": "Full-stack developer: systems, integrations and applied AI. Today I maintain a warehouse system in production.",
+     "home.projects": "View projects",
+-    "home.contact": "Get in touch",
+     "section.projects": "Projects",
+     "section.my_projects": "Projects",
+     "section.ai_ecosystem": "AI ecosystem",
+     "section.view_projects": "All case studies",
+     "case.copilot.name": "Incident Copilot",
+     "case.copilot.flow_alt": "Conceptual illustration: sources feed the copilot, which separates documented methods from clues to verify, before a person reviews the proposals",
+     "case.copilot.summary": "An internal prototype I designed to gather context for incidents and separate documented fixes from leads that need checking.",
+     "case.copilot.detail": "A Cursor workflow that brings together shared cases, investigation notes and Redmine history. It distinguishes documented procedures from clues that still need checking and suggests steps for a person to review before acting.",
+     "section.stack": "How I work",
+     "ai_workflow.title": "How I use AI",
+@@ -62,21 +61,21 @@ export const translations: Record<Lang, Translations> = {
+     "stack.intro": "When something breaks, I start by tracing what the user did and checking the data. I use AI to explore possible causes, then verify the fix and document what worked.",
+     "archive.detail_title": "Project archive",
+     "archive.open_case": "View full case",
+     "story.heading": "Experience",
+     "home.contact_heading": "Let's talk",
+     "contact.invitation": "If your team works on web product, integrations or Android apps, write to me and tell me the context.",
+     "contact.note": "The email link opens your email app. It does not send a message automatically.",
+     "contact.form_email": "Email",
+     "contact.form_message": "Message",
+     "contact.form_subject": "Portfolio contact",
+-    "contact.form_action": "Prepare email",
++    "contact.form_action": "Contact me",
+     "contact.form_hint": "Opens your email app with the message ready to send.",
+     "archive.filter_label": "Filter projects by platform",
+     "archive.filter_all": "All",
+     "archive.filter_ai": "AI systems",
+     "archive.intro": "My project gallery",
+     "case.platform.ai": "AI",
+     "case.home": "Home",
+     "case.gamevision.name": "GameVision",
+     "case.gamevision.logo_alt": "GameVision logo",
+     "case.gamevision.search_alt": "GameVision game search results",
+@@ -207,21 +206,21 @@ export const translations: Record<Lang, Translations> = {
+     "tools.scroll_label": "Scroll technologies",
+     "tools.mobile": "Mobile",
+     "tools.web": "Frontend",
+     "tools.data": "Backend & data",
+     "tools.ai": "Applied AI",
+     "tools.mobile.desc": "Native Android and iOS apps, from personal projects to warehouse handhelds.",
+     "tools.web.desc": "Angular and React interfaces that connect flows, components and APIs.",
+     "tools.data.desc": "Business logic, databases and integrations between applications.",
+     "tools.ai.desc": "Agents to research, build and document, with human review.",
+     "education.mobile": "Android & iOS Development · Tokio School",
+-    "education.heading": "Education & certifications",
++    "education.training": "Education",
+     "education.intro": "Training in software and mobile development.",
+     "education.certifications_intro": "Further learning in AI, development and agile practices.",
+     "education.mobile.title": "Master's in Android and Swift Application Development",
+     "education.mobile.institution": "Tokio School · Online",
+     "education.mobile.description": "Training in native Android and iOS development with Kotlin, Jetpack Compose, Swift and SwiftUI, with a final project for each platform.",
+     "education.dam.title": "Higher Technician in Multiplatform Application Development",
+     "education.dam.institution": "IES San Andrés · León",
+     "education.dam.description": "Training in programming, databases and application development, with a placement working on Microsoft Dynamics 365 Business Central, AL and occasional integrations in Java.",
+     "education.bachillerato": "Science Baccalaureate · IES Juan de la Enzina · 2017–2019",
+     "education.bachillerato.title": "Science Baccalaureate",
+@@ -287,21 +286,20 @@ export const translations: Record<Lang, Translations> = {
+     "nav.open_menu": "Abrir menú de navegación",
+     "home.identity": "Alejandro Olivares Escapa",
+     "home.role": "Desarrollador full-stack",
+     "home.role_secondary": "Sistemas, integraciones e IA aplicada",
+     "home.portrait_alt": "Retrato ilustrado de Alejandro Olivares Escapa",
+     "home.title": "Software que resuelve.",
+     "home.lede": "Desarrollo y mantengo un sistema de gestión de almacén en producción: lógica de negocio con Laravel y SQL Server, integraciones con Magento y Odoo y apps Android para terminales industriales. Uso agentes de IA para investigar incidencias, siempre con revisión humana antes de actuar.",
+     "home.kicker": "León · desarrollo de software",
+     "home.role_line": "Desarrollador full-stack: sistemas, integraciones e IA aplicada. Hoy mantengo un sistema de almacén en producción.",
+     "home.projects": "Ver proyectos",
+-    "home.contact": "Contactar",
+     "section.projects": "Proyectos",
+     "section.my_projects": "Proyectos",
+     "section.ai_ecosystem": "Ecosistema IA",
+     "section.view_projects": "Ver todos los casos",
+     "case.copilot.name": "Copiloto Incidencias",
+     "case.copilot.flow_alt": "Ilustración conceptual: las fuentes alimentan al copiloto, que separa los métodos documentados de las pistas por comprobar antes de que una persona revise las propuestas",
+     "case.copilot.summary": "Un prototipo interno que diseñé para reunir contexto sobre incidencias y distinguir los arreglos documentados de las pistas por comprobar.",
+     "case.copilot.detail": "Flujo de trabajo para Cursor que reúne casos compartidos, notas de investigación y antecedentes de Redmine. Distingue procedimientos documentados de pistas pendientes de comprobar y propone pasos para que una persona los revise antes de actuar.",
+     "section.stack": "Cómo trabajo",
+     "ai_workflow.title": "Cómo uso la IA",
+@@ -324,21 +322,21 @@ export const translations: Record<Lang, Translations> = {
+     "stack.intro": "Cuando algo falla, empiezo por seguir los pasos del usuario y comprobar los datos. Uso la IA para explorar posibles causas, después verifico el arreglo y documento lo que funcionó.",
+     "archive.detail_title": "Archivo de proyectos",
+     "archive.open_case": "Ver caso completo",
+     "story.heading": "Trayectoria",
+     "home.contact_heading": "Hablemos",
+     "contact.invitation": "Si tu equipo trabaja en producto web, integraciones o apps Android, escríbeme y cuéntame el contexto.",
+     "contact.note": "El enlace de correo abre tu cliente de email. No envía ningún mensaje automáticamente.",
+     "contact.form_email": "Email",
+     "contact.form_message": "Mensaje",
+     "contact.form_subject": "Contacto desde el portfolio",
+-    "contact.form_action": "Preparar correo",
++    "contact.form_action": "Contáctame",
+     "contact.form_hint": "Abre tu aplicación de correo con el mensaje listo para enviar.",
+     "archive.filter_label": "Filtrar proyectos por plataforma",
+     "archive.filter_all": "Todos",
+     "archive.filter_ai": "Sistemas IA",
+     "archive.intro": "Mi galería de proyectos",
+     "case.platform.ai": "IA",
+     "case.home": "Inicio",
+     "case.gamevision.name": "GameVision",
+     "case.gamevision.logo_alt": "Logotipo de GameVision",
+     "case.gamevision.search_alt": "Resultados de búsqueda de videojuegos en GameVision",
+@@ -469,21 +467,21 @@ export const translations: Record<Lang, Translations> = {
+     "tools.scroll_label": "Desplazar tecnologías",
+     "tools.mobile": "Móvil",
+     "tools.web": "Frontend",
+     "tools.data": "Backend y datos",
+     "tools.ai": "IA aplicada",
+     "tools.mobile.desc": "Apps nativas para Android e iOS, de proyectos propios a terminales de almacén.",
+     "tools.web.desc": "Interfaces con Angular y React que conectan flujos, componentes y APIs.",
+     "tools.data.desc": "Lógica de negocio, bases de datos e integraciones entre aplicaciones.",
+     "tools.ai.desc": "Agentes para investigar, desarrollar y documentar, con revisión humana.",
+     "education.mobile": "Desarrollo Android e iOS · Tokio School",
+-    "education.heading": "Formación y certificaciones",
++    "education.training": "Formación",
+     "education.intro": "Formación en software y desarrollo móvil.",
+     "education.certifications_intro": "Aprendizaje complementario en IA, desarrollo y metodologías ágiles.",
+     "education.mobile.title": "Máster en Desarrollo de Aplicaciones Android y Swift",
+     "education.mobile.institution": "Tokio School · Online",
+     "education.mobile.description": "Formación en desarrollo nativo para Android e iOS con Kotlin, Jetpack Compose, Swift y SwiftUI, con un proyecto final para cada plataforma.",
+     "education.dam.title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma",
+     "education.dam.institution": "IES San Andrés · León",
+     "education.dam.description": "Formación en programación, bases de datos y desarrollo de aplicaciones, con prácticas en Microsoft Dynamics 365 Business Central y AL, e integraciones puntuales en Java.",
+     "education.bachillerato": "Bachillerato Científico · IES Juan de la Enzina · 2017–2019",
+     "education.bachillerato.title": "Bachillerato Científico",
+diff --git a/src/index.css b/src/index.css
+index 36c32e4..bf64840 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -174,10 +174,57 @@
+ .rec h4 { font: 500 1.25rem/1.15 var(--font-display); letter-spacing: -.025em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+ .rec .now { font: 600 .875rem/1 var(--font-mono); letter-spacing: .02em; color: #fff; background: hsl(var(--primary)); padding: 4px 6px; }
+ .rec .role { grid-column: 2; font-size: 1rem; color: hsl(var(--muted-foreground)); }
+ .rec li p { grid-column: 2; font-size: 1rem; margin-top: 6px; }
+ .rec li .t { grid-column: 2; font: 500 .875rem/1.5 var(--font-mono); color: hsl(var(--muted-foreground)); margin-top: 6px; }
+ @media (max-width: 860px) { .rec { grid-template-columns: minmax(0, 1fr); } }
+ @media (max-width: 560px) {
+   .rec li { grid-template-columns: minmax(0, 1fr); }
+   .rec li p, .rec li .t, .rec .role { grid-column: 1; }
+ }
++
++/* ── Formación ── */
++.education-section { padding-block: clamp(48px, 7vw, 96px); }
++.education-section h2 { margin-bottom: clamp(24px, 3vw, 44px); }
++.education-section .certs-heading { margin-top: clamp(64px, 8vw, 112px); }
++.edu2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); }
++.education-card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
++.education-logo { width: 28px; height: 28px; object-fit: contain; }
++.education-card .lab, .stub .lab { display: block; font: 500 .875rem/1.3 var(--font-mono); letter-spacing: .02em; color: hsl(var(--muted-foreground)); }
++.edu2 h3 { font-weight: 400; font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: -.035em; line-height: 1.05; margin-top: 8px; }
++.edu2 p { margin-top: 10px; color: hsl(var(--muted-foreground)); font-size: .9375rem; }
++.stubs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
++.stub { display: flex; flex-direction: column; padding: 20px; box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
++.stub:last-child { box-shadow: none; }
++.stub img { width: 40px; height: 40px; object-fit: cover; filter: grayscale(1); margin-bottom: 14px; }
++.stub h3 { font: 500 1rem/1.3 var(--font-display); letter-spacing: -.01em; }
++.stub .lab { margin-top: 4px; }
++.stub .credential-description { margin-top: 10px; font-size: .9375rem; color: hsl(var(--muted-foreground)); }
++.stub .cred { margin-top: auto; padding-top: 16px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font: 500 .9375rem/1 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
++.stub a.cred:hover { color: hsl(var(--primary)); }
++.stub .cred.pending { color: hsl(var(--primary)); text-decoration: none; font: 500 .875rem/1.3 var(--font-mono); }
++@media (max-width: 1024px) {
++  .stubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .stub:nth-child(-n+2) { box-shadow: inset -1px -1px 0 hsl(var(--foreground)); }
++  .stub:nth-child(2) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++}
++@media (max-width: 860px) { .edu2 { grid-template-columns: minmax(0, 1fr); } }
++@media (max-width: 560px) {
++  .stubs { grid-template-columns: minmax(0, 1fr); }
++  .stub:nth-child(n) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
++  .stub:last-child { box-shadow: none; }
++}
++
++/* ── Hablemos ── */
++.contact-section { background: hsl(var(--card)); box-shadow: inset 0 1px 0 hsl(var(--foreground)); padding-block: clamp(48px, 7vw, 96px); }
++.cita { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
++.cita h2 { font-weight: 250; font-size: clamp(3.4rem, 9vw, 8.4rem); letter-spacing: -.055em; }
++.cita .inv { margin-top: 24px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 34ch; }
++.cita .contact-email { margin-top: 24px; }
++.cita .contact-email a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
++.cita form { display: grid; gap: 16px; background: hsl(var(--card)); padding: clamp(20px, 3vw, 36px); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); align-self: start; }
++.cita form .button { justify-self: start; }
++.cita label { display: grid; gap: 6px; font: 500 .875rem/1.3 var(--font-mono); color: hsl(var(--muted-foreground)); }
++.cita input, .cita textarea { font: 400 1rem/1.5 var(--font-sans); background: hsl(var(--background)); border: 0; box-shadow: inset 0 -1.5px 0 hsl(var(--foreground)); padding: 12px; color: hsl(var(--foreground)); border-radius: 0; min-height: 44px; }
++.cita input:focus-visible, .cita textarea:focus-visible { outline: none; box-shadow: inset 0 -2.5px 0 hsl(var(--primary)); }
++.cita textarea { height: 96px; min-height: 72px; resize: vertical; }
++@media (max-width: 860px) { .cita { grid-template-columns: minmax(0, 1fr); } }
+diff --git a/src/pages/Index.anchors.test.tsx b/src/pages/Index.anchors.test.tsx
+index 364ed19..a4dc5cf 100644
+--- a/src/pages/Index.anchors.test.tsx
++++ b/src/pages/Index.anchors.test.tsx
+@@ -44,11 +44,22 @@ describe("home page navigation", () => {
+     expect(portrait).toHaveAttribute("fetchpriority", "high");
+     expect(portrait.getAttribute("srcset")).toContain("/images/alejandro-hero-cut-1280.webp 1254w");
+     expect(hero.querySelector("svg.hero-signature")).toBeNull();
+   });
+ 
+   it("includes the public name and previous experience", () => {
+     render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
+     expect(screen.getAllByText(/Alejandro Olivares Escapa/).length).toBeGreaterThan(0);
+     expect(screen.getByRole("list", { name: "Before software" })).toBeInTheDocument();
+   });
++
++  it("renders the contact form as a draft-only mailto form", () => {
++    const { container } = render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
++    const contact = container.querySelector("section#contact") as HTMLElement;
++    expect(within(contact).getByRole("button", { name: "Contact me" })).toHaveTextContent("Contact me");
++    expect(contact.querySelector("textarea")).toHaveAttribute("rows", "3");
++    expect(within(contact).getByLabelText("Email")).toBeRequired();
++    expect(within(contact).getByLabelText("Message")).toBeRequired();
++    expect(within(contact).getByText("The email link opens your email app. It does not send a message automatically.")).toBeVisible();
++    expect(within(contact).queryByRole("link", { name: /GitHub|LinkedIn/ })).not.toBeInTheDocument();
++  });
+ });
+diff --git a/src/pages/Index.tsx b/src/pages/Index.tsx
+index e6b957f..dd52171 100644
+--- a/src/pages/Index.tsx
++++ b/src/pages/Index.tsx
+@@ -1,14 +1,14 @@
+ import { useLocation, useNavigate } from "react-router-dom";
+ import { Link } from "@/components/LocaleLink";
+ import type { FormEvent } from "react";
+-import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
++import { ArrowDownRight, Mail } from "lucide-react";
+ import { Nav } from "@/components/Nav";
+ import { useLanguage } from "@/context/LanguageContext";
+ import { featuredCaseStudies } from "@/data/case-studies";
+ import { ProjectWall } from "@/components/ProjectWall";
+ import { Experience } from "@/components/Experience";
+ import { Cinta } from "@/components/Cinta";
+ import { Tools } from "@/components/Tools";
+ import { AiWorkflow } from "@/components/AiWorkflow";
+ import { SiteFooter } from "@/components/SiteFooter";
+ import { Education } from "@/components/Education";
+@@ -64,32 +64,35 @@ const Index = () => {
+       <section className="wrap como-section" id="stack">
+         <h2>{t("section.stack")}</h2>
+         <Tools />
+       </section>
+       <AiWorkflow />
+ 
+       <section className="wrap story-section" id="experience">
+         <Experience />
+       </section>
+ 
+-      <section className="section-wrap section-block education-section" id="education">
++      <section className="wrap education-section" id="education">
+         <Education />
+       </section>
+ 
+-      <section className="section-wrap contact-section" id="contact">
+-        <div className="contact-copy"><h2>{t("home.contact_heading")}</h2><p>{t("contact.invitation")}</p><div className="contact-actions">
+-          <a className="button button-quiet contact-social" href={portfolioConfig.github} target="_blank" rel="noreferrer"><Github size={19} aria-hidden="true" />GitHub</a>
+-          <a className="button button-quiet contact-social" href={portfolioConfig.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19} aria-hidden="true" />LinkedIn</a>
+-        </div></div>
+-        <form className="contact-form" onSubmit={prepareContact}>
+-          <label className="contact-form-email"><span className="sr-only">{t("contact.form_email")}</span><input name="email" type="email" autoComplete="email" placeholder={t("contact.form_email")} required /></label>
+-          <label className="contact-form-message"><span className="sr-only">{t("contact.form_message")}</span><textarea name="message" rows={4} placeholder={t("contact.form_message")} onInput={event => { if (window.matchMedia("(max-width: 760px)").matches) { event.currentTarget.style.height = "auto"; event.currentTarget.style.height = `${event.currentTarget.scrollHeight}px`; } }} required /></label>
+-          <button className="button button-primary contact-form-button" type="submit" aria-describedby="contact-email-behavior" title={t("contact.form_hint")}><Mail size={18} aria-hidden="true" />{t("contact.form_action")}</button>
+-          <span className="sr-only" id="contact-email-behavior">{t("contact.form_hint")}</span>
+-        </form>
++      <section className="contact-section" id="contact">
++        <div className="wrap cita">
++          <div>
++            <h2>{t("home.contact_heading")}</h2>
++            <p className="inv">{t("contact.invitation")}</p>
++            <p className="label contact-email"><a href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email}</a></p>
++          </div>
++          <form onSubmit={prepareContact}>
++            <label>{t("contact.form_email")}<input name="email" type="email" autoComplete="email" required /></label>
++            <label>{t("contact.form_message")}<textarea name="message" rows={3} required /></label>
++            <button className="button button-primary" type="submit" aria-describedby="contact-email-behavior"><Mail size={18} aria-hidden="true" />{t("contact.form_action")}</button>
++            <span className="label" id="contact-email-behavior">{t("contact.note")}</span>
++          </form>
++        </div>
+       </section>
+     </main>
+     <SiteFooter />
+   </>;
+ };
+ 
+ export default Index;
