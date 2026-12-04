@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 18, TypeScript, CSS con tokens propios, Vitest, Playwright. Sin dependencias nuevas.
 
-**Spec:** [docs/superpowers/specs/2026-12-02-ia-ficha-escala-design.md](../specs/2026-12-02-ia-ficha-escala-design.md) y su maqueta `2026-12-02-ia-ficha-escala-maquetas.html` (opciones C y E). Donde difieran, manda el documento.
+**Spec:** [docs/superpowers/specs/2026-12-02-ia-ficha-escala-design.md](../specs/2026-12-02-ia-ficha-escala-design.md) y su maqueta [docs/maquetas/2026-12-02-ia-ficha-escala-maquetas.html](../../maquetas/2026-12-02-ia-ficha-escala-maquetas.html) (opciones C y E). Donde difieran, manda el documento.
 
 ## Global Constraints
 

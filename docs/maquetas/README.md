@@ -1,0 +1,10 @@
+# Maquetas
+
+Maquetas interactivas de diseño, guardadas para poder replantear decisiones. Cada archivo HTML es autónomo salvo que se indique otra cosa. Son referencia: el estado vigente está en el código y en `DESIGN.md`.
+
+| Maqueta | Tema | Decisión |
+| --- | --- | --- |
+| [2026-12-02-hero-maquetas.html](2026-12-02-hero-maquetas.html) | Hero: rondas de firma y retrato | Se eligió «Firma de fondo» (`#v=n4s`). Diseño: [hero-firma-fondo](../superpowers/specs/2026-12-03-hero-firma-fondo-design.md) |
+| [hero-signature-maquetas.html](hero-signature-maquetas.html) | Hero a gran escala y opciones de firma | Se aplicó la firma grande y sangrando. Abre `/es` en un marco: requiere `npm run dev`. Notas: [hero-signature](../superpowers/specs/hero-signature.md) |
+| [2026-12-02-ia-ficha-escala-maquetas.html](2026-12-02-ia-ficha-escala-maquetas.html) | «Cómo uso IA», ficha de proyecto y escala de escritorio | Se eligieron las opciones C y E. Diseño: [ia-ficha-escala](../superpowers/specs/2026-12-02-ia-ficha-escala-design.md) |
+| [2026-12-04-proyectos-portada-maquetas.html](2026-12-04-proyectos-portada-maquetas.html) | Vista de proyectos en la portada: índice, escaparate, capítulos, bento y carril | Se eligió la 3, «Capítulos con filas de archivo» (`#op3`) |
