@@ -13,7 +13,7 @@ export function Nav() {
   const { lang, toggleLang, t } = useLanguage();
   return (
     <>
-    <Cinta words={["Olivares Escapa", t("cinta.software"), "Full-stack", t("footer.location")]} />
+    <Cinta words={["Alejandro Olivares Escapa", t("cinta.software"), "Full-stack", t("footer.location")]} />
     <header className="site-header">
       <div className="wrap site-header-inner">
       <Link className="wordmark" to="/" aria-label={t("nav.home")}><span>aoe</span></Link>

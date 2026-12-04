@@ -6,7 +6,7 @@ export function SiteFooter() {
   const { t } = useLanguage();
   return (
     <footer className="site-footer">
-      <Cinta words={[t("nav.contact"), "Olivares Escapa", t("cinta.software"), t("footer.location")]} variant="slow-reverse" />
+      <Cinta words={["Alejandro Olivares Escapa", t("cinta.software"), "Full-stack", t("footer.location")]} variant="slow-reverse" />
       <div className="wrap footer-end">
         <div className="footer-who">
           <span className="footer-signature" aria-hidden="true">Alejandro</span>

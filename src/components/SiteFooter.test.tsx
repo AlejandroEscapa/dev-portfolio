@@ -10,7 +10,7 @@ const renderFooter = () => render(<MemoryRouter><LanguageProvider><SiteFooter />
 describe("SiteFooter", () => {
   it("shows name, role and location", () => {
     renderFooter();
-    expect(screen.getByText("Alejandro Olivares Escapa", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Alejandro Olivares Escapa", { selector: ".footer-name", exact: false })).toBeInTheDocument();
     const en = translations.en;
     expect(screen.getByText(`${en["home.role"]} · ${en["footer.location"]}`)).toBeInTheDocument();
   });

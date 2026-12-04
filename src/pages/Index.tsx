@@ -60,7 +60,7 @@ const Index = () => {
         </ProjectWall>
       </section>
 
-      <Cinta words={[t("section.stack"), "Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server"]} variant="slow" />
+      <Cinta words={["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "JavaScript", "Java"]} variant="slow" />
       <section className="wrap como-section" id="stack">
         <h2 className="section-title">{t("section.stack")}</h2>
         <Tools />

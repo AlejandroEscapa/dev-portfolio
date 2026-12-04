@@ -4,10 +4,10 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { Tools } from "./Tools";
 
 const expected = [
-  { title: "Mobile", numeral: "I", work: ["Kotlin", "Android"], projects: ["Jetpack Compose", "SwiftUI"] },
-  { title: "Frontend", numeral: "II", work: ["Angular", "TypeScript"], projects: ["React", "Tailwind CSS"] },
-  { title: "Backend & data", numeral: "III", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite"] },
-  { title: "Applied AI", numeral: "IV", work: ["Cursor", "Gemini"], projects: ["Claude Code", "Ollama"] },
+  { title: "Mobile", numeral: "I", work: ["Kotlin", "Android", "Jetpack Compose"], projects: ["Swift", "SwiftUI", "Firebase"] },
+  { title: "Frontend", numeral: "II", work: ["Angular", "TypeScript", "RxJS"], projects: ["React", "Next.js", "Tailwind CSS"] },
+  { title: "Backend & data", numeral: "III", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite", "Supabase"] },
+  { title: "Applied AI", numeral: "IV", work: ["Cursor", "Gemini", "MCP"], projects: ["Claude Code", "Ollama", "CodeGraph"] },
 ];
 
 describe("tools cells", () => {
@@ -22,7 +22,7 @@ describe("tools cells", () => {
     });
   });
 
-  it("lists work and project tools, at most three each", () => {
+  it("lists exactly three work and three project tools", () => {
     render(<LanguageProvider><Tools /></LanguageProvider>);
     screen.getAllByRole("article").forEach((cell, index) => {
       const lists = within(cell).getAllByRole("list");
@@ -33,8 +33,8 @@ describe("tools cells", () => {
       const names = (list: HTMLElement) => within(list).getAllByRole("listitem").map(item => item.textContent);
       expect(names(work)).toEqual(expected[index].work);
       expect(names(projects)).toEqual(expected[index].projects);
-      expect(names(work).length).toBeLessThanOrEqual(3);
-      expect(names(projects).length).toBeLessThanOrEqual(3);
+      expect(names(work)).toHaveLength(3);
+      expect(names(projects)).toHaveLength(3);
     });
   });
 

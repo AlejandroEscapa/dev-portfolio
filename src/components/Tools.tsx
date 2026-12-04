@@ -2,10 +2,10 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const NUMERALS = ["I", "II", "III", "IV"];
 const cells = [
-  { id: "mobile", work: ["Kotlin", "Android"], projects: ["Jetpack Compose", "SwiftUI"] },
-  { id: "web", work: ["Angular", "TypeScript"], projects: ["React", "Tailwind CSS"] },
-  { id: "data", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite"] },
-  { id: "ai", work: ["Cursor", "Gemini"], projects: ["Claude Code", "Ollama"] },
+  { id: "mobile", work: ["Kotlin", "Android", "Jetpack Compose"], projects: ["Swift", "SwiftUI", "Firebase"] },
+  { id: "web", work: ["Angular", "TypeScript", "RxJS"], projects: ["React", "Next.js", "Tailwind CSS"] },
+  { id: "data", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite", "Supabase"] },
+  { id: "ai", work: ["Cursor", "Gemini", "MCP"], projects: ["Claude Code", "Ollama", "CodeGraph"] },
 ];
 
 export function Tools() {
