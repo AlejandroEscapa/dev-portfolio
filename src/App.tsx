@@ -7,7 +7,6 @@ import NotFound from "./pages/NotFound";
 import { getRouteMetadata } from "@/lib/route-metadata";
 import { useLanguage } from "@/context/LanguageContext";
 import { RouteScroll } from "@/components/RouteScroll";
-import { AuroraBackground } from "@/components/background/AuroraBackground";
 
 function RouteLoading() {
   const { lang } = useLanguage();
@@ -41,7 +40,7 @@ function RouteMetadata() {
 }
 
 export default function App() {
-  return <><AuroraBackground /><RouteScroll /><RouteMetadata /><Suspense fallback={<RouteLoading />}><Routes>
+  return <><RouteScroll /><RouteMetadata /><Suspense fallback={<RouteLoading />}><Routes>
     <Route path="/" element={<Index />} />
     <Route path="/projects" element={<ProjectsArchive />} />
     <Route path="/projects/:id" element={<ProjectCase />} />

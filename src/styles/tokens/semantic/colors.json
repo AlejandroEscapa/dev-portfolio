@@ -1,5 +1,5 @@
 {
-  "$description": "Semantic color tier. Raw HSL triples — consumers compose with `hsl(var(--token) / <alpha>)`. Values here ARE the Indigo / default theme runtime values (mesh-4 is green-teal to harmonize with pexels background, matching the themes/indigo.json override — repeated here so no [data-theme=\"indigo\"] block is needed for users with no data-theme attr). Per-theme overrides live in themes/*.json. Two extra groups live here: `surface-glass*` (the consolidated window/popover material, replacing the six ad-hoc glass recipes) and `icon-*` (the dock's app-icon hues).",
+  "$description": "Semantic colour tier (Hoja 001). Raw HSL triples; consumers compose with `hsl(var(--token) / <alpha>)`. Fog/paper/ink/red/smoke palette; per-theme overrides live in themes/*.json. Also holds `surface-glass*` and `icon-*` groups.",
 
 
   "background":            { "$value": "40 15.25% 88.43%", "$type": "color", "$description": "Fog page surface (#E6E3DD)." },
@@ -19,9 +19,10 @@
   "accent-foreground":     { "$value": "0 0% 100%",              "$type": "color" },
 
 
-  "secondary":             { "$value": "100 10.34% 94.31%", "$type": "color" },
-  "secondary-foreground":  { "$value": "168 25.42% 11.57%", "$type": "color" },
-  "muted":                 { "$value": "100 10.34% 94.31%", "$type": "color" },
+  "secondary":             { "$value": "42.86 17.95% 92.35%", "$type": "color", "$description": "Paper (#EFEDE8)." },
+  "secondary-foreground":  { "$value": "0 0% 6.67%", "$type": "color", "$description": "Ink (#111111)." },
+  "muted":                 { "$value": "42.86 17.95% 92.35%", "$type": "color", "$description": "Paper (#EFEDE8)." },
+  "smoke":                 { "$value": "40 6.38% 63.14%", "$type": "color", "$description": "Smoke (#A7A39B); decorative only, not for text." },
   "muted-foreground":      { "$value": "38.18 6.21% 34.71%", "$type": "color", "$description": "Smoke-ink secondary text (#5E5A53); AA on fog and paper." },
 
 
