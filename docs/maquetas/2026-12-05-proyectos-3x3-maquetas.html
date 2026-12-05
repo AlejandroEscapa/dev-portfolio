@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Proyectos 3×3 · Hoja 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Grenze+Gotisch:wght@600&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Paleta y tipos de Hoja 001 (src/styles/tokens). */
+:root{--fog:#E6E3DD;--paper:#EFEDE8;--ink:#111;--red:#C8102E;--muted:#5E5A53;--smoke:#A7A39B;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--gothic:"Grenze Gotisch",serif;--sig:"Mrs Saint Delafield",cursive}
+*{box-sizing:border-box}
+html{font-size:90%}
+body{margin:0;background:var(--fog);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--fog)}
+h2,h3{margin:0;font-family:var(--display);line-height:.95;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.label{font:500 .875rem/1.3 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.gothic{font-family:var(--gothic);font-weight:600;letter-spacing:0}
+
+/* Barra de la maqueta (no forma parte del diseño) */
+.bar{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--fog);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px 20px;font:500 13px/1 var(--mono)}
+.bar b{font:600 20px/1 var(--gothic);margin-right:6px}
+.bar .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar .grp span{opacity:.6;margin-right:4px}
+.bar button{min-height:34px;padding:0 12px;border:1px solid #5a5650;background:none;color:var(--fog);font:500 13px/1 var(--mono)}
+.bar button[aria-pressed=true]{background:var(--fog);color:var(--ink);border-color:var(--fog)}
+.bar .note{flex-basis:100%;opacity:.8;font:400 13px/1.45 var(--sans);max-width:110ch}
+
+.stage{margin:0 auto;container-type:inline-size;background:var(--fog)}
+.stage.mobile{max-width:390px;box-shadow:0 0 0 1px var(--ink);margin:24px auto}
+.wrap{max-width:88rem;margin-inline:auto;padding-inline:clamp(16px,3.5cqi,48px)}
+section.s{padding:clamp(56px,7cqi,104px) 0}
+.section-title{font-weight:300;font-size:clamp(3rem,7cqi,6.4rem);letter-spacing:-.04em;margin-bottom:clamp(28px,3.4cqi,48px)}
+
+/* Piezas comunes */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-bottom:16px;box-shadow:inset 0 -1px 0 var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 .875rem/1 var(--mono)}
+.filters button:hover{background:var(--paper)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--fog)}
+.plate{position:relative;background:var(--paper);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px var(--ink)}
+.plate img{width:100%;height:100%;object-fit:contain;padding:var(--pad,9%);filter:grayscale(1) contrast(1.1);transition:filter .45s,transform .6s cubic-bezier(.16,1,.3,1)}
+a:hover .plate img,a:focus-visible .plate img{filter:none;transform:scale(1.03)}
+.tech{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .875rem/1.4 var(--mono);color:var(--muted)}
+.dev{font:500 .875rem/1 var(--mono);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);padding:4px 6px;white-space:nowrap}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 1rem/1 var(--sans)}
+.go::after{content:"";width:28px;height:1px;background:currentColor;transition:width .35s cubic-bezier(.16,1,.3,1)}
+a:hover .go::after,a:focus-visible .go::after{width:44px}
+.sum{color:var(--muted);font-size:1rem;max-width:44ch}
+.hidden{display:none!important}
+
+/* Actual · 4×2 cuadrada (referencia) */
+.sheet4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--ink)}
+.sheet4>*{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.c4{display:flex;flex-direction:column;padding:14px 14px 18px}
+.c4:hover{background:var(--paper)}
+.c4 .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.c4 .top .gothic{font-size:1.6rem;line-height:1}
+.c4 .plate{aspect-ratio:1;--pad:11%}
+.c4 h3{font-weight:500;font-size:1.5rem;margin-top:16px}
+.c4 .m{font:500 .875rem/1.4 var(--mono);color:var(--muted);margin-top:6px}
+.sign{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:22px;background:var(--paper)}
+.sign .gothic{font-size:clamp(2.2rem,3.4cqi,3.2rem);line-height:.95}
+.sign p{color:var(--muted)}
+.sign .sig{font:400 clamp(2.6rem,4cqi,3.6rem)/.8 var(--sig)}
+
+/* 1 · Hoja 3×3: subgrid para que título, resumen y tecnologías se alineen por fila */
+.sheet3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--ink)}
+.c3{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:16px 18px 22px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transition:background .3s}
+.c3:hover,.c3:focus-visible{background:var(--paper)}
+.c3 .top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px}
+.c3 .top .gothic{font-size:1.6rem;line-height:1}
+.c3 .plate{aspect-ratio:4/3}
+.c3 h3{font-weight:500;font-size:clamp(1.4rem,2cqi,1.75rem);padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.c3 .sum{padding-top:8px}
+.c3 .tech{padding-top:14px;align-self:end}
+.c3.sign,.c3.more{grid-row:span 5;display:flex}
+.more{flex-direction:column;justify-content:space-between;gap:24px;padding:22px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transition:background .3s}
+.more:hover,.more:focus-visible{background:var(--ink);color:var(--fog)}
+.more:hover .label,.more:focus-visible .label{color:var(--smoke)}
+.more .big{font:300 clamp(2.4rem,4cqi,3.6rem)/.95 var(--display);letter-spacing:-.04em}
+
+/* 2 · Portada + seis */
+.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:1px solid var(--ink);border-top:0;transition:background .3s}
+.feat:hover,.feat:focus-visible{background:var(--paper)}
+.feat .plate{aspect-ratio:16/10;box-shadow:none;border-right:1px solid var(--ink);--pad:7%}
+.feat .txt{display:flex;flex-direction:column;gap:18px;padding:clamp(22px,3cqi,44px)}
+.feat .txt .top{display:flex;justify-content:space-between;align-items:baseline}
+.feat .txt .top .gothic{font-size:clamp(2.6rem,4.6cqi,4.4rem);line-height:.9;color:var(--red)}
+.feat h3{font-weight:400;font-size:clamp(2.4rem,4.4cqi,4rem);letter-spacing:-.04em}
+.feat .sum{color:var(--ink);font-size:1.05rem}
+.feat .go{margin-top:auto}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--ink)}
+.six .c3{grid-row:span 5}
+
+/* 3 · Tres en portada */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6cqi,40px)}
+.t3{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.t3 .grp{font:600 1.5rem/1 var(--gothic);padding-bottom:14px;box-shadow:inset 0 -2px 0 var(--ink);margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline}
+.t3 .grp .label{font-family:var(--mono)}
+.t3 .plate{aspect-ratio:4/5;--pad:10%}
+.t3 h3{font-weight:400;font-size:clamp(1.8rem,3cqi,2.6rem);letter-spacing:-.035em;padding-top:20px}
+.t3 .sum{padding-top:10px}
+.t3 .tech{padding-top:14px;align-self:end}
+.trio-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(32px,4cqi,56px);padding-top:18px;box-shadow:inset 0 1px 0 var(--ink)}
+.trio-foot a{background:var(--red);color:#fff;padding:0 22px}
+.trio-foot a:hover{background:var(--ink)}
+
+/* 4 · Catálogo sin portadas */
+.cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.k{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;padding:22px 22px 26px;border-bottom:1px solid var(--ink);overflow:hidden;min-height:0}
+.k:not(:nth-child(3n)){border-right:1px solid var(--ink)}
+.k .top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:28px}
+.k .top .gothic{font-size:clamp(2.6rem,4cqi,3.6rem);line-height:.85}
+.k h3{font-weight:400;font-size:clamp(1.9rem,3cqi,2.7rem);letter-spacing:-.035em;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.k .sum{padding-top:12px}
+.k .tech{padding-top:18px;align-self:end}
+.k .peek{position:absolute;right:16px;top:16px;width:42%;aspect-ratio:4/3;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.k .peek img{filter:none}
+.k:hover .peek,.k:focus-visible .peek{opacity:1;transform:none}
+.k:hover .top .gothic,.k:focus-visible .top .gothic{color:var(--red)}
+.k:hover,.k:focus-visible{background:var(--paper)}
+.k-more{grid-column:span 2;border-right:0!important}
+.k-more:hover,.k-more:focus-visible{background:var(--ink);color:var(--fog)}
+.k-more:hover .label,.k-more:focus-visible .label,.k-more:hover .sum,.k-more:focus-visible .sum{color:var(--smoke)}
+
+/* Responsive (contenedor = escenario) */
+@container (max-width:900px){
+  .sheet3,.six,.cat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .k:not(:nth-child(3n)){border-right:0}.k:nth-child(odd){border-right:1px solid var(--ink)}
+  .feat{grid-template-columns:1fr}.feat .plate{border-right:0;border-bottom:1px solid var(--ink)}
+  .trio{grid-template-columns:1fr}.t3{grid-row:auto;grid-template-rows:none;display:block}.t3 .plate{aspect-ratio:4/3}
+}
+@container (max-width:480px){
+  .sheet3,.six,.cat,.sheet4{grid-template-columns:1fr}
+  .c3,.six .c3{grid-row:auto;grid-template-rows:none;display:flex;flex-direction:column}
+  .k{grid-row:auto;grid-template-rows:none;display:flex;flex-direction:column;border-right:0!important}
+  .k .peek{display:none}
+  .k-more{grid-column:auto}
+  .c3 .tech,.k .tech{align-self:auto;margin-top:auto}
+  .c3.sign{min-height:240px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" role="toolbar" aria-label="Controles de la maqueta">
+  <b>Proyectos</b>
+  <div class="grp" id="g-opt"><span>Opción</span></div>
+  <div class="grp" id="g-vp"><span>Vista</span></div>
+  <p class="note" id="note"></p>
+</div>
+<main class="stage" id="stage"></main>
+
+<script>
+const IMG = '../../public/images/projects/';
+// Copy real de translations.ts (ES) y orden del catálogo (case-studies.ts). Tecnologías: las tres primeras del catálogo.
+const P = [
+  { n:'01', name:'GameVision', pf:'Android', g:'Móvil', img:'gamevision-search.webp', tech:['Kotlin','Jetpack Compose','RAWG API'], sum:'Descubre videojuegos, organiza tu biblioteca y lleva un diario de tus partidas en Android.', det:'Aplicación Android desarrollada como proyecto de máster que reúne búsqueda de videojuegos, biblioteca personal, registro de sesiones, estadísticas y recomendaciones explicadas.' },
+  { n:'02', name:'MatchVision', pf:'iOS', g:'Móvil', img:'matchvision-home.webp', tech:['Swift','SwiftUI','Firebase'], sum:'Consulta partidos, clasificaciones y noticias de fútbol, y guarda tu equipo favorito en una app iOS.' },
+  { n:'03', name:'BD Películas', pf:'Web', g:'Personal', img:'bd-peliculas-catalogo.webp', tech:['Python','SQLite','TMDB'], sum:'Un catálogo personal de cine y series que explica por qué recomienda cada título.' },
+  { n:'04', name:'Casa Húmedo (concepto)', pf:'Web', g:'Personal', img:'casa-portada.webp', tech:['Next.js','TypeScript','Supabase'], sum:'Un concepto de web para un restaurante de León, con carta y un prototipo de reserva.' },
+  { n:'05', name:'Sync', pf:'Android', g:'Personal', img:'sync-metricas1.webp', tech:['Kotlin','Jetpack Compose','Health Connect'], dev:true, sum:'Consulta tus métricas de bienestar y explora hábitos de actividad y descanso en Android.' },
+  { n:'06', name:'Copiloto Incidencias', pf:'IA', g:'IA', img:'copiloto-flujo.svg', tech:['Cursor','Markdown','Redmine'], sum:'Un prototipo interno que diseñé para reunir contexto sobre incidencias y distinguir los arreglos documentados de las pistas por comprobar.', det:'Flujo de trabajo para Cursor que reúne casos compartidos, notas de investigación y antecedentes de Redmine, y propone pasos para que una persona los revise antes de actuar.' },
+  { n:'07', name:'Agent Harness', pf:'IA', g:'IA', img:'ae-harness-anatomia.svg', tech:['Markdown','AI agents'], dev:true, sum:'Marco para diseñar especialistas de IA con instrucciones, skills y criterios de evaluación propios.' },
+];
+const FILTERS = ['Todos','Android','iOS','Web','IA'];
+const img = (p, eager) => `<div class="plate"><img src="${IMG+p.img}" alt="" ${eager?'':'loading="lazy"'}></div>`;
+const tech = p => `<ul class="tech">${p.tech.map(t=>`<li>${t.toLowerCase()}</li>`).join('')}</ul>`;
+const dev = p => p.dev ? '<span class="dev">en desarrollo</span>' : '';
+const filterBar = () => `<div class="filters" role="group" aria-label="Filtrar por plataforma">${FILTERS.map((f,i)=>`<button type="button" data-f="${f}" aria-pressed="${i===0}">${f}</button>`).join('')}</div>`;
+const cell3 = p => `<a class="c3" href="#" data-pf="${p.pf}"><div class="top"><span class="gothic">Nº ${p.n}</span><span class="label">${p.pf}</span></div>${img(p)}<h3>${p.name}${dev(p)}</h3><p class="sum">${p.sum}</p>${tech(p)}</a>`;
+const signCell = `<div class="c3 sign" data-extra><span class="gothic">Hoja 001</span><p>Dos apps del máster, tres proyectos personales y dos sistemas de IA, cada uno con su ficha.</p><span class="sig" aria-hidden="true">Alejandro</span></div>`;
+const moreCell = `<a class="c3 more" href="#" data-extra><span class="label">Archivo</span><span class="big">Ver los siete por grupo</span><span class="go">Abrir archivo</span></a>`;
+const head = (count) => `<div class="head"><span class="label">${count}</span>${filterBar()}</div>`;
+
+const VIEWS = {
+  actual: { name:'Actual 4×2', note:'Referencia: lo que hay en la rama. Placa cuadrada, solo nombre y dos tecnologías; la descripción vive en la ficha. Sección completa ≈ 1200 px de alto en 1440 (medido).',
+    html: () => `<div class="head"><span class="label">7 proyectos · Nº 01–07</span>${filterBar()}</div><div class="sheet4">${P.map(p=>`<a class="c4" href="#"><div class="top"><span class="gothic">Nº ${p.n}</span><span class="label">${p.pf}</span></div>${img(p)}<h3>${p.name}</h3><p class="m">${p.tech.slice(0,2).join(', ')}${p.dev?' · en desarrollo':''}</p></a>`).join('')}<div class="sign"><span class="gothic">Hoja 001</span><p>Dos apps del máster, tres proyectos personales y dos sistemas de IA, cada uno con su ficha.</p><span class="sig" aria-hidden="true">Alejandro</span></div></div>` },
+  1: { name:'1 · Segura: hoja 3×3', note:'Lo que pediste: 3 columnas, 7 proyectos + firma + celda «archivo» = 9. Placa 4:3 (no cuadrada) para que la hoja no se dispare de alto; resumen real de una frase y tres tecnologías. Subgrid: título, resumen y tecnologías se alinean por fila aunque el texto varíe. Coste: ≈ 1840 px de sección en 1440, +54 % frente a la actual (medido). Prueba los filtros: firma y archivo solo aparecen con «Todos».',
+    html: () => `${head('7 proyectos · Nº 01–07')}<div class="sheet3" data-sheet>${P.map(cell3).join('')}${signCell}${moreCell}</div>` },
+  2: { name:'2 · Arriesgada: portada + seis', note:'Rompe la igualdad a propósito: el Nº 01 ocupa la primera fila entera, con imagen grande y la descripción larga ya aprobada (case.*.detail); debajo, una 3×2 con los otros seis. Siguen siendo 3 filas y los 7 proyectos sin celdas de relleno; ≈ 1800 px (medido). Coste: hay que decidir cuál va arriba (aquí el orden del catálogo) y los filtros conviven peor con una pieza destacada.',
+    html: () => { const [f, ...rest] = P; return `${head('7 proyectos · destacado Nº 01')}<a class="feat" href="#">${img(f, true)}<div class="txt"><div class="top"><span class="gothic">Nº ${f.n}</span><span class="label">${f.pf} · proyecto de máster</span></div><h3>${f.name}</h3><p class="sum">${f.det}</p>${tech(f)}<span class="go">Ver caso</span></div></a><div class="six" data-sheet>${rest.map(cell3).join('')}</div>`; } },
+  3: { name:'3 · Cuestiona: tres en portada', note:'Pregunta: ¿la portada necesita los siete? Ya existe /projects con los tres grupos. Aquí la portada enseña uno por grupo (móvil, personal, IA) a tamaño grande y manda el resto al archivo. Sin filtros en portada. A favor: cada proyecto respira y la sección mide ≈ 1130 px (medido). En contra: se esconden cuatro proyectos tras un clic y hay que elegir los tres.',
+    html: () => { const pick = [P[0], P[2], P[5]]; const grp = ['Móvil · 2','Personales · 3','IA · 2']; return `<div class="trio">${pick.map((p,i)=>`<a class="t3" href="#"><div class="grp"><span>${grp[i].split(' · ')[0]}</span><span class="label">${grp[i].split(' · ')[1]} proyectos</span></div>${img(p)}<h3>${p.name}</h3><p class="sum">${p.sum}</p>${tech(p)}</a>`).join('')}</div><div class="trio-foot"><span class="label">3 de 7 · el resto, en el archivo por grupos</span><a class="go" href="#">Ver los siete proyectos</a></div>`; } },
+  4: { name:'4 · Cuestiona: catálogo sin portadas', note:'Pregunta: ¿las portadas venden? A 300 px, los diagramas SVG y las capturas móviles al 11 % se leen mal y obligan a hacer zoom. Aquí manda el texto (Nº gótico, título grande, resumen y stack) y la imagen asoma al pasar el cursor o con el foco, sin ser información esencial; en móvil desaparece. A favor: lo que un equipo de selección escanea primero está arriba y la sección mide ≈ 1260 px (medido), casi lo mismo que la actual pero con descripción. En contra: pierde el aire de «hoja de contactos».',
+    html: () => `${head('7 proyectos · Nº 01–07')}<div class="cat" data-sheet>${P.map(p=>`<a class="k" href="#" data-pf="${p.pf}"><div class="top"><span class="gothic">${p.n}</span><span class="label">${p.pf}</span></div><h3>${p.name}${dev(p)}</h3><p class="sum">${p.sum}</p>${tech(p)}<div class="peek plate" aria-hidden="true"><img src="${IMG+p.img}" alt="" loading="lazy"></div></a>`).join('')}<a class="k k-more" href="#" data-extra><div class="top"><span class="label">Archivo</span></div><h3>Los siete, por grupo</h3><p class="sum">Móvil, personales e IA, cada uno con su ficha.</p><span class="go">Abrir archivo</span></a></div>` },
+};
+
+const stage = document.getElementById('stage');
+let state = { opt:'1', vp:'desk' };
+const read = () => { const [o, v] = location.hash.slice(1).split('/'); if (VIEWS[o]) state.opt = o; if (v) state.vp = v; };
+const btns = (id, items, key) => { const g = document.getElementById(id); g.querySelectorAll('button').forEach(b => b.remove());
+  items.forEach(([v, label]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', state[key] === v);
+    b.onclick = () => { state[key] = v; location.hash = `${state.opt}/${state.vp}`; }; g.appendChild(b); }); };
+function render() { read(); const v = VIEWS[state.opt];
+  btns('g-opt', ['1','2','3','4','actual'].map(k => [k, VIEWS[k].name]), 'opt');
+  btns('g-vp', [['desk','Escritorio'],['mobile','Móvil 390']], 'vp');
+  stage.className = 'stage' + (state.vp === 'mobile' ? ' mobile' : '');
+  document.getElementById('note').textContent = v.note;
+  stage.innerHTML = `<section class="s"><div class="wrap"><h2 class="section-title">Proyectos</h2>${v.html()}</div></section>`;
+  stage.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  // Filtros funcionales: ocultan celdas por plataforma; firma y archivo solo con «Todos».
+  stage.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    stage.querySelectorAll('[data-pf]').forEach(c => c.classList.toggle('hidden', f !== 'Todos' && c.dataset.pf !== f));
+    stage.querySelectorAll('[data-extra]').forEach(c => c.classList.toggle('hidden', f !== 'Todos'));
+    const feat = stage.querySelector('.feat'); if (feat) feat.classList.toggle('hidden', f !== 'Todos' && f !== 'Android');
+  })); }
+addEventListener('hashchange', render); render();
+</script>
+</body>
+</html>
