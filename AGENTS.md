@@ -80,16 +80,20 @@ portfolio owner asks to change that configuration.
   history.
 - Visual direction is «Hoja 001» (spec: `docs/superpowers/specs/2026-12-04-hoja-001-design.md`): flat paper, 1 px ink
   lines, no radii and no blurred shadows. Red (`--primary`) is reserved for actions and the «ahora» badge.
-- Projects are a «sheet» (`ProjectWall`): numbered pieces (Nº 01–07) in black and white, slightly tilted, that regain
-  color and straighten on hover or focus. The home closes the sheet with a signed cell and keeps the platform filters in
-  the URL (`?platform=`); `/projects` shows one sheet per group (mobile, personal, AI). Preserve catalog and keyboard
+- Projects are a «sheet» (`ProjectWall`): a contact sheet of equal cells (Nº 01–07) split by 1 px rules, each with a
+  square paper plate with the cover contained at 11 % padding, grayscale until hover or focus, no tilt; 4 columns,
+  2 up to 900 px and 1 up to 480 px. The home closes the sheet with a signed cell and keeps the platform filters in the
+  URL (`?platform=`); `/projects` shows one sheet per group (mobile, personal, AI). Preserve catalog and keyboard
   order, filters, and the layout down to 320px.
 - Three decorative cintas (`Cinta`, `aria-hidden`) run under the top bar, before «Cómo trabajo» and in the footer; they
   stop under `prefers-reduced-motion`.
 - «Cómo trabajo» is a static 2×2 grid of four equal cells, not interactive. «Cómo uso la IA» is a dark block with three
   steps and three method pieces; it does not link to project cases.
-- Experience («Trayectoria») is two open columns of equal height, software development and before software, with no
-  accordions; each job has a node on a vertical line and the «ahora» badge sits on the same line as Creators Co.
+- Experience («Trayectoria») is a period map: a vertical time scale (9 px/month, 2018 → now, geometry in
+  `src/lib/period-map.ts`) with three lanes (development, before software, education). Each block is a button with a
+  64 px floor that pushes the next block in its lane down; tab order follows start date, most recent first. A live
+  detail panel starts on Creators Co. with the «ahora» badge; it is sticky on the right and sits above the map up to
+  860 px, where selecting a block keeps it in place on screen. Block periods are hidden up to 540 px.
 - Education and Certifications are two sections, each with its own `h2`. Every certification links to «Ver credencial»
   except BIG School, which has no verified URL: it shows the unavailable state until the owner provides one.
 - The language is switched with the text «es / en», without flags. Section titles are only the `h2`, with no copy beside them.

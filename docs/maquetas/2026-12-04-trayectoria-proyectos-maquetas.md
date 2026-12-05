@@ -32,4 +32,4 @@ Recomendación: la **2**. Es la que mejor usa el espacio, mantiene el nodo por t
 
 ## Decisión
 
-Pendiente del dueño.
+Proyectos 1 y Trayectoria 3 con altura mínima (05/12/2026).
