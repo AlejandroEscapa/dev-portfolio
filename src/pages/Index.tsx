@@ -53,7 +53,7 @@ const Index = () => {
       <section className="wrap projects-section" id="projects">
         <h2 className="section-title">{t("section.my_projects")}</h2>
         <span id="ai-ecosystem" />
-        <ProjectWall archive title={t("projects.sheet")} origin="home" filter={platform} projects={visibleProjects}>
+        <ProjectWall archive origin="home" filter={platform} projects={visibleProjects}>
         <div className="archive-filters" role="group" aria-label={t("archive.filter_label")}>
           {filters.map(filter => <button key={filter} type="button" aria-pressed={platform === filter} onClick={() => setPlatform(filter)}>{filter === "all" ? t("archive.filter_all") : filter === "AI" ? t("archive.filter_ai") : filter}</button>)}
         </div>

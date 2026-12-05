@@ -78,6 +78,12 @@ describe("ProjectWall", () => {
     expect(document.querySelector(".piece-archive")).toHaveStyle({ "--span-3": "3", "--span-2": "2" });
   });
 
+  it("omits the wall title when none is given: the home section's h2 already names it", () => {
+    const { container } = renderWall(<ProjectWall projects={featuredCaseStudies} origin="home" filter="all" archive />);
+    expect(container.querySelector(".wall-title")).toBeNull();
+    expect(container.querySelector(".wall-head .label")).toHaveTextContent(`7 ${en["projects.count_other"]}`);
+  });
+
   it("hides the archive cell under a platform filter and outside the home", () => {
     const { container, unmount } = renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 2)} title="Sheet" origin="home" filter="iOS" archive />);
     expect(container.querySelector(".piece-archive")).toBeNull();

@@ -95,6 +95,8 @@
 /* ── Project wall ── */
 .wall-head { display: flex; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: clamp(16px, 2vw, 28px); box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
 .wall-title { overflow-wrap: anywhere; font: 600 clamp(2rem, 3.4vw, 3rem)/1 var(--font-gothic); letter-spacing: 0; }
+/* Sin título (home: el h2 ya nombra la sección) el recuento se centra con los filtros. */
+.wall-head:not(:has(.wall-title)) { align-items: center; }
 .wall-head .archive-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; align-self: center; }
 .wall-head .archive-filters button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: none; color: hsl(var(--foreground)); font: 500 .875rem/1 var(--font-mono); cursor: pointer; }
 .wall-head .archive-filters button[aria-pressed="true"] { background: hsl(var(--foreground)); color: hsl(var(--background)); }
@@ -188,7 +190,7 @@
 .story-section { padding-block: clamp(48px, 7vw, 96px); }
 /* Mapa de periodos: eje de años, tres carriles a 9 px por mes y la ficha. Los bloques son hijos absolutos de la
    rejilla: `grid-column` los coloca en su carril sin cambiar el orden DOM, que va por fecha de inicio. */
-.rec-map { --rec-axis: 3.5rem; --rec-gap: 10px; position: relative; display: grid; grid-template-columns: var(--rec-axis) repeat(3, minmax(0, 1fr)) min(22rem, 30vw); grid-template-rows: auto var(--rec-h); gap: 14px var(--rec-gap); }
+.rec-map { --rec-axis: 3.5rem; --rec-gap: 10px; position: relative; display: grid; grid-template-columns: var(--rec-axis) repeat(3, minmax(0, 1fr)) min(24rem, 32vw); grid-template-rows: auto var(--rec-h); gap: 14px var(--rec-gap); }
 .rec-lane { grid-row: 1; align-self: end; min-width: 0; overflow-wrap: anywhere; font: 500 .875rem/1.25 var(--font-mono); letter-spacing: .02em; color: hsl(var(--muted-foreground)); padding-bottom: 12px; box-shadow: inset 0 -2px 0 hsl(var(--foreground)); }
 .rec-lane[data-lane="dev"], .rec-block[data-lane="dev"] { grid-column: 2 / 3; }
 .rec-lane[data-lane="before"], .rec-block[data-lane="before"] { grid-column: 3 / 4; }

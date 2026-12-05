@@ -13,7 +13,7 @@ const span = (count: number, columns: number) => count % columns === 0 ? columns
 
 export function ProjectWall({ projects, title, origin, filter, archive = false, children }: {
   projects: CaseStudy[];
-  title: string;
+  title?: string;
   origin: "home" | "archive";
   filter?: string;
   archive?: boolean;
@@ -23,7 +23,7 @@ export function ProjectWall({ projects, title, origin, filter, archive = false, 
   const Title = origin === "archive" ? "h2" : "p";
   return <div className="wall">
     <div className="wall-head">
-      <Title className="wall-title">{title}</Title>
+      {title && <Title className="wall-title">{title}</Title>}
       <span className="label">{projects.length} {t(projects.length === 1 ? "projects.count_one" : "projects.count_other")}</span>
       {children}
     </div>
