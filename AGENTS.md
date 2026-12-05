@@ -102,6 +102,6 @@ portfolio owner asks to change that configuration.
 
 ## Release boundary
 
-The valid design is Hoja 001, developed on `feat/hoja-001` (dev server on port 8081; `main` keeps 8080) until the owner
-decides how to integrate it. Check the active branch before editing or launching dev. Releases must follow the scope of
-the owner's authorization; do not infer permission from a historical plan.
+The valid design is Hoja 001, which is now `origin/main` (merged in PR #12). Start new work from `origin/main` after
+`git fetch`; `npm run dev` serves on port 8080. Check the active branch before editing or launching dev. Releases must
+follow the scope of the owner's authorization; do not infer permission from a historical plan.
