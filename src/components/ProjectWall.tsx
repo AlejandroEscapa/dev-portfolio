@@ -7,6 +7,7 @@ import { projectNumber } from "@/lib/project-number";
 
 // A contact sheet of project "pieces": equal cells with a gothic number, a plate, a summary and a meta line.
 // Numbers follow the catalogue position so a filtered wall keeps each piece's identity.
+// Tecnologías en el orden del catálogo (de más a menos representativa): tres, o dos si el estado «en desarrollo» ocupa sitio.
 // Columnas que ocupa la celda de archivo para cerrar la última fila: toda la fila si la hoja ya está completa.
 const span = (count: number, columns: number) => count % columns === 0 ? columns : columns - (count % columns);
 
@@ -32,7 +33,7 @@ export function ProjectWall({ projects, title, origin, filter, archive = false, 
         <div className="piece-plate"><ProjectMedia project={project} preview /></div>
         <h3>{t(project.nameKey)}</h3>
         <p className="piece-summary">{t(project.summaryKey)}</p>
-        <span className="piece-meta">{project.technologies.slice(0, 3).join(" · ")}{project.status && ` · ${t("case.status.development")}`}</span>
+        <span className="piece-meta"><span className="piece-tech">{project.technologies.slice(0, project.status ? 2 : 3).join(" · ")}</span>{project.status && <span className="piece-status">&nbsp;· {t("case.status.development")}</span>}</span>
       </Link>)}
       {archive && filter === "all" && <Link className="piece-archive" to="/projects" style={{ "--span-3": span(projects.length, 3), "--span-2": span(projects.length, 2) } as CSSProperties}>
         <span className="label">{t("projects.archive_label")}</span>

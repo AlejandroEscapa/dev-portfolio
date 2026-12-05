@@ -16,6 +16,20 @@ test("the project archive keeps the catalogue order across its sheets and reflow
       expect(Math.abs(height - plates[0].height)).toBeLessThanOrEqual(1);
     }
   }
+  // El recuento se apoya en la línea base del título y los grupos se separan más que el título del primero.
+  const heads = await page.locator(".archive-page .wall-head").evaluateAll(list => list.map(head => {
+    const title = head.querySelector(".wall-title")!.getBoundingClientRect(), count = head.querySelector(".label")!.getBoundingClientRect();
+    return { titleBottom: title.bottom, countBottom: count.bottom, top: head.getBoundingClientRect().top };
+  }));
+  for (const { titleBottom, countBottom } of heads) expect(titleBottom - countBottom).toBeLessThanOrEqual(12);
+  const walls = await page.locator(".archive-page .wall").evaluateAll(list => list.map(wall => wall.getBoundingClientRect()));
+  expect(walls[1].top - walls[0].bottom).toBeGreaterThanOrEqual(56);
+  // Tecnologías en una sola línea; el estado «en desarrollo» nunca se recorta.
+  const metas = await pieces.locator(".piece-meta").evaluateAll(list => list.map(meta => ({ height: meta.getBoundingClientRect().height, line: parseFloat(getComputedStyle(meta).lineHeight) })));
+  for (const { height, line } of metas) expect(height).toBeLessThanOrEqual(line + 1);
+  const status = pieces.nth(2).locator(".piece-status");
+  await expect(status).toContainText("In development");
+  expect(await status.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
   await page.setViewportSize({ width: 320, height: 740 });
   let bottom = 0;
   for (const piece of await pieces.all()) {

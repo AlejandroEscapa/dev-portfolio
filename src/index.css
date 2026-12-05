@@ -63,7 +63,7 @@
 
 .footer-end { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; padding-block: 24px; }
 .footer-who { display: flex; align-items: center; gap: 28px; }
-.footer-signature { font: 400 2.6rem/2.4rem var(--font-signature); display: block; height: 2.4rem; transform: translateY(-.1em); }
+.footer-signature { font: 400 2.6rem/2.4rem var(--font-signature); display: block; height: 2.4rem; transform: translateY(.12em); }
 .footer-name { font: 500 .9375rem/1.35 var(--font-sans); }
 .footer-name small { display: block; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 500 .9375rem/1 var(--font-sans); }
@@ -93,9 +93,9 @@
 }
 
 /* ── Project wall ── */
-.wall-head { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: clamp(16px, 2vw, 28px); box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+.wall-head { display: flex; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: clamp(16px, 2vw, 28px); box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
 .wall-title { overflow-wrap: anywhere; font: 600 clamp(2rem, 3.4vw, 3rem)/1 var(--font-gothic); letter-spacing: 0; }
-.wall-head .archive-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.wall-head .archive-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; align-self: center; }
 .wall-head .archive-filters button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: none; color: hsl(var(--foreground)); font: 500 .875rem/1 var(--font-mono); cursor: pointer; }
 .wall-head .archive-filters button[aria-pressed="true"] { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 /* Cada celda dibuja su filete y se solapa 1 px con la vecina: una fila incompleta no deja líneas sobre las columnas vacías. */
@@ -117,7 +117,12 @@
 .piece h3 { overflow-wrap: anywhere; margin-top: 16px; font-weight: 500; font-size: clamp(1.3rem, 1.9vw, 1.75rem); letter-spacing: -.035em; }
 /* Tres líneas reservadas en todas las fichas (sin recortar texto): la hoja mantiene el mismo ritmo. */
 .piece-summary { min-height: 3lh; margin-top: 8px; font-size: .9375rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
-.piece-meta { display: block; align-self: end; overflow-wrap: anywhere; margin-top: 14px; font: 500 .875rem/1.4 var(--font-mono); color: hsl(var(--muted-foreground)); }
+/* Una sola línea: las tecnologías se cortan con «…» (el caso completo las lista todas) antes que el estado. */
+.piece-meta { display: flex; align-self: end; min-width: 0; margin-top: 14px; white-space: nowrap; font: 500 .875rem/1.4 var(--font-mono); color: hsl(var(--muted-foreground)); }
+/* Encoge primero la lista de tecnologías (factor 1000); el estado solo cede en anchos extremos, como texto al 200 % en 320 px. */
+.piece-tech, .piece-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.piece-tech { flex: 0 1000 auto; }
+.piece-status { flex: 0 1 auto; }
 .piece-archive { grid-row: span 5; grid-column: span var(--span-3); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 22px; background: hsl(var(--card)); transition: background .3s, color .3s; }
 .piece-archive:hover, .piece-archive:focus-visible { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 .piece-archive:hover .label, .piece-archive:focus-visible .label { color: inherit; }
@@ -136,6 +141,7 @@
 .archive-page > .section-title { margin-bottom: calc(var(--title-gap) - var(--stack-gap)); }
 .archive-page h1 { overflow-wrap: anywhere; }
 .archive-page .wall { margin-top: 0; }
+.archive-page .wall + .wall { margin-top: clamp(24px, 4vw, 48px); }
 .back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 .9375rem/1 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── Cómo trabajo ── */
@@ -230,8 +236,9 @@
 .education-section { padding-block: clamp(48px, 7vw, 96px); }
 .education-section .certs-heading { margin-top: clamp(64px, 8vw, 112px); }
 .edu2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.education-card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.education-logo { width: auto; height: 44px; max-width: 112px; object-fit: contain; }
+/* La institución va pegada al título que describe; el logo ocupa su propia columna a la altura de ambos. */
+.education-card-header { display: contents; }
+.education-logo { grid-column: 2; grid-row: 1 / 3; align-self: start; width: auto; height: 44px; max-width: 112px; object-fit: contain; }
 .education-card h3, .stub h3 { overflow-wrap: anywhere; }
 .education-card .lab, .stub .lab { display: block; font: 500 .875rem/1.3 var(--font-mono); letter-spacing: .02em; color: hsl(var(--muted-foreground)); }
 .edu2 h3 { font-weight: 400; font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: -.035em; line-height: 1.05; margin-top: 14px; }
@@ -241,10 +248,12 @@
 .stubs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .education-card, .stub { display: flex; flex-direction: column; padding: 20px; box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
 .education-card:last-child, .stub:last-child { box-shadow: none; }
-.education-card { padding: clamp(24px, 2.6vw, 36px); min-height: clamp(220px, 20vw, 280px); }
-.education-card h3 { margin-top: clamp(18px, 2vw, 28px); }
+.education-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; column-gap: 24px; padding: clamp(24px, 2.6vw, 36px); }
+.education-card .lab { grid-column: 1; grid-row: 1; }
+.education-card h3 { grid-column: 1; grid-row: 2; margin-top: 10px; }
+.education-card p { grid-column: 1 / -1; margin-top: 16px; }
 .stub img { width: 40px; height: 40px; object-fit: cover; filter: grayscale(1); margin-bottom: 14px; }
-.stub h3 { font: 500 1rem/1.3 var(--font-display); letter-spacing: -.01em; }
+.stub h3 { min-height: 2lh; font: 500 1rem/1.3 var(--font-display); letter-spacing: -.01em; }
 .stub .lab { margin-top: 4px; }
 .stub .credential-description { margin-top: 10px; font-size: .9375rem; color: hsl(var(--muted-foreground)); }
 .stub .cred { margin-top: auto; padding-top: 16px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font: 500 .9375rem/1 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }

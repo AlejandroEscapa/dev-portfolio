@@ -54,13 +54,14 @@ describe("ProjectWall", () => {
     expect(screen.getByText(`1 ${en["projects.count_one"]}`)).toBeInTheDocument();
   });
 
-  it("shows each summary and up to three technologies separated by a middle dot", () => {
+  it("shows each summary and up to three technologies (two when in development) separated by a middle dot", () => {
     const { container } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="archive" />);
     const pieces = [...container.querySelectorAll("a.piece")];
     pieces.forEach((piece, index) => {
       const project = featuredCaseStudies[index];
       expect(piece.querySelector(".piece-summary")).toHaveTextContent(en[project.summaryKey]);
-      expect(piece.querySelector(".piece-meta")?.textContent).toMatch(new RegExp(`^${project.technologies.slice(0, 3).join(" · ")}`));
+      expect(piece.querySelector(".piece-meta")?.textContent).toMatch(new RegExp(`^${project.technologies.slice(0, project.status ? 2 : 3).join(" · ")}`));
+      if (project.status) expect(piece.querySelector(".piece-tech")?.textContent).toBe(project.technologies.slice(0, 2).join(" · "));
     });
   });
 

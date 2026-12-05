@@ -83,7 +83,7 @@ portfolio owner asks to change that configuration.
   current-job rule and selected-block outline of the Trayectoria map, and the cinta diamonds.
 - Projects are a «sheet» (`ProjectWall`): a contact sheet of equal cells (Nº 01–07) split by 1 px rules, each with a
   4:3 paper plate with the cover contained at 11 % padding, grayscale until hover or focus, no tilt; then the title,
-  the case summary (three lines reserved, never clamped) and up to three technologies joined by « · ». Cells share
+  the case summary (three lines reserved, never clamped) and one line of technologies joined by « · » (three, two when the «in development» status is shown; cut with «…» before the status). Cells share
   rows through subgrid; 3 columns, 2 up to 900 px and 1 up to 480 px. The home closes the sheet with an archive cell
   (link to `/projects`, «Ver los {count} por grupo», CTA and the «Alejandro» signature) that is one row high and spans
   the columns left in the last row (a full row when the sheet is complete); it turns ink on hover and focus. It is only

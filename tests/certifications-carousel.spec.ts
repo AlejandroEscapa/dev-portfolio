@@ -9,6 +9,12 @@ test("certifications sit in one row on wide screens and in two by two on tablets
   const wide = await cards.evaluateAll(items => items.map(item => { const { x, y } = item.getBoundingClientRect(); return { x, y }; }));
   expect(wide.every(box => box.y === wide[0].y)).toBeTruthy();
   expect(wide[3].x).toBeGreaterThan(wide[0].x);
+  // Todos los títulos reservan dos líneas: emisor, descripción y enlace arrancan a la misma altura en la fila.
+  const labs = await grid.locator(".lab").evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+  for (const top of labs) expect(Math.abs(top - labs[0])).toBeLessThanOrEqual(1);
+  // En Formación la institución va pegada al título que describe, no separada por el alto del logo.
+  const gaps = await page.locator(".education-card").evaluateAll(items => items.map(item => item.querySelector("h3")!.getBoundingClientRect().top - item.querySelector(".lab")!.getBoundingClientRect().bottom));
+  for (const gap of gaps) expect(gap).toBeLessThanOrEqual(16);
   await page.setViewportSize({ width: 900, height: 800 });
   const boxes = await cards.evaluateAll(items => items.map(item => { const { x, y } = item.getBoundingClientRect(); return { x, y }; }));
   expect(boxes[0].y).toBe(boxes[1].y);
