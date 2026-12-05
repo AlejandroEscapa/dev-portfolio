@@ -11,7 +11,7 @@ test("the project archive keeps the catalogue order across its sheets and reflow
     const plates = await wall.locator(".piece-plate").evaluateAll(list => list.map(plate => plate.getBoundingClientRect()).map(({ width, height }) => ({ width, height })));
     expect(plates.length).toBeGreaterThan(0);
     for (const { width, height } of plates) {
-      expect(Math.abs(width - height)).toBeLessThanOrEqual(1);
+      expect(Math.abs(width * 3 / 4 - height)).toBeLessThanOrEqual(1);
       expect(Math.abs(width - plates[0].width)).toBeLessThanOrEqual(1);
       expect(Math.abs(height - plates[0].height)).toBeLessThanOrEqual(1);
     }
@@ -27,16 +27,26 @@ test("the project archive keeps the catalogue order across its sheets and reflow
   }
 });
 
-test("the home sheet filters by platform through the URL and ends with the signed cell", async ({ page }) => {
+test("the home sheet filters by platform through the URL and ends with the archive cell", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const wall = page.locator("#projects");
   await expect(wall.locator(".piece")).toHaveCount(7);
-  await expect(wall.locator(".piece-signed")).toBeVisible();
+  const archive = wall.getByRole("link", { name: /See all 7 by group/ });
+  await expect(archive).toHaveAttribute("href", "/projects");
+  // Siete piezas en tres columnas: la celda de archivo cierra la última fila ocupando las dos que quedan.
+  const [piece, last, cell] = await Promise.all([wall.locator(".piece").first().boundingBox(), wall.locator(".piece").last().boundingBox(), archive.boundingBox()]);
+  expect(Math.abs(cell!.width - (piece!.width * 2 - 1))).toBeLessThanOrEqual(2);
+  expect(Math.abs(cell!.y - last!.y)).toBeLessThanOrEqual(1);
+  expect(Math.abs(cell!.height - last!.height)).toBeLessThanOrEqual(1);
+  // Cada resumen reserva tres líneas y ninguno las supera a 1440 px: todas las fichas comparten el mismo ritmo.
+  const summaries = await wall.locator(".piece-summary").evaluateAll(list => list.map(item => item.getBoundingClientRect().height));
+  for (const height of summaries) expect(Math.abs(height - summaries[0])).toBeLessThanOrEqual(1);
   await wall.getByRole("button", { name: "AI systems" }).click();
   await expect(page).toHaveURL(/\?platform=AI/);
   await expect(wall.getByRole("button", { name: "AI systems" })).toHaveAttribute("aria-pressed", "true");
   await expect(wall.locator(".piece")).toHaveCount(2);
-  await expect(wall.locator(".piece-signed")).toHaveCount(0);
+  await expect(wall.locator(".piece-archive")).toHaveCount(0);
   await expect(wall.locator(".pieces > *")).toHaveCount(2);
   const [first, second] = await wall.locator(".piece").evaluateAll(list => list.map(piece => piece.getBoundingClientRect().y));
   expect(Math.abs(first - second)).toBeLessThanOrEqual(1);

@@ -84,13 +84,12 @@ describe("experience", () => {
       expect(heading).toHaveTextContent(lanes[b.dataset.lane!]);
     }
   });
-  it("every block controls the detail panel and meets the floor", () => {
+  it("every block controls the detail panel and measures its months on the axis", () => {
     const { container } = setup();
     const all = blocks(container);
     expect(all).toHaveLength(9);
-    for (const b of all) {
-      expect(b).toHaveAttribute("aria-controls", "experience-detail");
-      expect(parseFloat(b.style.height)).toBeGreaterThanOrEqual(64);
-    }
+    for (const b of all) expect(b).toHaveAttribute("aria-controls", "experience-detail");
+    // Leasba (03–05/2023): tres meses a 16 px menos los 2 px de separación, sin mínimo que lo estire.
+    expect(all.find(b => b.textContent?.includes("Leasba"))!.style.height).toBe("46px");
   });
 });

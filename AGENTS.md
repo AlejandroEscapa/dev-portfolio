@@ -82,19 +82,22 @@ portfolio owner asks to change that configuration.
   lines, no radii and no blurred shadows. Red (`--primary`) is reserved for actions, the «ahora» badge, the
   current-job rule and selected-block outline of the Trayectoria map, and the cinta diamonds.
 - Projects are a «sheet» (`ProjectWall`): a contact sheet of equal cells (Nº 01–07) split by 1 px rules, each with a
-  square paper plate with the cover contained at 11 % padding, grayscale until hover or focus, no tilt; 4 columns,
-  2 up to 900 px and 1 up to 480 px. The home closes the sheet with a signed cell and keeps the platform filters in the
-  URL (`?platform=`); `/projects` shows one sheet per group (mobile, personal, AI). Preserve catalog and keyboard
-  order, filters, and the layout down to 320px.
+  4:3 paper plate with the cover contained at 11 % padding, grayscale until hover or focus, no tilt; then the title,
+  the case summary (three lines reserved, never clamped) and up to three technologies joined by « · ». Cells share
+  rows through subgrid; 3 columns, 2 up to 900 px and 1 up to 480 px. The home closes the sheet with an archive cell
+  (link to `/projects`, «Ver los {count} por grupo», CTA and the «Alejandro» signature) that is one row high and spans
+  the columns left in the last row (a full row when the sheet is complete); it turns ink on hover and focus. It is only
+  shown without a platform filter, which stays in the URL (`?platform=`); `/projects` shows one sheet per group
+  (mobile, personal, AI). Preserve catalog and keyboard order, filters, and the layout down to 320px.
 - Three decorative cintas (`Cinta`, `aria-hidden`) run under the top bar, before «Cómo trabajo» and in the footer; they
   stop under `prefers-reduced-motion`.
 - «Cómo trabajo» is a static 2×2 grid of four equal cells, not interactive. «Cómo uso la IA» is a dark block with three
   steps and three method pieces; it does not link to project cases.
-- Experience («Trayectoria») is a period map: a vertical time scale (9 px/month, 2018 → now) with three lanes
+- Experience («Trayectoria») is a period map: a vertical time scale (16 px/month, 2018 → now) with three lanes
   (development, before software, education). The pure placement logic (`month`, `placeSpans`) lives in
-  `src/lib/period-map.ts`; `src/components/Experience.tsx` passes it 9 px/month, a 64 px floor, a 6 px gap and the axis
+  `src/lib/period-map.ts`; `src/components/Experience.tsx` passes it 16 px/month, a 2 px gap and the axis
   limits (`START` 09/2018, `END` 12/2026); `END` and the `years` labels are fixed in the component. Each block is a
-  button; an overlapping block is pushed down within its lane; tab order follows start date, most recent first. A live
+  button sized exactly to its months (last month included), never stretched or pushed off the axis; tab order follows start date, most recent first. A live
   detail panel starts on Creators Co. with the «ahora» badge; it is sticky on the right and sits above the map up to
   860 px, where it stays stuck under the top bar while the map scrolls (blocks get a `scroll-margin-top` equal to its
   height so keyboard focus is never hidden) and selecting a block keeps it in place on screen. Block periods are hidden up to 540 px.

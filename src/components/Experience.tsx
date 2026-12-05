@@ -4,7 +4,7 @@ import { month, placeSpans, type Span } from "@/lib/period-map";
 
 const START = month(2018, 9);
 const END = month(2026, 12);
-const PX = 9;
+const PX = 16;
 
 type Entry = Span & { organization?: string; technologies?: string[]; current?: boolean };
 
@@ -22,8 +22,9 @@ const experience: Entry[] = [
 ];
 
 // El orden DOM (y del tabulador) sigue la fecha de inicio, de la más reciente a la más antigua, mezclando carriles.
-const { blocks, height } = placeSpans([...experience].sort((a, b) => b.from - a.from), { end: END, start: START, pxPerMonth: PX, minHeight: 64, gap: 6 });
+const { blocks, height } = placeSpans([...experience].sort((a, b) => b.from - a.from), { end: END, start: START, pxPerMonth: PX, gap: 2 });
 const byId = new Map(experience.map(entry => [entry.id, entry]));
+// Cada línea marca el comienzo del año: el borde inferior de su enero.
 const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019];
 
 export function Experience() {
@@ -66,7 +67,7 @@ export function Experience() {
       <h3 className="rec-lane" id="rec-lane-before" data-lane="before">{t("experience.previous")}</h3>
       <h3 className="rec-lane" id="rec-lane-education" data-lane="education">{t("education.training")}</h3>
       <div className="rec-years" aria-hidden="true">
-        {years.map(year => <span key={year} style={{ top: (END - month(year, 1)) * PX }}>{year}</span>)}
+        {years.map(year => <span key={year} style={{ top: (END - month(year, 1) + 1) * PX }}>{year}</span>)}
       </div>
       {blocks.map(block => <button
         key={block.id}

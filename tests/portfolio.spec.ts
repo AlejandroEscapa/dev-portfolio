@@ -458,7 +458,7 @@ test.describe("spanish routes", () => {
   });
 });
 
-test("Hoja 001 grids stay even at 1440px: four equal cells and trayectoria blocks keep the floor without overlapping", async ({ page }) => {
+test("Hoja 001 grids stay even at 1440px: four equal cells and trayectoria blocks follow the axis without overlapping or overflowing", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/es");
   const cells = await page.locator("#stack article.cell").evaluateAll(items => items.map(item => item.getBoundingClientRect().height));
@@ -467,13 +467,17 @@ test("Hoja 001 grids stay even at 1440px: four equal cells and trayectoria block
   const blocks = await page.locator("#experience .rec-map button").evaluateAll(items => items.map(item => {
     const rect = item.getBoundingClientRect();
     const lane = document.querySelector(`#experience .rec-lane[data-lane="${item.getAttribute("data-lane")}"]`)!.getBoundingClientRect();
-    return { lane: item.getAttribute("data-lane"), top: rect.top, bottom: rect.bottom, inLane: Math.abs(rect.left - lane.left) <= 1 && Math.abs(rect.right - lane.right) <= 1 };
+    return { lane: item.getAttribute("data-lane"), name: item.textContent, top: rect.top, bottom: rect.bottom, fits: [...item.children].every(child => child.getBoundingClientRect().bottom <= rect.bottom - 1), inLane: Math.abs(rect.left - lane.left) <= 1 && Math.abs(rect.right - lane.right) <= 1 };
   }));
   expect(blocks).toHaveLength(9);
-  for (const block of blocks) expect(block.bottom - block.top).toBeGreaterThanOrEqual(64);
+  for (const block of blocks) expect(block.fits, block.name).toBe(true);
   for (const block of blocks) expect(block.inLane, `${block.lane} ${block.top}`).toBe(true);
   for (const a of blocks) for (const b of blocks) {
     if (a === b || a.lane !== b.lane) continue;
     expect(a.bottom <= b.top || b.bottom <= a.top, `${a.lane} ${a.top} ${b.top}`).toBe(true);
   }
+  // MAS (03–06/2026) cae dentro de 2026: por encima de la línea que marca su comienzo.
+  const mas = (await page.locator("#experience .rec-block", { hasText: "MAS" }).boundingBox())!;
+  const line2026 = (await page.locator("#experience .rec-years span", { hasText: "2026" }).boundingBox())!;
+  expect(mas.y + mas.height).toBeLessThan(line2026.y + line2026.height / 2);
 });

@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { featuredCaseStudies, projectGroup } from "@/data/case-studies";
+import { featuredCaseStudies } from "@/data/case-studies";
 import { translations } from "@/i18n/translations";
 import { ProjectWall } from "./ProjectWall";
 
@@ -54,29 +54,34 @@ describe("ProjectWall", () => {
     expect(screen.getByText(`1 ${en["projects.count_one"]}`)).toBeInTheDocument();
   });
 
-  it("shows the signed cell only without a platform filter, with a translated mark", () => {
-    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="all" signed />);
-    expect(screen.getByText(en["projects.sheet_mark"])).toBeInTheDocument();
-    expect(en["projects.sheet_mark"]).toBe("Sheet 001");
-    expect(translations.es["projects.sheet_mark"]).toBe("Hoja 001");
-    unmount();
-    renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 2)} title="Sheet" origin="home" filter="iOS" signed />);
-    expect(screen.queryByText(en["projects.sheet_note"])).not.toBeInTheDocument();
+  it("shows each summary and up to three technologies separated by a middle dot", () => {
+    const { container } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="archive" />);
+    const pieces = [...container.querySelectorAll("a.piece")];
+    pieces.forEach((piece, index) => {
+      const project = featuredCaseStudies[index];
+      expect(piece.querySelector(".piece-summary")).toHaveTextContent(en[project.summaryKey]);
+      expect(piece.querySelector(".piece-meta")?.textContent).toMatch(new RegExp(`^${project.technologies.slice(0, 3).join(" · ")}`));
+    });
   });
 
-  it("renders children in the header and the signed cell only when signed", () => {
-    const { unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="all" signed><button>filter</button></ProjectWall>);
-    expect(screen.getByRole("button", { name: "filter" })).toBeInTheDocument();
-    expect(screen.getByText(en["projects.sheet_note"])).toBeInTheDocument();
+  it("closes the home sheet with an archive cell that counts the projects and fills the last row", () => {
+    const { container, unmount } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="all" archive />);
+    const cell = screen.getByRole("link", { name: new RegExp(en["projects.archive_title"].replace("{count}", "7")) });
+    expect(cell).toHaveAttribute("href", "/projects");
+    expect(cell).toHaveStyle({ "--span-3": "2", "--span-2": "1" });
+    expect(container.querySelector(".piece-archive-signature")).toHaveAttribute("aria-hidden", "true");
+    expect(translations.es["projects.archive_title"]).toContain("{count}");
     unmount();
-    renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" />);
-    expect(screen.queryByText(en["projects.sheet_note"])).not.toBeInTheDocument();
+    renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 6)} title="Sheet" origin="home" filter="all" archive />);
+    expect(screen.getByRole("link", { name: new RegExp(en["projects.archive_title"].replace("{count}", "6")) })).toHaveAttribute("href", "/projects");
+    expect(document.querySelector(".piece-archive")).toHaveStyle({ "--span-3": "3", "--span-2": "2" });
   });
 
-  it("keeps the sheet note counts in line with the catalogue groups", () => {
-    const size = (group: string) => featuredCaseStudies.filter(project => projectGroup(project) === group).length;
-    expect([size("mobile"), size("personal"), size("ai")]).toEqual([2, 3, 2]);
-    expect(en["projects.sheet_note"]).toMatch(/^Two master's apps, three personal projects and two AI systems/);
-    expect(translations.es["projects.sheet_note"]).toMatch(/^Dos apps del máster, tres proyectos personales y dos sistemas de IA/);
+  it("hides the archive cell under a platform filter and outside the home", () => {
+    const { container, unmount } = renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 2)} title="Sheet" origin="home" filter="iOS" archive />);
+    expect(container.querySelector(".piece-archive")).toBeNull();
+    unmount();
+    const again = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="archive" />);
+    expect(again.container.querySelector(".piece-archive")).toBeNull();
   });
 });
