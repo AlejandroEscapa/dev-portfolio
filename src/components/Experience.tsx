@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { month, placeSpans, type Span } from "@/lib/period-map";
 
@@ -29,6 +29,20 @@ const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019];
 export function Experience() {
   const { t } = useLanguage();
   const [selected, setSelected] = useState("creators");
+  // En móvil la ficha va encima del mapa y cambia de alto con cada selección (y `overflow-anchor: none` anula el
+  // anclaje del navegador): se guarda la posición del bloque pulsado y se compensa el scroll tras pintar.
+  const anchor = useRef<{ button: HTMLElement; top: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!anchor.current) return;
+    const { button, top } = anchor.current;
+    anchor.current = null;
+    const delta = button.getBoundingClientRect().top - top;
+    if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: "instant" });
+  }, [selected]);
+  const select = (id: string, button: HTMLElement) => {
+    anchor.current = { button, top: button.getBoundingClientRect().top };
+    setSelected(id);
+  };
   const isEducation = (id: string) => byId.get(id)!.lane === "education";
   const name = (id: string) => isEducation(id) ? t(`education.${id}.title`) : byId.get(id)!.organization!;
   const period = (id: string) => t(`${isEducation(id) ? "education" : "experience"}.${id}.period`);
@@ -37,9 +51,9 @@ export function Experience() {
   return <>
     <h2 className="section-title">{t("story.heading")}</h2>
     <div className="rec-map" style={{ "--rec-h": `${height}px` } as CSSProperties}>
-      <h3 className="rec-lane" data-lane="dev">{t("experience.development")}</h3>
-      <h3 className="rec-lane" data-lane="before">{t("experience.previous")}</h3>
-      <h3 className="rec-lane" data-lane="education">{t("education.training")}</h3>
+      <h3 className="rec-lane" id="rec-lane-dev" data-lane="dev">{t("experience.development")}</h3>
+      <h3 className="rec-lane" id="rec-lane-before" data-lane="before">{t("experience.previous")}</h3>
+      <h3 className="rec-lane" id="rec-lane-education" data-lane="education">{t("education.training")}</h3>
       <div className="rec-years" aria-hidden="true">
         {years.map(year => <span key={year} style={{ top: (END - month(year, 1)) * PX }}>{year}</span>)}
       </div>
@@ -51,7 +65,8 @@ export function Experience() {
         style={{ top: block.top, height: block.height }}
         aria-pressed={block.id === selected}
         aria-controls="experience-detail"
-        onClick={() => setSelected(block.id)}
+        aria-describedby={`rec-lane-${block.lane}`}
+        onClick={event => select(block.id, event.currentTarget)}
       >
         <span className="rec-name">{name(block.id)}</span>
         <time className="rec-when">{period(block.id)}</time>

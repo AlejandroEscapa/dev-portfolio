@@ -351,6 +351,24 @@ test("experience remains readable on a narrow screen", async ({ page }) => {
   await expect(page.locator("#experience-detail")).toContainText("Warehouse worker");
 });
 
+test("selecting trayectoria blocks on mobile keeps the clicked block in place", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/es#experience");
+  const blocks = page.locator("#experience .rec-map button");
+  await expect(blocks).toHaveCount(9);
+  await blocks.nth(4).evaluate(element => element.scrollIntoView({ block: "center" }));
+  for (const index of [4, 1, 6, 2, 8, 0, 5]) {
+    const block = blocks.nth(index);
+    // Lejos en el mapa hace falta llevarlo a la vista antes de medir; la medida es la del clic, no la del desplazamiento.
+    await block.scrollIntoViewIfNeeded();
+    const before = await block.evaluate(element => element.getBoundingClientRect().top);
+    await block.click();
+    await expect(block).toHaveAttribute("aria-pressed", "true");
+    const after = await block.evaluate(element => element.getBoundingClientRect().top);
+    expect(Math.abs(after - before), `block ${index}`).toBeLessThanOrEqual(2);
+  }
+});
+
 test("detail return follows its origin and direct links fall back to the archive", async ({ page }) => {
   await page.goto("/#projects");
   await page.locator("#projects .piece").filter({ hasText: "GameVision" }).click();

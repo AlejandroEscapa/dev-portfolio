@@ -74,6 +74,15 @@ describe("experience", () => {
     const other = initial === "es" ? translations.en : translations.es;
     expect(detail(container)).toHaveTextContent(other["experience.alsea.role"]);
   });
+  it("describes every block with its lane heading", () => {
+    const { container } = setup();
+    const lanes: Record<string, string> = { dev: t("experience.development"), before: t("experience.previous"), education: t("education.training") };
+    for (const b of blocks(container)) {
+      const heading = container.querySelector(`#${b.getAttribute("aria-describedby")}`);
+      expect(heading?.tagName).toBe("H3");
+      expect(heading).toHaveTextContent(lanes[b.dataset.lane!]);
+    }
+  });
   it("every block controls the detail panel and meets the floor", () => {
     const { container } = setup();
     const all = blocks(container);
