@@ -49,7 +49,7 @@ describe("home page navigation", () => {
   it("includes the public name and previous experience", () => {
     render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
     expect(screen.getAllByText(/Alejandro Olivares Escapa/).length).toBeGreaterThan(0);
-    expect(screen.getByRole("list", { name: "Before software" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Before software" })).toBeInTheDocument();
   });
 
   it("renders the contact form as a draft-only mailto form", () => {

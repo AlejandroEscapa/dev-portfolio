@@ -272,7 +272,7 @@ test("reduced motion stops the cintas and keeps the experience readable", async 
   const runs = page.locator(".cinta .run");
   expect(await runs.count()).toBeGreaterThanOrEqual(3);
   for (const run of await runs.all()) expect(await run.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  await expect(page.getByRole("list", { name: "Software development" }).locator(":scope > li")).toHaveCount(3);
+  await expect(page.locator("#experience .rec-map button")).toHaveCount(9);
 });
 
 test("Back preserves manual scrolling after arriving at a home anchor", async ({ page }) => {
@@ -330,11 +330,25 @@ test("AI section keeps its words inside every block with enlarged text", async (
 test("experience remains readable on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/#experience");
-  await expect(page.getByRole("list", { name: "Software development" }).locator(":scope > li")).toHaveCount(3);
-  await expect(page.getByRole("list", { name: "Before software" }).locator(":scope > li")).toHaveCount(4);
-  await expect(page.getByText("Hilton Foods", { exact: true })).toBeVisible();
-  await expect(page.locator("#experience button, #experience [aria-expanded]")).toHaveCount(0);
+  const blocks = page.locator("#experience .rec-map button");
+  await expect(blocks).toHaveCount(9);
+  const cut = await page.locator("#experience .rec-map").evaluate(root => {
+    const words: string[] = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const button = node.parentElement!.closest("button");
+      if (!button || !node.textContent!.trim() || !node.parentElement!.getClientRects().length) continue;
+      const limit = button.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      if ([...range.getClientRects()].some(r => r.right > limit.right + 1 || r.left < limit.left - 1 || r.bottom > limit.bottom + 1 || r.top < limit.top - 1)) words.push(node.textContent!.slice(0, 40));
+    }
+    return words;
+  });
+  expect(cut).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await blocks.filter({ hasText: "Hilton Foods" }).click();
+  await expect(page.locator("#experience-detail")).toContainText("Warehouse worker");
 });
 
 test("detail return follows its origin and direct links fall back to the archive", async ({ page }) => {
@@ -397,13 +411,22 @@ test.describe("spanish routes", () => {
   });
 });
 
-test("Hoja 001 grids stay even at 1440px: four equal cells and two trayectoria columns ending together", async ({ page }) => {
+test("Hoja 001 grids stay even at 1440px: four equal cells and trayectoria blocks keep the floor without overlapping", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/es");
   const cells = await page.locator("#stack article.cell").evaluateAll(items => items.map(item => item.getBoundingClientRect().height));
   expect(cells).toHaveLength(4);
   for (const height of cells) expect(Math.abs(height - cells[0])).toBeLessThanOrEqual(1);
-  const bottoms = await page.locator("#experience .rec > div").evaluateAll(items => items.map(item => item.getBoundingClientRect().bottom));
-  expect(bottoms).toHaveLength(2);
-  expect(Math.abs(bottoms[0] - bottoms[1])).toBeLessThanOrEqual(1);
+  const blocks = await page.locator("#experience .rec-map button").evaluateAll(items => items.map(item => {
+    const rect = item.getBoundingClientRect();
+    const lane = document.querySelector(`#experience .rec-lane[data-lane="${item.getAttribute("data-lane")}"]`)!.getBoundingClientRect();
+    return { lane: item.getAttribute("data-lane"), top: rect.top, bottom: rect.bottom, inLane: Math.abs(rect.left - lane.left) <= 1 && Math.abs(rect.right - lane.right) <= 1 };
+  }));
+  expect(blocks).toHaveLength(9);
+  for (const block of blocks) expect(block.bottom - block.top).toBeGreaterThanOrEqual(64);
+  for (const block of blocks) expect(block.inLane, `${block.lane} ${block.top}`).toBe(true);
+  for (const a of blocks) for (const b of blocks) {
+    if (a === b || a.lane !== b.lane) continue;
+    expect(a.bottom <= b.top || b.bottom <= a.top, `${a.lane} ${a.top} ${b.top}`).toBe(true);
+  }
 });

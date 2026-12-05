@@ -1,36 +1,72 @@
+import { useState, type CSSProperties } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { month, placeSpans, type Span } from "@/lib/period-map";
 
-const experience = [
-  { id: "creators", organization: "Creators Co.", technologies: ["PHP", "Laravel", "Android", "SQL Server", "MySQL"], software: true, current: true },
-  { id: "mas", organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"], software: true, current: false },
-  { id: "udon", organization: "Udon Asian Food", technologies: [], software: false, current: false },
-  { id: "pez", organization: "Pez Tomillo SL", technologies: [], software: false, current: false },
-  { id: "leasba", organization: "Leasba", technologies: ["Business Central", "AL", "Java"], software: true, current: false },
-  { id: "alsea", organization: "Alsea", technologies: [], software: false, current: false },
-  { id: "hilton", organization: "Hilton Foods", technologies: [], software: false, current: false },
+const START = month(2018, 9);
+const END = month(2026, 12);
+const PX = 9;
+
+type Entry = Span & { organization?: string; technologies?: string[]; current?: boolean };
+
+// Meses de inicio y fin sacados de los periodos de translations.ts; el texto visible sigue saliendo de allí.
+const experience: Entry[] = [
+  { id: "creators", lane: "dev", from: month(2026, 7), to: END, organization: "Creators Co.", technologies: ["PHP", "Laravel", "Android", "SQL Server", "MySQL"], current: true },
+  { id: "mas", lane: "dev", from: month(2026, 3), to: month(2026, 6), organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS"] },
+  { id: "udon", lane: "before", from: month(2025, 3), to: month(2026, 1), organization: "Udon Asian Food" },
+  { id: "pez", lane: "before", from: month(2024, 3), to: month(2024, 8), organization: "Pez Tomillo SL" },
+  { id: "leasba", lane: "dev", from: month(2023, 3), to: month(2023, 5), organization: "Leasba", technologies: ["Business Central", "AL", "Java"] },
+  { id: "alsea", lane: "before", from: month(2019, 6), to: month(2020, 5), organization: "Alsea" },
+  { id: "hilton", lane: "before", from: month(2018, 10), to: month(2019, 1), organization: "Hilton Foods" },
+  { id: "mobile", lane: "education", from: month(2024, 1), to: month(2026, 3) },
+  { id: "dam", lane: "education", from: month(2021, 11), to: month(2023, 5) },
 ];
 
-function Column({ title, items }: { title: string; items: typeof experience }) {
-  const { t } = useLanguage();
-  return <div>
-    <h3>{title}</h3>
-    <ol aria-label={title}>{items.map(item => <li key={item.id}>
-      <time>{t(`experience.${item.id}.period`)}</time>
-      <h4>{item.organization}{item.current && <span className="now">{t("experience.now")}</span>}</h4>
-      <span className="role">{t(`experience.${item.id}.role`)}</span>
-      <p>{t(`experience.${item.id}.detail`)}</p>
-      {item.software && <div className="t">{item.technologies.join(" · ").toLowerCase()}</div>}
-    </li>)}</ol>
-  </div>;
-}
+// El orden DOM (y del tabulador) sigue la fecha de inicio, de la más reciente a la más antigua, mezclando carriles.
+const { blocks, height } = placeSpans([...experience].sort((a, b) => b.from - a.from), { end: END, start: START, pxPerMonth: PX, minHeight: 64, gap: 6 });
+const byId = new Map(experience.map(entry => [entry.id, entry]));
+const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019];
 
 export function Experience() {
   const { t } = useLanguage();
+  const [selected, setSelected] = useState("creators");
+  const isEducation = (id: string) => byId.get(id)!.lane === "education";
+  const name = (id: string) => isEducation(id) ? t(`education.${id}.title`) : byId.get(id)!.organization!;
+  const period = (id: string) => t(`${isEducation(id) ? "education" : "experience"}.${id}.period`);
+  const chosen = byId.get(selected)!;
+
   return <>
     <h2 className="section-title">{t("story.heading")}</h2>
-    <div className="rec">
-      <Column title={t("experience.development")} items={experience.filter(item => item.software)} />
-      <Column title={t("experience.previous")} items={experience.filter(item => !item.software)} />
+    <div className="rec-map" style={{ "--rec-h": `${height}px` } as CSSProperties}>
+      <h3 className="rec-lane" data-lane="dev">{t("experience.development")}</h3>
+      <h3 className="rec-lane" data-lane="before">{t("experience.previous")}</h3>
+      <h3 className="rec-lane" data-lane="education">{t("education.training")}</h3>
+      <div className="rec-years" aria-hidden="true">
+        {years.map(year => <span key={year} style={{ top: (END - month(year, 1)) * PX }}>{year}</span>)}
+      </div>
+      {blocks.map(block => <button
+        key={block.id}
+        type="button"
+        className={byId.get(block.id)!.current ? "rec-block is-current" : "rec-block"}
+        data-lane={block.lane}
+        style={{ top: block.top, height: block.height }}
+        aria-pressed={block.id === selected}
+        aria-controls="experience-detail"
+        onClick={() => setSelected(block.id)}
+      >
+        <span className="rec-name">{name(block.id)}</span>
+        <time className="rec-when">{period(block.id)}</time>
+      </button>)}
+      <aside className="rec-detail" id="experience-detail" aria-live="polite">
+        <time>{period(selected)}</time>
+        <h3>{name(selected)}{chosen.current && <span className="now">{t("experience.now")}</span>}</h3>
+        {isEducation(selected)
+          ? <p>{t(`education.${selected}.institution`)}</p>
+          : <>
+            <span className="role">{t(`experience.${selected}.role`)}</span>
+            <p>{t(`experience.${selected}.detail`)}</p>
+            {chosen.technologies && <div className="t">{chosen.technologies.join(" · ").toLowerCase()}</div>}
+          </>}
+      </aside>
     </div>
   </>;
 }

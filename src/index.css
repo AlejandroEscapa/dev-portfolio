@@ -171,22 +171,48 @@
 
 /* ── Trayectoria ── */
 .story-section { padding-block: clamp(48px, 7vw, 96px); }
-.rec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: stretch; }
-.rec > div { min-width: 0; display: flex; flex-direction: column; }
-.rec h3 { overflow-wrap: anywhere; font-weight: 400; font-size: 1.7rem; letter-spacing: -.035em; padding-bottom: 12px; box-shadow: inset 0 -2px 0 hsl(var(--foreground)); }
-.rec ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; flex: 1; }
-.rec li { flex: 1; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 4px 20px; align-content: start; padding: 18px 0; box-shadow: inset 0 -1px 0 hsl(var(--smoke)); }
-.rec time { grid-row: 1 / span 4; align-self: start; font: 500 .875rem/1.6 var(--font-mono); color: hsl(var(--muted-foreground)); padding-top: 4px; }
-.rec h4 { font: 500 1.25rem/1.15 var(--font-display); letter-spacing: -.025em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.rec .now { font: 600 .875rem/1 var(--font-mono); letter-spacing: .02em; color: #fff; background: hsl(var(--primary)); padding: 4px 6px; }
-.rec .role { grid-column: 2; font-size: 1rem; color: hsl(var(--muted-foreground)); margin-top: 2px; }
-.rec li p { overflow-wrap: anywhere; grid-column: 2; font-size: 1rem; margin-top: 6px; }
-.rec li .t { grid-column: 2; font: 500 .875rem/1.5 var(--font-mono); color: hsl(var(--muted-foreground)); margin-top: 6px; }
-@media (max-width: 860px) { .rec { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 560px) {
-  .rec li { grid-template-columns: minmax(0, 1fr); }
-  .rec li p, .rec li .t, .rec .role { grid-column: 1; }
-  .rec time { grid-row: auto; }
+/* Mapa de periodos: eje de años, tres carriles a 9 px por mes y la ficha. Los bloques son hijos absolutos de la
+   rejilla: `grid-column` los coloca en su carril sin cambiar el orden DOM, que va por fecha de inicio. */
+.rec-map { --rec-axis: 3.5rem; --rec-gap: 10px; position: relative; display: grid; grid-template-columns: var(--rec-axis) repeat(3, minmax(0, 1fr)) min(22rem, 30vw); grid-template-rows: auto var(--rec-h); gap: 14px var(--rec-gap); }
+.rec-lane { grid-row: 1; align-self: end; min-width: 0; overflow-wrap: anywhere; font: 500 .875rem/1.25 var(--font-mono); letter-spacing: .02em; color: hsl(var(--muted-foreground)); padding-bottom: 12px; box-shadow: inset 0 -2px 0 hsl(var(--foreground)); }
+.rec-lane[data-lane="dev"], .rec-block[data-lane="dev"] { grid-column: 2 / 3; }
+.rec-lane[data-lane="before"], .rec-block[data-lane="before"] { grid-column: 3 / 4; }
+.rec-lane[data-lane="education"], .rec-block[data-lane="education"] { grid-column: 4 / 5; }
+.rec-years { grid-column: 1 / 5; grid-row: 2; position: relative; }
+.rec-years span { position: absolute; left: 0; right: 0; transform: translateY(-50%); font: 600 1.15rem/1 var(--font-gothic); }
+.rec-years span::after { content: ""; position: absolute; left: calc(var(--rec-axis) + var(--rec-gap)); right: 0; top: 50%; border-top: 1px dashed hsl(var(--smoke)); }
+.rec-block { grid-row: 2; position: absolute; left: 0; right: 0; display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; text-align: left; font: inherit; color: hsl(var(--foreground)); background: hsl(var(--card)); border: 1px solid hsl(var(--foreground)); border-radius: 0; cursor: pointer; }
+.rec-block[data-lane="dev"] { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.rec-block[data-lane="education"] { background: hsl(var(--background)); border-style: dashed; }
+.rec-block.is-current::before { content: ""; position: absolute; top: -1px; bottom: -1px; left: -1px; width: 4px; background: hsl(var(--primary)); }
+.rec-block[aria-pressed="true"] { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; z-index: 1; }
+.rec-block:focus-visible { outline: 2px solid hsl(var(--foreground)); outline-offset: 2px; z-index: 2; }
+.rec-block[aria-pressed="true"]:focus-visible { outline-color: hsl(var(--primary)); box-shadow: 0 0 0 4px hsl(var(--background)), 0 0 0 6px hsl(var(--foreground)); }
+.rec-name { overflow-wrap: anywhere; hyphens: auto; font: 500 1rem/1.15 var(--font-display); letter-spacing: -.02em; }
+.rec-when { font: 500 .875rem/1.3 var(--font-mono); color: hsl(var(--muted-foreground)); }
+.rec-block[data-lane="dev"] .rec-when { color: hsl(var(--smoke)); }
+.rec-detail { grid-column: 5; grid-row: 1 / 3; align-self: start; position: sticky; top: calc(var(--nav-height) + 1rem); min-width: 0; margin-left: clamp(8px, 2.4vw, 40px); padding: clamp(22px, 2.4vw, 32px); background: hsl(var(--card)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
+.rec-detail time { font: 500 .875rem/1.3 var(--font-mono); color: hsl(var(--muted-foreground)); }
+.rec-detail h3 { overflow-wrap: anywhere; font: 400 clamp(1.8rem, 2.6vw, 2.6rem)/1 var(--font-display); letter-spacing: -.04em; margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.rec-detail .now { font: 600 .875rem/1 var(--font-mono); letter-spacing: .02em; color: #fff; background: hsl(var(--primary)); padding: 4px 6px; }
+.rec-detail .role { display: block; margin-top: 8px; font-size: 1rem; color: hsl(var(--muted-foreground)); }
+.rec-detail p { overflow-wrap: anywhere; margin-top: 16px; font-size: 1rem; }
+.rec-detail .t { margin-top: 16px; font: 500 .875rem/1.5 var(--font-mono); color: hsl(var(--muted-foreground)); }
+/* Por debajo de 860 px la ficha sube encima del mapa y deja de ser fija. */
+@media (max-width: 860px) {
+  .rec-map { grid-template-columns: var(--rec-axis) repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto var(--rec-h); }
+  .rec-detail { order: -1; grid-column: 1 / -1; grid-row: 1; position: static; margin: 0 0 14px; }
+  .rec-lane { grid-row: 2; }
+  .rec-years, .rec-block { grid-row: 3; }
+}
+/* El periodo ocupa dos líneas en carriles de menos de ~130 px y desbordaría los bloques de 64 px: se oculta antes de 480. */
+@media (max-width: 540px) { .rec-when { display: none; } }
+@media (max-width: 480px) {
+  .rec-map { --rec-axis: 2.4rem; --rec-gap: 6px; }
+  .rec-years span { font-size: 1rem; }
+  .rec-block { padding: 5px 6px; }
+  .rec-name { font-size: .875rem; }
+  .rec-lane { font-family: var(--font-sans); letter-spacing: 0; hyphens: auto; }
 }
 
 /* ── Formación ── */
