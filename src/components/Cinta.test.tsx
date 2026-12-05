@@ -10,14 +10,15 @@ describe("Cinta", () => {
     expect(root.className).toContain("slow-reverse");
   });
 
-  it("cycles words across 8 slots, rendered twice", () => {
-    const words = ["a", "b", "c"];
-    const { container } = render(<Cinta words={words} />);
-    const spans = [...container.querySelectorAll("span")];
-    expect(spans).toHaveLength(16);
-    words.forEach((w, k) => {
-      const slots = [0, 1, 2, 3, 4, 5, 6, 7].filter(i => i % words.length === k).length;
-      expect(spans.filter(s => s.textContent === w)).toHaveLength(2 * slots);
-    });
+  it("fills a whole number of word cycles, at least 8 slots, rendered twice", () => {
+    const texts = (words: string[]) => {
+      const { container } = render(<Cinta words={words} />);
+      return [...container.querySelectorAll("span")].map(s => s.textContent);
+    };
+    const three = texts(["a", "b", "c"]);
+    expect(three).toHaveLength(18);
+    expect(three).toEqual(Array.from({ length: 6 }, () => ["a", "b", "c"]).flat());
+    expect(texts(["a", "b", "c", "d", "e", "f", "g", "h"])).toHaveLength(16);
+    expect(texts(["a", "b"])).toHaveLength(16);
   });
 });
