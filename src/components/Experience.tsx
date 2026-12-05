@@ -71,7 +71,7 @@ export function Experience() {
         <span className="rec-name">{name(block.id)}</span>
         <time className="rec-when">{period(block.id)}</time>
       </button>)}
-      <aside className="rec-detail" id="experience-detail" aria-live="polite">
+      <aside className="rec-detail" id="experience-detail" aria-live="polite" aria-atomic="true">
         <time>{period(selected)}</time>
         <h3>{name(selected)}{chosen.current && <span className="now">{t("experience.now")}</span>}</h3>
         {isEducation(selected)

@@ -79,7 +79,8 @@ portfolio owner asks to change that configuration.
 - Keep route and locale state usable on direct navigation, reload, and browser
   history.
 - Visual direction is «Hoja 001» (spec: `docs/superpowers/specs/2026-12-04-hoja-001-design.md`): flat paper, 1 px ink
-  lines, no radii and no blurred shadows. Red (`--primary`) is reserved for actions and the «ahora» badge.
+  lines, no radii and no blurred shadows. Red (`--primary`) is reserved for actions, the «ahora» badge, the
+  current-job rule and selected-block outline of the Trayectoria map, and the cinta diamonds.
 - Projects are a «sheet» (`ProjectWall`): a contact sheet of equal cells (Nº 01–07) split by 1 px rules, each with a
   square paper plate with the cover contained at 11 % padding, grayscale until hover or focus, no tilt; 4 columns,
   2 up to 900 px and 1 up to 480 px. The home closes the sheet with a signed cell and keeps the platform filters in the
@@ -89,9 +90,11 @@ portfolio owner asks to change that configuration.
   stop under `prefers-reduced-motion`.
 - «Cómo trabajo» is a static 2×2 grid of four equal cells, not interactive. «Cómo uso la IA» is a dark block with three
   steps and three method pieces; it does not link to project cases.
-- Experience («Trayectoria») is a period map: a vertical time scale (9 px/month, 2018 → now, geometry in
-  `src/lib/period-map.ts`) with three lanes (development, before software, education). Each block is a button with a
-  64 px floor that pushes the next block in its lane down; tab order follows start date, most recent first. A live
+- Experience («Trayectoria») is a period map: a vertical time scale (9 px/month, 2018 → now) with three lanes
+  (development, before software, education). The pure placement logic (`month`, `placeSpans`) lives in
+  `src/lib/period-map.ts`; `src/components/Experience.tsx` passes it 9 px/month, a 64 px floor, a 6 px gap and the axis
+  limits (`START` 09/2018, `END` 12/2026); `END` and the `years` labels are fixed in the component. Each block is a
+  button; an overlapping block is pushed down within its lane; tab order follows start date, most recent first. A live
   detail panel starts on Creators Co. with the «ahora» badge; it is sticky on the right and sits above the map up to
   860 px, where selecting a block keeps it in place on screen. Block periods are hidden up to 540 px.
 - Education and Certifications are two sections, each with its own `h2`. Every certification links to «Ver credencial»

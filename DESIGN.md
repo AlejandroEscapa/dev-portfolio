@@ -9,7 +9,7 @@ Actualizado el 4 de diciembre de 2026. Guía del estado actual y decisiones vige
 ## Paleta y tipografías
 
 - Niebla `#E6E3DD` (fondo), papel `#EFEDE8` (superficies), tinta `#111111` (texto y líneas), humo `#A7A39B`, humo oscuro `#5E5A53` (texto secundario).
-- Rojo flash `#C8102E` (`--primary`), solo en acciones y en el distintivo «ahora». El marco blanco de la galería de ficha es deliberado: las capturas conservan su propio blanco.
+- Rojo flash `#C8102E` (`--primary`), solo en acciones, en el distintivo «ahora», en el filete del trabajo actual y el contorno del bloque seleccionado del mapa de Trayectoria, y en los rombos de las cintas. El marco blanco de la galería de ficha es deliberado: las capturas conservan su propio blanco.
 - Bricolage Grotesque (titulares y logotipo, peso 250–500), Grenze Gotisch (cintas y numeración), Mrs Saint Delafield (la firma «Alejandro»), Inter (texto) y JetBrains Mono (etiquetas).
 
 ## Implementación y valores

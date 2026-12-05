@@ -41,6 +41,7 @@ describe("experience", () => {
     expect(pressed).toEqual([block(container, "Creators Co.")]);
     const panel = detail(container);
     expect(panel).toHaveAttribute("aria-live", "polite");
+    expect(panel).toHaveAttribute("aria-atomic", "true");
     expect(panel).toHaveTextContent(t("experience.creators.role"));
     expect(panel.querySelector(".now")).toHaveTextContent(t("experience.now"));
     expect(container.querySelectorAll(".now")).toHaveLength(1);

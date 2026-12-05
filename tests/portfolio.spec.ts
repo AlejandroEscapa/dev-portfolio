@@ -327,29 +327,31 @@ test("AI section keeps its words inside every block with enlarged text", async (
   }
 });
 
-test("experience remains readable on a narrow screen", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto("/#experience");
-  const blocks = page.locator("#experience .rec-map button");
-  await expect(blocks).toHaveCount(9);
-  const cut = await page.locator("#experience .rec-map").evaluate(root => {
-    const words: string[] = [];
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const button = node.parentElement!.closest("button");
-      if (!button || !node.textContent!.trim() || !node.parentElement!.getClientRects().length) continue;
-      const limit = button.getBoundingClientRect();
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      if ([...range.getClientRects()].some(r => r.right > limit.right + 1 || r.left < limit.left - 1 || r.bottom > limit.bottom + 1 || r.top < limit.top - 1)) words.push(node.textContent!.slice(0, 40));
-    }
-    return words;
+for (const [route, role] of [["/", "Warehouse worker"], ["/es", "Mozo de almacén"]]) {
+  test(`experience remains readable on a narrow screen (${route})`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(`${route}#experience`);
+    const blocks = page.locator("#experience .rec-map button");
+    await expect(blocks).toHaveCount(9);
+    const cut = await page.locator("#experience .rec-map").evaluate(root => {
+      const words: string[] = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const button = node.parentElement!.closest("button");
+        if (!button || !node.textContent!.trim() || !node.parentElement!.getClientRects().length) continue;
+        const limit = button.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        if ([...range.getClientRects()].some(r => r.right > limit.right + 1 || r.left < limit.left - 1 || r.bottom > limit.bottom + 1 || r.top < limit.top - 1)) words.push(node.textContent!.slice(0, 40));
+      }
+      return words;
+    });
+    expect(cut).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await blocks.filter({ hasText: "Hilton Foods" }).click();
+    await expect(page.locator("#experience-detail")).toContainText(role);
   });
-  expect(cut).toEqual([]);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await blocks.filter({ hasText: "Hilton Foods" }).click();
-  await expect(page.locator("#experience-detail")).toContainText("Warehouse worker");
-});
+}
 
 test("selecting trayectoria blocks on mobile keeps the clicked block in place", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
