@@ -15,6 +15,10 @@ test("certifications sit in one row on wide screens and in two by two on tablets
   // En Formación la institución va pegada al título que describe, no separada por el alto del logo.
   const gaps = await page.locator(".education-card").evaluateAll(items => items.map(item => item.querySelector("h3")!.getBoundingClientRect().top - item.querySelector(".lab")!.getBoundingClientRect().bottom));
   for (const gap of gaps) expect(gap).toBeLessThanOrEqual(16);
+  // Los títulos ocupan sus dos líneas por contenido, no solo por la reserva de alto (formación y certificaciones).
+  const lines = (selector: string) => page.locator(selector).evaluateAll(items => items.map(item => { const h = item as HTMLElement; h.style.minHeight = "0"; const count = Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)); h.style.minHeight = ""; return count; }));
+  expect(await lines(".education-card h3")).toEqual([2, 2]);
+  expect(await lines(".stubs h3")).toEqual([2, 2, 2, 2]);
   await page.setViewportSize({ width: 900, height: 800 });
   const boxes = await cards.evaluateAll(items => items.map(item => { const { x, y } = item.getBoundingClientRect(); return { x, y }; }));
   expect(boxes[0].y).toBe(boxes[1].y);
@@ -22,7 +26,7 @@ test("certifications sit in one row on wide screens and in two by two on tablets
   expect(boxes[2].y).toBeGreaterThan(boxes[0].y);
   expect(boxes[1].x).toBeGreaterThan(boxes[0].x);
   await expect(grid.getByRole("link")).toHaveCount(3);
-  await expect(grid.getByRole("link", { name: "View credential: Bootcamp IA & Agentes Autónomos", exact: true })).toHaveAttribute("href", "https://aula.elev8.school/cert/1940306502CF");
+  await expect(grid.getByRole("link", { name: "View credential: AI-Assisted Development: AI & Autonomous Agents Bootcamp", exact: true })).toHaveAttribute("href", "https://aula.elev8.school/cert/1940306502CF");
   await expect(grid.getByRole("note", { name: "Credential unavailable" })).toBeVisible();
 });
 
