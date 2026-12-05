@@ -96,7 +96,8 @@ portfolio owner asks to change that configuration.
   limits (`START` 09/2018, `END` 12/2026); `END` and the `years` labels are fixed in the component. Each block is a
   button; an overlapping block is pushed down within its lane; tab order follows start date, most recent first. A live
   detail panel starts on Creators Co. with the «ahora» badge; it is sticky on the right and sits above the map up to
-  860 px, where selecting a block keeps it in place on screen. Block periods are hidden up to 540 px.
+  860 px, where it stays stuck under the top bar while the map scrolls (blocks get a `scroll-margin-top` equal to its
+  height so keyboard focus is never hidden) and selecting a block keeps it in place on screen. Block periods are hidden up to 540 px.
 - Education and Certifications are two sections, each with its own `h2`. Every certification links to «Ver credencial»
   except BIG School, which has no verified URL: it shows the unavailable state until the owner provides one.
 - The language is switched with the text «es / en», without flags. Section titles are only the `h2`, with no copy beside them.

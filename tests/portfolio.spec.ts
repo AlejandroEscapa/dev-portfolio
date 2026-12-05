@@ -371,6 +371,33 @@ test("selecting trayectoria blocks on mobile keeps the clicked block in place", 
   }
 });
 
+test("trayectoria detail stays on screen while choosing blocks far down the map on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/es#experience");
+  const hilton = page.locator("#experience .rec-map button", { hasText: "Hilton Foods" });
+  await hilton.click();
+  const detail = page.locator("#experience-detail");
+  await expect(detail).toContainText("Mozo de almacén");
+  const box = (await detail.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(844);
+});
+
+test("keyboard focus on trayectoria blocks is not hidden under the sticky detail on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/es#experience");
+  const blocks = page.locator("#experience .rec-map button");
+  await blocks.first().focus();
+  for (let index = 0; index < 9; index++) {
+    if (index) await page.keyboard.press("Tab");
+    const [block, card] = await page.evaluate(() => [document.activeElement!, document.getElementById("experience-detail")!].map(element => {
+      const { top, bottom } = element.getBoundingClientRect();
+      return { top, bottom };
+    }));
+    expect(block.top >= card.bottom - 1 || block.bottom <= card.top + 1, `block ${index}`).toBe(true);
+  }
+});
+
 test("detail return follows its origin and direct links fall back to the archive", async ({ page }) => {
   await page.goto("/#projects");
   await page.locator("#projects .piece").filter({ hasText: "GameVision" }).click();

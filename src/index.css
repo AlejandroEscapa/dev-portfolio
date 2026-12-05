@@ -198,12 +198,14 @@
 .rec-detail .role { display: block; margin-top: 8px; font-size: 1rem; color: hsl(var(--muted-foreground)); }
 .rec-detail p { overflow-wrap: anywhere; margin-top: 16px; font-size: 1rem; }
 .rec-detail .t { margin-top: 16px; font: 500 .875rem/1.5 var(--font-mono); color: hsl(var(--muted-foreground)); }
-/* Por debajo de 860 px la ficha sube encima del mapa y deja de ser fija. */
+/* Por debajo de 860 px la ficha sube encima del mapa y se queda pegada bajo la barra mientras se recorre el mapa;
+   el margen de los bloques (alto de la ficha, medido en Experience) evita que el foco quede tapado por ella. */
 @media (max-width: 860px) {
   .rec-map { grid-template-columns: var(--rec-axis) repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto var(--rec-h); }
-  .rec-detail { order: -1; grid-column: 1 / -1; grid-row: 1; position: static; margin: 0 0 14px; }
+  .rec-detail { order: -1; grid-column: 1 / -1; grid-row: 1; top: var(--nav-height); z-index: 3; margin: 0 0 14px; }
   .rec-lane { grid-row: 2; }
   .rec-years, .rec-block { grid-row: 3; }
+  .rec-block { scroll-margin-top: calc(var(--rec-detail-h, 0px) + 1rem); }
 }
 /* El periodo ocupa dos líneas en carriles de menos de ~130 px y desbordaría los bloques de 64 px: se oculta antes de 480. */
 @media (max-width: 540px) { .rec-when { display: none; } }

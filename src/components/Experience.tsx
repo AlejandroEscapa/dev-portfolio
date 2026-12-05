@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { month, placeSpans, type Span } from "@/lib/period-map";
 
@@ -39,6 +39,17 @@ export function Experience() {
     const delta = button.getBoundingClientRect().top - top;
     if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: "instant" });
   }, [selected]);
+  // La ficha fija tapa lo que pasa por debajo: su alto alimenta el `scroll-margin-top` de los bloques en móvil.
+  const detail = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const card = detail.current!;
+    const sync = () => card.parentElement!.style.setProperty("--rec-detail-h", `${card.offsetHeight}px`);
+    sync();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(sync);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
   const select = (id: string, button: HTMLElement) => {
     anchor.current = { button, top: button.getBoundingClientRect().top };
     setSelected(id);
@@ -71,7 +82,7 @@ export function Experience() {
         <span className="rec-name">{name(block.id)}</span>
         <time className="rec-when">{period(block.id)}</time>
       </button>)}
-      <aside className="rec-detail" id="experience-detail" aria-live="polite" aria-atomic="true">
+      <aside ref={detail} className="rec-detail" id="experience-detail" aria-live="polite" aria-atomic="true">
         <time>{period(selected)}</time>
         <h3>{name(selected)}{chosen.current && <span className="now">{t("experience.now")}</span>}</h3>
         {isEducation(selected)
