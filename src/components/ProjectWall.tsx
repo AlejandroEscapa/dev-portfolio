@@ -1,16 +1,12 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "@/components/LocaleLink";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { useLanguage } from "@/context/LanguageContext";
-import { featuredCaseStudies, type CaseStudy } from "@/data/case-studies";
+import type { CaseStudy } from "@/data/case-studies";
 import { projectNumber } from "@/lib/project-number";
 
-const ROTATIONS = [-1.2, 0.8, -0.6, 1.3, -0.9, 0.5, -0.4];
-const ASPECTS = ["4/5", "1/1", "4/5", "1/1", "4/3", "4/5", "1/1"];
-
-
-// A sheet of project "pieces": a framed picture with a gothic number and a meta line.
-// Numbers and tilt follow the catalogue position so a filtered wall keeps each piece's identity.
+// A contact sheet of project "pieces": equal cells with a gothic number, a square plate and a meta line.
+// Numbers follow the catalogue position so a filtered wall keeps each piece's identity.
 export function ProjectWall({ projects, title, origin, filter, signed = false, children }: {
   projects: CaseStudy[];
   title: string;
@@ -28,17 +24,12 @@ export function ProjectWall({ projects, title, origin, filter, signed = false, c
       {children}
     </div>
     <div className="pieces">
-      {projects.map(project => {
-        const index = Math.max(0, featuredCaseStudies.findIndex(item => item.id === project.id));
-        const media = project.media;
-        const contain = !media || media.type !== "image" || media.shape === "mobile" || media.src.endsWith(".svg");
-        const style = { "--rot": `${ROTATIONS[index % 7]}deg`, "--ar": ASPECTS[index % 7] } as CSSProperties;
-        return <Link className="piece" key={project.id} to={`/projects/${project.id}`} viewTransition={origin === "home"} state={{ projectOrigin: origin, projectFilter: filter }} style={style}>
-          <span className="piece-frame"><span className={contain ? "piece-image contain" : "piece-image"}><ProjectMedia project={project} preview /></span></span>
-          <span className="piece-caption"><h3>{t(project.nameKey)}</h3><span className="piece-number">{projectNumber(project)}</span></span>
-          <span className="piece-meta">{project.platform === "AI" ? t("case.platform.ai") : project.platform} · {project.technologies.slice(0, 2).join(", ")}{project.status && ` · ${t("case.status.development")}`}</span>
-        </Link>;
-      })}
+      {projects.map(project => <Link className="piece" key={project.id} to={`/projects/${project.id}`} viewTransition={origin === "home"} state={{ projectOrigin: origin, projectFilter: filter }}>
+        <span className="piece-top"><span className="piece-number">{projectNumber(project)}</span><span>{project.platform === "AI" ? t("case.platform.ai") : project.platform}</span></span>
+        <div className="piece-plate"><ProjectMedia project={project} preview /></div>
+        <h3>{t(project.nameKey)}</h3>
+        <span className="piece-meta">{project.technologies.slice(0, 2).join(" · ")}{project.status && ` · ${t("case.status.development")}`}</span>
+      </Link>)}
       {signed && filter === "all" && <div className="piece-signed">
         <span className="piece-signed-title">{t("projects.sheet_mark")}</span>
         <p>{t("projects.sheet_note")}</p>

@@ -7,6 +7,15 @@ test("the project archive keeps the catalogue order across its sheets and reflow
   const pieces = page.locator(".archive-page .piece");
   await expect(pieces).toHaveCount(7);
   for (const [index, name] of ["GameVision", "MatchVision", "Sync", "BD Películas", "Casa Húmedo", "Copilot", "Agent Harness"].entries()) await expect(pieces.nth(index)).toContainText(name);
+  for (const wall of await page.locator(".archive-page .wall").all()) {
+    const plates = await wall.locator(".piece-plate").evaluateAll(list => list.map(plate => plate.getBoundingClientRect()).map(({ width, height }) => ({ width, height })));
+    expect(plates.length).toBeGreaterThan(0);
+    for (const { width, height } of plates) {
+      expect(Math.abs(width - height)).toBeLessThanOrEqual(1);
+      expect(Math.abs(width - plates[0].width)).toBeLessThanOrEqual(1);
+      expect(Math.abs(height - plates[0].height)).toBeLessThanOrEqual(1);
+    }
+  }
   await page.setViewportSize({ width: 320, height: 740 });
   let bottom = 0;
   for (const piece of await pieces.all()) {
@@ -28,6 +37,9 @@ test("the home sheet filters by platform through the URL and ends with the signe
   await expect(wall.getByRole("button", { name: "AI systems" })).toHaveAttribute("aria-pressed", "true");
   await expect(wall.locator(".piece")).toHaveCount(2);
   await expect(wall.locator(".piece-signed")).toHaveCount(0);
+  await expect(wall.locator(".pieces > *")).toHaveCount(2);
+  const [first, second] = await wall.locator(".piece").evaluateAll(list => list.map(piece => piece.getBoundingClientRect().y));
+  expect(Math.abs(first - second)).toBeLessThanOrEqual(1);
   await page.reload();
   await expect(wall.locator(".piece")).toHaveCount(2);
 });

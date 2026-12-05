@@ -32,6 +32,18 @@ describe("ProjectWall", () => {
     expect(numbers[0]).not.toBe("Nº 01");
   });
 
+  it("renders every piece upright with the same square plate", () => {
+    const { container } = renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="archive" />);
+    const pieces = [...container.querySelectorAll("a.piece")];
+    expect(pieces).toHaveLength(featuredCaseStudies.length);
+    pieces.forEach((piece, index) => {
+      const { platform } = featuredCaseStudies[index];
+      expect(piece).not.toHaveAttribute("style");
+      expect(piece.querySelectorAll(".piece-plate")).toHaveLength(1);
+      expect(piece.querySelector(".piece-top")).toHaveTextContent(platform === "AI" ? en["case.platform.ai"] : platform);
+    });
+  });
+
   it("shows the project count in the header", () => {
     renderWall(<ProjectWall projects={featuredCaseStudies} title="Sheet" origin="archive" />);
     expect(screen.getByText(`7 ${en["projects.count_other"]}`)).toBeInTheDocument();
