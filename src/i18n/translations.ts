@@ -3,7 +3,8 @@ export type Translations = Record<string, string>;
 
 export const translations: Record<Lang, Translations> = {
   en: {
-    "projects.group.mobile": "Mobile development · Master’s projects",
+    "projects.group.mobile": "Mobile development",
+    "projects.group.mobile_note": "Master’s degree",
     "projects.group.personal": "Personal projects",
     "projects.count_one": "project",
     "projects.count_other": "projects",
@@ -110,7 +111,7 @@ export const translations: Record<Lang, Translations> = {
     "case.casahumedo.summary_alt": "Example restaurant information in the concept",
     "case.casahumedo.booking_alt": "Reservation form shown in the restaurant concept",
     "case.casahumedo.demo_note": "The images show a fictional restaurant and illustrate the booking flow.",
-    "case.casahumedo.name": "Casa Húmedo (Concept)",
+    "case.casahumedo.name": "Casa Húmedo",
     "case.casahumedo.summary": "A restaurant website concept for León, with a menu and a prototype booking flow.",
     "diagram.copilot.description": "Flow diagram: sources (shared cases, investigation notes and Redmine history) feed the copilot, which separates documented procedures from leads to check; a person reviews the suggestions and performs the actions.",
     "diagram.copilot.sources": "Sources",
@@ -268,7 +269,8 @@ export const translations: Record<Lang, Translations> = {
     "experience.alsea.detail": "Part-time in León.",
   },
   es: {
-    "projects.group.mobile": "Desarrollo móvil · Máster",
+    "projects.group.mobile": "Desarrollo móvil",
+    "projects.group.mobile_note": "Máster",
     "projects.group.personal": "Proyectos personales",
     "projects.count_one": "proyecto",
     "projects.count_other": "proyectos",
@@ -375,7 +377,7 @@ export const translations: Record<Lang, Translations> = {
     "case.casahumedo.summary_alt": "Datos de ejemplo del restaurante en el concepto",
     "case.casahumedo.booking_alt": "Formulario de reserva mostrado en el concepto de restaurante",
     "case.casahumedo.demo_note": "Las imágenes muestran un restaurante ficticio e ilustran el proceso de reserva.",
-    "case.casahumedo.name": "Casa Húmedo (concepto)",
+    "case.casahumedo.name": "Casa Húmedo",
     "case.casahumedo.summary": "Un concepto de web para un restaurante de León, con carta y un prototipo de reserva.",
     "diagram.copilot.description": "Diagrama de flujo: las fuentes (casos compartidos, notas de investigación y antecedentes de Redmine) alimentan al copiloto, que separa los procedimientos documentados de las pistas por comprobar; una persona revisa las propuestas y ejecuta las acciones.",
     "diagram.copilot.sources": "Fuentes",

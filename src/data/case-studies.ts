@@ -27,7 +27,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "Android",
     media: { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 796, shape: "mobile" },
     gallery: [
-      { type: "image", src: "/images/projects/gamevision-logo.webp", role: "logo", altKey: "case.gamevision.logo_alt", width: 632, height: 432 },
+      { type: "image", src: "/images/projects/gamevision-logo.webp", role: "logo", altKey: "case.gamevision.logo_alt", width: 483, height: 177 },
       { type: "image", src: "/images/projects/gamevision-search.webp", altKey: "case.gamevision.search_alt", width: 1080, height: 796, shape: "mobile" },
       { type: "image", src: "/images/projects/gamevision-detail.webp", altKey: "case.gamevision.game_detail_alt", width: 1080, height: 1528, shape: "mobile" },
       { type: "image", src: "/images/projects/gamevision-news.webp", altKey: "case.gamevision.news_alt", width: 1080, height: 949, shape: "mobile" },
@@ -46,7 +46,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "iOS",
     media: { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 750, shape: "mobile" },
     gallery: [
-      { type: "image", src: "/images/projects/matchvision-logo.webp", role: "logo", altKey: "case.matchvision.image_alt", width: 500, height: 500 },
+      { type: "image", src: "/images/projects/matchvision-logo.webp", role: "logo", altKey: "case.matchvision.image_alt", width: 350, height: 214 },
       { type: "image", src: "/images/projects/matchvision-home.webp", altKey: "case.matchvision.home_alt", width: 1080, height: 750, shape: "mobile" },
       { type: "image", src: "/images/projects/matchvision-news.webp", altKey: "case.matchvision.news_alt", width: 1080, height: 1108, shape: "mobile" },
       { type: "image", src: "/images/projects/matchvision-profile.webp", altKey: "case.matchvision.profile_alt", width: 1080, height: 1209, shape: "mobile" },
@@ -107,11 +107,11 @@ export const caseStudies: CaseStudy[] = [
     platform: "Android",
     media: { type: "image", src: "/images/projects/sync-metricas1.webp", altKey: "case.sync.metrics1_alt", width: 713, height: 540, shape: "mobile" },
     gallery: [
-      { type: "image", src: "/images/projects/sync-logo.png", role: "logo", altKey: "case.sync.logo_alt", width: 500, height: 500 },
+      { type: "image", src: "/images/projects/sync-logo.png", role: "logo", altKey: "case.sync.logo_alt", width: 298, height: 300 },
       { type: "image", src: "/images/projects/sync-panel1.webp", altKey: "case.sync.panel1_alt", width: 713, height: 643, shape: "mobile" },
       { type: "image", src: "/images/projects/sync-panel2.webp", altKey: "case.sync.panel2_alt", width: 713, height: 606, shape: "mobile" },
       { type: "image", src: "/images/projects/sync-metricas1.webp", altKey: "case.sync.metrics1_alt", width: 713, height: 540, shape: "mobile" },
-      { type: "image", src: "/images/projects/sync-metricas2.webp", altKey: "case.sync.metrics2_alt", width: 713, height: 827, shape: "mobile" },
+      { type: "image", src: "/images/projects/sync-metricas2.webp", altKey: "case.sync.metrics2_alt", width: 713, height: 614, shape: "mobile" },
       { type: "image", src: "/images/projects/sync-analisis1-png.webp", altKey: "case.sync.insight1_alt", width: 713, height: 530, shape: "mobile" },
       { type: "image", src: "/images/projects/sync-patrones.webp", altKey: "case.sync.patterns_alt", width: 713, height: 577, shape: "mobile" },
     ],
@@ -164,5 +164,7 @@ export const featuredCaseStudies = displayOrder.map(id => caseStudies.find(proje
 
 // Group labels shared by the home cards and the /projects sections.
 export type ProjectGroup = "mobile" | "personal" | "ai";
+// Nota opcional junto al recuento: matiza el grupo sin cargar el título gótico.
+export const projectGroupNoteKey: Partial<Record<ProjectGroup, string>> = { mobile: "projects.group.mobile_note" };
 export const projectGroupTitleKey: Record<ProjectGroup, string> = { mobile: "projects.group.mobile", personal: "projects.group.personal", ai: "section.ai_ecosystem" };
 export const projectGroup = (project: CaseStudy): ProjectGroup => project.platform === "AI" ? "ai" : project.category === "academic" ? "mobile" : "personal";
