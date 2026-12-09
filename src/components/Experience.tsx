@@ -51,6 +51,14 @@ export function Experience() {
     observer.observe(card);
     return () => observer.disconnect();
   }, []);
+  // Un bloque más alto que el hueco bajo la ficha fija se alinea por abajo al enfocarlo y queda tapado:
+  // si el foco cae debajo de la ficha, se alinea por arriba (respeta su `scroll-margin-top`).
+  const reveal = (button: HTMLElement) => {
+    const card = detail.current!.getBoundingClientRect();
+    const box = button.getBoundingClientRect();
+    const covered = box.top < card.bottom && box.bottom > card.top && box.left < card.right && box.right > card.left;
+    if (covered) button.scrollIntoView({ block: "start", behavior: "instant" });
+  };
   const select = (id: string, button: HTMLElement) => {
     anchor.current = { button, top: button.getBoundingClientRect().top };
     setSelected(id);
@@ -79,6 +87,7 @@ export function Experience() {
         aria-controls="experience-detail"
         aria-describedby={`rec-lane-${block.lane}`}
         onClick={event => select(block.id, event.currentTarget)}
+        onFocus={event => reveal(event.currentTarget)}
       >
         <span className="rec-name">{name(block.id)}</span>
         <time className="rec-when">{period(block.id)}</time>

@@ -16,7 +16,7 @@ export function Nav() {
     <Cinta words={["Alejandro Olivares Escapa", t("cinta.software"), t("footer.location")]} />
     <header className="site-header">
       <div className="wrap site-header-inner">
-      <Link className="wordmark" to="/" aria-label={t("nav.home")}><span>aoe</span></Link>
+      <Link className="wordmark" to="/" aria-label={t("nav.home")}><span aria-hidden="true">Alejandro</span></Link>
       <nav aria-label={t("nav.primary")} className="desktop-nav">
         {links.map(([label, href]) => href.startsWith("/#")
           ? <Link key={href} to={href}>{t(label)}</Link>
