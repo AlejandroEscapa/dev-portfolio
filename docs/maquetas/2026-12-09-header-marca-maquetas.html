@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Marca del header (aoe)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Grenze+Gotisch:wght@600&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --niebla: #E6E3DD; --papel: #EFEDE8; --tinta: #111; --humo: #A7A39B; --humo-osc: #5E5A53; --flash: #C8102E;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --gothic: "Grenze Gotisch", serif;
+    --firma: "Mrs Saint Delafield", cursive; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  ::selection { background: var(--tinta); color: var(--papel); }
+  body { background: #d6d2ca; color: var(--tinta); font: 15px/1.5 var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--flash); outline-offset: 3px; }
+
+  /* Barra de la maqueta */
+  .switch { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--tinta); color: var(--papel); font: 500 12px/1 var(--mono); }
+  .switch strong { font-weight: 500; margin-right: 8px; color: var(--humo); }
+  .switch button { font: inherit; color: inherit; background: none; border: 1px solid #555; padding: 9px 12px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+  .switch .sep { width: 1px; height: 20px; background: #444; margin-inline: 6px; }
+
+  .board { padding: 28px 16px 64px; display: grid; gap: 28px; max-width: 1480px; margin: 0 auto; }
+  .note { background: var(--papel); border: 1px solid var(--tinta); padding: 18px 22px; display: grid; gap: 6px; max-width: 78ch; }
+  .note h1 { font: 400 26px/1.1 var(--display); letter-spacing: -.025em; }
+  .note p { color: var(--humo-osc); }
+  .caption { font: 500 12px/1 var(--mono); color: var(--humo-osc); margin-bottom: 8px; }
+
+  /* Réplica de la cabecera real */
+  .frame { background: var(--niebla); border: 1px solid var(--tinta); overflow: hidden; container-type: inline-size; }
+  .cinta { background: var(--tinta); color: var(--niebla); height: 46px; display: flex; align-items: center; overflow: hidden; }
+  .cinta .run { display: flex; white-space: nowrap; animation: run 38s linear infinite; }
+  .cinta span { font: 600 21px/1 var(--gothic); display: flex; align-items: center; position: relative; top: -1.5px; }
+  .cinta span::after { content: ""; width: 5px; height: 5px; background: var(--flash); transform: rotate(45deg); margin-inline: 30px; margin-top: 3px; }
+  @keyframes run { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .cinta .run { animation: none; } }
+  .bar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding-inline: clamp(16px, 3.5cqi, 48px); box-shadow: inset 0 -1px 0 var(--tinta); }
+  .nav { display: flex; gap: 22px; align-items: center; font: 500 13px/1 var(--sans); }
+  .nav a:first-child { text-decoration: underline; text-underline-offset: 6px; }
+  .nav .lang { font: 500 12px/1 var(--mono); } .nav .lang b { font-weight: 500; } .nav .lang i { font-style: normal; color: var(--humo-osc); }
+  .burger { display: none; width: 22px; height: 10px; border-block: 1.5px solid var(--tinta); }
+  @container (max-width: 640px) { .nav a { display: none; } .burger { display: block; } }
+  .peek { display: grid; grid-template-columns: 1.1fr .9fr; height: 170px; }
+  .peek > div:first-child { box-shadow: inset -1px 0 0 var(--tinta); padding: 40px clamp(16px, 3.5cqi, 48px) 0; }
+  .peek > div:last-child { background: var(--papel); }
+  .peek .first { font: 400 64px/.8 var(--firma); display: inline-block; transform: rotate(-4deg); }
+  @container (max-width: 640px) { .peek { grid-template-columns: 1fr; height: 120px; } .peek > div:last-child { display: none; } }
+
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 24px; align-items: start; }
+  .row .mobile { max-width: 390px; }
+  @media (max-width: 1000px) { .row { grid-template-columns: 1fr; } }
+  .pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .chip { background: var(--papel); border: 1px solid var(--tinta); padding: 18px; display: grid; gap: 14px; justify-items: start; min-height: 120px; }
+  .chip.dark { background: var(--tinta); color: var(--papel); }
+  .why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .why div { border-top: 1px solid var(--tinta); padding-top: 10px; }
+  .why b { font: 500 12px/1.2 var(--mono); display: block; margin-bottom: 6px; }
+  .why p { color: var(--humo-osc); font-size: 14px; }
+  @media (max-width: 800px) { .pair, .why { grid-template-columns: 1fr; } }
+
+  /* ---- Variantes de marca ---- */
+  .mark { display: inline-flex; align-items: center; }
+  /* Actual */
+  [data-v="0"] .mark { font: 250 30px/1 var(--display); letter-spacing: -.04em; }
+  [data-v="0"] .mark span { padding-right: 12px; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
+  [data-v="0"] .mark .tail, [data-v="0"] .mark .dot, [data-v="0"] .mark .short { display: none; }
+
+  /* A · Monograma gótico: el mismo idioma que las cintas, a tamaño de marca */
+  [data-v="a"] .mark { font: 600 31px/1 var(--gothic); gap: 10px; position: relative; top: -1px; }
+  [data-v="a"] .mark .dot { width: 6px; height: 6px; background: var(--flash); transform: rotate(45deg); margin-top: 4px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  [data-v="a"] .mark:hover .dot, [data-v="a"] .mark:focus-visible .dot { transform: rotate(225deg); }
+  [data-v="a"] .mark .tail, [data-v="a"] .mark .short { display: none; }
+
+  /* B · Nombre editorial: el desvanecido de «aoe» se traslada al apellido */
+  [data-v="b"] .mark { font: 330 21px/1 var(--display); letter-spacing: -.025em; gap: .3em; }
+  [data-v="b"] .mark .tail { -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent 95%); mask-image: linear-gradient(90deg, #000 20%, transparent 95%); padding-right: 14px; }
+  [data-v="b"] .mark .short, [data-v="b"] .mark .dot { display: none; }
+  @container (max-width: 640px) { [data-v="b"] .mark .tail { display: none; } }
+
+  /* C · Firma: la rúbrica del hero y del pie hace de logotipo */
+  [data-v="c"] .mark { font: 400 38px/1 var(--firma); transform: rotate(-4deg); position: relative; top: 4px; padding-right: 6px; }
+  [data-v="c"] .mark::after { content: ""; position: absolute; left: 4px; right: 0; bottom: 2px; height: 1px; background: var(--tinta); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  [data-v="c"] .mark:hover::after, [data-v="c"] .mark:focus-visible::after { transform: scaleX(1); }
+  [data-v="c"] .mark .tail, [data-v="c"] .mark .dot, [data-v="c"] .mark .short { display: none; }
+  @media (prefers-reduced-motion: reduce) { .mark .dot, .mark::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="switch" aria-label="Variantes">
+  <strong>Marca del header</strong>
+  <button type="button" data-set="0">Actual · aoe</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" data-set="a">A · Monograma gótico</button>
+  <button type="button" data-set="b">B · Nombre editorial</button>
+  <button type="button" data-set="c">C · Firma</button>
+</nav>
+
+<main class="board" id="board" data-v="a">
+  <section class="note" aria-live="polite">
+    <h1 id="title"></h1>
+    <p id="desc"></p>
+  </section>
+
+  <div class="row">
+    <div>
+      <p class="caption">Escritorio · 1440 px (pasa el cursor por la marca)</p>
+      <div class="frame">
+        <div class="cinta" aria-hidden="true"><div class="run"></div></div>
+        <header class="bar">
+          <a class="mark" href="#" aria-label="Inicio"><span class="main">aoe</span><span class="tail"></span><span class="dot" aria-hidden="true"></span></a>
+          <nav class="nav"><a href="#">Proyectos</a><a href="#">Cómo trabajo</a><a href="#">Trayectoria</a><a href="#">Hablemos</a><span class="lang"><b>es</b><i>/en</i></span><span class="burger" aria-hidden="true"></span></nav>
+        </header>
+        <div class="peek"><div><span class="first">Alejandro</span></div><div></div></div>
+      </div>
+    </div>
+    <div class="mobile">
+      <p class="caption">Móvil · 390 px</p>
+      <div class="frame">
+        <div class="cinta" aria-hidden="true"><div class="run"></div></div>
+        <header class="bar">
+          <a class="mark" href="#" aria-label="Inicio"><span class="main">aoe</span><span class="tail"></span><span class="dot" aria-hidden="true"></span></a>
+          <nav class="nav"><a href="#">Proyectos</a><span class="lang"><b>es</b><i>/en</i></span><span class="burger" aria-hidden="true"></span></nav>
+        </header>
+        <div class="peek"><div><span class="first">Alejandro</span></div><div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="caption">La misma marca en otros contextos</p>
+    <div class="pair">
+      <div class="chip"><span style="font:500 12px var(--mono);color:var(--humo-osc)">Sobre papel</span><a class="mark" href="#"><span class="main">aoe</span><span class="tail"></span><span class="dot" aria-hidden="true"></span></a></div>
+      <div class="chip dark"><span style="font:500 12px var(--mono);color:var(--humo)">Sobre tinta (pie, IA)</span><a class="mark" href="#" style="--x:1"><span class="main">aoe</span><span class="tail"></span><span class="dot" aria-hidden="true"></span></a></div>
+      <div class="chip"><span style="font:500 12px var(--mono);color:var(--humo-osc)">A 18 px (pestaña, favicon)</span><a class="mark" href="#" style="font-size:18px"><span class="main">aoe</span><span class="tail"></span><span class="dot" aria-hidden="true"></span></a></div>
+    </div>
+  </div>
+
+  <div class="why" id="why"></div>
+</main>
+
+<script>
+  // Variantes: texto real de la web; la elección viaja en el hash para poder enlazarla.
+  const V = {
+    "0": { t: "Actual · «aoe»", main: "aoe", tail: "", d: "Iniciales en Bricolage 250 con el final desvanecido. Limpio, pero no dice quién eres: un reclutador lee «aoe» como sigla sin significado, y es la única pieza de la web que no usa ninguna de sus dos voces propias (gótica de las cintas, firma del hero).",
+      why: [["Pro", "Discreta, no compite con el hero."], ["Contra", "No se entiende; el desvanecido parece un fallo de render a tamaño pequeño."], ["Coste", "—"]] },
+    a: { t: "A · Monograma gótico", main: "Aoe", tail: "", d: "«Aoe» en Grenze Gotisch con el rombo rojo de las cintas. La marca pasa a ser la cinta condensada: la misma voz que corre justo encima, ahora quieta. El rombo gira al pasar el cursor.",
+      why: [["Pro", "Cohesión máxima con las cintas y la numeración Nº; se reconoce como sistema."], ["Contra", "Sigue siendo una sigla; la gótica en minúsculas pide cuerpo ≥ 24 px para leerse."], ["Coste", "Bajo: fuente ya cargada (600), un pseudo-elemento."]] },
+    b: { t: "B · Nombre editorial", main: "Alejandro Olivares", tail: "Escapa", d: "El nombre completo en Bricolage 330, con el desvanecido actual trasladado a «Escapa». Mantiene el gesto de la marca de hoy pero ahora se lee: quien llega sabe de quién es la web sin bajar. En móvil se queda en «Alejandro Olivares».",
+      why: [["Pro", "Lo más claro para contratación y SEO de marca personal; hereda el gesto actual."], ["Contra", "Repite el nombre del hero en el primer viewport; ocupa ~240 px de barra."], ["Coste", "Bajo: solo marca y una regla de ocultación en móvil."]] },
+    c: { t: "C · Firma", main: "Alejandro", tail: "", d: "La rúbrica «Alejandro» en Mrs Saint Delafield, girada como en el hero, con un subrayado de tinta que se traza al pasar el cursor. Convierte la firma en la identidad de toda la web: cabecera, hero y pie.",
+      why: [["Pro", "La más personal y memorable; une cabecera, hero y pie."], ["Contra", "La firma aparecería tres veces en la portada: o se quita del hero o pierde fuerza."], ["Coste", "Medio: decidir qué hace el hero con su firma."]] },
+  };
+  const runs = document.querySelectorAll(".cinta .run");
+  const words = ["Alejandro Olivares Escapa", "Desarrollo full stack", "León"];
+  runs.forEach(r => { r.innerHTML = Array.from({ length: 8 }, () => words.map(w => `<span>${w}</span>`).join("")).join(""); });
+  const board = document.getElementById("board");
+  function set(v) {
+    if (!V[v]) v = "a";
+    board.dataset.v = v;
+    document.querySelectorAll(".mark .main").forEach(e => e.textContent = V[v].main);
+    document.querySelectorAll(".mark .tail").forEach(e => e.textContent = V[v].tail);
+    document.getElementById("title").textContent = V[v].t;
+    document.getElementById("desc").textContent = V[v].d;
+    document.getElementById("why").innerHTML = V[v].why.map(([k, p]) => `<div><b>${k}</b><p>${p}</p></div>`).join("");
+    document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === v)));
+    history.replaceState(null, "", "#" + v);
+  }
+  document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => set(b.dataset.set)));
+  addEventListener("hashchange", () => set(location.hash.slice(1)));
+  set(location.hash.slice(1) || "a");
+</script>
+</body>
+</html>

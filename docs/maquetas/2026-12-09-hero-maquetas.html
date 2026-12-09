@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Hero en cinco propuestas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Grenze+Gotisch:wght@600&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Se sirve desde la raíz del proyecto (Vite en 8081): las imágenes son las reales de public/. */
+  :root {
+    --niebla: #E6E3DD; --papel: #EFEDE8; --tinta: #111; --humo: #A7A39B; --humo-osc: #5E5A53; --flash: #C8102E;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --gothic: "Grenze Gotisch", serif;
+    --firma: "Mrs Saint Delafield", cursive; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  ::selection { background: var(--tinta); color: var(--papel); }
+  body { background: #cfcbc3; color: var(--tinta); font: 15px/1.5 var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--flash); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Barra de la maqueta */
+  .switch { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--tinta); color: var(--papel); font: 500 12px/1 var(--mono); }
+  .switch strong { font-weight: 500; margin-right: 8px; color: var(--humo); }
+  .switch button { font: inherit; color: inherit; background: none; border: 1px solid #555; padding: 9px 12px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+  .switch .sep { width: 1px; height: 20px; background: #444; margin-inline: 6px; }
+  .switch .push { margin-left: auto; }
+  .info { max-width: 1440px; margin: 20px auto 0; padding-inline: 16px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; }
+  .info h1 { font: 400 26px/1.1 var(--display); letter-spacing: -.025em; margin-bottom: 6px; }
+  .info p { color: var(--humo-osc); max-width: 70ch; }
+  .meter { display: flex; gap: 4px; margin-top: 12px; } .meter i { width: 26px; height: 6px; background: var(--humo); } .meter i.on { background: var(--tinta); }
+  .why { display: grid; gap: 8px; align-content: start; }
+  .why div { border-top: 1px solid var(--tinta); padding-top: 8px; } .why b { font: 500 12px/1 var(--mono); display: block; margin-bottom: 4px; } .why p { font-size: 14px; }
+  @media (max-width: 900px) { .info { grid-template-columns: 1fr; } }
+
+  /* Lienzo: el ancho de móvil se simula con una container query */
+  .stage { margin: 20px auto 64px; max-width: 1440px; padding-inline: 16px; }
+  .page { container-type: inline-size; background: var(--niebla); border: 1px solid var(--tinta); overflow: hidden; margin-inline: auto; transition: max-width .4s var(--ease); max-width: 1440px; }
+  .stage[data-w="m"] .page { max-width: 390px; }
+  .cinta { background: var(--tinta); color: var(--niebla); height: 46px; display: flex; align-items: center; overflow: hidden; }
+  .cinta .run { display: flex; white-space: nowrap; animation: run 38s linear infinite; }
+  .cinta span { font: 600 21px/1 var(--gothic); display: flex; align-items: center; position: relative; top: -1.5px; }
+  .cinta span::after { content: ""; flex: none; width: 5px; height: 5px; background: var(--flash); transform: rotate(45deg); margin-inline: 30px; margin-top: 3px; }
+  .cinta.rev .run { animation-direction: reverse; }
+  @keyframes run { to { transform: translateX(-50%); } }
+  .bar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding-inline: clamp(16px, 3.5cqi, 48px); box-shadow: inset 0 -1px 0 var(--tinta); }
+  .wordmark { font: 250 30px/1 var(--display); letter-spacing: -.04em; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); padding-right: 12px; }
+  .nav { display: flex; gap: 22px; align-items: center; font: 500 13px/1 var(--sans); }
+  .nav .lang { font: 500 12px/1 var(--mono); } .nav .lang i { font-style: normal; color: var(--humo-osc); }
+  .burger { display: none; width: 22px; height: 10px; border-block: 1.5px solid var(--tinta); }
+  @container (max-width: 640px) { .nav a { display: none; } .burger { display: block; } }
+
+  /* Piezas comunes del hero */
+  .hero { position: relative; min-height: min(760px, calc(100vh - 160px)); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; background: var(--flash); color: #fff; font: 600 14px/1 var(--sans); transition: background .2s; }
+  .btn:hover { background: #a50d26; }
+  .btn svg { width: 16px; height: 16px; transition: transform .25s var(--ease); } .btn:hover svg { transform: translate(2px, 2px); }
+  .link { font: 500 14px/1 var(--sans); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; min-height: 46px; display: inline-flex; align-items: center; }
+  .link:hover { text-decoration-color: var(--flash); }
+  .role { font: 500 clamp(1.05rem, 1.4cqi, 1.25rem)/1.35 var(--sans); max-width: 34ch; }
+  .now { display: flex; gap: 12px; align-items: baseline; font-size: 14px; }
+  .now b { font: 500 11px/1 var(--mono); color: #fff; background: var(--flash); padding: 4px 6px; text-transform: lowercase; }
+  .first { font: 400 clamp(3rem, 6cqi, 6.2rem)/.8 var(--firma); display: block; transform: rotate(-4deg); transform-origin: left bottom; margin: 0 0 .12em .1em; }
+  .portrait { display: block; filter: grayscale(1) contrast(1.35) brightness(1.05); }
+  .v { display: none; } [data-v="0"] .v0, [data-v="1"] .v1, [data-v="2"] .v2, [data-v="3"] .v3, [data-v="4"] .v4, [data-v="5"] .v5 { display: grid; }
+  .page[data-v="4"] .bar { background: var(--tinta); color: var(--papel); box-shadow: inset 0 -1px 0 #333; }
+  .page[data-v="4"] .burger { border-color: var(--papel); } .page[data-v="4"] .nav .lang i { color: var(--humo); }
+  .page[data-v="4"] .wordmark { color: var(--papel); }
+
+  /* 0 · Actual */
+  .v0 { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); box-shadow: inset 0 -1px 0 var(--tinta); }
+  .v0 .copy { padding: clamp(32px, 5cqi, 72px) clamp(16px, 3.5cqi, 48px) clamp(32px, 4cqi, 56px); display: flex; flex-direction: column; align-items: flex-start; box-shadow: inset -1px 0 0 var(--tinta); }
+  .v0 .kicker { font: 500 12px/1 var(--mono); color: var(--humo-osc); }
+  .v0 h2 { margin-top: auto; padding-top: 48px; font: 250 clamp(3.6rem, 8.6cqi, 8.8rem)/.86 var(--display); letter-spacing: -.055em; }
+  .v0 .role { margin: 28px 0; }
+  .v0 .cut { background: var(--papel); display: flex; align-items: flex-end; justify-content: center; padding-top: 6cqi; }
+  .v0 .portrait { width: min(82%, 560px); mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  @container (max-width: 640px) { .v0 { grid-template-columns: 1fr; } .v0 .copy { box-shadow: inset 0 -1px 0 var(--tinta); } }
+
+  /* 1 · Afinada: la misma composición, sin etiqueta y con el retrato entero */
+  .v1 { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); box-shadow: inset 0 -1px 0 var(--tinta); }
+  .v1 .copy { padding: clamp(32px, 5cqi, 72px) clamp(16px, 3.5cqi, 48px) 0; display: grid; grid-template-rows: 1fr auto auto auto; box-shadow: inset -1px 0 0 var(--tinta); }
+  .v1 h2 { align-self: end; font: 250 clamp(3.6rem, 8.6cqi, 8.8rem)/.86 var(--display); letter-spacing: -.04em; }
+  .v1 .role { margin: 32px 0 28px; }
+  .v1 .acts { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .v1 .now { margin: 40px calc(-1 * clamp(16px, 3.5cqi, 48px)) 0; padding: 18px clamp(16px, 3.5cqi, 48px); box-shadow: inset 0 1px 0 var(--tinta); }
+  .v1 .cut { background: var(--papel); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .v1 .portrait { width: min(92%, 640px); }
+  @container (max-width: 640px) { .v1 { grid-template-columns: 1fr; } .v1 .copy { box-shadow: inset 0 -1px 0 var(--tinta); } .v1 .cut { height: 360px; } .v1 .portrait { width: 360px; } }
+
+  /* 2 · Portada de periódico: apellido a todo el ancho, tres columnas debajo */
+  .v2 { grid-template-rows: auto 1fr; box-shadow: inset 0 -1px 0 var(--tinta); }
+  .v2 .mast { position: relative; padding: clamp(40px, 5cqi, 72px) clamp(16px, 3.5cqi, 48px) clamp(14px, 1.6cqi, 22px); box-shadow: inset 0 -1px 0 var(--tinta); }
+  .v2 .mast .first { position: absolute; left: clamp(16px, 3.5cqi, 48px); top: clamp(10px, 1.6cqi, 26px); font-size: clamp(3rem, 7cqi, 7.4rem); z-index: 1; }
+  .v2 h2 { font: 250 12.3cqi/.82 var(--display); letter-spacing: -.04em; white-space: nowrap; }
+  .v2 .cols { display: grid; grid-template-columns: 1fr 1.15fr 1fr; }
+  .v2 .cols > * { padding: clamp(20px, 2.4cqi, 36px) clamp(16px, 2.4cqi, 36px); }
+  .v2 .cols > * + * { box-shadow: inset 1px 0 0 var(--tinta); }
+  .v2 .c1 { display: grid; align-content: space-between; gap: 32px; }
+  .v2 .c2 { background: var(--papel); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 0; overflow: hidden; }
+  .v2 .c2 .portrait { width: min(100%, 360px); }
+  .v2 .c3 { display: grid; align-content: space-between; gap: 32px; justify-items: start; }
+  .v2 .index { display: grid; gap: 0; width: 100%; font-size: 14px; }
+  .v2 .index a { display: flex; justify-content: space-between; padding: 10px 0; box-shadow: inset 0 -1px 0 var(--humo); }
+  .v2 .index a:hover { box-shadow: inset 0 -1px 0 var(--tinta); }
+  .v2 .index span { font: 500 12px/1.4 var(--mono); color: var(--humo-osc); }
+  @container (max-width: 640px) { .v2 .mast { padding-top: 72px; } .v2 h2 { font-size: 15.2cqi; white-space: normal; } .v2 .cols { grid-template-columns: 1fr; } .v2 .cols > * + * { box-shadow: inset 0 1px 0 var(--tinta); } .v2 .c2 { height: 340px; } }
+
+  /* 3 · Hoja de contactos: el hero ya enseña trabajo */
+  .v3 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr auto; grid-template-areas: "name name foto p1" "role p2 foto p3"; box-shadow: inset 0 -1px 0 var(--tinta); }
+  .v3 > * { box-shadow: inset -1px -1px 0 var(--tinta); }
+  .v3 .name { grid-area: name; padding: clamp(32px, 4cqi, 60px) clamp(16px, 3cqi, 44px) clamp(20px, 2.4cqi, 32px); display: flex; flex-direction: column; justify-content: flex-end; }
+  .v3 h2 { font: 250 clamp(3.2rem, 6.6cqi, 7rem)/.86 var(--display); letter-spacing: -.04em; }
+  .v3 .rolecell { grid-area: role; padding: clamp(20px, 2.4cqi, 32px) clamp(16px, 3cqi, 44px); display: grid; gap: 22px; align-content: space-between; justify-items: start; }
+  .v3 .rolecell .role { font-size: 15px; }
+  .v3 .foto { grid-area: foto; background: var(--papel); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .v3 .foto .portrait { width: 130%; max-width: none; }
+  .v3 .pc { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 14px; }
+  .v3 .p1 { grid-area: p1; } .v3 .p2 { grid-area: p2; } .v3 .p3 { grid-area: p3; }
+  .v3 .pc .no { font: 600 18px/1 var(--gothic); }
+  .v3 .pc .plate { aspect-ratio: 4 / 3; background: var(--papel); box-shadow: inset 0 0 0 1px var(--tinta); display: grid; place-items: center; padding: 11%; overflow: hidden; }
+  .v3 .pc img { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1); transition: filter .35s var(--ease); }
+  .v3 .pc:hover img, .v3 .pc:focus-visible img { filter: none; }
+  .v3 .pc .t { display: flex; justify-content: space-between; align-items: baseline; font: 400 20px/1.1 var(--display); letter-spacing: -.025em; }
+  .v3 .pc .t span { font: 500 12px/1 var(--mono); color: var(--humo-osc); letter-spacing: 0; }
+  .v3 .pc:hover { background: var(--papel); }
+  @container (max-width: 640px) { .v3 { grid-template-columns: 1fr 1fr; grid-template-areas: "name name" "foto foto" "role role" "p1 p2" "p3 p3"; } .v3 .foto { height: 320px; } .v3 .foto .portrait { width: 320px; } }
+
+  /* 4 · Tinta: el hero se vuelve la cinta a escala de cartel */
+  .v4 { background: var(--tinta); color: var(--papel); grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); grid-template-rows: 1fr auto; }
+  .v4 .copy { padding: clamp(32px, 5cqi, 72px) clamp(16px, 3.5cqi, 48px) clamp(28px, 3cqi, 44px); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 28px; position: relative; z-index: 1; }
+  .v4 h2 { font: 600 clamp(3.4rem, 8.4cqi, 9rem)/.92 var(--gothic); letter-spacing: -.01em; }
+  .v4 h2 .ln { display: flex; align-items: center; gap: .28em; }
+  .v4 h2 .ln::after { content: ""; flex: none; width: .14em; height: .14em; background: var(--flash); transform: rotate(45deg); margin-top: .12em; }
+  .v4 h2 .ln:last-child::after { display: none; }
+  .v4 .role { color: #d9d6cf; }
+  .v4 .acts { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .v4 .link:hover { text-decoration-color: var(--flash); }
+  .v4 .cut { position: relative; overflow: hidden; margin-left: -8cqi; min-height: 420px; }
+  .v4 .portrait { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 94%; width: auto; max-width: none; filter: grayscale(1) contrast(1.25) brightness(.98); }
+  .v4 .cinta { grid-column: 1 / -1; background: var(--papel); color: var(--tinta); }
+  @container (max-width: 640px) { .v4 { grid-template-columns: 1fr; } .v4 .cut { margin-left: 0; min-height: 340px; order: -1; } }
+
+  /* 5 · Cintas cruzadas: el nombre circula; el retrato queda en medio */
+  .v5 { place-items: center; overflow: hidden; box-shadow: inset 0 -1px 0 var(--tinta); }
+  .v5 > * { grid-area: 1 / 1; }
+  .v5 .portrait { width: min(56cqi, 620px); align-self: end; position: relative; z-index: 2; }
+  .v5 .big { width: 130%; height: clamp(62px, 7cqi, 96px); position: relative; }
+  .v5 .big span { font-size: clamp(36px, 4.4cqi, 64px); top: -3px; }
+  .v5 .big span::after { width: 10px; height: 10px; margin-inline: clamp(28px, 3.4cqi, 54px); margin-top: 6px; }
+  .v5 .b1 { transform: rotate(-7deg) translateY(-6cqi); z-index: 1; }
+  .v5 .b2 { transform: rotate(5deg) translateY(10cqi); z-index: 3; background: var(--flash); color: #fff; }
+  .v5 .b2 span::after { background: var(--tinta); }
+  .v5 .b1 .run { animation-duration: 52s; } .v5 .b2 .run { animation-duration: 64s; }
+  .v5 .ticket { z-index: 4; align-self: end; justify-self: end; margin: 0 clamp(16px, 3.5cqi, 48px) clamp(20px, 3cqi, 44px) 0; background: var(--papel); box-shadow: inset 0 0 0 1px var(--tinta); padding: 20px 22px; display: grid; gap: 16px; justify-items: start; max-width: 360px; }
+  .v5 .sig { z-index: 4; align-self: start; justify-self: start; margin: clamp(24px, 4cqi, 56px) 0 0 clamp(16px, 3.5cqi, 48px); font-size: clamp(3.6rem, 8cqi, 8.6rem); }
+  .v5 .sig small { display: block; font: 250 clamp(1.6rem, 2.6cqi, 2.8rem)/1 var(--display); letter-spacing: -.03em; transform: rotate(4deg); margin: .1em 0 0 .3em; }
+  @container (max-width: 640px) { .v5 { min-height: 720px; } .v5 .portrait { width: 92cqi; margin-bottom: 220px; } .v5 .ticket { justify-self: stretch; margin-inline: 16px; max-width: none; } .v5 .b1 { transform: rotate(-7deg) translateY(-30cqi); } .v5 .b2 { transform: rotate(5deg) translateY(4cqi); } }
+
+  /* Entrada única: el retrato aparece por revelado, nada más se anima al cargar */
+  .portrait { animation: reveal .9s .1s var(--ease) both; }
+  @keyframes reveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { .cinta .run, .portrait { animation: none !important; } .page { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="switch" aria-label="Propuestas">
+  <strong>Hero</strong>
+  <button type="button" data-set="0">Actual</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" data-set="1">1 · Afinada</button>
+  <button type="button" data-set="2">2 · Portada de periódico</button>
+  <button type="button" data-set="3">3 · Hoja de contactos</button>
+  <button type="button" data-set="4">4 · Tinta</button>
+  <button type="button" data-set="5">5 · Cintas cruzadas</button>
+  <span class="push"></span>
+  <button type="button" data-w="d" aria-pressed="true">Escritorio</button>
+  <button type="button" data-w="m" aria-pressed="false">Móvil 390</button>
+</nav>
+
+<section class="info" aria-live="polite">
+  <div><h1 id="t"></h1><p id="d"></p><div class="meter" id="m" aria-hidden="true"></div></div>
+  <div class="why" id="why"></div>
+</section>
+
+<div class="stage" id="stage" data-w="d">
+  <div class="page" id="page" data-v="1">
+    <div class="cinta" aria-hidden="true"><div class="run"></div></div>
+    <header class="bar"><a class="wordmark" href="#">aoe</a><nav class="nav"><a href="#">Proyectos</a><a href="#">Cómo trabajo</a><a href="#">Trayectoria</a><a href="#">Hablemos</a><span class="lang"><b>es</b><i>/en</i></span><span class="burger" aria-hidden="true"></span></nav></header>
+
+    <!-- 0 · Actual -->
+    <section class="hero v v0">
+      <div class="copy">
+        <p class="kicker">León · desarrollo de software</p>
+        <h2><span class="first">Alejandro</span>Olivares<br>Escapa</h2>
+        <p class="role">Desarrollador full-stack: sistemas, integraciones e IA aplicada. Hoy mantengo un sistema de almacén en producción.</p>
+        <a class="btn" href="#">Ver proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 8v9H8"/></svg></a>
+      </div>
+      <div class="cut"><img class="portrait" src="/images/alejandro-hero-cut-960.webp" alt="Retrato ilustrado de Alejandro Olivares Escapa"></div>
+    </section>
+
+    <!-- 1 · Afinada -->
+    <section class="hero v v1">
+      <div class="copy">
+        <h2><span class="first">Alejandro</span>Olivares<br>Escapa</h2>
+        <p class="role">Desarrollador full-stack en León: sistemas, integraciones e IA aplicada.</p>
+        <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 8v9H8"/></svg></a><a class="link" href="#">Hablemos</a></div>
+        <p class="now"><b>ahora</b>Mantengo un sistema de almacén en producción.</p>
+      </div>
+      <div class="cut"><img class="portrait" src="/images/alejandro-hero-cut-960.webp" alt="Retrato ilustrado de Alejandro Olivares Escapa"></div>
+    </section>
+
+    <!-- 2 · Portada de periódico -->
+    <section class="hero v v2">
+      <div class="mast"><span class="first" aria-hidden="true">Alejandro</span><h2><span class="sr">Alejandro </span>Olivares Escapa</h2></div>
+      <div class="cols">
+        <div class="c1"><p class="role">Desarrollador full-stack en León: sistemas, integraciones e IA aplicada.</p><p class="now"><b>ahora</b>Mantengo un sistema de almacén en producción.</p></div>
+        <div class="c2"><img class="portrait" src="/images/alejandro-hero-cut-960.webp" alt="Retrato ilustrado de Alejandro Olivares Escapa"></div>
+        <div class="c3">
+          <nav class="index" aria-label="En esta página"><a href="#">Proyectos <span>7</span></a><a href="#">Cómo trabajo <span>4</span></a><a href="#">Trayectoria <span>2018 → hoy</span></a></nav>
+          <a class="btn" href="#">Ver proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 8v9H8"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Hoja de contactos -->
+    <section class="hero v v3">
+      <div class="name"><h2><span class="first">Alejandro</span>Olivares Escapa</h2></div>
+      <div class="foto"><img class="portrait" src="/images/alejandro-hero-cut-960.webp" alt="Retrato ilustrado de Alejandro Olivares Escapa"></div>
+      <a class="pc p1" href="#"><span class="no">Nº 01</span><span class="plate"><img src="/images/projects/gamevision-search.webp" alt="" loading="lazy"></span><span class="t">GameVision <span>Android</span></span></a>
+      <div class="rolecell"><p class="role">Desarrollador full-stack en León: sistemas, integraciones e IA aplicada.</p><a class="btn" href="#">Los 7 proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 8v9H8"/></svg></a></div>
+      <a class="pc p2" href="#"><span class="no">Nº 03</span><span class="plate"><img src="/images/projects/sync-metricas1.webp" alt="" loading="lazy"></span><span class="t">Sync <span>Android</span></span></a>
+      <a class="pc p3" href="#"><span class="no">Nº 04</span><span class="plate"><img src="/images/projects/bd-peliculas-catalogo.webp" alt="" loading="lazy"></span><span class="t">BD Películas <span>Web</span></span></a>
+    </section>
+
+    <!-- 4 · Tinta -->
+    <section class="hero v v4">
+      <div class="copy">
+        <h2><span class="ln">Alejandro</span><span class="ln">Olivares Escapa</span></h2>
+        <p class="role">Desarrollador full-stack en León: sistemas, integraciones e IA aplicada. Hoy mantengo un sistema de almacén en producción.</p>
+        <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 8v9H8"/></svg></a><a class="link" href="#">Hablemos</a></div>
+      </div>
+      <div class="cut"><img class="portrait" src="/images/alejandro-hero-cut-960.webp" alt="Retrato ilustrado de Alejandro Olivares Escapa"></div>
+      <div class="cinta rev" aria-hidden="true"><div class="run"></div></div>
+    </section>
+
+    <!-- 5 · Cintas cruzadas -->
+    <section class="hero v v5">
+      <h2 class="sr">Alejandro Olivares Escapa</h2>
+      <div class="cinta big b1" aria-hidden="true"><div class="run"></div></div>
+      <img class="portrait" src="/images/alejandro-hero-cut-960.webp" alt="Retrato ilustrado de Alejandro Olivares Escapa">
+      <div class="cinta big b2 rev" aria-hidden="true"><div class="run"></div></div>
+      <p class="first sig" aria-hidden="true">Alejandro<small>Olivares Escapa</small></p>
+      <div class="ticket"><p class="role">Desarrollador full-stack en León: sistemas, integraciones e IA aplicada.</p><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 8v9H8"/></svg></a></div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const V = {
+    "0": { t: "Actual", n: 0, d: "Etiqueta «León · desarrollo de software», firma sobre «Olivares Escapa», rol y botón; retrato desvanecido por abajo en la celda de papel. Funciona, pero la etiqueta sobre el titular es el tópico más reconocible de plantilla y el retrato se pierde en el fundido.",
+      why: [["Pro", "Ya está en producción y probado."], ["Contra", "Etiqueta de relleno; retrato lavado; una sola salida (no hay «Hablemos» arriba)."]] },
+    "1": { t: "1 · Afinada", n: 1, d: "Misma composición, corregida: fuera la etiqueta (León pasa al rol), retrato entero y apoyado en la base sin fundido, segunda salida «Hablemos» y una fila «ahora» con el distintivo rojo que ya usa Trayectoria. Nada nuevo que aprender para quien ya conoce la web.",
+      why: [["Pro", "Riesgo cero; corrige los tres defectos de la actual."], ["Contra", "Sigue siendo el hero de dos columnas que se espera."], ["Coste", "Bajo: CSS y dividir role_line en dos claves."]] },
+    "2": { t: "2 · Portada de periódico", n: 2, d: "El apellido cruza la página entera como cabecera de diario, con la firma encima. Debajo, tres columnas con filete: rol y «ahora», retrato, y un índice de la página con datos comprobables (7 proyectos, 4 bloques de Cómo trabajo, 2018 → hoy).",
+      why: [["Pro", "Muy editorial, encaja con filetes y papel; el índice da contexto sin inventar."], ["Contra", "El apellido a ancho completo exige ajustar el tamaño por idioma y en zoom de texto."], ["Coste", "Medio: nueva rejilla y medir el titular."]] },
+    "3": { t: "3 · Hoja de contactos", n: 3, d: "El hero ya es la hoja de contactos: nombre, retrato y tres piezas reales (Nº 01, 03, 04) con la placa de papel en gris que se colorea al pasar. Modo Experience literal: el trabajo aparece en el primer viewport.",
+      why: [["Pro", "Quien llega ve proyectos sin bajar; reutiliza ProjectWall y sus portadas."], ["Contra", "Las tres piezas se repiten justo debajo; elegir cuáles es una decisión editorial."], ["Coste", "Medio: componer celdas y enlazar fichas."]] },
+    "4": { t: "4 · Tinta", n: 4, d: "El hero se invierte: fondo tinta, nombre en Grenze Gotisch a escala de cartel con los rombos rojos entre líneas, retrato en gris sobre negro y una cinta de papel que cierra la sección. Las cintas dejan de ser decoración y pasan a ser la identidad.",
+      why: [["Pro", "El arranque más reconocible; une hero, cintas y bloque de IA."], ["Contra", "La gótica a ese tamaño es voz fuerte; el contraste con el resto (papel) es brusco."], ["Coste", "Medio: cabecera invertida y revisar contraste del retrato."]] },
+    "5": { t: "5 · Cintas cruzadas", n: 5, d: "Dos cintas gigantes se cruzan delante y detrás del retrato, en sentidos opuestos; una en rojo flash. La firma con el apellido arriba y una ficha de papel con rol y acción abajo. El nombre se lee circulando; con movimiento reducido quedan quietas.",
+      why: [["Pro", "Lo más memorable; nadie más tiene este arranque."], ["Contra", "Rompe la regla de que las cintas no compiten con el contenido y usa el rojo fuera de acciones (habría que actualizar DESIGN.md)."], ["Coste", "Alto: capas, móvil y accesibilidad del texto en movimiento."]] },
+  };
+  const words = ["Alejandro Olivares Escapa", "Desarrollo full stack", "León"];
+  document.querySelectorAll(".cinta .run").forEach(r => { r.innerHTML = Array.from({ length: 6 }, () => words.map(w => `<span>${w}</span>`).join("")).join(""); });
+  const page = document.getElementById("page"), stage = document.getElementById("stage");
+  function set(v) {
+    if (!V[v]) v = "1";
+    page.dataset.v = v;
+    document.getElementById("t").textContent = V[v].t;
+    document.getElementById("d").textContent = V[v].d;
+    document.getElementById("m").innerHTML = Array.from({ length: 5 }, (_, i) => `<i class="${i < V[v].n ? "on" : ""}"></i>`).join("");
+    document.getElementById("why").innerHTML = V[v].why.map(([k, p]) => `<div><b>${k}</b><p>${p}</p></div>`).join("");
+    document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === v)));
+    if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
+  }
+  document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => set(b.dataset.set)));
+  document.querySelectorAll("[data-w]").forEach(b => { if (b.tagName === "BUTTON") b.addEventListener("click", () => {
+    stage.dataset.w = b.dataset.w;
+    document.querySelectorAll("button[data-w]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  }); });
+  addEventListener("hashchange", () => set(location.hash.slice(1)));
+  set(location.hash.slice(1) || "1");
+</script>
+</body>
+</html>
