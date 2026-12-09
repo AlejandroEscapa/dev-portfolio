@@ -5,7 +5,7 @@ Dos maquetas interactivas sobre Hoja 001. Se sirven con el servidor de desarroll
 - `http://localhost:8081/docs/maquetas/2026-12-09-header-marca-maquetas.html` (`#0`, `#a`, `#b`, `#c`)
 - `http://localhost:8081/docs/maquetas/2026-12-09-hero-maquetas.html` (`#0` a `#5`, con conmutador escritorio / móvil 390)
 
-Estado: pendiente de elección. No hay cambios en el código de la web.
+Estado: marca del header decidida e implementada (C, firma recta). Hero pendiente: segunda ronda más abajo.
 
 ## Marca del header
 
@@ -16,7 +16,7 @@ Estado: pendiente de elección. No hay cambios en el código de la web.
 | B · Nombre editorial | «Alejandro Olivares» + «Escapa» desvanecido; en móvil sin apellido | Se lee quién eres; hereda el gesto actual | Repite el nombre del hero; ocupa ~240 px |
 | C · Firma | Rúbrica «Alejandro» con subrayado al pasar | La más personal | Tres firmas en la portada: obliga a replantear la del hero |
 
-Recomendación: **B**. Es la única que resuelve el problema real (que se entienda de quién es la web) sin cambiar el sistema; A es la alternativa si se prefiere marca frente a claridad.
+Decisión: **C · Firma**, recta (paralela al eje x, sin el giro del hero), a 2,9 rem, con área de 44 px y subrayado de tinta al pasar o enfocar. La recomendación previa era B: era la única que resuelve el problema real (que se entienda de quién es la web) sin cambiar el sistema; A es la alternativa si se prefiere marca frente a claridad.
 
 ## Hero (de menos a más rompedor)
 
@@ -36,3 +36,27 @@ Notas comunes a todas las propuestas:
 - La etiqueta «León · desarrollo de software» desaparece en todas: León pasa al rol.
 - Solo el retrato se anima al cargar (revelado de abajo arriba); con movimiento reducido no hay animación y las cintas quedan quietas.
 - Las cifras del índice de la 2 (7 proyectos, 4 bloques, 2018 → hoy) salen del catálogo, de Cómo trabajo y del eje de Trayectoria.
+
+## Hero, segunda ronda
+
+Maqueta: `http://localhost:8081/docs/maquetas/2026-12-09-hero-ronda-2.html` (`#0`, `#6`, `#7`, con conmutador escritorio / móvil 390).
+
+Diagnóstico del hero actual (1440 × 900): 127 px muertos entre la etiqueta y el nombre, 264 px vacíos sobre el retrato, el rol ocupa la mitad de su columna y, con la firma ya en el header, la del hero queda duplicada.
+
+### Seis ángulos para decidir
+
+1. **Trabajo**: qué tiene que conseguir el primer viewport (que se entienda quién eres, qué haces y adónde ir).
+2. **Mensaje**: una frase de posicionamiento con hechos comprobables, no adjetivos.
+3. **Espacio**: el aire debe agrupar, no separar; nada vacío sin función.
+4. **Retrato**: ¿suma confianza o solo decora? La ilustración low-poly viene de la etapa del escritorio y es el origen de la duda.
+5. **Sistema**: tipos, rojo solo en acciones y la marca «ahora»; una firma por pantalla.
+6. **Acabado**: alineación a rejilla, una sola animación, móvil a 320 px.
+
+### Propuestas
+
+| Opción | Idea | A favor | En contra |
+| --- | --- | --- | --- |
+| 6 · Lámina | Nombre, lead y ficha rayada (Ahora, Recorrido, Stack) a la izquierda; retrato enmarcado como lámina con pie a la derecha | Se lee como una ficha profesional; el retrato queda contenido y deja de flotar | Depende del retrato; la ilustración sigue siendo la que es |
+| 7 · Titular | Cabecera con nombre y rol; frase grande «Construyo sistemas, integraciones e IA aplicada.»; banda de tres columnas | La más editorial y rápida de leer; no depende de la imagen | Sin cara: menos cercana |
+
+Recomendación: **6 · Lámina** si se mantiene el retrato; **7 · Titular** si se retira. En ambos casos el hero pierde la firma (ya vive en el header) y la etiqueta superior, y habría que crear las claves nuevas en EN y ES. A medio plazo, una fotografía real en blanco y negro resolvería la duda del retrato mejor que cualquier composición.
