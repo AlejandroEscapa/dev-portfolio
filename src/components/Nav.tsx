@@ -13,10 +13,10 @@ export function Nav() {
   const { lang, toggleLang, t } = useLanguage();
   return (
     <>
-    <Cinta words={[t("cinta.software"), t("footer.location"), t("cinta.systems"), t("cinta.integrations"), t("cinta.ai"), t("cinta.wms"), "Magento", "Odoo", t("cinta.android")]} />
+    <Cinta words={[t("cinta.software"), t("footer.location"), t("cinta.systems_integration"), t("cinta.integrations"), t("cinta.ai"), t("cinta.wms"), "Magento", "Odoo", t("cinta.android")]} />
     <header className="site-header">
       <div className="wrap site-header-inner">
-      <Link className="wordmark" to="/" aria-label={t("nav.home")}><span aria-hidden="true">Alejandro</span></Link>
+      <Link className="wordmark" to="/"><b>{t("home.identity")}</b><small>{t("home.role")} · {t("footer.location")}</small></Link>
       <nav aria-label={t("nav.primary")} className="desktop-nav">
         {links.map(([label, href]) => href.startsWith("/#")
           ? <Link key={href} to={href}>{t(label)}</Link>

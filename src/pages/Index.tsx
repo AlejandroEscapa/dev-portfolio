@@ -35,10 +35,14 @@ const Index = () => {
     <main id="main" tabIndex={-1}>
       <section className="hero" id="home">
         <div className="wrap hero-top">
-          <div className="hero-byline">
-            <h1>{t("home.identity")}</h1><span>{t("home.byline")}</span>
+          <h1 className="hero-sign">{t("home.identity")}</h1>
+          <div className="hero-main">
+            <p className="hero-statement">{t("home.statement")} <em>{t("home.statement_em")}</em></p>
+            <div className="hero-actions">
+              <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
+              <Link className="hero-write" to="/#contact">{t("home.write")}</Link>
+            </div>
           </div>
-          <p className="hero-statement">{t("home.statement")} <em>{t("home.statement_em")}</em></p>
         </div>
         <div className="wrap">
           <div className="hero-band-inner">
@@ -49,10 +53,6 @@ const Index = () => {
             <div className="hero-note hero-path">
               <p className="label">{t("home.path_label")}</p>
               <p>{t("home.path")}</p>
-            </div>
-            <div className="hero-actions">
-              <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
-              <Link className="hero-write" to="/#contact">{t("home.write")}</Link>
             </div>
           </div>
         </div>

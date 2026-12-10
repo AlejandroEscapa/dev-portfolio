@@ -82,8 +82,9 @@ test("mobile menu can be dismissed with Escape without losing keyboard focus", a
 });
 
 
-test("header signature is always visible, also on the home page", async ({ page }) => {
+test("header name links home and the hero signature is the page heading", async ({ page }) => {
   await page.goto("/es");
-  await expect(page.locator(".site-header .wordmark")).toBeVisible();
-  await expect(page.locator("#home .hero-sign")).toHaveCount(0);
+  await expect(page.locator(".site-header .wordmark")).toHaveAttribute("href", "/es");
+  await expect(page.locator(".site-header .wordmark b")).toHaveText("Alejandro Olivares Escapa");
+  await expect(page.locator("#home h1.hero-sign")).toHaveText("Alejandro Olivares Escapa");
 });
