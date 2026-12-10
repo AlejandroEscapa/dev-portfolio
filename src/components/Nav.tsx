@@ -13,7 +13,7 @@ export function Nav() {
   const { lang, toggleLang, t } = useLanguage();
   return (
     <>
-    <Cinta words={[t("cinta.software"), t("footer.location"), t("cinta.systems_integration"), t("cinta.integrations"), t("cinta.ai"), t("cinta.wms"), "Magento", "Odoo", t("cinta.android")]} />
+    <Cinta words={[t("cinta.software"), t("footer.location"), t("cinta.systems_integration"), t("cinta.ai"), t("cinta.wms"), "Magento", "Odoo", t("cinta.android")]} />
     <header className="site-header">
       <div className="wrap site-header-inner">
       <Link className="wordmark" to="/"><b>{t("home.identity")}</b><small>{t("home.role")} · {t("footer.location")}</small></Link>
