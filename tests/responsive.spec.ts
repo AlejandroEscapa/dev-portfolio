@@ -83,7 +83,7 @@ test("mobile menu can be dismissed with Escape without losing keyboard focus", a
 
 
 for (const width of [1440, 390]) {
-  test(`hero signature clears the surname at ${width}px`, async ({ page }) => {
+  test(`hero signature clears the name at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/es");
     await page.evaluate(() => document.fonts.ready);
@@ -103,8 +103,8 @@ for (const width of [1440, 390]) {
         ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
         return ctx.measureText(text);
       };
-      const first = document.querySelector(".hero-first")!;
-      const last = document.querySelector(".hero-last")!;
+      const first = document.querySelector(".hero-sign")!;
+      const last = document.querySelector(".hero h1")!;
       return {
         sigBottom: baseline(first) + metrics(first, "Alejandro").actualBoundingBoxDescent,
         capTop: baseline(last) - metrics(last, "O").actualBoundingBoxAscent,
@@ -113,3 +113,15 @@ for (const width of [1440, 390]) {
     expect(sigBottom).toBeLessThanOrEqual(capTop + 2);
   });
 }
+
+test("header signature waits until the hero signature scrolls away", async ({ page }) => {
+  await page.goto("/es");
+  const brand = page.locator(".site-header .wordmark");
+  await expect(brand).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, document.getElementById("hero-brand")!.getBoundingClientRect().bottom + window.scrollY));
+  await expect(brand).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(brand).toBeHidden();
+  await page.goto("/es/projects");
+  await expect(brand).toBeVisible();
+});

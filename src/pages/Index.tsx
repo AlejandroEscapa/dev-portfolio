@@ -31,22 +31,34 @@ const Index = () => {
   };
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a>
-    <Nav />
+    <Nav revealBrandAfter="hero-brand" />
     <main id="main" tabIndex={-1}>
       <section className="hero" id="home">
-        <div className="hero-copy">
-          <p className="label hero-kicker">{t("home.kicker")}</p>
-          <h1>
-            <span className="hero-first" aria-hidden="true">Alejandro</span>
-            <span className="hero-last" aria-hidden="true">Olivares Escapa</span>
-            <span className="sr-only">{t("home.identity")}</span>
-          </h1>
-          <p className="hero-role">{t("home.role_line")}</p>
-          <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
+        <div className="wrap hero-top">
+          <div className="hero-brand" id="hero-brand">
+            <span className="hero-sign" aria-hidden="true">Alejandro</span>
+            <div className="hero-name">
+              <h1>{t("home.identity")}</h1>
+              <p className="label">{t("home.role")} · {t("footer.location")}</p>
+            </div>
+          </div>
+          <p className="hero-statement">{t("home.statement")} <em>{t("home.statement_em")}</em></p>
         </div>
-        <div className="hero-cutout">
-          <img className="hero-portrait" src="/images/alejandro-hero-cut-960.webp" srcSet="/images/alejandro-hero-cut-640.webp 640w, /images/alejandro-hero-cut-960.webp 960w, /images/alejandro-hero-cut-1280.webp 1254w" sizes="(max-width: 760px) 100vw, 46vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />
-          <span className="hero-flash" aria-hidden="true" />
+        <div className="hero-band">
+          <div className="wrap hero-band-inner">
+            <div>
+              <p className="label"><span className="hero-now">{t("experience.now")}</span></p>
+              <p><strong>Creators Co.</strong> · {t("home.now")}</p>
+            </div>
+            <div>
+              <p className="label">{t("home.path_label")}</p>
+              <p>{t("home.path")}</p>
+            </div>
+            <div className="hero-actions">
+              <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
+              <Link className="hero-write" to="/#contact">{t("home.write")}</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -60,7 +72,7 @@ const Index = () => {
         </ProjectWall>
       </section>
 
-      <Cinta words={["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "JavaScript", "Java"]} variant="slow" />
+      <Cinta words={["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "MySQL", "TypeScript", "JavaScript", "Java", "Android", "Magento", "Odoo", "Business Central"]} variant="slow" />
       <section className="wrap como-section" id="stack">
         <h2 className="section-title">{t("section.stack")}</h2>
         <Tools />
