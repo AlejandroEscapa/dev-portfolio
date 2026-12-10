@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Hero, cinco direcciones y título de Proyectos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Grenze+Gotisch:wght@500;600;700&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --niebla: #E6E3DD; --papel: #EFEDE8; --tinta: #111; --humo: #A7A39B; --humo-osc: #5E5A53; --flash: #C8102E;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --gothic: "Grenze Gotisch", serif;
+    --firma: "Mrs Saint Delafield", cursive; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #cfcbc3; color: var(--tinta); font: 15px/1.5 var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--tinta); color: var(--niebla); }
+  :focus-visible { outline: 2px solid var(--flash); outline-offset: 3px; }
+
+  /* ── Barra de la maqueta ── */
+  .switch { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--tinta); color: var(--papel); font: 500 12px/1 var(--mono); }
+  .switch strong { font-weight: 500; margin-right: 4px; color: var(--humo); }
+  .switch button { font: inherit; color: inherit; background: none; border: 1px solid #555; padding: 9px 12px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+  .switch .sep { width: 1px; height: 20px; background: #444; margin-inline: 6px; }
+
+  .info { max-width: 1440px; margin: 20px auto 0; padding-inline: 16px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; }
+  .info h1 { font: 400 28px/1.1 var(--display); letter-spacing: -.025em; margin-bottom: 8px; }
+  .info p { color: var(--humo-osc); max-width: 62ch; font-size: 14px; }
+  .info dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 14px; }
+  .info dt { font: 500 12px/1.9 var(--mono); }
+  .info dd { color: var(--humo-osc); border-top: 1px solid var(--tinta); padding-top: 4px; }
+  .info dt { border-top: 1px solid var(--tinta); padding-top: 4px; }
+  .info [data-for] { display: none; }
+  @media (max-width: 900px) { .info { grid-template-columns: 1fr; } }
+
+  /* ── Lienzo (el ancho de móvil se simula con container queries) ── */
+  .stage { margin: 20px auto 64px; max-width: 1440px; padding-inline: 16px; }
+  .page { --vh: 900px; container-type: inline-size; background: var(--niebla); border: 1px solid var(--tinta); overflow: hidden; margin-inline: auto; max-width: 1440px; transition: max-width .4s var(--ease); }
+  .stage[data-w="m"] .page { --vh: 780px; max-width: 390px; }
+  .wrap { max-width: 1408px; margin-inline: auto; padding-inline: clamp(16px, 3.5cqi, 48px); }
+
+  .cinta { background: var(--tinta); color: var(--niebla); height: 46px; display: flex; align-items: center; overflow: hidden; }
+  .cinta .run { display: flex; white-space: nowrap; animation: run 46s linear infinite; }
+  .cinta span { font: 600 21px/1 var(--gothic); display: flex; align-items: center; position: relative; top: -1.5px; }
+  .cinta span::after { content: ""; flex: none; width: 5px; height: 5px; background: var(--flash); transform: rotate(45deg); margin-inline: 30px; margin-top: 3px; }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  .bar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: inset 0 -1px 0 var(--tinta); }
+  .brand { display: inline-flex; gap: 14px; align-items: baseline; min-height: 44px; align-items: center; }
+  .brand b { font: 550 1.125rem/1 var(--display); letter-spacing: -.02em; }
+  .brand small { font: 400 12px/1 var(--mono); color: var(--humo-osc); }
+  .brand-mono { display: none; font: 600 1.9rem/1 var(--gothic); }
+  .nav { display: flex; gap: 24px; align-items: center; font: 500 14px/1 var(--sans); margin-left: auto; }
+  .nav .lang { font: 500 12px/1 var(--mono); } .nav .lang i { font-style: normal; color: var(--humo-osc); }
+  .burger { display: none; width: 22px; height: 10px; border-block: 1.5px solid var(--tinta); }
+  @container (max-width: 760px) { .nav a { display: none; } .burger { display: block; } .brand small { display: none; } }
+
+  /* ── Piezas compartidas del hero ── */
+  .hero:not(.on) { display: none !important; }
+  .hero.on:not(.full) { display: block; }
+  .full { min-height: calc(var(--vh) - 110px); display: flex; flex-direction: column; }
+  .h1 { font: 250 clamp(2.5rem, 6.2cqi, 6rem)/.96 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+  .h1 em { font-style: normal; color: var(--humo-osc); }
+  .ca, .cp { display: none; }
+  [data-copy="a"] .ca, [data-copy="p"] .cp { display: inline; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--flash); color: #fff; font: 600 .9375rem/1 var(--sans); white-space: nowrap; }
+  .btn svg { width: 16px; height: 16px; }
+  .btn:hover { background: #a80d26; }
+  .write { display: inline-flex; align-items: center; min-height: 48px; font: 500 .9375rem/1 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; white-space: nowrap; }
+  .write:hover { text-decoration-color: var(--flash); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+  .lab { display: block; font: 400 12px/1 var(--mono); color: var(--humo-osc); margin-bottom: 12px; }
+  .note p { font-size: 1.0625rem; line-height: 1.55; max-width: 44ch; }
+  .note.path p { max-width: 34ch; }
+  .band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); box-shadow: inset 0 1px 0 var(--tinta), inset 0 -1px 0 var(--tinta); }
+  .band > * { padding: 26px clamp(16px, 2.4cqi, 32px) 30px; }
+  .band > :first-child { padding-left: 0; }
+  .band > * + * { box-shadow: inset 1px 0 0 var(--tinta); }
+  .sign { font: 400 clamp(3.4rem, 6.6cqi, 6rem)/1.1 var(--firma); width: fit-content; margin-left: -.04em; animation: write 1.6s .2s cubic-bezier(.65, 0, .35, 1) both; }
+  @keyframes write { from { clip-path: inset(-20% 100% -40% -10%); } to { clip-path: inset(-20% -10% -40% -10%); } }
+
+  /* ── 0 · Actual (reproduce también el fallo de la banda encogida) ── */
+  .h0 .top { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-block: clamp(40px, 5cqi, 80px) clamp(44px, 5cqi, 72px); }
+  .h0 .sign { margin-bottom: clamp(8px, 1.2cqi, 18px); }
+  .h0 .main { display: grid; grid-template-columns: 3fr 1fr; align-items: end; gap: 28px 24px; }
+  .h0 .acts { justify-content: flex-end; }
+  .h0 .bandwrap { width: fit-content; max-width: 1408px; margin-inline: auto; padding-inline: clamp(16px, 3.5cqi, 48px); }
+  .h0 .bug { outline: 1px dashed var(--flash); outline-offset: 6px; }
+
+  /* ── A · Titular firmado (sin forzar la pantalla: asoma Proyectos) ── */
+  .ha .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-block: clamp(48px, 6cqi, 96px) clamp(36px, 4cqi, 56px); }
+  .ha .h1 { grid-column: 1 / span 10; font-size: clamp(2.6rem, 7cqi, 6rem); }
+  .ha .sign { grid-column: 10 / -1; justify-self: end; align-self: end; font-size: clamp(3rem, 5cqi, 4.6rem); margin-top: -.3em; }
+  .ha .band3 { display: grid; grid-template-columns: 5fr 4fr 3fr; box-shadow: inset 0 1px 0 var(--tinta), inset 0 -1px 0 var(--tinta); }
+  .ha .band3 > * { padding: 26px clamp(16px, 2.4cqi, 32px) 30px; }
+  .ha .band3 > :first-child { padding-left: 0; }
+  .ha .band3 > * + * { box-shadow: inset 1px 0 0 var(--tinta); }
+  .ha .band3 .acts { flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; padding-right: 0; }
+  .ha .band3 .btn { justify-content: space-between; }
+  .ha .band3 .write { justify-content: center; }
+
+  /* ── A1–A3 · Sobre A: firma en la cabecera, hero a pantalla completa, banda 1/3 + 1/3 + 1/3 al pie ── */
+  .sbar { display: none; }
+  .page.sig .bar:not(.sbar) { display: none; }
+  .page.sig .sbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; }
+  .sbar .nav { margin-left: 0; }
+  .sbar .r { justify-self: end; display: flex; align-items: center; gap: 20px; font: 500 12px/1 var(--mono); }
+  .sbar .r i { font-style: normal; color: var(--humo-osc); }
+  /* La firma: caja ajustada al cuerpo de las minúsculas; la J y el bucle de la A sobresalen sin empujar la barra.
+     El centrado vertical se hace sobre el cuerpo (x-height), no sobre la caja del glifo, que la J descuelga. */
+  .hsign { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 4px; }
+  .hsign span { display: block; font: 400 2.5rem/1 var(--firma); height: .5em; line-height: .5em; animation: writeh 1.4s .15s cubic-bezier(.65, 0, .35, 1) both; }
+  @keyframes writeh { from { clip-path: inset(-200% 100% -200% -20%); } to { clip-path: inset(-200% -20% -200% -20%); } }
+  .hsign::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 6px; height: 1px; background: var(--tinta); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+  .hsign:hover::after, .hsign:focus-visible::after { transform: scaleX(1); }
+  .stage[data-f="i"] .sbar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .stage[data-f="i"] .sbar .hsign { grid-row: 1; grid-column: 1; margin-left: -4px; }
+  .stage[data-f="i"] .sbar .nav { grid-row: 1; grid-column: 2; justify-self: end; }
+  .stage[data-f="i"] .sbar .r { grid-column: 3; }
+  .guide .sbar { background: linear-gradient(transparent calc(50% - .5px), color-mix(in srgb, var(--flash) 70%, transparent) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+
+  .hn { min-height: calc(var(--vh) - 110px); }
+  .hn > .wrap { min-height: inherit; display: flex; flex-direction: column; }
+  .hn .body { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-block: clamp(40px, 5cqi, 80px); }
+  .hn .h1 { grid-column: 1 / span 10; font-size: clamp(2.6rem, 7cqi, 6.4rem); }
+  .band3n { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); box-shadow: inset 0 1px 0 var(--tinta), inset 0 -1px 0 var(--tinta); }
+  .band3n > * { padding: 26px clamp(16px, 2.4cqi, 32px) 30px; }
+  .band3n > :first-child { padding-left: 0; }
+  .band3n > * + * { box-shadow: inset 1px 0 0 var(--tinta); }
+  .band3n .note p { font-size: 1rem; max-width: 40ch; }
+  .band3n .acts { flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 16px; padding-right: 0; }
+
+  /* A1 · Nombre y puesto: el bloque se centra en el alto libre; el nombre completo vuelve una sola vez */
+  .a1 .body { align-content: center; row-gap: clamp(20px, 2.4cqi, 36px); }
+  .a1 .who { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; padding-top: clamp(18px, 2cqi, 28px); box-shadow: inset 0 1px 0 var(--tinta); font: 400 clamp(1.25rem, 2.3cqi, 2.1rem)/1.15 var(--display); letter-spacing: -.02em; }
+  .a1 .who b { font-weight: 550; }
+  .a1 .who span { color: var(--humo-osc); }
+
+  /* A2 · Puesto al detalle: frase arriba; puesto y stack anclados sobre la banda */
+  .a2 .body { align-content: space-between; row-gap: 40px; }
+  .a2 .role { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .a2 .role p { grid-column: 1 / span 5; font: 400 clamp(1.3rem, 2.4cqi, 2.2rem)/1.15 var(--display); letter-spacing: -.02em; }
+  .a2 .role p span { color: var(--humo-osc); }
+  .a2 .role ul { grid-column: 6 / -1; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .a2 .role li { font: 400 13px/1 var(--mono); padding: 9px 12px; box-shadow: inset 0 0 0 1px var(--tinta); }
+
+  /* A3 · Sobre mí y formación: frase arriba; cómo trabajo a la izquierda y la titulación en el cuadrante derecho */
+  .a3 .body { align-content: space-between; row-gap: 40px; }
+  .a3 .about { grid-column: 1 / span 6; align-self: end; font: 400 clamp(1.2rem, 2cqi, 1.75rem)/1.3 var(--display); letter-spacing: -.015em; max-width: 30ch; }
+  .a3 .about span { color: var(--humo-osc); }
+  .a3 .edu { grid-column: 8 / -1; align-self: end; }
+  .a3 .edu ol { list-style: none; box-shadow: inset 0 -1px 0 var(--tinta); }
+  .a3 .edu li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding-block: 12px; box-shadow: inset 0 1px 0 var(--tinta); }
+  .a3 .edu b { font: 500 1rem/1.3 var(--sans); }
+  .a3 .edu small { grid-column: 1; font: 400 .875rem/1.3 var(--sans); color: var(--humo-osc); }
+  .a3 .edu time { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 400 12px/1 var(--mono); color: var(--humo-osc); font-variant-numeric: tabular-nums; }
+
+  /* ── B · Portada con piezas ── */
+  .hb .grid { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-block: clamp(32px, 4cqi, 56px); }
+  .hb .left { grid-column: 1 / span 7; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .hb .h1 { font-size: clamp(2.5rem, 5.6cqi, 5.4rem); }
+  .hb .rows { display: grid; box-shadow: inset 0 -1px 0 var(--tinta); }
+  .hb .rows > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 16px; padding-block: 16px; box-shadow: inset 0 1px 0 var(--tinta); }
+  .hb .rows .lab { margin: 4px 0 0; }
+  .hb .rows p { font-size: 1rem; line-height: 1.5; max-width: 52ch; }
+  .hb .sheet { grid-column: 8 / -1; align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; padding: 1px 0 0 1px; }
+  .cell { position: relative; display: flex; flex-direction: column; margin: -1px 0 0 -1px; border: 1px solid var(--tinta); background: var(--niebla); padding: 12px; gap: 10px; min-height: 0; transition: background .3s var(--ease); }
+  .cell .ct { display: flex; justify-content: space-between; align-items: baseline; }
+  .cell .no { font: 600 1.15rem/1 var(--gothic); }
+  .cell .pf { font: 400 11px/1 var(--mono); color: var(--humo-osc); }
+  .cell .pl { flex: 1; min-height: 0; display: grid; place-items: center; background: var(--papel); box-shadow: inset 0 0 0 1px var(--tinta); padding: 11%; overflow: hidden; }
+  .cell img { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1); transition: filter .4s var(--ease), transform .6s var(--ease); }
+  .cell h3 { font: 450 1.05rem/1.1 var(--display); letter-spacing: -.02em; }
+  .cell:hover img, .cell:focus-visible img { filter: none; transform: scale(1.03); }
+  .cell:hover { background: var(--papel); }
+  .hb .acts { padding-top: 4px; }
+
+  /* ── C · Plano del sistema ── */
+  .hc .grid { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; padding-block: clamp(32px, 4cqi, 56px); }
+  .hc .left { grid-column: 1 / span 6; display: grid; gap: clamp(28px, 3cqi, 44px); }
+  .hc .h1 { font-size: clamp(2.5rem, 5.4cqi, 5.2rem); }
+  .hc figure { grid-column: 7 / -1; }
+  .hc figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .hc figcaption { margin-top: 12px; font: 400 12px/1.4 var(--mono); color: var(--humo-osc); }
+  .plan .node rect { fill: var(--papel); stroke: var(--tinta); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .plan .node.core rect { fill: var(--tinta); }
+  .plan .node text { font: 500 15px var(--sans); fill: var(--tinta); }
+  .plan .node .sub { font: 400 11px var(--mono); fill: var(--humo-osc); }
+  .plan .node.core text { fill: var(--niebla); } .plan .node.core .sub { fill: var(--humo); }
+  .plan .wire { fill: none; stroke: var(--tinta); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wire 1.1s var(--ease) forwards; }
+  .plan .wire:nth-of-type(2) { animation-delay: .15s; } .plan .wire:nth-of-type(3) { animation-delay: .3s; } .plan .wire:nth-of-type(4) { animation-delay: .45s; }
+  @keyframes wire { to { stroke-dashoffset: 0; } }
+  .plan .pkt { fill: var(--tinta); }
+  .plan .now { fill: var(--flash); }
+  .plan .nowt { font: 500 11px var(--mono); fill: var(--flash); }
+
+  /* ── D · Monograma cartel ── */
+  .hd { position: relative; }
+  .hd .mono { position: absolute; right: -1cqi; top: 3cqi; font: 700 clamp(12rem, 34cqi, 32rem)/.8 var(--gothic); color: var(--niebla); -webkit-text-stroke: 2px var(--tinta); paint-order: stroke fill; letter-spacing: -.02em; pointer-events: none; user-select: none; animation: rise 1.4s .1s var(--ease) both; }
+  .hd .mono b { font-weight: inherit; }
+  @keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(-10% 0 0 0); } }
+  .hd .top { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(40px, 5cqi, 72px) clamp(40px, 5cqi, 64px); gap: 40px; }
+  .hd .h1 { max-width: 13ch; font-size: clamp(2.6rem, 6.4cqi, 6rem); }
+  .hd .foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: end; }
+  .hd .note { background: var(--niebla); box-shadow: inset 0 1px 0 var(--tinta); padding-top: 20px; }
+
+  /* ── E · Retrato en tinta ── */
+  .he .grid { position: relative; flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .he .left { grid-column: 1 / span 7; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding-block: clamp(40px, 5cqi, 72px) clamp(36px, 4cqi, 56px); position: relative; z-index: 1; }
+  .he .h1 { font-size: clamp(2.5rem, 5.8cqi, 5.6rem); }
+  .he .rows { display: grid; grid-template-columns: 1fr 1fr; box-shadow: inset 0 1px 0 var(--tinta); }
+  .he .rows > * { padding: 22px 24px 0 0; }
+  .he .rows > * + * { padding-left: 24px; box-shadow: inset 1px 0 0 var(--tinta); }
+  .he .por { grid-column: 8 / -1; position: relative; align-self: end; display: grid; place-items: end center; }
+  .he .por img { display: block; width: auto; max-width: 100%; max-height: calc(var(--vh) - 170px); margin-bottom: -2px; filter: grayscale(1) contrast(1.45) brightness(1.06); mix-blend-mode: multiply; animation: up 1.2s .1s var(--ease) both; }
+  @keyframes up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .he .por .sign { position: absolute; left: -4%; bottom: 14%; font-size: clamp(3.6rem, 7cqi, 6.4rem); transform: rotate(-6deg); text-shadow: 0 0 0 var(--niebla); }
+  .he .por small { position: absolute; right: 0; top: 24px; font: 400 11px/1.3 var(--mono); color: var(--humo-osc); writing-mode: vertical-rl; }
+
+  /* ── Proyectos: título y barra (antes / después) ── */
+  .projects { padding-block: clamp(48px, 7cqi, 96px) 0; }
+  .ha + .projects, .hero.ha.on ~ .projects { padding-top: clamp(40px, 4cqi, 64px); }
+  .stitle { font: 300 clamp(3rem, 7cqi, 6.4rem)/1 var(--display); letter-spacing: -.05em; }
+  .whead { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+  .whead .lab { margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .filters button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid var(--tinta); background: none; color: var(--tinta); font: 500 .875rem/1 var(--mono); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--tinta); color: var(--niebla); }
+  .pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 1px 0 0 1px; }
+  .pieces .cell { aspect-ratio: 4 / 4.2; }
+  /* antes: título · 48 · barra con filete · 28 · piezas */
+  [data-p="antes"] .stitle { margin-bottom: 48px; }
+  [data-p="antes"] .whead { padding-bottom: 16px; margin-bottom: 28px; box-shadow: inset 0 -1px 0 var(--tinta); }
+  /* después: la barra sube a la fila del título; las piezas a 48 px como en el resto de secciones */
+  [data-p="despues"] .phead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 48px; }
+  [data-p="despues"] .whead { flex: 0 1 auto; padding-bottom: .55em; }
+  .gap-mark { display: none; }
+  .measure .gap-mark { display: block; position: relative; height: 0; }
+  .measure .gap-mark span { position: absolute; left: -8px; transform: translateX(-100%); font: 500 11px/1 var(--mono); color: var(--flash); white-space: nowrap; }
+
+  /* ── Móvil ── */
+  @container (max-width: 760px) {
+    .h0 .main, .hb .grid, .hc .grid, .he .grid, .ha .top { grid-template-columns: minmax(0, 1fr); }
+    .h0 .acts { justify-content: flex-start; }
+    .band, .ha .band3, .hd .foot, .he .rows { grid-template-columns: minmax(0, 1fr); }
+    .band > *, .ha .band3 > *, .he .rows > * { padding-inline: 0; }
+    .band > * + *, .ha .band3 > * + *, .he .rows > * + * { box-shadow: inset 0 1px 0 var(--tinta); padding-left: 0; }
+    .ha .h1, .ha .sign, .hb .left, .hb .sheet, .hc .left, .hc figure, .he .left, .he .por { grid-column: 1 / -1; }
+    .ha .sign { justify-self: start; margin-top: 8px; }
+    .ha .band3 .acts { padding-bottom: 24px; }
+    .hb .grid { row-gap: 28px; }
+    .hb .sheet { aspect-ratio: 1; }
+    .hb .rows > div { grid-template-columns: 1fr; gap: 0; }
+    .hc .grid { row-gap: 32px; }
+    .hd .mono { font-size: 15rem; bottom: auto; top: 34%; right: -6cqi; }
+    .he .por { order: -1; } .he .por img { width: 78%; } .he .por .sign { left: 0; bottom: 8%; }
+    .he .left { padding-top: 24px; }
+    .page.sig .sbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .sbar .nav .burger { justify-self: start; }
+    .stage[data-f="i"] .sbar { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .hn .body { grid-template-columns: minmax(0, 1fr); padding-block: 32px; }
+    .hn .h1, .a2 .role p, .a2 .role ul, .a3 .about, .a3 .edu { grid-column: 1 / -1; }
+    .a2 .role { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+    .a2 .role ul { justify-content: flex-start; }
+    .a3 .body { row-gap: 28px; }
+    .band3n { grid-template-columns: minmax(0, 1fr); }
+    .band3n > * { padding-inline: 0; padding-block: 18px 20px; }
+    .band3n > * + * { box-shadow: inset 0 1px 0 var(--tinta); }
+    .pieces { grid-template-columns: minmax(0, 1fr); }
+    .pieces .cell:nth-child(n + 2) { display: none; }
+    [data-p="despues"] .phead { margin-bottom: 28px; gap: 16px; }
+    [data-p="despues"] .whead { padding-bottom: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cinta .run, .sign, .hsign span, .hd .mono, .he .por img, .plan .wire { animation: none !important; }
+    .plan .wire { stroke-dashoffset: 0; }
+    .plan .pkt { display: none; }
+  }
+  .stage[data-rm="1"] .cinta .run, .stage[data-rm="1"] .sign, .stage[data-rm="1"] .hsign span, .stage[data-rm="1"] .hd .mono, .stage[data-rm="1"] .he .por img { animation: none; }
+  .stage[data-rm="1"] .plan .wire { animation: none; stroke-dashoffset: 0; }
+  .stage[data-rm="1"] .plan .pkt { display: none; }
+</style>
+</head>
+<body>
+
+<div class="switch" role="toolbar" aria-label="Controles de la maqueta">
+  <strong>Hero</strong>
+  <button data-set="v" data-val="0">0 · Actual</button>
+  <button data-set="v" data-val="a">A · Titular firmado</button>
+  <button data-set="v" data-val="a1">A1 · Nombre y puesto</button>
+  <button data-set="v" data-val="a2">A2 · Puesto al detalle</button>
+  <button data-set="v" data-val="a3">A3 · Sobre mí y formación</button>
+  <button data-set="v" data-val="b">B · Portada con piezas</button>
+  <button data-set="v" data-val="c">C · Plano del sistema</button>
+  <button data-set="v" data-val="d">D · Monograma</button>
+  <button data-set="v" data-val="e">E · Retrato en tinta</button>
+  <span class="sep"></span>
+  <strong>Firma</strong>
+  <button data-set="f" data-val="c">centro</button>
+  <button data-set="f" data-val="i">izquierda</button>
+  <button data-set="g" data-val="1" data-toggle>eje</button>
+  <span class="sep"></span>
+  <strong>Copy</strong>
+  <button data-set="copy" data-val="a">actual</button>
+  <button data-set="copy" data-val="p">propuesto</button>
+  <span class="sep"></span>
+  <strong>Proyectos</strong>
+  <button data-set="p" data-val="antes">antes</button>
+  <button data-set="p" data-val="despues">después</button>
+  <button data-set="m" data-val="1" data-toggle>medidas</button>
+  <span class="sep"></span>
+  <button data-set="w" data-val="d">Escritorio</button>
+  <button data-set="w" data-val="m">Móvil 390</button>
+  <button data-set="rm" data-val="1" data-toggle>Sin movimiento</button>
+</div>
+
+<section class="info" aria-live="polite">
+  <div>
+    <div data-for="0"><h1>0 · Actual</h1><p>Lo que hay en <code>feat/pulido-final</code>, medido a 1440 × 900. El hero ocupa toda la pantalla con poco contenido, así que el vacío es estructural: 200 px muertos entre la cabecera y la firma, media pantalla vacía a la derecha de la frase y ni una imagen hasta hacer scroll. El fallo de la banda va marcado en rojo.</p></div>
+    <div data-for="a"><h1>A · Titular firmado</h1><p>El arreglo honesto: el hero deja de forzar el alto de la pantalla. La frase pasa a ser el <code>h1</code> y la firma «Alejandro» la firma, abajo a la derecha. La banda tiene tres cuadros (Ahora, Recorrido y acciones) a todo el ancho. Así asoma la primera fila de Proyectos, y lo que llena la pantalla es tu trabajo, no aire.</p></div>
+    <div data-for="a1"><h1>A1 · Nombre y puesto</h1><p>La firma «Alejandro» vuelve a la cabecera, centrada y animada, y deja de ocupar el hero. El nombre completo y el puesto pasan a una línea bajo la frase, separada por un filete: así el nombre sale una sola vez. El bloque se centra en el alto libre y la banda de tres tercios queda al pie de la pantalla.</p></div>
+    <div data-for="a2"><h1>A2 · Puesto al detalle</h1><p>La frase arriba y, anclados sobre la banda, el puesto con la sede a la izquierda y el stack real de tu trabajo actual a la derecha (Laravel, SQL Server, MySQL, Magento, Odoo, Android industrial y agentes de IA). El cuadrante derecho, que hoy está vacío, lo llena el stack.</p></div>
+    <div data-for="a3"><h1>A3 · Sobre mí y formación</h1><p>La frase arriba. Abajo a la izquierda, cómo trabajas con la IA, sacado de tu texto de presentación. A la derecha, la titulación: el ciclo de DAM y el máster de Android y Swift, con su año. Es la opción que más te presenta como persona, no solo como puesto.</p></div>
+    <div data-for="b"><h1>B · Portada con piezas</h1><p>Un portfolio en modo Experience tiene que enseñar el trabajo en el primer pantallazo. Frase, Ahora y Recorrido a la izquierda, y a la derecha una hoja 2×2 con cuatro piezas reales (Android, iOS, web e IA) que recuperan el color al pasar el cursor y llevan a su ficha.</p></div>
+    <div data-for="c"><h1>C · Plano del sistema</h1><p>Lo que te distingue no son las apps de curso: es el WMS en producción. Un plano de líneas de 1 px en tinta dibuja tu trabajo actual (Magento, Odoo, WMS con Laravel, SQL Server y terminales Android). Los cables se trazan al cargar y por ellos circulan paquetes. Es geometría, no una ilustración, y lleva el rótulo de esquema ilustrativo.</p></div>
+    <div data-for="d"><h1>D · Monograma</h1><p>Cubrir el espacio con tipografía, no con cajas: «AOE» en Grenze Gotisch a escala de cartel, en trazo de 1 px, sangrando por la derecha y por abajo. Sale de abajo arriba al cargar. La frase arriba y la banda abajo quedan por encima. Es la marca de las cintas llevada al hero.</p></div>
+    <div data-for="e"><h1>E · Retrato en tinta</h1><p>Responde a la pregunta del retrato sin volver al low-poly naranja: la misma imagen en escala de grises con contraste y multiplicada sobre la niebla, como una impresión, y cruzada por la firma «Alejandro». Si algún día hay una foto real en blanco y negro, entra en el mismo hueco.</p></div>
+  </div>
+  <dl>
+    <dt>Alejandros</dt>
+    <dd data-for="0">2 nombres completos en 260 px: el de la cabecera y la firma como <code>h1</code>. Además, la cinta y la cabecera repiten rol y León, y la cinta repite la frase («Sistemas e integración», «IA aplicada»): el primer pantallazo dice lo mismo tres veces.</dd>
+    <dd data-for="a">1 nombre completo (cabecera) y la firma «Alejandro» como gesto. El <code>h1</code> es la frase: el título de la página ya lleva el nombre para buscadores.</dd>
+    <dd data-for="b">1 nombre (cabecera). Sin firma en el hero: la firma ya cierra la hoja de Proyectos y el pie.</dd>
+    <dd data-for="c">1 nombre (cabecera). La identidad la da el plano, no el nombre.</dd>
+    <dd data-for="d">1 nombre (cabecera) y las iniciales como imagen. «AOE» decorativo con <code>aria-hidden</code>.</dd>
+    <dd data-for="e">1 nombre (cabecera), la cara y la firma «Alejandro». Es la más personal.</dd>
+    <dd data-for="a1">1 nombre completo (bajo la frase) y la firma en la cabecera. La cabecera deja de repetir nombre y rol.</dd>
+    <dd data-for="a2">Solo la firma, sin el nombre completo en el hero. El puesto pasa a la línea de detalle.</dd>
+    <dd data-for="a3">Solo la firma. El hero habla de ti (método y formación), no de tu nombre.</dd>
+    <dt>Espacio</dt>
+    <dd data-for="0">Hero al 100 % del alto con 3 bloques de texto: el sobrante se convierte en hueco. La banda mide 1009 px y la cabecera 1329 px (el <code>.wrap</code> se encoge dentro del flex).</dd>
+    <dd data-for="a">Alto natural (unos 620 px a 1440). Banda a todo el ancho y alineada con la cabecera. Cero huecos sin función.</dd>
+    <dd data-for="b">Rejilla 7 + 5 y la hoja estirada al alto del hero: la columna derecha deja de estar vacía.</dd>
+    <dd data-for="c">Rejilla 6 + 6: el plano ocupa el cuadrante que hoy está vacío.</dd>
+    <dd data-for="d">El monograma ocupa todo el fondo; texto arriba a la izquierda y banda abajo.</dd>
+    <dd data-for="e">Rejilla 7 + 5: el retrato se apoya en la base y llena la derecha de arriba abajo.</dd>
+    <dd data-for="a1">Cabecera más hero = 100 % del alto. Frase y nombre centrados en el hueco libre; banda de 1/3 + 1/3 + 1/3 al pie.</dd>
+    <dd data-for="a2">Frase arriba y detalle abajo: el contenido marca las dos esquinas y el hueco entre ambos queda como respiro, no como vacío.</dd>
+    <dd data-for="a3">Rejilla 6 + 5: método a la izquierda y formación en el cuadrante derecho, justo encima de la banda.</dd>
+    <dt>Se gana</dt>
+    <dd data-for="0">—</dd>
+    <dd data-for="a">Lo mismo de hoy sin vacío ni repeticiones. Riesgo y coste mínimos: casi todo es CSS.</dd>
+    <dd data-for="b">La prueba del trabajo antes del scroll. Reutiliza <code>ProjectMedia</code> y las portadas existentes.</dd>
+    <dd data-for="c">La opción más tuya y la que mejor explica qué haces a quien recluta. Memorable sin ser ruidosa.</dd>
+    <dd data-for="d">La más gráfica y la más coherente con las cintas. Barata: solo es texto.</dd>
+    <dd data-for="e">Cercanía: una cara genera confianza.</dd>
+    <dd data-for="a1">La más sobria y la más clara para buscadores y para quien recluta: nombre, puesto y frase de un vistazo.</dd>
+    <dd data-for="a2">Quien recluta ve el stack sin hacer scroll. Las etiquetas salen de la ficha de Creators Co., así que son verificables.</dd>
+    <dd data-for="a3">Credenciales y criterio («con revisión humana») en el primer pantallazo.</dd>
+    <dt>Cuesta</dt>
+    <dd data-for="0">—</dd>
+    <dd data-for="a">Sigue siendo un hero de texto; lo «lleno» viene de que asome Proyectos.</dd>
+    <dd data-for="b">Repite cuatro piezas que aparecen justo debajo: habría que empezar la hoja por la 05 o aceptar el eco.</dd>
+    <dd data-for="c">Es un componente nuevo en SVG (unas 80 líneas). Los nombres de sistemas deben seguir siendo verificables.</dd>
+    <dd data-for="d">Dice poco: una sigla no explica nada. En móvil el monograma compite con la frase.</dd>
+    <dd data-for="a1">Es la que menos llena: el centrado depende de que la frase sea grande.</dd>
+    <dd data-for="a2">El stack se solapa un poco con «Ahora», que también nombra Magento y Odoo. Además, las etiquetas hay que mantenerlas al día.</dd>
+    <dd data-for="a3">La más cargada de texto. La formación también vive en Trayectoria, así que se repite.</dd>
+    <dd data-for="e">La ilustración low-poly sigue siendo la que es: el tratamiento la disimula, no la arregla. Necesita una foto real para brillar.</dd>
+  </dl>
+</section>
+
+<div class="stage" data-w="d">
+  <div class="page">
+    <div class="cinta" aria-hidden="true"><div class="run">
+      <span>Desarrollo full stack</span><span>León</span><span>Sistemas e integración</span><span>IA aplicada</span><span>WMS en producción</span><span>Magento</span><span>Odoo</span><span>Android industrial</span>
+      <span>Desarrollo full stack</span><span>León</span><span>Sistemas e integración</span><span>IA aplicada</span><span>WMS en producción</span><span>Magento</span><span>Odoo</span><span>Android industrial</span>
+    </div></div>
+    <div class="wrap"><header class="bar">
+      <a class="brand" href="#"><b>Alejandro Olivares Escapa</b><small>Desarrollador full-stack · León</small></a>
+      <nav class="nav" aria-label="Navegación"><a href="#">Proyectos</a><a href="#">Cómo trabajo</a><a href="#">Trayectoria</a><a href="#">Hablemos</a><span class="lang">es<i>/en</i></span><span class="burger"></span></nav>
+    </header>
+    <header class="bar sbar">
+      <nav class="nav" aria-label="Navegación"><span class="burger"></span><a href="#">Proyectos</a><a href="#">Cómo trabajo</a><a href="#">Trayectoria</a><a href="#">Hablemos</a></nav>
+      <a class="hsign" href="#" aria-label="Inicio"><span aria-hidden="true">Alejandro</span></a>
+      <div class="r"><span>es<i>/en</i></span></div>
+    </header></div>
+
+    <!-- 0 · Actual -->
+    <section class="hero h0 full" data-v="0">
+      <div class="wrap top">
+        <h1 class="sign">Alejandro Olivares Escapa</h1>
+        <div class="main">
+          <p class="h1"><span class="ca">Construyo sistemas, integraciones <em>e IA aplicada.</em></span><span class="cp">Conecto almacén, tienda y ERP, <em>y construyo apps e IA aplicada.</em></span></p>
+          <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#">Escríbeme</a></div>
+        </div>
+      </div>
+      <div class="bandwrap"><div class="band bug">
+        <div class="note"><span class="lab">Ahora</span><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+        <div class="note path"><span class="lab">Recorrido</span><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+      </div></div>
+    </section>
+
+    <!-- A · Titular firmado -->
+    <section class="hero ha" data-v="a">
+      <div class="wrap">
+        <div class="top">
+          <h1 class="h1"><span class="ca">Construyo sistemas, integraciones <em>e IA aplicada.</em></span><span class="cp">Conecto almacén, tienda y ERP, <em>y construyo apps e IA aplicada.</em></span></h1>
+          <p class="sign" aria-hidden="true">Alejandro</p>
+        </div>
+        <div class="band3">
+          <div class="note"><span class="lab now-mark">Ahora</span><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+          <div class="note path"><span class="lab">Recorrido</span><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+          <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#">Escríbeme</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A1 · Nombre y puesto -->
+    <section class="hero hn a1" data-v="a1">
+      <div class="wrap">
+        <div class="body">
+          <h1 class="h1">Construyo sistemas, integraciones <em>e IA aplicada.</em></h1>
+          <p class="who"><b>Alejandro Olivares Escapa</b><span>Desarrollador full-stack · León</span></p>
+        </div>
+        <div class="band3n">
+          <div class="note"><span class="lab">Ahora</span><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+          <div class="note path"><span class="lab">Recorrido</span><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+          <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#">Escríbeme</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A2 · Puesto al detalle -->
+    <section class="hero hn a2" data-v="a2">
+      <div class="wrap">
+        <div class="body">
+          <h1 class="h1">Construyo sistemas, integraciones <em>e IA aplicada.</em></h1>
+          <div class="role">
+            <p>Desarrollador full-stack <span>en León</span></p>
+            <ul aria-label="Stack actual"><li>Laravel</li><li>SQL Server</li><li>MySQL</li><li>Magento</li><li>Odoo</li><li>Android industrial</li><li>Agentes de IA</li></ul>
+          </div>
+        </div>
+        <div class="band3n">
+          <div class="note"><span class="lab">Ahora</span><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+          <div class="note path"><span class="lab">Recorrido</span><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+          <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#">Escríbeme</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A3 · Sobre mí y formación -->
+    <section class="hero hn a3" data-v="a3">
+      <div class="wrap">
+        <div class="body">
+          <h1 class="h1">Construyo sistemas, integraciones <em>e IA aplicada.</em></h1>
+          <p class="about">Uso agentes de IA para investigar incidencias, <span>siempre con revisión humana antes de actuar.</span></p>
+          <div class="edu"><span class="lab">Formación</span>
+            <ol>
+              <li><b>Técnico Superior en DAM</b><small>IES San Andrés · León</small><time>2023</time></li>
+              <li><b>Máster en Desarrollo Android y Swift</b><small>Tokio School · Online</small><time>2026</time></li>
+            </ol>
+          </div>
+        </div>
+        <div class="band3n">
+          <div class="note"><span class="lab">Ahora</span><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+          <div class="note path"><span class="lab">Recorrido</span><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+          <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#">Escríbeme</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B · Portada con piezas -->
+    <section class="hero hb full" data-v="b">
+      <div class="wrap grid">
+        <div class="left">
+          <h1 class="h1"><span class="ca">Construyo sistemas, integraciones <em>e IA aplicada.</em></span><span class="cp">Conecto almacén, tienda y ERP, <em>y construyo apps e IA aplicada.</em></span></h1>
+          <div>
+            <div class="rows">
+              <div><span class="lab now-mark">Ahora</span><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+              <div><span class="lab">Recorrido</span><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+            </div>
+            <div class="acts" style="margin-top:24px"><a class="btn" href="#">Ver los 7 proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#">Escríbeme</a></div>
+          </div>
+        </div>
+        <div class="sheet" aria-label="Cuatro proyectos">
+          <a class="cell" href="#"><span class="ct"><span class="no">Nº 01</span><span class="pf">Android</span></span><span class="pl"><img src="../../public/images/projects/gamevision-search-720.webp" alt=""></span><h3>GameVision</h3></a>
+          <a class="cell" href="#"><span class="ct"><span class="no">Nº 02</span><span class="pf">iOS</span></span><span class="pl"><img src="../../public/images/projects/matchvision-home-720.webp" alt=""></span><h3>MatchVision</h3></a>
+          <a class="cell" href="#"><span class="ct"><span class="no">Nº 05</span><span class="pf">Web</span></span><span class="pl"><img src="../../public/images/projects/casa-portada-720.webp" alt=""></span><h3>Casa Húmedo</h3></a>
+          <a class="cell" href="#"><span class="ct"><span class="no">Nº 07</span><span class="pf">IA</span></span><span class="pl"><img src="../../public/images/projects/ae-harness-anatomia.svg" alt=""></span><h3>Agent Harness</h3></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- C · Plano del sistema -->
+    <section class="hero hc full" data-v="c">
+      <div class="wrap grid">
+        <div class="left">
+          <h1 class="h1"><span class="ca">Construyo sistemas, integraciones <em>e IA aplicada.</em></span><span class="cp">Conecto almacén, tienda y ERP, <em>y construyo apps e IA aplicada.</em></span></h1>
+          <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#">Escríbeme</a></div>
+          <div class="band" style="grid-template-columns:1fr">
+            <div class="note" style="padding-left:0"><span class="lab">Recorrido</span><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+          </div>
+        </div>
+        <figure>
+          <svg class="plan" viewBox="0 0 560 420" role="img" aria-label="Esquema: Magento y Odoo se integran con el WMS, que trabaja sobre SQL Server y da servicio a terminales Android industriales.">
+            <path class="wire" pathLength="1" id="w1" d="M105 104V137H250V170"/>
+            <path class="wire" pathLength="1" id="w2" d="M455 104V137H310V170"/>
+            <path class="wire" pathLength="1" id="w3" d="M250 254V287H105V320"/>
+            <path class="wire" pathLength="1" id="w4" d="M310 254V287H455V320"/>
+            <rect class="pkt" width="6" height="6" x="-3" y="-3"><animateMotion dur="3.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#w1"/></animateMotion></rect>
+            <rect class="pkt" width="6" height="6" x="-3" y="-3"><animateMotion dur="3.4s" repeatCount="indefinite" begin="2s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w2"/></animateMotion></rect>
+            <rect class="pkt" width="6" height="6" x="-3" y="-3"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.6s"><mpath href="#w3"/></animateMotion></rect>
+            <rect class="pkt" width="6" height="6" x="-3" y="-3"><animateMotion dur="2.8s" repeatCount="indefinite" begin="2.4s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w4"/></animateMotion></rect>
+            <g class="node"><rect x="30" y="40" width="150" height="64"/><text x="46" y="70">Magento</text><text class="sub" x="46" y="90">tienda</text></g>
+            <g class="node"><rect x="380" y="40" width="150" height="64"/><text x="396" y="70">Odoo</text><text class="sub" x="396" y="90">ERP</text></g>
+            <g class="node core"><rect x="190" y="170" width="180" height="84"/><text x="208" y="204">WMS</text><text class="sub" x="208" y="226">almacén · Laravel</text></g>
+            <rect class="now" x="388" y="205" width="7" height="7" transform="rotate(45 391.5 208.5)"/><text class="nowt" x="402" y="212">ahora</text><text class="nowt" x="388" y="230" style="fill:var(--humo-osc)">Creators Co.</text>
+            <g class="node"><rect x="30" y="320" width="150" height="64"/><text x="46" y="350">SQL Server</text><text class="sub" x="46" y="370">datos · incidencias</text></g>
+            <g class="node"><rect x="380" y="320" width="150" height="64"/><text x="396" y="350">Terminales</text><text class="sub" x="396" y="370">Android industrial</text></g>
+          </svg>
+          <figcaption>Esquema ilustrativo de mi trabajo en Creators Co.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- D · Monograma -->
+    <section class="hero hd full" data-v="d">
+      <span class="mono" aria-hidden="true"><b>A</b>OE</span>
+      <div class="wrap top">
+        <h1 class="h1"><span class="ca">Construyo sistemas, integraciones <em>e IA aplicada.</em></span><span class="cp">Conecto almacén, tienda y ERP, <em>y construyo apps e IA aplicada.</em></span></h1>
+        <div class="foot">
+          <div class="note"><span class="lab now-mark">Ahora</span><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+          <div class="acts"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#" style="background:var(--niebla)">Escríbeme</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E · Retrato en tinta -->
+    <section class="hero he full" data-v="e">
+      <div class="wrap grid">
+        <div class="left">
+          <h1 class="h1"><span class="ca">Construyo sistemas, integraciones <em>e IA aplicada.</em></span><span class="cp">Conecto almacén, tienda y ERP, <em>y construyo apps e IA aplicada.</em></span></h1>
+          <div>
+            <div class="acts" style="margin-bottom:32px"><a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a><a class="write" href="#">Escríbeme</a></div>
+            <div class="rows">
+              <div class="note"><span class="lab now-mark">Ahora</span><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+              <div class="note path"><span class="lab">Recorrido</span><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="por">
+          <img src="../../public/images/alejandro-hero-cut-960.webp" alt="Retrato ilustrado de Alejandro">
+          <p class="sign" aria-hidden="true">Alejandro</p>
+          <small>Retrato ilustrado</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos: título y barra -->
+    <section class="wrap projects">
+      <div class="phead">
+        <h2 class="stitle">Proyectos</h2>
+        <div class="whead"><span class="lab">7 proyectos</span>
+          <div class="filters"><button aria-pressed="true">Todos</button><button>Android</button><button>iOS</button><button>Web</button><button>Sistemas IA</button></div>
+        </div>
+      </div>
+      <div class="gap-mark"><span></span></div>
+      <div class="pieces">
+        <a class="cell" href="#"><span class="ct"><span class="no">Nº 01</span><span class="pf">Android</span></span><span class="pl"><img src="../../public/images/projects/gamevision-search-720.webp" alt=""></span><h3>GameVision</h3></a>
+        <a class="cell" href="#"><span class="ct"><span class="no">Nº 02</span><span class="pf">iOS</span></span><span class="pl"><img src="../../public/images/projects/matchvision-home-720.webp" alt=""></span><h3>MatchVision</h3></a>
+        <a class="cell" href="#"><span class="ct"><span class="no">Nº 03</span><span class="pf">Android</span></span><span class="pl"><img src="../../public/images/projects/sync-metricas1.webp" alt=""></span><h3>Sync</h3></a>
+      </div>
+    </section>
+    <div style="height:48px"></div>
+  </div>
+</div>
+
+<script>
+  const state = { v: "0", copy: "a", p: "antes", w: "d", m: "0", rm: "0", f: "c", g: "0" };
+  const VARIANTS = ["0", "a", "a1", "a2", "a3", "b", "c", "d", "e"];
+  const stage = document.querySelector(".stage");
+  const read = () => {
+    const [v, copy, p, w, f] = location.hash.slice(1).split("/");
+    if (VARIANTS.includes(v)) state.v = v;
+    if (f === "c" || f === "i") state.f = f;
+    if (copy === "a" || copy === "p") state.copy = copy;
+    if (p === "antes" || p === "despues") state.p = p;
+    if (w === "d" || w === "m") state.w = w;
+  };
+  const measure = () => {
+    const h = document.querySelector(".stitle"), first = document.querySelector(".pieces");
+    const gap = Math.round(first.getBoundingClientRect().top - h.getBoundingClientRect().bottom);
+    document.querySelector(".gap-mark span").textContent = `título → piezas: ${gap} px (resto de secciones: 48)`;
+    document.querySelector(".gap-mark").style.top = "0";
+  };
+  const render = () => {
+    document.querySelectorAll(".hero").forEach(h => h.classList.toggle("on", h.dataset.v === state.v));
+    document.querySelectorAll(".info [data-for]").forEach(n => n.style.display = n.dataset.for === state.v ? "" : "none");
+    stage.dataset.w = state.w; stage.dataset.rm = state.rm; stage.dataset.f = state.f;
+    const page = stage.querySelector(".page"), sig = state.v.length === 2 && state.v[0] === "a";
+    if (sig && !page.classList.contains("sig")) { const s = page.querySelector(".hsign span"); s.style.animation = "none"; s.offsetWidth; s.style.animation = ""; }
+    page.classList.toggle("sig", sig); page.classList.toggle("guide", state.g === "1");
+    stage.querySelector(".page").dataset.copy = state.copy;
+    stage.querySelector(".projects").dataset.p = state.p;
+    stage.querySelector(".projects").classList.toggle("measure", state.m === "1");
+    document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", String(state[b.dataset.set] === b.dataset.val)));
+    history.replaceState(null, "", `#${state.v}/${state.copy}/${state.p}/${state.w}/${state.f}`);
+    requestAnimationFrame(() => setTimeout(measure, 450));
+  };
+  document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.set;
+    state[k] = b.hasAttribute("data-toggle") ? (state[k] === "1" ? "0" : "1") : b.dataset.val;
+    render();
+  }));
+  // Las piezas de la sección Proyectos y la hoja de B solo se colorean al pasar: igual que en la web.
+  document.querySelectorAll(".info [data-for]").forEach(n => n.style.display = "none");
+  read(); render();
+</script>
+</body>
+</html>
