@@ -76,3 +76,5 @@ Base común: rejilla de 12 columnas; frase en 9 y acciones en las 3 restantes, a
 | C | Nombre y rol en mono | La frase, firmada a la derecha de la última línea; acciones debajo |
 
 Recomendación: **C**. Las tres eliminan el mecanismo de ocultar la firma de la cabecera con el scroll.
+
+Decisión: **A**, con dos ajustes: las acciones vuelven a la banda en un tercer cuadro ajustado a su contenido (botones centrados) y la firma de la cabecera pasa de 2,9 a 3,4 rem. Con tres cuadros, las etiquetas de Ahora y Recorrido van sobre el texto para no estrecharlo.

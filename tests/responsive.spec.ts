@@ -82,46 +82,8 @@ test("mobile menu can be dismissed with Escape without losing keyboard focus", a
 });
 
 
-for (const width of [1440, 390]) {
-  test(`hero signature clears the name at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/es");
-    await page.evaluate(() => document.fonts.ready);
-    const { sigBottom, capTop } = await page.evaluate(() => {
-      // Baseline from a zero-size inline marker; glyph extents from canvas metrics of the computed font.
-      const baseline = (el: Element) => {
-        const marker = document.createElement("span");
-        marker.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-        el.prepend(marker);
-        const y = marker.getBoundingClientRect().bottom;
-        marker.remove();
-        return y;
-      };
-      const metrics = (el: Element, text: string) => {
-        const cs = getComputedStyle(el);
-        const ctx = document.createElement("canvas").getContext("2d")!;
-        ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-        return ctx.measureText(text);
-      };
-      const first = document.querySelector(".hero-sign")!;
-      const last = document.querySelector(".hero h1")!;
-      return {
-        sigBottom: baseline(first) + metrics(first, "Alejandro").actualBoundingBoxDescent,
-        capTop: baseline(last) - metrics(last, "O").actualBoundingBoxAscent,
-      };
-    });
-    expect(sigBottom).toBeLessThanOrEqual(capTop + 2);
-  });
-}
-
-test("header signature waits until the hero signature scrolls away", async ({ page }) => {
+test("header signature is always visible, also on the home page", async ({ page }) => {
   await page.goto("/es");
-  const brand = page.locator(".site-header .wordmark");
-  await expect(brand).toBeHidden();
-  await page.evaluate(() => window.scrollTo(0, document.getElementById("hero-brand")!.getBoundingClientRect().bottom + window.scrollY));
-  await expect(brand).toBeVisible();
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(brand).toBeHidden();
-  await page.goto("/es/projects");
-  await expect(brand).toBeVisible();
+  await expect(page.locator(".site-header .wordmark")).toBeVisible();
+  await expect(page.locator("#home .hero-sign")).toHaveCount(0);
 });

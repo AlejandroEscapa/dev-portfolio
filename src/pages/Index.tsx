@@ -31,26 +31,22 @@ const Index = () => {
   };
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a>
-    <Nav revealBrandAfter="hero-brand" />
+    <Nav />
     <main id="main" tabIndex={-1}>
       <section className="hero" id="home">
         <div className="wrap hero-top">
-          <div className="hero-brand" id="hero-brand">
-            <span className="hero-sign" aria-hidden="true">Alejandro</span>
-            <div className="hero-name">
-              <h1>{t("home.identity")}</h1>
-              <p className="label">{t("home.role")} · {t("footer.location")}</p>
-            </div>
+          <div className="hero-byline">
+            <h1>{t("home.identity")}</h1><span>{t("home.byline")}</span>
           </div>
           <p className="hero-statement">{t("home.statement")} <em>{t("home.statement_em")}</em></p>
         </div>
-        <div className="hero-band">
-          <div className="wrap hero-band-inner">
-            <div>
-              <p className="label"><span className="hero-now">{t("experience.now")}</span></p>
+        <div className="wrap">
+          <div className="hero-band-inner">
+            <div className="hero-note">
+              <p className="label hero-now">{t("experience.now")}</p>
               <p><strong>Creators Co.</strong> · {t("home.now")}</p>
             </div>
-            <div>
+            <div className="hero-note">
               <p className="label">{t("home.path_label")}</p>
               <p>{t("home.path")}</p>
             </div>

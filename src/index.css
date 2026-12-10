@@ -46,13 +46,10 @@
 .site-header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; min-height: 64px; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
 /* Firma recta (sin giro, como la del pie); el subrayado de tinta se traza al pasar el cursor o enfocar. */
 .wordmark { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
-.wordmark span { font: 400 2.9rem/1 var(--font-signature); letter-spacing: 0; transform: translateY(-.02em); }
+.wordmark span { font: 400 min(3.4rem, 22vw)/1 var(--font-signature); letter-spacing: 0; transform: translateY(-.02em); }
 .wordmark::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 8px; height: 1px; background: hsl(var(--foreground)); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
 .wordmark:hover::after, .wordmark:focus-visible::after { transform: scaleX(1); }
-/* En la portada la firma espera a que el hero (que ya la muestra) quede por encima del header. */
-.wordmark { transition: opacity .35s ease, transform .45s cubic-bezier(.16, 1, .3, 1), visibility .35s; }
-.wordmark.is-tucked { opacity: 0; visibility: hidden; transform: translateY(6px); }
-@media (prefers-reduced-motion: reduce) { .wordmark, .wordmark::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .wordmark::after { transition: none; } }
 .desktop-nav { display: flex; gap: 24px; margin-left: auto; font: 500 .9375rem/1 var(--font-sans); }
 .desktop-nav a:hover, .desktop-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
 .header-actions { display: flex; align-items: center; gap: 16px; }
@@ -87,34 +84,33 @@
 }
 
 /* ── Hero ── */
-/* Firma, nombre y titular forman un solo bloque; debajo, una banda de tres columnas (ahora, recorrido, acciones).
-   La única animación es la firma revelándose de izquierda a derecha. */
-.hero { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
-.hero-top { padding-top: clamp(36px, 5vw, 80px); padding-bottom: clamp(40px, 5vw, 76px); }
-.hero-sign { display: block; width: fit-content; font: 400 clamp(3rem, 5.2vw, 5rem)/.9 var(--font-signature); letter-spacing: 0; margin-left: -.04em; animation: hero-sign 1.2s .2s cubic-bezier(.65, 0, .35, 1) both; }
-@keyframes hero-sign { from { clip-path: inset(-20% 100% -40% -10%); } to { clip-path: inset(-20% -10% -40% -10%); } }
-.hero-name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; margin-top: 4px; }
-.hero h1 { overflow-wrap: anywhere; font: 500 clamp(1.4rem, 2vw, 1.9rem)/1.1 var(--font-display); letter-spacing: -.02em; }
-.hero-statement { max-width: 15ch; margin-top: clamp(24px, 3vw, 44px); font: 250 clamp(2.6rem, 6.4vw, 6rem)/.96 var(--font-display); letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+/* Nombre y rol como una frase, titular a todo el ancho y una banda de tres cuadros (ahora, recorrido, acciones).
+   Los filetes de la banda miden lo mismo que el de la cabecera (ancho de .wrap). */
+.hero-top { padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(44px, 5vw, 76px); }
+.hero-byline { font: 450 clamp(1.25rem, 1.8vw, 1.6rem)/1.2 var(--font-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.hero h1 { display: inline; font: inherit; letter-spacing: inherit; }
+.hero-byline span { color: hsl(var(--muted-foreground)); }
+.hero-statement { margin-top: clamp(20px, 2.4vw, 36px); font: 250 clamp(2.6rem, 6.4vw, 6rem)/.96 var(--font-display); letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
 .hero-statement em { font-style: normal; color: hsl(var(--muted-foreground)); }
-.hero-band { box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
-.hero-band-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hero-band-inner > * { padding: 22px clamp(16px, 2.4vw, 36px) 28px; }
+.hero-band-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
+.hero-band-inner > * { padding: 26px clamp(16px, 2.4vw, 32px) 30px; }
 .hero-band-inner > :first-child { padding-left: 0; }
 .hero-band-inner > * + * { box-shadow: inset 1px 0 0 hsl(var(--foreground)); }
-.hero-band .label { margin-bottom: 12px; }
-.hero-band p:not(.label) { max-width: 38ch; font-size: 1rem; line-height: 1.5; }
-.hero-now { font: 600 .875rem/1 var(--font-mono); letter-spacing: .02em; color: #fff; background: hsl(var(--primary)); padding: 4px 6px; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 8px 28px; }
+/* Ahora y Recorrido son gemelos: misma etiqueta mono sobre el texto; «ahora» solo añade el rombo de las cintas. */
+.hero-note .label { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.hero-note p:not(.label) { max-width: 44ch; font-size: 1.0625rem; line-height: 1.55; }
+.hero-now { color: hsl(var(--foreground)); }
+.hero-now::before { content: ""; flex: none; width: 6px; height: 6px; background: hsl(var(--primary)); transform: rotate(45deg); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 8px 28px; }
 .hero-write { display: inline-flex; align-items: center; min-height: 48px; font: 500 .9375rem/1 var(--font-sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .hero-write:hover { text-decoration-color: hsl(var(--primary)); }
 .button { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; min-width: 44px; padding: 0 22px; border: 0; border-radius: 0; cursor: pointer; font: 600 .9375rem/1 var(--font-sans); transition: background .2s, transform .2s; }
 .button-primary { background: hsl(var(--primary)); color: #fff; }
 .button-primary:hover { background: hsl(var(--primary) / .82); }
 .button:active { transform: translateY(1px); }
-@media (prefers-reduced-motion: reduce) { .hero-sign { animation: none; } }
 @media (max-width: 760px) {
   .hero-band-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-actions { justify-content: flex-start; }
   .hero-band-inner > * { padding-inline: 0; }
   .hero-band-inner > * + * { box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 }
