@@ -6,12 +6,9 @@ export function SiteFooter() {
   const { t } = useLanguage();
   return (
     <footer className="site-footer">
-      <Cinta words={["Alejandro Olivares Escapa", t("cinta.software"), t("footer.location")]} variant="slow-reverse" />
+      <Cinta words={[t("cinta.wms"), t("cinta.integrations"), t("cinta.ai"), t("cinta.android"), t("cinta.systems"), t("cinta.software"), t("footer.location")]} variant="slow-reverse" />
       <div className="wrap footer-end">
-        <div className="footer-who">
-          <span className="footer-signature" aria-hidden="true">Alejandro</span>
-          <span className="footer-name">{portfolioConfig.name}<small className="label">{t("home.role")} · {t("footer.location")}</small></span>
-        </div>
+        <span className="footer-name">{portfolioConfig.name}{" "}<small className="label">{t("home.role")} · {t("footer.location")}</small></span>
         <nav className="footer-links" aria-label={t("footer.links")}>
           <a href={portfolioConfig.github} target="_blank" rel="noreferrer">GitHub</a>
           <a href={portfolioConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>

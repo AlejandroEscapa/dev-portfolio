@@ -105,7 +105,7 @@ test("JavaScript-off visitors still get a bilingual contact path", async ({ brow
 test("unknown project IDs render the localized NotFound page", async ({ page }) => {
   await page.goto("/projects/not-a-project");
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("href", "/");
+  await expect(page.getByRole("link", { name: /^Alejandro Olivares Escapa/ })).toHaveAttribute("href", "/");
 });
 
 test("language switch keeps project URLs stable", async ({ page }) => {
@@ -148,7 +148,6 @@ test("archive navigation starts at the top and Back restores the project section
   await page.goto("/");
   // Settle the layout first: the saved position is taken at navigation time.
   await page.evaluate(() => document.fonts.ready);
-  await expect.poll(() => page.locator(".hero-portrait").evaluate(image => (image as HTMLImageElement).complete)).toBe(true);
   await page.getByRole("link", { name: "View projects", exact: true }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
   const previousScroll = await page.evaluate(() => window.scrollY);

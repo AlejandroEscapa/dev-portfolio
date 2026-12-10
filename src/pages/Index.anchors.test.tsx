@@ -35,15 +35,16 @@ describe("home page navigation", () => {
   it("renders the Hoja 001 hero", () => {
     const { container } = render(<MemoryRouter><LanguageProvider><Index /></LanguageProvider></MemoryRouter>);
     const hero = container.querySelector("section#home")!;
-    expect(hero).toHaveTextContent("León · software development");
+    expect(hero).toHaveTextContent("I build systems, integrations and applied AI.");
+    expect(hero).toHaveTextContent("Creators Co.");
     expect(hero).not.toHaveTextContent("Hoja 001");
     expect(screen.getByRole("heading", { level: 1, name: "Alejandro Olivares Escapa" })).toBeInTheDocument();
-    expect(hero.querySelector("h1 .hero-first")).toHaveAttribute("aria-hidden", "true");
+    expect(hero.querySelector(".hero-who")).toHaveTextContent("Alejandro Olivares Escapa Full-Stack Developer in León");
+    const tech = within(hero as HTMLElement).getByRole("list", { name: "Main technologies" });
+    expect(within(tech).getAllByRole("listitem").map(item => item.textContent)).toEqual(["Java", "Kotlin", "PHP", "SQL Server", "Claude"]);
     expect(within(hero as HTMLElement).getByRole("link", { name: "View projects" })).toHaveAttribute("href", "/#projects");
-    const portrait = hero.querySelector("img.hero-portrait")!;
-    expect(portrait).toHaveAttribute("fetchpriority", "high");
-    expect(portrait.getAttribute("srcset")).toContain("/images/alejandro-hero-cut-1280.webp 1254w");
-    expect(hero.querySelector("svg.hero-signature")).toBeNull();
+    expect(within(hero as HTMLElement).getByRole("link", { name: "Write to me" })).toHaveAttribute("href", "/#contact");
+    expect(hero.querySelector("img")).toBeNull();
   });
 
   it("includes the public name and previous experience", () => {

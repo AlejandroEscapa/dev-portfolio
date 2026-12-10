@@ -11,9 +11,10 @@ import { projectNumber } from "@/lib/project-number";
 // Columnas que ocupa la celda de archivo para cerrar la última fila: toda la fila si la hoja ya está completa.
 const span = (count: number, columns: number) => count % columns === 0 ? columns : columns - (count % columns);
 
-export function ProjectWall({ projects, title, origin, filter, archive = false, children }: {
+export function ProjectWall({ projects, title, note, origin, filter, archive = false, children }: {
   projects: CaseStudy[];
   title?: string;
+  note?: string;
   origin: "home" | "archive";
   filter?: string;
   archive?: boolean;
@@ -24,7 +25,7 @@ export function ProjectWall({ projects, title, origin, filter, archive = false, 
   return <div className="wall">
     <div className="wall-head">
       {title && <Title className="wall-title">{title}</Title>}
-      <span className="label">{projects.length} {t(projects.length === 1 ? "projects.count_one" : "projects.count_other")}</span>
+      <span className="label">{note && `${note} · `}{projects.length} {t(projects.length === 1 ? "projects.count_one" : "projects.count_other")}</span>
       {children}
     </div>
     <div className="pieces">

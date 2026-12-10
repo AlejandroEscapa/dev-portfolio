@@ -20,9 +20,9 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "LinkedIn" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:/);
   });
-  it("hides the signature and renders a cinta", () => {
+  it("renders a cinta and no signature", () => {
     const { container } = renderFooter();
-    expect(screen.getByText("Alejandro", { selector: ".footer-signature" })).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector(".footer-signature")).toBeNull();
     expect(container.querySelector(".cinta")).not.toBeNull();
   });
 });

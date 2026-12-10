@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
-import type { FormEvent } from "react";
+import type { CSSProperties, FormEvent } from "react";
 import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
@@ -14,6 +14,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
+
+// Tecnologías principales del hero: nombre visible para lectores de pantalla y SVG de /public/icons.
+const heroTech = [["Java", "java"], ["Kotlin", "kotlin"], ["PHP", "php"], ["SQL Server", "sql-server"], ["Claude", "claude"]] as const;
 
 const Index = () => {
   const { t } = useLanguage();
@@ -34,19 +37,36 @@ const Index = () => {
     <Nav />
     <main id="main" tabIndex={-1}>
       <section className="hero" id="home">
-        <div className="hero-copy">
-          <p className="label hero-kicker">{t("home.kicker")}</p>
-          <h1>
-            <span className="hero-first" aria-hidden="true">Alejandro</span>
-            <span className="hero-last" aria-hidden="true">Olivares Escapa</span>
-            <span className="sr-only">{t("home.identity")}</span>
-          </h1>
-          <p className="hero-role">{t("home.role_line")}</p>
-          <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
+        <div className="wrap hero-top">
+          <p className="hero-statement">{t("home.statement")} <em>{t("home.statement_em")}</em></p>
+          <div className="hero-line">
+            <div className="hero-who">
+              <h1>{t("home.identity")}</h1>{" "}
+              <p>{t("home.role_place")}</p>
+            </div>
+            <ul className="hero-tech" aria-label={t("home.tech_label")}>
+              {heroTech.map(([name, icon]) => <li key={name} title={name}>
+                <span className="hero-tech-icon" data-icon={icon} style={{ "--icon": `url(/icons/${icon}.svg)` } as CSSProperties} aria-hidden="true" />
+                <span className="sr-only">{name}</span>
+              </li>)}
+            </ul>
+          </div>
         </div>
-        <div className="hero-cutout">
-          <img className="hero-portrait" src="/images/alejandro-hero-cut-960.webp" srcSet="/images/alejandro-hero-cut-640.webp 640w, /images/alejandro-hero-cut-960.webp 960w, /images/alejandro-hero-cut-1280.webp 1254w" sizes="(max-width: 760px) 100vw, 46vw" width="1254" height="1254" alt={t("home.portrait_alt")} fetchPriority="high" />
-          <span className="hero-flash" aria-hidden="true" />
+        <div className="wrap">
+          <div className="hero-band-inner">
+            <div className="hero-note">
+              <p className="label hero-now">{t("experience.now")}</p>
+              <p><strong>Creators Co.</strong> · {t("home.now")}</p>
+            </div>
+            <div className="hero-note">
+              <p className="label">{t("home.path_label")}</p>
+              <p>{t("home.path")}</p>
+            </div>
+            <div className="hero-actions">
+              <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
+              <Link className="hero-write" to="/#contact">{t("home.write")}</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -60,7 +80,7 @@ const Index = () => {
         </ProjectWall>
       </section>
 
-      <Cinta words={["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "JavaScript", "Java"]} variant="slow" />
+      <Cinta words={["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "MySQL", "TypeScript", "JavaScript", "Java", "Android", "Magento", "Odoo", "Business Central"]} variant="slow" />
       <section className="wrap como-section" id="stack">
         <h2 className="section-title">{t("section.stack")}</h2>
         <Tools />

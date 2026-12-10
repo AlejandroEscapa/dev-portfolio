@@ -82,34 +82,9 @@ test("mobile menu can be dismissed with Escape without losing keyboard focus", a
 });
 
 
-for (const width of [1440, 390]) {
-  test(`hero signature clears the surname at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/es");
-    await page.evaluate(() => document.fonts.ready);
-    const { sigBottom, capTop } = await page.evaluate(() => {
-      // Baseline from a zero-size inline marker; glyph extents from canvas metrics of the computed font.
-      const baseline = (el: Element) => {
-        const marker = document.createElement("span");
-        marker.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-        el.prepend(marker);
-        const y = marker.getBoundingClientRect().bottom;
-        marker.remove();
-        return y;
-      };
-      const metrics = (el: Element, text: string) => {
-        const cs = getComputedStyle(el);
-        const ctx = document.createElement("canvas").getContext("2d")!;
-        ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-        return ctx.measureText(text);
-      };
-      const first = document.querySelector(".hero-first")!;
-      const last = document.querySelector(".hero-last")!;
-      return {
-        sigBottom: baseline(first) + metrics(first, "Alejandro").actualBoundingBoxDescent,
-        capTop: baseline(last) - metrics(last, "O").actualBoundingBoxAscent,
-      };
-    });
-    expect(sigBottom).toBeLessThanOrEqual(capTop + 2);
-  });
-}
+test("header signature links home and the hero name is the page heading", async ({ page }) => {
+  await page.goto("/es");
+  await expect(page.locator(".site-header .wordmark")).toHaveAttribute("href", "/es");
+  await expect(page.locator(".site-header .wordmark")).toHaveAccessibleName("Alejandro Olivares Escapa");
+  await expect(page.locator("#home h1")).toHaveText("Alejandro Olivares Escapa");
+});
