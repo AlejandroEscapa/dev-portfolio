@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Hero, maquetado final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Grenze+Gotisch:wght@600&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --niebla: #E6E3DD; --papel: #EFEDE8; --tinta: #111; --humo: #A7A39B; --humo-osc: #5E5A53; --flash: #C8102E;
+    --display: "Bricolage Grotesque", system-ui, sans-serif; --gothic: "Grenze Gotisch", serif;
+    --firma: "Mrs Saint Delafield", cursive; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #cfcbc3; color: var(--tinta); font: 15px/1.5 var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--flash); outline-offset: 3px; }
+
+  /* Barra de la maqueta */
+  .switch { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--tinta); color: var(--papel); font: 500 12px/1 var(--mono); }
+  .switch strong { font-weight: 500; margin-right: 8px; color: var(--humo); }
+  .switch button { font: inherit; color: inherit; background: none; border: 1px solid #555; padding: 9px 12px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+  .switch .sep { width: 1px; height: 20px; background: #444; margin-inline: 6px; }
+
+  .info { max-width: 1440px; margin: 20px auto 0; padding-inline: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .info h1 { font: 400 26px/1.1 var(--display); letter-spacing: -.025em; margin-bottom: 8px; }
+  .info p, .info li { color: var(--humo-osc); max-width: 70ch; font-size: 14px; }
+  .info ul { list-style: none; display: grid; gap: 6px; }
+  .info li { border-top: 1px solid var(--tinta); padding-top: 6px; }
+  .info li b { color: var(--tinta); font-weight: 600; }
+  .note { border-top: 1px solid var(--tinta); padding-top: 8px; }
+  .note b { font: 500 12px/1 var(--mono); display: block; margin-bottom: 6px; color: var(--tinta); }
+  [data-v] .note .n { display: none; } [data-v="a"] .note .na, [data-v="b"] .note .nb, [data-v="c"] .note .nc { display: block; }
+  @media (max-width: 900px) { .info { grid-template-columns: 1fr; } }
+
+  /* Lienzo: el ancho de móvil se simula con container queries */
+  .stage { margin: 20px auto 64px; max-width: 1440px; padding-inline: 16px; }
+  .page { container-type: inline-size; background: var(--niebla); border: 1px solid var(--tinta); overflow: hidden; margin-inline: auto; max-width: 1440px; transition: max-width .4s var(--ease); }
+  .stage[data-w="m"] .page { max-width: 390px; }
+  .wrap { max-width: 1408px; margin-inline: auto; padding-inline: clamp(16px, 3.5cqi, 48px); }
+
+  .cinta { background: var(--tinta); color: var(--niebla); height: 46px; display: flex; align-items: center; overflow: hidden; }
+  .cinta .run { display: flex; white-space: nowrap; animation: run 46s linear infinite; }
+  .cinta span { font: 600 21px/1 var(--gothic); display: flex; align-items: center; position: relative; top: -1.5px; }
+  .cinta span::after { content: ""; flex: none; width: 5px; height: 5px; background: var(--flash); transform: rotate(45deg); margin-inline: 30px; margin-top: 3px; }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  /* Cabecera: el filete mide lo mismo que el de la banda (ancho de .wrap) */
+  .bar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: inset 0 -1px 0 var(--tinta); }
+  .brand { display: none; align-items: center; min-height: 44px; }
+  .brand-sign { font: 400 2.9rem/1 var(--firma); }
+  .brand-name { gap: 14px; align-items: baseline; }
+  .brand-name b { font: 550 1.125rem/1 var(--display); letter-spacing: -.02em; }
+  .brand-name small { font: 400 12px/1 var(--mono); color: var(--humo-osc); }
+  [data-v="a"] .brand-sign { display: inline-flex; }
+  [data-v="b"] .brand-name, [data-v="c"] .brand-name { display: inline-flex; }
+  .nav { display: flex; gap: 24px; align-items: center; font: 500 14px/1 var(--sans); margin-left: auto; }
+  .nav .lang { font: 500 12px/1 var(--mono); } .nav .lang i { font-style: normal; color: var(--humo-osc); }
+  .burger { display: none; width: 22px; height: 10px; border-block: 1.5px solid var(--tinta); }
+  @container (max-width: 760px) { .nav a { display: none; } .burger { display: block; } .brand-name small { display: none; } }
+
+  /* Hero: rejilla de 12 columnas que llena el ancho */
+  .hero-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-block: clamp(40px, 5cqi, 80px) clamp(44px, 5cqi, 72px); }
+  .byline { grid-column: 1 / -1; font: 450 clamp(1.25rem, 1.8cqi, 1.6rem)/1.2 var(--display); letter-spacing: -.02em; margin-bottom: clamp(20px, 2.4cqi, 36px); display: none; }
+  .byline span { color: var(--humo-osc); }
+  [data-v="a"] .byline { display: block; }
+  .sign { grid-column: 1 / -1; font: 400 clamp(3.6rem, 6.4cqi, 6rem)/.9 var(--firma); width: fit-content; margin-left: -.04em; margin-bottom: clamp(8px, 1.2cqi, 18px); display: none; animation: write 1.2s .2s cubic-bezier(.65, 0, .35, 1) both; }
+  @keyframes write { from { clip-path: inset(-20% 100% -40% -10%); } to { clip-path: inset(-20% -10% -40% -10%); } }
+  [data-v="b"] .sign-top { display: block; }
+  .statement { grid-column: 1 / span 9; font: 250 clamp(2.6rem, 6.6cqi, 6rem)/.96 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+  .statement em { font-style: normal; color: var(--humo-osc); }
+  .side { grid-column: 10 / -1; align-self: end; display: grid; gap: 18px; justify-items: end; }
+  .side .sign { display: none; margin: 0; }
+  [data-v="c"] .side .sign { display: block; }
+  .acts { display: flex; gap: 8px 28px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  [data-v="c"] .acts-side { display: none; }
+  .acts-under { display: none; grid-column: 1 / -1; justify-content: flex-start; margin-top: clamp(28px, 3cqi, 44px); }
+  [data-v="c"] .acts-under { display: flex; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; background: var(--flash); color: #fff; font: 600 15px/1 var(--sans); }
+  .btn:hover { background: #a50d26; }
+  .btn svg { width: 16px; height: 16px; }
+  .link { font: 500 15px/1 var(--sans); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; min-height: 48px; display: inline-flex; align-items: center; }
+  .link:hover { text-decoration-color: var(--flash); }
+
+  /* Banda: mismo filete que la cabecera, dos columnas gemelas */
+  .band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+  .band > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 24px; padding: 26px 32px 30px; }
+  .band > div:first-child { padding-left: 0; }
+  .band > div + div { box-shadow: inset 1px 0 0 var(--tinta); }
+  .band .k { font: 500 12px/1.6 var(--mono); color: var(--humo-osc); display: flex; align-items: center; gap: 10px; height: 1.6em; padding-top: 2px; }
+  .band .k.live { color: var(--tinta); }
+  .band .k.live::before { content: ""; width: 6px; height: 6px; background: var(--flash); transform: rotate(45deg); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .band p { font-size: 1.0625rem; line-height: 1.55; max-width: 46ch; }
+  .below { height: 140px; padding-top: 56px; font: 250 clamp(2.4rem, 5cqi, 4.5rem)/1 var(--display); letter-spacing: -.035em; opacity: .25; }
+
+  @container (max-width: 760px) {
+    .statement, .side { grid-column: 1 / -1; }
+    .side { justify-items: start; margin-top: 28px; }
+    .acts { justify-content: flex-start; }
+    .band { grid-template-columns: minmax(0, 1fr); }
+    .band > div { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding-inline: 0; }
+    .band > div + div { box-shadow: inset 0 1px 0 var(--tinta); }
+  }
+  @media (prefers-reduced-motion: reduce) { .sign, .cinta .run, .band .k.live::before { animation: none; } }
+</style>
+</head>
+<body>
+<div class="switch" role="toolbar" aria-label="Opciones de la maqueta">
+  <strong>Hero · maquetado final</strong>
+  <button type="button" data-set="v" data-val="a">A · Firma al header</button>
+  <button type="button" data-set="v" data-val="b">B · Nombre al header</button>
+  <button type="button" data-set="v" data-val="c">C · Nombre al header, la firma firma la frase</button>
+  <span class="sep"></span>
+  <button type="button" data-set="w" data-val="d">Escritorio</button>
+  <button type="button" data-set="w" data-val="m">Móvil 390</button>
+</div>
+
+<div class="info" id="info">
+  <div>
+    <h1>Qué falla hoy y qué arregla las tres</h1>
+    <ul>
+      <li><b>Dos anchos de filete.</b> El de la cabecera mide lo que el contenido; los de la banda van de borde a borde. Ahora todos miden lo mismo.</li>
+      <li><b>La frase está topada a 15ch.</b> Deja vacío ~45 % del ancho. Pasa a ocupar 9 de 12 columnas y las acciones llenan las 3 restantes, alineadas con la última línea.</li>
+      <li><b>Una columna entera para dos botones.</b> Sale de la banda: la banda queda en dos columnas gemelas (Ahora / Recorrido).</li>
+      <li><b>Cohesión de la banda.</b> Las dos columnas usan la misma etiqueta mono en una columna fija de 9rem, el mismo cuerpo y el mismo relleno. «Ahora» se distingue solo por el rombo rojo de las cintas (con pulso suave), no por una etiqueta distinta.</li>
+      <li><b>El rol a la derecha desaparece.</b> En A se lee como una frase con el nombre; en B y C vive en la cabecera junto al nombre.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <b>Lectura de la opción</b>
+    <p class="n na">A · La cabecera lleva la firma siempre (se acaba el truco de ocultarla). El hero abre con una línea: «Alejandro Olivares Escapa, desarrollador full-stack en León.» y después la frase. Es la más conservadora y la más legible para quien busca un nombre.</p>
+    <p class="n nb">B · La cabecera lleva el nombre en texto, con el rol en mono al lado (en móvil solo el nombre). El hero es solo firma + frase: el toque personal arriba y el mensaje debajo. El nombre siempre está a la vista, sin trucos de scroll.</p>
+    <p class="n nc">C · Igual que B, pero la firma va al final, a la derecha de la última línea, como quien firma lo que acaba de decir. Las acciones bajan bajo la frase. Es la más editorial y la que mejor reparte el peso. Mi recomendación.</p>
+  </div>
+</div>
+
+<div class="stage" id="stage" data-w="d">
+  <div class="page" id="page" data-v="c">
+    <div class="cinta" aria-hidden="true"><div class="run">
+      <span>Desarrollo full stack</span><span>León</span><span>Sistemas</span><span>Integraciones</span><span>IA aplicada</span><span>WMS en producción</span><span>Magento</span><span>Odoo</span><span>Android industrial</span>
+      <span>Desarrollo full stack</span><span>León</span><span>Sistemas</span><span>Integraciones</span><span>IA aplicada</span><span>WMS en producción</span><span>Magento</span><span>Odoo</span><span>Android industrial</span>
+    </div></div>
+    <div class="wrap">
+      <header class="bar">
+        <a class="brand brand-sign" href="#" aria-label="Inicio">Alejandro</a>
+        <a class="brand brand-name" href="#"><b>Alejandro Olivares Escapa</b><small>Desarrollador full-stack · León</small></a>
+        <nav class="nav"><a href="#">Proyectos</a><a href="#">Cómo trabajo</a><a href="#">Trayectoria</a><a href="#">Hablemos</a><span class="lang">es<i>/en</i></span><span class="burger"></span></nav>
+      </header>
+
+      <section class="hero-top">
+        <p class="byline">Alejandro Olivares Escapa<span>, desarrollador full-stack en León.</span></p>
+        <span class="sign sign-top" aria-hidden="true">Alejandro</span>
+        <p class="statement">Construyo sistemas, integraciones <em>e IA aplicada.</em></p>
+        <div class="side">
+          <span class="sign" aria-hidden="true">Alejandro</span>
+          <div class="acts acts-side">
+            <a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a>
+            <a class="link" href="#">Escríbeme</a>
+          </div>
+        </div>
+        <div class="acts acts-under">
+          <a class="btn" href="#">Ver proyectos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 5v7H5"/></svg></a>
+          <a class="link" href="#">Escríbeme</a>
+        </div>
+      </section>
+
+      <div class="band">
+        <div><p class="k live">ahora</p><p><strong>Creators Co.</strong> · Mantengo su WMS en producción, lo integro con Magento y Odoo y resuelvo sus incidencias en SQL Server.</p></div>
+        <div><p class="k">recorrido</p><p>Del ERP al frontend, y del frontend al almacén. Antes, tres años de hostelería pagándome los estudios.</p></div>
+      </div>
+      <p class="below" aria-hidden="true">Proyectos</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const page = document.getElementById("page"), stage = document.getElementById("stage"), info = document.getElementById("info");
+  const sync = () => document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.set === "v" ? page.dataset.v : stage.dataset.w) === b.dataset.val)));
+  document.querySelector(".switch").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.set === "v") { page.dataset.v = info.dataset.v = b.dataset.val; page.querySelectorAll(".sign").forEach(s => { s.style.animation = "none"; s.offsetWidth; s.style.animation = ""; }); }
+    else stage.dataset.w = b.dataset.val;
+    sync();
+  });
+  info.dataset.v = page.dataset.v; sync();
+</script>
+</body>
+</html>

@@ -60,3 +60,19 @@ Diagnóstico del hero actual (1440 × 900): 127 px muertos entre la etiqueta y e
 | 7 · Titular | Cabecera con nombre y rol; frase grande «Construyo sistemas, integraciones e IA aplicada.»; banda de tres columnas | La más editorial y rápida de leer; no depende de la imagen | Sin cara: menos cercana |
 
 Recomendación: **6 · Lámina** si se mantiene el retrato; **7 · Titular** si se retira. En ambos casos el hero pierde la firma (ya vive en el header) y la etiqueta superior, y habría que crear las claves nuevas en EN y ES. A medio plazo, una fotografía real en blanco y negro resolvería la duda del retrato mejor que cualquier composición.
+
+## Maquetado final del hero 7 (2026-12-10)
+
+Maqueta: [2026-12-10-hero-maquetado-final.html](2026-12-10-hero-maquetado-final.html).
+
+Fallos de la primera implementación: filetes de dos anchos (cabecera al ancho del contenido, banda de borde a borde), frase topada a 15ch que deja vacío ~45 % del ancho, una columna entera para dos botones, columnas de la banda con etiquetas distintas y rol flotando a la derecha del nombre.
+
+Base común: rejilla de 12 columnas; frase en 9 y acciones en las 3 restantes, alineadas con la última línea; todos los filetes al ancho de `.wrap`; banda de dos columnas gemelas con la misma etiqueta mono en una columna fija, y «ahora» marcado solo por el rombo rojo de las cintas.
+
+| Opción | Cabecera | Hero |
+| --- | --- | --- |
+| A | Firma, siempre visible | «Alejandro Olivares Escapa, desarrollador full-stack en León.» y la frase |
+| B | Nombre y rol en mono | Firma y la frase |
+| C | Nombre y rol en mono | La frase, firmada a la derecha de la última línea; acciones debajo |
+
+Recomendación: **C**. Las tres eliminan el mecanismo de ocultar la firma de la cabecera con el scroll.
