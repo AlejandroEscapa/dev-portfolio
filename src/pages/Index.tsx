@@ -46,7 +46,7 @@ const Index = () => {
               <p className="label hero-now">{t("experience.now")}</p>
               <p><strong>Creators Co.</strong> · {t("home.now")}</p>
             </div>
-            <div className="hero-note">
+            <div className="hero-note hero-path">
               <p className="label">{t("home.path_label")}</p>
               <p>{t("home.path")}</p>
             </div>
