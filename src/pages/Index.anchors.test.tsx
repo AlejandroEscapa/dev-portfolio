@@ -39,7 +39,9 @@ describe("home page navigation", () => {
     expect(hero).toHaveTextContent("Creators Co.");
     expect(hero).not.toHaveTextContent("Hoja 001");
     expect(screen.getByRole("heading", { level: 1, name: "Alejandro Olivares Escapa" })).toBeInTheDocument();
-    expect(hero.querySelector("h1.hero-sign")).toHaveTextContent("Alejandro Olivares Escapa");
+    expect(hero.querySelector(".hero-who")).toHaveTextContent("Alejandro Olivares Escapa Full-Stack Developer in León");
+    const tech = within(hero as HTMLElement).getByRole("list", { name: "Main technologies" });
+    expect(within(tech).getAllByRole("listitem").map(item => item.textContent)).toEqual(["Java", "Kotlin", "PHP", "SQL Server", "Claude"]);
     expect(within(hero as HTMLElement).getByRole("link", { name: "View projects" })).toHaveAttribute("href", "/#projects");
     expect(within(hero as HTMLElement).getByRole("link", { name: "Write to me" })).toHaveAttribute("href", "/#contact");
     expect(hero.querySelector("img")).toBeNull();

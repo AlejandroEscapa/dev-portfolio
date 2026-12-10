@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
-import type { FormEvent } from "react";
+import type { CSSProperties, FormEvent } from "react";
 import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
@@ -14,6 +14,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
+
+// Tecnologías principales del hero: nombre visible para lectores de pantalla y SVG de /public/icons.
+const heroTech = [["Java", "java"], ["Kotlin", "kotlin"], ["PHP", "php"], ["SQL Server", "sql-server"], ["Claude", "claude"]] as const;
 
 const Index = () => {
   const { t } = useLanguage();
@@ -35,13 +38,18 @@ const Index = () => {
     <main id="main" tabIndex={-1}>
       <section className="hero" id="home">
         <div className="wrap hero-top">
-          <h1 className="hero-sign">{t("home.identity")}</h1>
-          <div className="hero-main">
-            <p className="hero-statement">{t("home.statement")} <em>{t("home.statement_em")}</em></p>
-            <div className="hero-actions">
-              <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
-              <Link className="hero-write" to="/#contact">{t("home.write")}</Link>
+          <p className="hero-statement">{t("home.statement")} <em>{t("home.statement_em")}</em></p>
+          <div className="hero-line">
+            <div className="hero-who">
+              <h1>{t("home.identity")}</h1>{" "}
+              <p>{t("home.role_place")}</p>
             </div>
+            <ul className="hero-tech" aria-label={t("home.tech_label")}>
+              {heroTech.map(([name, icon]) => <li key={name} title={name}>
+                <span className="hero-tech-icon" data-icon={icon} style={{ "--icon": `url(/icons/${icon}.svg)` } as CSSProperties} aria-hidden="true" />
+                <span className="sr-only">{name}</span>
+              </li>)}
+            </ul>
           </div>
         </div>
         <div className="wrap">
@@ -50,9 +58,13 @@ const Index = () => {
               <p className="label hero-now">{t("experience.now")}</p>
               <p><strong>Creators Co.</strong> · {t("home.now")}</p>
             </div>
-            <div className="hero-note hero-path">
+            <div className="hero-note">
               <p className="label">{t("home.path_label")}</p>
               <p>{t("home.path")}</p>
+            </div>
+            <div className="hero-actions">
+              <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
+              <Link className="hero-write" to="/#contact">{t("home.write")}</Link>
             </div>
           </div>
         </div>
