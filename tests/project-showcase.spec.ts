@@ -45,10 +45,12 @@ for (const width of [1920, 1440, 1024, 768, 390, 320]) for (const lang of ["en",
         await expect(gallery.locator("img, video, button")).toHaveCount(0);
         await expect(gallery.locator(".project-media-empty")).toBeVisible();
       }
+      // 44 px de CSS: en escritorio el zoom del 90 % (src/index.css) los pinta a 39,6 px, como el zoom del navegador.
       for (const button of await gallery.getByRole("button").all()) {
         const rect = await button.boundingBox();
-        expect(Math.round(rect!.width * 100) / 100).toBeGreaterThanOrEqual(44);
-        expect(Math.round(rect!.height * 100) / 100).toBeGreaterThanOrEqual(44);
+        const [w, h] = await button.evaluate(e => [(e as HTMLElement).offsetWidth, (e as HTMLElement).offsetHeight]);
+        expect(w).toBeGreaterThanOrEqual(44);
+        expect(h).toBeGreaterThanOrEqual(44);
         expect(rect!.x).toBeGreaterThanOrEqual(0);
         expect(rect!.x + rect!.width).toBeLessThanOrEqual(width);
       }

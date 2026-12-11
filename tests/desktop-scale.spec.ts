@@ -2,7 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 const rootSize = (page: Page) => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
 
-for (const [width, size] of [[1920, 16], [1440, 14.4], [1025, 14.4], [1024, 16], [390, 16]] as const) {
+// Con el zoom del 90 % el clamp ve el ancho como lo vería el navegador con zoom (1440 px → 1600 px): 14,944 px.
+for (const [width, size] of [[1920, 16], [1440, 14.944], [1025, 14.4], [1024, 16], [390, 16]] as const) {
   test(`root size at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
@@ -19,7 +20,8 @@ test("desktop text and buttons keep their minimum sizes", async ({ page }) => {
       .filter(e => e.getClientRects().length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && !e.closest("svg"))
       .filter(e => parseFloat(getComputedStyle(e).fontSize) < 12).map(e => `${e.tagName}.${e.className}`));
     expect(small, route).toEqual([]);
-    const buttons = await page.locator("a.button:visible, button.button:visible").evaluateAll(b => b.map(x => x.getBoundingClientRect()).map(r => Math.min(r.width, r.height)));
+    // Tamaño en px de CSS: el zoom del 90 % de escritorio (src/index.css) los pinta un 10 % más pequeños.
+    const buttons = await page.locator("a.button:visible, button.button:visible").evaluateAll(b => b.map(x => Math.min(x.offsetWidth, x.offsetHeight)));
     for (const side of buttons) expect(Math.round(side * 100) / 100, route).toBeGreaterThanOrEqual(44);
   }
 });
@@ -33,6 +35,19 @@ test("visitor text size still applies", async ({ page }) => {
     expect(await rootSize(page)).toBe(32);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(1440);
   }
+});
+
+test("desktop is zoomed to 90 % and the hero still fills the screen", async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [1920, 1080], [1280, 720]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).zoom)).toBe("0.9");
+    const bottom = await page.locator(".hero").evaluate(e => e.getBoundingClientRect().bottom);
+    expect(bottom, `${width}×${height}`).toBeGreaterThanOrEqual(height - 1);
+  }
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.goto("/");
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).zoom)).toBe("1");
 });
 
 test("the scale is relative to the browser font size", async ({ page }) => {
