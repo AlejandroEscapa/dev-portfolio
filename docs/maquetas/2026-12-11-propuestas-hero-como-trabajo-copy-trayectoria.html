@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Propuestas portfolio Hoja 001</title>
-<meta name="claude:search" content="Maqueta interactiva con propuestas de diseño para un portfolio editorial de papel y tinta: seis alternativas de hero, cinco de la sección Cómo trabajo, una revisión del copy con cambios aceptables uno a uno y una ficha de trayectoria ampliada. Se cambia entre opciones con botones y se compara con el estado actual.">
+<meta name="claude:search" content="Maqueta interactiva con propuestas de diseño para un portfolio editorial de papel y tinta: ocho alternativas de hero, cinco de la sección Cómo trabajo, una revisión del copy con cambios aceptables uno a uno y una ficha de trayectoria ampliada. Se cambia entre opciones con botones y se compara con el estado actual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Grenze+Gotisch:wght@600&family=Mrs+Saint+Delafield&display=swap">
 <style>
@@ -96,6 +96,23 @@ section.view[hidden]{display:none}
 .ic6 li[data-k=sql-server]{width:max(28px,3cqw);height:max(28px,3cqw);margin-block:-.4cqw}
 @container (max-width:560px){.h6-name{font-size:11cqw}.h6-st{font-size:6cqw}.ic6{padding-left:0;box-shadow:none;flex-basis:100%}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.h7-name{font:250 10.6cqw/.88 var(--d);letter-spacing:-.055em}
+.h7-name span{display:block}
+.h7-ln{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.6cqw 3cqw;margin-top:3cqw;padding-top:2cqw;box-shadow:inset 0 1px 0 var(--ink)}
+.h7-ln .r{font:350 max(16px,2.3cqw)/1.1 var(--d);letter-spacing:-.03em}
+.h7-ln .r em{font-style:normal;color:var(--mute)}
+.h7-ln .ic6,.h8 .ic6{padding:0;box-shadow:none;gap:1cqw 2.2cqw}
+.h7-ln .ic6 li{width:max(22px,2.6cqw);height:max(22px,2.6cqw)}
+.h7-ln .ic6 li[data-k=sql-server]{width:max(30px,3.5cqw);height:max(30px,3.5cqw)}
+.h8{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2cqw 4cqw}
+.h8 .h7-name{grid-column:1/-1}
+.h8 .h7-name .l2{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw 4cqw;flex-wrap:wrap}
+.h8-side{display:grid;gap:2cqw;line-height:1.3;justify-items:end;padding-bottom:1.4cqw;text-align:right;letter-spacing:0}
+.h8-side .r{font:500 max(11px,1.05cqw)/1.35 var(--mo);color:var(--mute)}
+.h8-side .r b{display:block;font:400 max(15px,2.2cqw)/1.1 var(--d);letter-spacing:-.03em;color:var(--ink);margin-bottom:.8cqw}
+.h8-side .ic6{margin-top:1cqw}
+.h8-rule{height:1px;background:var(--ink);margin-top:2.6cqw}
+@container (max-width:560px){.h7-name{font-size:13.5cqw}.h7-ln{justify-content:flex-start}.h8 .h7-name .l2{display:block}.h8-side{justify-items:start;text-align:left;margin-top:4cqw;padding-bottom:0}.h8-rule{display:none}}
 /* H1 nombre titular */
 .h1-name{font:250 10.4cqw/.9 var(--d);letter-spacing:-.05em}
 .h1-name span{display:block;color:var(--ink)}
@@ -327,7 +344,7 @@ section.view[hidden]{display:none}
 <section class="view w" id="v-hero" data-view="hero">
   <div class="intro">
     <h2>Que lo primero que se lea sea tu nombre</h2>
-    <p>Hoy el orden de lectura es: frase gigante → iconos → banda roja → y, en cuarto lugar, el nombre a 2 rem. Las seis alternativas invierten esa jerarquía sin salir de Hoja 001. Las cinco primeras sacan los logos del hero (pasan a «Cómo trabajo»); la VI los conserva, ya por debajo del nombre.</p>
+    <p>Hoy el orden de lectura es: frase gigante → iconos → banda roja → y, en cuarto lugar, el nombre a 2 rem. Las ocho alternativas invierten esa jerarquía sin salir de Hoja 001. Las cinco primeras sacan los logos del hero; VI, VII y VIII los conservan por debajo del nombre, y VII y VIII quitan además el eslogan.</p>
   </div>
   <div class="opts" role="group" aria-label="Alternativas de hero" id="hero-opts"></div>
   <div class="frame" id="hero-frame"></div>
@@ -398,10 +415,14 @@ const heroes = [
    notes:[["Qué cambia","El hero es una ficha rellenada","<p>Filas con etiqueta mono y valor grande, como la hoja de contactos de proyectos pero para ti. El nombre es la fila más alta. «Nº 001» en gótica cierra la idea de «Hoja 001».</p>"],["Por qué encaja","Es el concepto de la web llevado al hero","<p>Hoja de contactos → hoja de registro. Sustituye a la banda en tercios: «Ahora» y el stack pasan a filas.</p>"],["Riesgo","Más formulario que cartel","<p>Menos impacto emocional. A cambio es la más escaneable: un recruiter lo tiene todo en 5 segundos.</p>"]]},
   {id:"h4", label:"Cabecera de periódico", html:() => `${cinta()}${nav(false)}<div class="mast"><div class="mast-meta"><span>Hoja Nº 001</span><span>León · España</span><span>Desarrollo full stack</span></div><div class="mast-name"><span class="sg" aria-hidden="true">Alejandro</span><span class="gt">Olivares Escapa</span></div><div class="mast-rule"></div><div class="mast-dl"><span>PHP · Laravel</span><span>SQL Server</span><span>Angular</span><span>Android</span><span>IA aplicada</span></div><div class="mast-body"><p class="mast-lead">Construyo y mantengo sistemas en producción, con IA aplicada.</p><div><span class="lab">Ahora</span><p><b>Creators Co.</b> · WMS en producción con Laravel, SQL Server, Magento, Odoo y Android.</p></div><div class="acts"><span class="btn">Ver proyectos ↘</span><span class="ul">Escríbeme</span></div></div></div>`,
    notes:[["Qué cambia","Tu apellido como cabecera","<p>«Olivares Escapa» en Grenze Gotisch a todo el ancho, con «Alejandro» firmado encima. Doble filete, línea de fecha con el stack y la frase como titular de portada.</p>"],["Por qué es rompedora","Nadie lo confunde con otro portfolio","<p>La gótica ya está en la cinta y en los numerales: aquí se convierte en tu marca. Tipografía + firma = identidad, sin foto.</p>"],["Riesgo","Mucha personalidad","<p>Puede leerse como pose si el resto no acompaña. Recomendable solo si te ves en ella; en móvil el apellido baja a dos líneas.</p>"]]},
-  {id:"h5", label:"Frase con sujeto", rec:true, html:() => `${cinta()}${nav()}<div class="mh"><div class="mh-top"><h3 class="h5"><b>Alejandro Olivares Escapa</b> construye y mantiene sistemas en producción, con IA aplicada.</h3><p class="h5-ln"><b>Desarrollador full stack</b><span>León</span><span>PHP · Laravel · SQL Server · Angular · Android</span></p></div>${band()}</div>`,
-   notes:[["Qué cambia","El nombre es el sujeto de la frase","<p>La frase grande se queda, pero empieza por ti y en tinta; el resto, en gris. Se lee «Alejandro Olivares Escapa construye…»: imposible saltarse el nombre. El stack pasa a texto mono.</p>"],["Por qué la recomiendo","Mantiene lo que te flipa","<p>Conserva la escala y el ritmo actuales (es casi el mismo CSS) y resuelve exactamente tu queja. Variante en primera persona: «Soy Alejandro Olivares Escapa. Construyo…».</p>"],["Riesgo","Tercera persona","<p>Algunos la sienten distante; por eso existe la variante en primera persona. En inglés: «Alejandro Olivares Escapa builds and maintains production systems, with applied AI.»</p>"]]},
+  {id:"h5", label:"Frase con sujeto", html:() => `${cinta()}${nav()}<div class="mh"><div class="mh-top"><h3 class="h5"><b>Alejandro Olivares Escapa</b> construye y mantiene sistemas en producción, con IA aplicada.</h3><p class="h5-ln"><b>Desarrollador full stack</b><span>León</span><span>PHP · Laravel · SQL Server · Angular · Android</span></p></div>${band()}</div>`,
+   notes:[["Qué cambia","El nombre es el sujeto de la frase","<p>La frase grande se queda, pero empieza por ti y en tinta; el resto, en gris. Se lee «Alejandro Olivares Escapa construye…»: imposible saltarse el nombre. El stack pasa a texto mono.</p>"],["Por qué funciona","Mantiene lo que te flipa","<p>Conserva la escala y el ritmo actuales (es casi el mismo CSS) y resuelve exactamente tu queja. Variante en primera persona: «Soy Alejandro Olivares Escapa. Construyo…».</p>"],["Riesgo","Tercera persona","<p>Algunos la sienten distante; por eso existe la variante en primera persona. En inglés: «Alejandro Olivares Escapa builds and maintains production systems, with applied AI.»</p>"]]},
   {id:"h6", label:"Actual invertido", html:() => `${cinta()}${nav()}<div class="mh"><div class="mh-top"><h3 class="h6-name">Alejandro Olivares Escapa</h3><div class="h6-ln"><p class="h6-st">Construyo sistemas, integraciones <em>e IA aplicada.</em></p><span class="r">Desarrollador full stack en León</span><ul class="ic6" aria-label="Tecnologías principales">${[["PHP","php"],["Laravel","laravel"],["SQL Server","sql-server"],["Angular","angular"],["Kotlin","kotlin"],["Claude","claude"]].map(([n,k]) => `<li data-k="${k}" title="${n}" style="--i:url('${ICONS[k]}')"><span class="sr-only">${n}</span></li>`).join("")}</ul></div></div>${band()}</div>`,
    notes:[["Qué cambia","La misma pieza, al revés","<p>El nombre sube al sitio de la frase, en el mismo peso ligero y a casi la misma escala; debajo del filete va el eslogan en una línea propia y, bajo él, el puesto y los logos SVG reales separados por el filete suave de hoy.</p>"],["Por qué funciona","Cero rediseño, toda la jerarquía","<p>Es tu hero actual con dos bloques intercambiados: mismo CSS, misma banda, mismos iconos pintados con máscara. El nombre pasa de cuarto a primero sin perder lo que te gusta.</p>"],["Mi criterio en los logos","PHP · Laravel · SQL Server · Angular · Kotlin · Claude","<p>Quito Java (EGO: formación, no producción) y entran Laravel y Angular, que son tu trabajo real. El eslogan se queda tal cual para que compares solo el orden; el pulido de copy está en la pestaña III.</p>"]]},
+  {id:"h7", label:"I sin eslogan", rec:true, html:() => `${cinta()}${nav()}<div class="mh"><div class="mh-top"><h3 class="h7-name"><span>Alejandro</span><span>Olivares Escapa</span></h3><div class="h7-ln"><p class="r">Desarrollador full stack · <em>IA aplicada · León</em></p><ul class="ic6" aria-label="Tecnologías principales">${[["Laravel","laravel"],["SQL Server","sql-server"],["Kotlin","kotlin"],["Claude","claude"]].map(([n,k]) => `<li data-k="${k}" title="${n}" style="--i:url('${ICONS[k]}')"><span class="sr-only">${n}</span></li>`).join("")}</ul></div></div>${band()}</div>`,
+   notes:[["Qué cambia","Nombre, puesto y cuatro logos","<p>La opción I sin la frase: el nombre crece hasta llenar su hueco (10,6 cqw, dos líneas) y bajo el filete queda una sola línea, el puesto a la izquierda y cuatro logos a la derecha, alineados a los extremos.</p>"],["Por qué la recomiendo ahora","Lo más sobrio y lo más tuyo","<p>Nada que suene a eslogan: nombre, oficio y herramientas. «IA aplicada» sobrevive en el puesto, en gris, para no perder el diferencial. La banda «Ahora» cuenta lo concreto.</p>"],["Mi criterio en los logos","Laravel · SQL Server · Kotlin · Claude","<p>Uno por capa: backend, datos, móvil e IA. Con cuatro se leen como firma, no como inventario; Angular y PHP siguen en la cinta y en «Cómo trabajo».</p>"]]},
+  {id:"h8", label:"I con pie lateral", html:() => `${cinta()}${nav()}<div class="mh"><div class="mh-top"><div class="h8"><h3 class="h7-name"><span>Alejandro</span><span class="l2"><span>Olivares Escapa</span><span class="h8-side"><span class="r"><b>Desarrollador full stack</b>IA aplicada · León</span><ul class="ic6" aria-label="Tecnologías principales">${[["Laravel","laravel"],["SQL Server","sql-server"],["Kotlin","kotlin"],["Claude","claude"]].map(([n,k]) => `<li data-k="${k}" title="${n}" style="--i:url('${ICONS[k]}')"><span class="sr-only">${n}</span></li>`).join("")}</ul></span></span></h3></div><div class="h8-rule"></div></div>${band()}</div>`,
+   notes:[["Qué cambia","El puesto se cuelga del apellido","<p>Sin línea propia: el puesto y los logos se alinean a la derecha, a la altura de la base de «Olivares Escapa», como el pie de una lámina. El filete pasa por debajo de todo.</p>"],["Por qué","Un solo bloque","<p>El nombre y sus datos forman una pieza compacta y deja más aire alrededor. Recuerda a la cabecera de una ficha técnica o al pie de un grabado.</p>"],["Riesgo","Compite con el apellido","<p>En pantallas medianas el pie roba anchura al apellido; en móvil baja debajo y se convierte en la opción VII. Ojo: el puesto y los logos quedan dentro del <code>h1</code> en la maqueta; en la web irían fuera.</p>"]]},
 ];
 
 const como = [
@@ -436,7 +457,7 @@ const steps = [
 /* ── render genérico de opciones ── */
 function setupOptions(list, optsSel, frameSel, notesSel, key, after) {
   const opts = $(optsSel), frame = $(frameSel), notes = $(notesSel);
-  opts.innerHTML = list.map((o,i) => `<button type="button" data-id="${o.id}">${i ? `<i>${["","I","II","III","IV","V","VI"][i]}</i>` : ""}${o.label}${o.rec ? '<span class="rec" title="Recomendada"></span>' : ""}</button>`).join("");
+  opts.innerHTML = list.map((o,i) => `<button type="button" data-id="${o.id}">${i ? `<i>${["","I","II","III","IV","V","VI","VII","VIII"][i]}</i>` : ""}${o.label}${o.rec ? '<span class="rec" title="Recomendada"></span>' : ""}</button>`).join("");
   const show = id => {
     const o = list.find(x => x.id === id) || list[0];
     for (const b of opts.children) b.setAttribute("aria-pressed", b.dataset.id === o.id);
