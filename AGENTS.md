@@ -91,8 +91,8 @@ portfolio owner asks to change that configuration.
   (mobile, personal, AI). Preserve catalog and keyboard order, filters, and the layout down to 320px.
 - Three decorative cintas (`Cinta`, `aria-hidden`) run under the top bar, before «Cómo trabajo» and in the footer; they
   stop under `prefers-reduced-motion`.
-- «Cómo trabajo» is a static 2×2 grid of four equal cells, not interactive. «Cómo uso la IA» is a dark block with three
-  steps and three method pieces; it does not link to project cases.
+- «Cómo trabajo» is a static 2×2 grid of four equal, unnumbered cells, not interactive. «Cómo uso la IA» is a dark block with three
+  steps (numbered 01–03 in mono) and three method pieces; it does not link to project cases.
 - Experience («Trayectoria») is a period map: a vertical time scale (16 px/month, 2018 → now) with three lanes
   (development, before software, education). The pure placement logic (`month`, `placeSpans`) lives in
   `src/lib/period-map.ts`; `src/components/Experience.tsx` passes it 16 px/month, a 2 px gap and the axis

@@ -19,7 +19,7 @@ describe("AI workflow", () => {
     const { container } = renderWorkflow();
     const steps = within(container.querySelector("ol")!).getAllByRole("listitem");
     expect(steps).toHaveLength(3);
-    expect(steps.map(s => s.querySelector(".numeral")!.textContent)).toEqual(["I", "II", "III"]);
+    expect(steps.map(s => s.querySelector(".numeral")!.textContent)).toEqual(["01", "02", "03"]);
     expect(steps.map(s => s.querySelector(".numeral")!.getAttribute("aria-hidden"))).toEqual(["true", "true", "true"]);
     expect(within(container.querySelector("ol")!).getAllByRole("heading").map(h => h.textContent))
       .toEqual(["Think and specify", "Implement in phases", "Manual review"]);

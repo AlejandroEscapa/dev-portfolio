@@ -2,7 +2,8 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const flow = ["plan", "build", "review"] as const;
 const methods = ["skills", "mcp", "docs"] as const;
-const NUMERALS = ["I", "II", "III"];
+// Paso del flujo en cifras de dos dígitos y en mono, como las etiquetas del método: la gótica queda para Nº, años y cinta.
+const STEP = ["01", "02", "03"];
 
 /** Bloque oscuro de normas: flujo de trabajo, método y firma. Sin chatbot ni demo. */
 export function AiWorkflow() {
@@ -12,7 +13,7 @@ export function AiWorkflow() {
       <h2 className="section-title">{t("ai_workflow.title")}</h2>
       <ol className="rules-flow">
         {flow.map((key, index) => <li key={key}>
-          <span className="numeral" aria-hidden="true">{NUMERALS[index]}</span>
+          <span className="numeral" aria-hidden="true">{STEP[index]}</span>
           <h3>{t(`ai_flow.${key}.title`)}</h3>
           <p>{t(`ai_flow.${key}.desc`)}</p>
         </li>)}

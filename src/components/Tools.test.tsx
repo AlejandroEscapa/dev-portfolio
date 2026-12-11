@@ -4,21 +4,21 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { Tools } from "./Tools";
 
 const expected = [
-  { title: "Mobile", numeral: "I", work: ["Kotlin", "Android", "Jetpack Compose"], projects: ["Swift", "SwiftUI", "Firebase"] },
-  { title: "Frontend", numeral: "II", work: ["Angular", "TypeScript", "RxJS"], projects: ["React", "Next.js", "Tailwind CSS"] },
-  { title: "Backend & data", numeral: "III", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite", "Supabase"] },
-  { title: "Applied AI", numeral: "IV", work: ["Cursor", "Gemini", "MCP"], projects: ["Claude Code", "Ollama", "CodeGraph"] },
+  { title: "Mobile", work: ["Kotlin", "Android", "Jetpack Compose"], projects: ["Swift", "SwiftUI", "Firebase"] },
+  { title: "Frontend", work: ["Angular", "TypeScript", "RxJS"], projects: ["React", "Next.js", "Tailwind CSS"] },
+  { title: "Backend & data", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite", "Supabase"] },
+  { title: "Applied AI", work: ["Cursor", "Gemini", "MCP"], projects: ["Claude Code", "Ollama", "CodeGraph"] },
 ];
 
 describe("tools cells", () => {
-  it("renders four static cells in order with numerals I-IV", () => {
+  it("renders four static cells in order without numerals", () => {
     render(<LanguageProvider><Tools /></LanguageProvider>);
     const cells = screen.getAllByRole("article");
     expect(cells).toHaveLength(4);
     cells.forEach((cell, index) => {
       const heading = within(cell).getByRole("heading", { level: 3 });
       expect(heading).toHaveTextContent(expected[index].title);
-      expect(heading).toHaveTextContent(expected[index].numeral);
+      expect(heading).toHaveTextContent(new RegExp(`^${expected[index].title}$`));
     });
   });
 
