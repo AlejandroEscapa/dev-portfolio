@@ -271,7 +271,7 @@ test("reduced motion stops the cintas and keeps the experience readable", async 
   const runs = page.locator(".cinta .run");
   expect(await runs.count()).toBeGreaterThanOrEqual(3);
   for (const run of await runs.all()) expect(await run.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
-  await expect(page.locator("#experience .rec-map button")).toHaveCount(9);
+  await expect(page.locator("#experience .rec-map .rec-block")).toHaveCount(9);
 });
 
 test("Back preserves manual scrolling after arriving at a home anchor", async ({ page }) => {
@@ -330,7 +330,7 @@ for (const [route, role] of [["/", "Warehouse worker"], ["/es", "Mozo de almacé
   test(`experience remains readable on a narrow screen (${route})`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(`${route}#experience`);
-    const blocks = page.locator("#experience .rec-map button");
+    const blocks = page.locator("#experience .rec-map .rec-block");
     await expect(blocks).toHaveCount(9);
     const cut = await page.locator("#experience .rec-map").evaluate(root => {
       const words: string[] = [];
@@ -355,7 +355,7 @@ for (const [route, role] of [["/", "Warehouse worker"], ["/es", "Mozo de almacé
 test("selecting trayectoria blocks on mobile keeps the clicked block in place", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/es#experience");
-  const blocks = page.locator("#experience .rec-map button");
+  const blocks = page.locator("#experience .rec-map .rec-block");
   await expect(blocks).toHaveCount(9);
   await blocks.nth(4).evaluate(element => element.scrollIntoView({ block: "center" }));
   for (const index of [4, 1, 6, 2, 8, 0, 5]) {
@@ -373,7 +373,7 @@ test("selecting trayectoria blocks on mobile keeps the clicked block in place", 
 test("trayectoria detail stays on screen while choosing blocks far down the map on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/es#experience");
-  const hilton = page.locator("#experience .rec-map button", { hasText: "Hilton Foods" });
+  const hilton = page.locator("#experience .rec-map .rec-block", { hasText: "Hilton Foods" });
   await hilton.click();
   const detail = page.locator("#experience-detail");
   await expect(detail).toContainText("Mozo de almacén");
@@ -385,7 +385,7 @@ test("trayectoria detail stays on screen while choosing blocks far down the map 
 test("keyboard focus on trayectoria blocks is not hidden under the sticky detail on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/es#experience");
-  const blocks = page.locator("#experience .rec-map button");
+  const blocks = page.locator("#experience .rec-map .rec-block");
   await blocks.first().focus();
   for (let index = 0; index < 9; index++) {
     if (index) await page.keyboard.press("Tab");
@@ -463,7 +463,7 @@ test("Hoja 001 grids stay even at 1440px: four equal cells and trayectoria block
   const cells = await page.locator("#stack article.cell").evaluateAll(items => items.map(item => item.getBoundingClientRect().height));
   expect(cells).toHaveLength(4);
   for (const height of cells) expect(Math.abs(height - cells[0])).toBeLessThanOrEqual(1);
-  const blocks = await page.locator("#experience .rec-map button").evaluateAll(items => items.map(item => {
+  const blocks = await page.locator("#experience .rec-map .rec-block").evaluateAll(items => items.map(item => {
     const rect = item.getBoundingClientRect();
     const lane = document.querySelector(`#experience .rec-lane[data-lane="${item.getAttribute("data-lane")}"]`)!.getBoundingClientRect();
     return { lane: item.getAttribute("data-lane"), name: item.textContent, top: rect.top, bottom: rect.bottom, fits: [...item.children].every(child => child.getBoundingClientRect().bottom <= rect.bottom - 1), inLane: Math.abs(rect.left - lane.left) <= 1 && Math.abs(rect.right - lane.right) <= 1 };

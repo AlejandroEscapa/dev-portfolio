@@ -15,8 +15,9 @@ import { Education } from "@/components/Education";
 import { portfolioConfig } from "@/lib/config";
 import { contactMailto } from "@/lib/contact-mailto";
 
-// Tecnologías principales del hero: nombre visible para lectores de pantalla y SVG de /public/icons.
-const heroTech = [["Java", "java"], ["Kotlin", "kotlin"], ["PHP", "php"], ["SQL Server", "sql-server"], ["Claude", "claude"]] as const;
+// Tecnologías principales del hero, una por frente: backend, Android, iOS (logo de Swift) e IA. Nombre para lectores
+// de pantalla y SVG de /public/icons.
+const heroTech = [["PHP", "php"], ["Android", "android"], ["iOS", "swift"], ["Claude", "claude"]] as const;
 
 const Index = () => {
   const { t } = useLanguage();
@@ -38,12 +39,9 @@ const Index = () => {
     <main id="main" tabIndex={-1}>
       <section className="hero" id="home">
         <div className="wrap hero-top">
-          <p className="hero-statement">{t("home.statement")} <em>{t("home.statement_em")}</em></p>
+          <h1 className="hero-name"><span>Alejandro</span>{" "}<span>Olivares Escapa</span></h1>
           <div className="hero-line">
-            <div className="hero-who">
-              <h1>{t("home.identity")}</h1>{" "}
-              <p>{t("home.role_place")}</p>
-            </div>
+            <p className="hero-role">{t("home.role")} · <em>{t("home.role_ai")} · {t("home.place")}</em></p>
             <ul className="hero-tech" aria-label={t("home.tech_label")}>
               {heroTech.map(([name, icon]) => <li key={name} title={name}>
                 <span className="hero-tech-icon" data-icon={icon} style={{ "--icon": `url(/icons/${icon}.svg)` } as CSSProperties} aria-hidden="true" />

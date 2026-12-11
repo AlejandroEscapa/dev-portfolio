@@ -101,8 +101,17 @@ portfolio owner asks to change that configuration.
   detail panel starts on Creators Co. with the «ahora» badge; it is sticky on the right and sits above the map up to
   860 px, where it stays stuck under the top bar while the map scrolls (blocks get a `scroll-margin-top` equal to its
   height so keyboard focus is never hidden) and selecting a block keeps it in place on screen. Block periods are hidden up to 540 px.
+  The panel shows period and duration (the current job counts up to today), role, place and mode (or institution and
+  hours), a summary, the verified achievements (`point_N` keys), the Creators Co. figures (44 and 12, approved by the
+  owner on 11/12/2026) and technologies. Up to 860 px the achievements fold behind a «Ver detalle» toggle that resets on
+  each selection; open, the panel stops being sticky. Creators Co. shows no mode: it is unconfirmed and the internship
+  modality stays out of public copy.
 - Education and Certifications are two sections, each with its own `h2`. Every certification links to «Ver credencial»
   except BIG School, which has no verified URL: it shows the unavailable state until the owner provides one.
+- Hero (option IX of `docs/maquetas/2026-12-11-propuestas-hero-como-trabajo-copy-trayectoria.html`): no slogan. The
+  `h1` is the name in two lines as the headline; after a 1 px rule, one line with `home.role` · «Desarrollo asistido
+  con IA» · León on the left and four ink-masked SVGs (PHP, Android, iOS with the Swift logo, Claude) on the right.
+  Then the band in thirds (Ahora / Recorrido / actions).
 - The language is switched with the text «es / en», without flags. Section titles are only the `h2`, with no copy beside them.
 - Project detail back navigation depends on its origin; preserve the direct-link
   fallback to the archive and the scroll restoration in `RouteScroll`.
