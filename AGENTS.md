@@ -89,10 +89,13 @@ portfolio owner asks to change that configuration.
   the columns left in the last row (a full row when the sheet is complete); it turns ink on hover and focus. It is only
   shown without a platform filter, which stays in the URL (`?platform=`); `/projects` shows one sheet per group
   (mobile, personal, AI). Preserve catalog and keyboard order, filters, and the layout down to 320px.
-- Three decorative cintas (`Cinta`, `aria-hidden`) run under the top bar, before «Cómo trabajo» and in the footer; they
+- Three decorative cintas (`Cinta`, `aria-hidden`) run under the top bar, before «Mi stack» and in the footer; they
   stop under `prefers-reduced-motion`.
-- «Cómo trabajo» is a static 2×2 grid of four equal cells, not interactive. «Cómo uso la IA» is a dark block with three
-  steps and three method pieces; it does not link to project cases.
+- «Mi stack» (`Tools`, anchor `#stack`) is a static, unnumbered sheet of five rows (backend, databases, frontend, native
+  mobile, tools), each an `h3` and a list of up to five equal cells with an ink-masked logo centred over the name and
+  where it was used. Work tools (production and internships) come first in ink, project tools after in grey; the rest of
+  a short row is one blank, without inner rules. Three columns below 760 px. Approved by the owner on 11/12/2026. «Cómo uso la IA» is a dark block with three
+  steps (numbered 01–03 in mono) and three method pieces; it does not link to project cases.
 - Experience («Trayectoria») is a period map: a vertical time scale (16 px/month, 2018 → now) with three lanes
   (development, before software, education). The pure placement logic (`month`, `placeSpans`) lives in
   `src/lib/period-map.ts`; `src/components/Experience.tsx` passes it 16 px/month, a 2 px gap and the axis
@@ -101,8 +104,17 @@ portfolio owner asks to change that configuration.
   detail panel starts on Creators Co. with the «ahora» badge; it is sticky on the right and sits above the map up to
   860 px, where it stays stuck under the top bar while the map scrolls (blocks get a `scroll-margin-top` equal to its
   height so keyboard focus is never hidden) and selecting a block keeps it in place on screen. Block periods are hidden up to 540 px.
+  The panel shows period and duration (the current job counts up to today), role, place and mode (or institution and
+  hours), a summary, the verified achievements (`point_N` keys), the Creators Co. figures (44 and 12, approved by the
+  owner on 11/12/2026) and technologies. Up to 860 px the achievements fold behind a «Ver detalle» toggle that resets on
+  each selection; open, the panel stops being sticky. Creators Co. shows no mode: it is unconfirmed and the internship
+  modality stays out of public copy.
 - Education and Certifications are two sections, each with its own `h2`. Every certification links to «Ver credencial»
   except BIG School, which has no verified URL: it shows the unavailable state until the owner provides one.
+- Hero (option IX of `docs/maquetas/2026-12-11-propuestas-hero-como-trabajo-copy-trayectoria.html`): no slogan. The
+  `h1` is the name in two lines as the headline; after a 1 px rule, one line with `home.role` · «Desarrollo asistido
+  con IA» · León on the left and four ink-masked SVGs (PHP, Android, iOS with the Swift logo, Claude) on the right.
+  Then the band in thirds (Ahora / Recorrido / actions).
 - The language is switched with the text «es / en», without flags. Section titles are only the `h2`, with no copy beside them.
 - Project detail back navigation depends on its origin; preserve the direct-link
   fallback to the archive and the scroll restoration in `RouteScroll`.
