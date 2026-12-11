@@ -457,11 +457,11 @@ test.describe("spanish routes", () => {
   });
 });
 
-test("Hoja 001 grids stay even at 1440px: four equal cells and trayectoria blocks follow the axis without overlapping or overflowing", async ({ page }) => {
+test("Hoja 001 grids stay even at 1440px: equal stack cells and trayectoria blocks follow the axis without overlapping or overflowing", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/es");
-  const cells = await page.locator("#stack article.cell").evaluateAll(items => items.map(item => item.getBoundingClientRect().height));
-  expect(cells).toHaveLength(4);
+  const cells = await page.locator("#stack .stack-row li").evaluateAll(items => items.map(item => item.getBoundingClientRect().height));
+  expect(cells).toHaveLength(18);
   for (const height of cells) expect(Math.abs(height - cells[0])).toBeLessThanOrEqual(1);
   const blocks = await page.locator("#experience .rec-map .rec-block").evaluateAll(items => items.map(item => {
     const rect = item.getBoundingClientRect();

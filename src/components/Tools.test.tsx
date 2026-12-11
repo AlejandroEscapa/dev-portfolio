@@ -4,43 +4,34 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { Tools } from "./Tools";
 
 const expected = [
-  { title: "Mobile", work: ["Kotlin", "Android", "Jetpack Compose"], projects: ["Swift", "SwiftUI", "Firebase"] },
-  { title: "Frontend", work: ["Angular", "TypeScript", "RxJS"], projects: ["React", "Next.js", "Tailwind CSS"] },
-  { title: "Backend & data", work: ["PHP", "Laravel", "SQL Server"], projects: ["Python", "SQLite", "Supabase"] },
-  { title: "Applied AI", work: ["Cursor", "Gemini", "MCP"], projects: ["Claude Code", "Ollama", "CodeGraph"] },
+  { title: "Backend", work: ["PHP", "Laravel"], projects: ["Python"] },
+  { title: "Databases", work: ["SQL Server", "MySQL"], projects: [] },
+  { title: "Frontend", work: ["Angular", "TypeScript"], projects: ["Tailwind CSS"] },
+  { title: "Native mobile", work: ["Android", "Kotlin", "Java"], projects: ["Jetpack Compose", "Swift · SwiftUI"] },
+  { title: "Tools", work: ["Claude Code", "Cursor", "MCP", "Git"], projects: ["GitHub"] },
 ];
 
-describe("tools cells", () => {
-  it("renders four static cells in order without numerals", () => {
+describe("my stack", () => {
+  it("renders one row per area, in order, with no numerals", () => {
     render(<LanguageProvider><Tools /></LanguageProvider>);
-    const cells = screen.getAllByRole("article");
-    expect(cells).toHaveLength(4);
-    cells.forEach((cell, index) => {
-      const heading = within(cell).getByRole("heading", { level: 3 });
-      expect(heading).toHaveTextContent(expected[index].title);
-      expect(heading).toHaveTextContent(new RegExp(`^${expected[index].title}$`));
-    });
+    expect(screen.getAllByRole("heading", { level: 3 }).map(h => h.textContent)).toEqual(expected.map(row => row.title));
   });
 
-  it("lists exactly three work and three project tools", () => {
-    render(<LanguageProvider><Tools /></LanguageProvider>);
-    screen.getAllByRole("article").forEach((cell, index) => {
-      const lists = within(cell).getAllByRole("list");
-      expect(lists).toHaveLength(2);
-      const [work, projects] = lists;
-      expect(work).toHaveAccessibleName("at work");
-      expect(projects).toHaveAccessibleName("in projects");
-      const names = (list: HTMLElement) => within(list).getAllByRole("listitem").map(item => item.textContent);
-      expect(names(work)).toEqual(expected[index].work);
-      expect(names(projects)).toEqual(expected[index].projects);
-      expect(names(work)).toHaveLength(3);
-      expect(names(projects)).toHaveLength(3);
-    });
-  });
-
-  it("has no buttons and no expandable state", () => {
+  it("lists work tools first and project tools after, with icons hidden from assistive tech", () => {
     const { container } = render(<LanguageProvider><Tools /></LanguageProvider>);
-    expect(screen.queryAllByRole("button")).toHaveLength(0);
-    expect(container.querySelector("[aria-expanded]")).toBeNull();
+    expected.forEach(row => {
+      const list = screen.getByRole("list", { name: row.title });
+      const items = within(list).getAllByRole("listitem");
+      expect(items.map(item => item.querySelector("b")!.textContent)).toEqual([...row.work, ...row.projects]);
+      expect(items.map(item => item.getAttribute("data-context") === "projects")).toEqual([...row.work.map(() => false), ...row.projects.map(() => true)]);
+      expect(items.length).toBeLessThanOrEqual(5);
+    });
+    expect([...container.querySelectorAll(".stack-icon")].every(icon => icon.getAttribute("aria-hidden") === "true")).toBe(true);
+  });
+
+  it("explains the ink and grey key", () => {
+    render(<LanguageProvider><Tools /></LanguageProvider>);
+    expect(screen.getByText("at work (production and internships)")).toBeInTheDocument();
+    expect(screen.getByText("in projects")).toBeInTheDocument();
   });
 });

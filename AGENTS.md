@@ -89,9 +89,12 @@ portfolio owner asks to change that configuration.
   the columns left in the last row (a full row when the sheet is complete); it turns ink on hover and focus. It is only
   shown without a platform filter, which stays in the URL (`?platform=`); `/projects` shows one sheet per group
   (mobile, personal, AI). Preserve catalog and keyboard order, filters, and the layout down to 320px.
-- Three decorative cintas (`Cinta`, `aria-hidden`) run under the top bar, before «Cómo trabajo» and in the footer; they
+- Three decorative cintas (`Cinta`, `aria-hidden`) run under the top bar, before «Mi stack» and in the footer; they
   stop under `prefers-reduced-motion`.
-- «Cómo trabajo» is a static 2×2 grid of four equal, unnumbered cells, not interactive. «Cómo uso la IA» is a dark block with three
+- «Mi stack» (`Tools`, anchor `#stack`) is a static, unnumbered sheet of five rows (backend, databases, frontend, native
+  mobile, tools), each an `h3` and a list of up to five equal cells with an ink-masked logo centred over the name and
+  where it was used. Work tools (production and internships) come first in ink, project tools after in grey; the rest of
+  a short row is one blank, without inner rules. Three columns below 760 px. Approved by the owner on 11/12/2026. «Cómo uso la IA» is a dark block with three
   steps (numbered 01–03 in mono) and three method pieces; it does not link to project cases.
 - Experience («Trayectoria») is a period map: a vertical time scale (16 px/month, 2018 → now) with three lanes
   (development, before software, education). The pure placement logic (`month`, `placeSpans`) lives in
