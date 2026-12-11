@@ -74,6 +74,13 @@ portfolio owner asks to change that configuration.
 - `src/styles/tokens/*.json` is the source of truth for shared colors,
   typography, and layout values. Regenerate `src/styles/generated/*` with
   `npm run tokens`; do not hand-edit generated files.
+- Desktop scale (owner decision, restated on 11/12/2026): from 1025 px the site must look like Chrome at 90 % zoom, not
+  100 %. `src/index.css` sets `--zoom: .9` and `html { zoom: var(--zoom) }` inside `@media (min-width: 1025px)`, on top
+  of the fluid root size (`clamp(90%, …, 100%)`). Never remove or bypass it, and never write raw `vw`/`vh`/`svh`
+  in hand-written CSS: use `calc(N * var(--vw))`, `var(--vh)` and `var(--svh)`, which undo the zoom exactly as the
+  browser's own zoom would. Guarded by `src/styles/desktop-zoom.test.ts` and `tests/desktop-scale.spec.ts`. Judge
+  desktop screenshots and mockups with the zoom applied: a desktop mockup either loads the real site or sets the same
+  `zoom: .9`; tell the owner when one cannot.
 - Preserve keyboard access, visible focus, semantic links/buttons, responsive
   layouts down to 320px, and `prefers-reduced-motion` behavior.
 - Keep route and locale state usable on direct navigation, reload, and browser
@@ -113,7 +120,8 @@ portfolio owner asks to change that configuration.
   except BIG School, which has no verified URL: it shows the unavailable state until the owner provides one.
 - Hero (option IX of `docs/maquetas/2026-12-11-propuestas-hero-como-trabajo-copy-trayectoria.html`): no slogan. The
   `h1` is the name in two lines as the headline; after a 1 px rule, one line with `home.role` · «Desarrollo asistido
-  con IA» · León on the left and four ink-masked SVGs (PHP, Android, iOS with the Swift logo, Claude) on the right.
+  con IA» · «León, España» (`home.place`; «León, Spain» in English), a size larger than option IX
+  (`clamp(1.45rem, 2.75 * var(--vw), 2.5rem)`), on the left and four ink-masked SVGs (PHP, Android, iOS with the Swift logo, Claude) on the right.
   Then the band in thirds (Ahora / Recorrido / actions).
 - The language is switched with the text «es / en», without flags. Section titles are only the `h2`, with no copy beside them.
 - Project detail back navigation depends on its origin; preserve the direct-link

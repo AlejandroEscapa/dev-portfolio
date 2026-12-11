@@ -2,6 +2,8 @@
 
 Maquetas interactivas de diseño, guardadas para poder replantear decisiones. Cada archivo HTML es autónomo salvo que se indique otra cosa. Son referencia: el estado vigente está en el código y en `DESIGN.md`.
 
+Escala: desde 1025 px la web real se ve con un zoom del 90 % (`DESIGN.md`, «Escala de escritorio»). Las maquetas anteriores al 11/12/2026 se dibujaron al 100 % y se ven más grandes que la web; las nuevas maquetas de escritorio cargan la web real o aplican el mismo `zoom: .9`.
+
 | Maqueta | Tema | Decisión |
 | --- | --- | --- |
 | [2026-12-02-hero-maquetas.html](2026-12-02-hero-maquetas.html) | Hero: rondas de firma y retrato | Se eligió «Firma de fondo» (`#v=n4s`). Diseño: [hero-firma-fondo](../superpowers/specs/2026-12-03-hero-firma-fondo-design.md) |
