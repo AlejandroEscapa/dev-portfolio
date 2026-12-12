@@ -54,9 +54,13 @@ p{margin:0}
 .hero-tech-icon{width:var(--size);height:var(--size);background:var(--ink);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
 .hero-tech-icon[data-icon=php]{width:calc(var(--size) * 1.4)}
 
-/* Nombre: una línea en escritorio. Cada letra es texto real sobre un papel recortado (vectorial). */
-.hero-name{margin:0;font-size:clamp(2rem,calc(var(--k) * var(--vw)),var(--max));line-height:1}
+/* Nombre en dos líneas, «Alejandro» / «Olivares Escapa», en todos los anchos. Cada letra es texto real sobre un papel
+   recortado (vectorial). La línea larga mide 9,44 em. Una sola fórmula, sin saltos: 5,2 vw + 14 px, hasta 6,75 rem,
+   y nunca más de lo que cabe (ancho útil / 9,8). Resultado: llena el ancho a 320 px (29 px), 34 px a 390, 54 px a 760,
+   y en escritorio unas dos terceras partes del ancho (97 px de CSS a 1440 px, 108 px desde 1728 px). */
+.hero-name{margin:0;font-size:min(calc((100 * var(--vw) - 32px) / 9.8),clamp(1.5rem,calc(5.2 * var(--vw) + 14px),6.75rem));line-height:1}
 .hero-name .r{display:flex;flex-wrap:nowrap;align-items:center;column-gap:.24em}
+.hero-name .r + .r{margin-top:.12em}
 .hero-name .w{display:inline-flex;align-items:center;gap:0 .03em;white-space:nowrap}
 .c{--r:0deg;--dy:0em;--s:1;display:inline-grid;place-items:center;min-width:.52em;height:1.06em;padding:0 .08em;background-color:var(--bg);color:var(--fg);clip-path:var(--clip);
   background-image:radial-gradient(color-mix(in srgb,var(--fg) 16%,transparent) 22%,transparent 24%);background-size:.07em .07em;
@@ -66,9 +70,7 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.c{transition:none}}
 
 /* A · Revista: la composición elegida, tal cual (giros, saltos y tamaños de collage). */
-.alt-a{--k:4.8;--max:5.1rem}
 /* B · Revista ordenada: mismas letras y papeles, rectas y a la misma altura; los logos van en recortes de color. */
-.alt-b{--k:4.8;--max:5.1rem}
 .alt-b .c{--r:0deg !important;--dy:0em !important;--s:1 !important}
 .alt-b .c i{font-size:.84em !important}
 .alt-b .hero-tech{gap:10px clamp(10px,calc(1*var(--vw)),16px)}
@@ -95,12 +97,7 @@ p{margin:0}
   .hero-band-inner>*{padding-inline:0}
   .hero-band-inner>*+*{box-shadow:inset 0 1px 0 var(--ink)}
 }
-/* Móvil: el nombre vuelve a varias líneas, una palabra por línea si hace falta. */
-@media (max-width:540px){
-  .hero-name{font-size:calc(11.5 * var(--vw))}
-  .hero-name .r{flex-wrap:wrap;row-gap:.1em}
-  .hero-role .seg{white-space:normal}
-}
+@media (max-width:540px){.hero-role .seg{white-space:normal}}
 </style>
 </head>
 <body class="alt-a">
@@ -141,11 +138,12 @@ const NAME = [[["A", "#FAF9F5", "#111", "'Archivo Black'", "0.82em", "0.0deg", "
 const TILES = [['#F2C230', '#111'], ['#2340A0', '#FAF9F5'], ['#F2A7BD', '#111'], ['#2F7A55', '#FAF9F5']];
 const TILE_CLIPS = ['polygon(4% 6%,52% 2%,97% 5%,99% 50%,95% 96%,48% 99%,3% 94%,1% 47%)', 'polygon(2% 3%,47% 6%,98% 2%,96% 52%,99% 97%,51% 94%,5% 98%,3% 50%)', 'polygon(5% 2%,50% 5%,96% 3%,98% 47%,97% 95%,53% 98%,2% 96%,4% 52%)', 'polygon(3% 5%,49% 1%,99% 6%,97% 49%,96% 98%,47% 95%,4% 97%,1% 51%)'];
 document.querySelectorAll('.hero-tech li').forEach((li, i) => { li.style.setProperty('--bg', TILES[i][0]); li.style.setProperty('--fg', TILES[i][1]); li.style.setProperty('--clip', TILE_CLIPS[i]); });
-document.getElementById('letters').innerHTML = `<span class="r">${NAME.map(w => `<span class="w">${w.map(([ch, bg, fg, ff, fs, r, dy, s, clip]) =>
-  `<span class="c" style="--bg:${bg};--fg:${fg};--ff:${ff};--fs:${fs};--r:${r};--dy:${dy};--s:${s};--clip:${clip}"><i>${ch}</i></span>`).join('')}</span>`).join('')}</span>`;
+const ROWS = [[NAME[0]], [NAME[1], NAME[2]]];
+document.getElementById('letters').innerHTML = ROWS.map(row => `<span class="r">${row.map(w => `<span class="w">${w.map(([ch, bg, fg, ff, fs, r, dy, s, clip]) =>
+  `<span class="c" style="--bg:${bg};--fg:${fg};--ff:${ff};--fs:${fs};--r:${r};--dy:${dy};--s:${s};--clip:${clip}"><i>${ch}</i></span>`).join('')}</span>`).join('')}</span>`).join('');
 const NOTES = {
-  a: 'A · Revista: la composición que elegiste, letra a letra, en una sola línea en escritorio (unas tres cuartas partes del ancho). Puesto más grande (hasta 2,8 rem) e iconos de 32 a 46 px en tinta. El hero mide lo que su contenido: se acaba el aire sobrante. En móvil el nombre pasa a dos o tres líneas.',
-  b: 'B · Revista ordenada: mismas letras, fuentes y papeles, pero rectas y a la misma altura, como una fila de tipos: se lee de un vistazo y aguanta mejor el tamaño menor. Los cuatro logos van en recortes de color de la misma paleta y enlazan el nombre con la línea del puesto. Puesto e iconos con las mismas medidas que A.'
+  a: 'A · Revista: la composición que elegiste, letra a letra, en dos líneas: «Alejandro» y «Olivares Escapa», que ocupa unas dos terceras partes del ancho en escritorio y casi todo en móvil, con un tamaño que crece sin saltos. Puesto más grande (hasta 2,8 rem) e iconos de 32 a 46 px en tinta. El hero mide lo que su contenido: se acaba el aire sobrante.',
+  b: 'B · Revista ordenada: mismas letras, fuentes y papeles, también en dos líneas, pero rectas y a la misma altura, como dos filas de tipos: se lee de un vistazo. Los cuatro logos van en recortes de color de la misma paleta y enlazan el nombre con la línea del puesto. Puesto e iconos con las mismas medidas que A.'
 };
 const set = (alt) => { document.body.classList.remove('alt-a', 'alt-b'); document.body.classList.add('alt-' + alt);
   document.querySelectorAll('[data-alt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.alt === alt)); document.getElementById('note').textContent = NOTES[alt]; };
