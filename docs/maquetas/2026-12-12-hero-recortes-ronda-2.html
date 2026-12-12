@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero · letras de recorte, ronda 2</title>
+<!-- Solo para la maqueta: en la web las fuentes irían autoalojadas (@fontsource) o convertidas a trazados SVG en build. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Serif+Display:ital@0;1&family=Grenze+Gotisch:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&family=Mrs+Saint+Delafield&family=Old+Standard+TT:ital,wght@0,700;1,400&family=Oswald:wght@700&family=Playfair+Display:ital,wght@0,900;1,900&family=Rubik+Mono+One&family=Ultra&display=swap" rel="stylesheet">
+<style>
+:root{--fog:#E6E3DD;--paper:#EFEDE8;--ink:#111;--mute:#5E5A53;--vw:1vw;--zoom:1}
+/* Misma escala que la web: desde 1025 px, zoom del 90 % (DESIGN.md, «Escala de escritorio»). */
+@media (min-width:1025px){:root{--zoom:.9;--vw:calc(1vw / var(--zoom))}html{zoom:var(--zoom)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fog);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.wrap{max-width:104rem;margin-inline:auto;padding-inline:clamp(16px,calc(3.5*var(--vw)),48px)}
+
+/* Panel de control (fuera del diseño) */
+.panel{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);font:500 12.5px/1.3 "JetBrains Mono",monospace}
+.panel .wrap{display:grid;gap:8px;padding-block:10px}
+.panel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.panel .row > b{min-width:9.5ch;color:#a7a39b;font-weight:500}
+.panel button{font:inherit;color:inherit;background:none;border:1px solid #fff4;padding:6px 10px;cursor:pointer;min-height:34px}
+.panel button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.panel .presets button{border-color:#fff9}
+.panel .note{color:#cfcac0;font-family:Inter,sans-serif;font-size:14px;max-width:120ch;margin:2px 0 0}
+.panel .seed{margin-left:auto;color:#a7a39b}
+
+/* Hero como en la web */
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px;background:linear-gradient(var(--ink) 0 0) bottom/100% 1px no-repeat content-box}
+.bar nav{display:flex;gap:22px;font:500 .9375rem/1 Inter,sans-serif}
+.bar b{font:400 2.5rem/1 "Mrs Saint Delafield",cursive}
+.bar .lang{justify-self:end;font:500 .875rem/1 "JetBrains Mono",monospace;color:var(--mute)}
+.hero{display:flex;flex-direction:column;justify-content:center;padding-block:clamp(48px,calc(6*var(--vw)),110px)}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px;margin-top:clamp(28px,calc(3*var(--vw)),48px);padding-top:clamp(18px,calc(2*var(--vw)),28px);box-shadow:inset 0 1px 0 var(--ink)}
+.role{font:350 clamp(1.45rem,calc(2.5*var(--vw)),2.5rem)/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:0}
+.role em{font-style:normal;color:var(--mute)}
+.tech{display:flex;gap:28px;font:500 .8rem/1 "JetBrains Mono",monospace;color:var(--mute)}
+
+/* ── Letras de recorte ──
+   Texto real en su propia fuente sobre un papel recortado con clip-path: vectorial, nítido a cualquier zoom.
+   font-size-adjust iguala la altura de las minúsculas entre fuentes muy distintas. */
+.name{margin:0;font-size:clamp(2.4rem,calc(8.2*var(--vw)),9rem);line-height:1}
+.name .r{display:flex;flex-wrap:wrap;align-items:center;gap:.1em .26em}
+.name .r + .r{margin-top:.1em}
+.name .w{display:inline-flex;align-items:center;gap:0 .035em;white-space:nowrap}
+.c{--r:0deg;--dy:0em;--s:1;display:inline-grid;place-items:center;background-color:var(--bg);color:var(--fg);clip-path:var(--clip);
+  transform:translateY(var(--dy)) rotate(var(--r)) scale(var(--s));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.c i{font-style:var(--st,normal);font-weight:var(--wt,400);font-family:var(--ff);display:block;font-size:var(--fs,.86em);font-size-adjust:ex-height .5;line-height:1}
+/* Recortes */
+.cut-caja .c{min-width:.52em;height:1.06em;padding:0 .08em}
+.cut-ajustado .c{padding:.06em .07em .1em}
+.cut-ajustado .c i{line-height:1.02}
+.cut-rasgado .c{min-width:.54em;height:1.1em;padding:0 .1em}
+/* Texturas, todas vectoriales */
+.t-trama{background-image:radial-gradient(color-mix(in srgb,var(--fg) 16%,transparent) 22%,transparent 24%);background-size:.07em .07em}
+.t-texto{background-image:var(--prensa);background-size:1.4em auto}
+.t-rayas{background-image:repeating-linear-gradient(0deg,transparent 0 .11em,color-mix(in srgb,var(--fg) 9%,transparent) .11em .12em)}
+.name:hover .c{transform:none}
+@media (prefers-reduced-motion:reduce){.c{transition:none}}
+.foot{padding-block:10px 60px;color:var(--mute);font-size:14px;max-width:96ch}
+.foot h2{font:500 1rem/1.3 "JetBrains Mono",monospace;color:var(--ink);margin:18px 0 6px}
+.foot p,.foot li{margin:0 0 8px}
+@media (max-width:760px){.panel{position:static}.name{font-size:calc(11*var(--vw))}.bar nav{display:none}.line{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="panel"><div class="wrap">
+  <div class="row presets" id="presets"><b>Propuestas</b></div>
+  <div class="row" id="o-pal"><b>Color</b></div>
+  <div class="row" id="o-font"><b>Fuentes</b></div>
+  <div class="row" id="o-cut"><b>Recorte</b></div>
+  <div class="row" id="o-tex"><b>Textura</b></div>
+  <div class="row" id="o-tilt"><b>Giro</b></div>
+  <div class="row" id="o-case"><b>Letras</b><span class="seed" id="seed"></span><button type="button" id="shuffle">Barajar ↻</button></div>
+  <p class="note" id="note"></p>
+</div></div>
+
+<header class="wrap bar"><nav><span>Proyectos</span><span>Mi stack</span><span>Trayectoria</span><span>Hablemos</span></nav><b>Alejandro</b><span class="lang">es / en</span></header>
+
+<main>
+  <section class="wrap hero">
+    <h1 class="name" id="name"><span class="sr-only">Alejandro Olivares Escapa</span><span id="letters" aria-hidden="true"></span></h1>
+    <div class="line">
+      <p class="role">Desarrollador full-stack · <em>Desarrollo asistido con IA · León, España</em></p>
+      <span class="tech" aria-hidden="true"><span>PHP</span><span>Android</span><span>iOS</span><span>Claude</span></span>
+    </div>
+  </section>
+  <section class="wrap foot">
+    <h2>Qué se puede cambiar</h2>
+    <ul>
+      <li><b>Todo, letra a letra:</b> fuente, peso, cursiva, mayúscula o minúscula, color del papel y de la tinta, textura, forma del corte, tamaño, giro y altura. Los mandos de arriba lo prueban por grupos; al final se fija una composición a mano.</li>
+      <li><b>Barajar</b> cambia el reparto con las mismas reglas. Si una tirada te gusta, dime su número y la parto de ahí.</li>
+      <li>Sigue siendo vectorial (texto real y recortes en CSS): nítido a cualquier zoom o pantalla. El <code>h1</code> lee «Alejandro Olivares Escapa».</li>
+      <li>El color fuera de tinta, papel y gris cambia la regla de Hoja 001, que reserva el rojo para acciones: «Tinta y rojo» y «Revista» necesitan tu aprobación expresa.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const NAME = [['Alejandro'], ['Olivares', 'Escapa']];
+
+/* Paletas: papel (bg), tinta (fg), peso en el reparto y límite de usos (para acentos). */
+const PAL = {
+  hoja:     { label: 'Hoja 001', papers: [['#FAF9F5', '#111', 3], ['#DCD6C8', '#111', 3], ['#111', '#EFEDE8', 3], ['#A7A39B', '#111', 2]] },
+  periodico:{ label: 'Periódico', papers: [['#EDE6D3', '#111', 4], ['#D8D0BC', '#111', 3], ['#F7F3EA', '#111', 3], ['#1A1915', '#EDE6D3', 2], ['#E6D7AE', '#2B2A26', 2]] },
+  amarillo: { label: 'Hoja + amarillo', papers: [['#FAF9F5', '#111', 3], ['#DCD6C8', '#111', 3], ['#111', '#EFEDE8', 3], ['#F2C230', '#111', 9, 2]] },
+  azul:     { label: 'Hoja + azul', papers: [['#FAF9F5', '#111', 3], ['#DCD6C8', '#111', 3], ['#111', '#EFEDE8', 3], ['#2340A0', '#FAF9F5', 9, 2], ['#FAF9F5', '#2340A0', 9, 1]] },
+  rojo:     { label: 'Tinta y rojo', papers: [['#FAF9F5', '#111', 3], ['#111', '#EFEDE8', 3], ['#DCD6C8', '#111', 2], ['#C8102E', '#FFFFFF', 9, 2], ['#FAF9F5', '#C8102E', 9, 1]] },
+  revista:  { label: 'Revista', papers: [['#F2C230', '#111', 3], ['#2340A0', '#FAF9F5', 3], ['#F2A7BD', '#111', 3], ['#E8622C', '#111', 2], ['#2F7A55', '#FAF9F5', 2], ['#FAF9F5', '#111', 3], ['#111', '#F2C230', 2]] },
+};
+/* Juegos de fuentes: [familia, peso, estilo]. */
+const FONTS = {
+  hoja:      { label: 'Las de la web', set: [["'Bricolage Grotesque'", 800], ["'Bricolage Grotesque'", 250], ["'Grenze Gotisch'", 800], ["'JetBrains Mono'", 800], ["'Bricolage Grotesque'", 500]] },
+  prensa:    { label: 'Prensa', set: [["'Bodoni Moda'", 900], ["'Old Standard TT'", 700], ["'Playfair Display'", 900, 'italic'], ["Oswald", 700], ["'DM Serif Display'", 400], ["'Grenze Gotisch'", 800]] },
+  didone:    { label: 'Didonas', set: [["'Bodoni Moda'", 900], ["'Playfair Display'", 900], ["'Abril Fatface'", 400], ["'DM Serif Display'", 400, 'italic'], ["'Bodoni Moda'", 500, 'italic'], ["'Playfair Display'", 900, 'italic']] },
+  carteles:  { label: 'Carteles', set: [["Anton", 400], ["'Bebas Neue'", 400], ["'Alfa Slab One'", 400], ["'Archivo Black'", 400], ["'Rubik Mono One'", 400], ["Ultra", 400]] },
+  bodoni:    { label: 'Solo Bodoni', set: [["'Bodoni Moda'", 900], ["'Bodoni Moda'", 400, 'italic'], ["'Bodoni Moda'", 600], ["'Bodoni Moda'", 900, 'italic']] },
+  ronda1:    { label: 'Ronda 1', set: [["'Grenze Gotisch'", 600], ["'Bodoni Moda'", 900], ["'Archivo Black'", 400], ["'Playfair Display'", 900, 'italic'], ["'Rubik Mono One'", 400], ["Anton", 400], ["'DM Serif Display'", 400], ["'Alfa Slab One'", 400], ["'Bricolage Grotesque'", 800], ["'JetBrains Mono'", 800]] },
+};
+const CUTS = { ajustado: 'Ajustado a la letra', caja: 'Caja', rasgado: 'Rasgado' };
+const TEX = { liso: 'Lisa', trama: 'Trama', texto: 'Texto de periódico', mezcla: 'Mezcla' };
+const TILT = { recto: 'Recto', suave: 'Suave ±2°', collage: 'Collage ±5°' };
+const CASE = { nombre: 'Como se escribe', mezcla: 'Mayúsculas mezcladas' };
+
+const PRESETS = [
+  ['periodico', 'Periódico', { pal: 'periodico', font: 'prensa', cut: 'ajustado', tex: 'texto', tilt: 'suave', kase: 'nombre', seed: 7 },
+    'Recortado de verdad de un diario: papel de prensa en varios tonos, titulares en gótica, Bodoni, Old Standard y condensadas, y el texto de la noticia asomando detrás. Sin color nuevo: cabe en Hoja 001.'],
+  ['amarillo', 'Hoja + amarillo', { pal: 'amarillo', font: 'hoja', cut: 'ajustado', tex: 'liso', tilt: 'recto', kase: 'nombre', seed: 3 },
+    'Las fuentes de la propia web y los papeles de Hoja 001 con dos recortes en amarillo de subrayador. Un solo acento nuevo, sin tocar el rojo.'],
+  ['bodoni', 'Solo Bodoni', { pal: 'periodico', font: 'bodoni', cut: 'caja', tex: 'liso', tilt: 'recto', kase: 'mezcla', seed: 11 },
+    'Una sola familia (Bodoni) en pesos, cursivas y cajas distintas. La variedad viene del papel y del tamaño, no de mezclar fuentes: la más elegante y legible.'],
+  ['revista', 'Revista', { pal: 'revista', font: 'carteles', cut: 'caja', tex: 'trama', tilt: 'collage', kase: 'mezcla', seed: 5 },
+    'El collage de color del ejemplo: papeles de revista (amarillo, azul, rosa, naranja, verde) y tipos de cartel. Lo más llamativo; mete cinco colores nuevos en la web.'],
+  ['rojo', 'Tinta y rojo', { pal: 'rojo', font: 'didone', cut: 'rasgado', tex: 'liso', tilt: 'suave', kase: 'nombre', seed: 2 },
+    'Didonas sobre tinta y papel con tres recortes en el rojo de la web. Muy de portada de periódico; usa el rojo fuera de las acciones.'],
+  ['azul', 'Hoja + azul', { pal: 'azul', font: 'didone', cut: 'ajustado', tex: 'mezcla', tilt: 'suave', kase: 'nombre', seed: 9 },
+    'Didonas con los papeles de Hoja 001 y un azul cobalto de tinta de imprenta en tres letras. Más frío y serio que el amarillo.'],
+];
+
+let S = { ...PRESETS[0][2] }, presetNote = PRESETS[0][3];
+
+const rng = (seed) => { let s = seed * 9301 + 49297; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+const prensaSvg = (() => {
+  const lines = ['la sesión de ayer cerró con', 'acuerdo entre las partes y', 'el pleno votará el martes', 'según fuentes municipales,', 'que no descartan cambios en', 'el calendario previsto para', 'la obra del nuevo mercado', 'de abastos, cuya reforma', 'llevará al menos dos años'];
+  const t = lines.map((l, i) => `<tspan x="1" y="${6 + i * 6.6}">${l}</tspan>`).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="92" height="62"><text font-family="Georgia,serif" font-size="5.6" fill="#000" fill-opacity=".2">${t}</text></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+})();
+document.documentElement.style.setProperty('--prensa', prensaSvg);
+
+const clip = (r, cut) => {
+  const k = cut === 'rasgado' ? 1.7 : cut === 'ajustado' ? .8 : 1;
+  const j = (n) => (r() * n * k).toFixed(1);
+  if (cut === 'rasgado') { // borde de papel arrancado: muchos dientes
+    const top = [], bot = [];
+    for (let x = 0; x <= 100; x += 12.5) { top.push(`${x}% ${j(5)}%`); bot.unshift(`${x}% ${100 - j(5)}%`); }
+    return `polygon(${top.join(',')},${bot.join(',')})`;
+  }
+  const p = [[j(6), j(7)], [50 + +j(8) - 4, j(4)], [100 - j(6), j(7)], [100 - j(5), 50 + +j(10) - 5], [100 - j(6), 100 - j(7)], [50 + +j(8) - 4, 100 - j(4)], [j(6), 100 - j(7)], [j(5), 50 + +j(10) - 5]];
+  return `polygon(${p.map(([x, y]) => `${x}% ${y}%`).join(',')})`;
+};
+
+function render() {
+  const r = rng(S.seed), pal = PAL[S.pal].papers, fonts = FONTS[S.font].set, used = new Map();
+  let lastP = -1, lastF = -1;
+  const pickPaper = () => {
+    const ok = pal.map((p, i) => i).filter(i => i !== lastP && (p => !p[3] || (used.get(i) || 0) < p[3])(pal[i]));
+    const total = ok.reduce((a, i) => a + pal[i][2], 0); let x = r() * total;
+    for (const i of ok) { x -= pal[i][2]; if (x <= 0) { lastP = i; used.set(i, (used.get(i) || 0) + 1); return pal[i]; } }
+    lastP = ok[0]; return pal[ok[0]];
+  };
+  const pickFont = () => { let i; do i = Math.floor(r() * fonts.length); while (fonts.length > 1 && i === lastF); lastF = i; return fonts[i]; };
+  const tilt = S.tilt === 'collage' ? 5 : S.tilt === 'suave' ? 2 : 0;
+  const texs = ['liso', 'trama', 'texto', 'texto'];
+  document.getElementById('letters').className = 'cut-' + S.cut;
+  document.getElementById('letters').innerHTML = NAME.map(row => `<span class="r">${row.map(word => `<span class="w">${[...word].map((ch, i) => {
+    const [bg, fg] = pickPaper(), [ff, wt, st] = pickFont();
+    let c = ch; if (S.kase === 'mezcla' && i > 0 && r() < .35) c = ch.toUpperCase();
+    const tex = S.tex === 'mezcla' ? texs[Math.floor(r() * texs.length)] : S.tex;
+    const rot = tilt ? ((r() * 2 - 1) * tilt).toFixed(1) : 0, dy = tilt ? ((r() * 2 - 1) * tilt * .012).toFixed(3) : 0;
+    const s = S.tilt === 'collage' ? (.9 + r() * .16).toFixed(2) : 1;
+    const fs = (c === c.toUpperCase() ? .8 : .9) * (S.tilt === 'collage' ? .92 + r() * .14 : 1);
+    return `<span class="c t-${tex}" style="--bg:${bg};--fg:${fg};--ff:${ff};--wt:${wt};--st:${st || 'normal'};--fs:${fs.toFixed(2)}em;--r:${rot}deg;--dy:${dy}em;--s:${s};--clip:${clip(r, S.cut)}"><i>${c}</i></span>`;
+  }).join('')}</span>`).join('')}</span>`).join('');
+  document.getElementById('seed').textContent = `Tirada nº ${S.seed}`;
+  document.getElementById('note').textContent = presetNote;
+  for (const [id, key] of [['o-pal', 'pal'], ['o-font', 'font'], ['o-cut', 'cut'], ['o-tex', 'tex'], ['o-tilt', 'tilt'], ['o-case', 'kase']])
+    document.querySelectorAll(`#${id} button[data-v]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S[key]));
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === S.preset));
+}
+
+const mk = (id, key, opts) => {
+  const row = document.getElementById(id), anchor = row.querySelector('.seed');
+  for (const [v, l] of Object.entries(opts)) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = typeof l === 'string' ? l : l.label;
+    b.addEventListener('click', () => { S[key] = v; S.preset = null; presetNote = 'Combinación libre. Las propuestas de arriba restauran cada punto de partida.'; render(); });
+    anchor ? row.insertBefore(b, anchor) : row.appendChild(b);
+  }
+};
+mk('o-pal', 'pal', PAL); mk('o-font', 'font', FONTS); mk('o-cut', 'cut', CUTS); mk('o-tex', 'tex', TEX); mk('o-tilt', 'tilt', TILT); mk('o-case', 'kase', CASE);
+PRESETS.forEach(([id, label, cfg, note], n) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.p = id; b.textContent = `${n + 1} · ${label}`;
+  b.addEventListener('click', () => { S = { ...cfg, preset: id }; presetNote = note; render(); });
+  document.getElementById('presets').appendChild(b);
+});
+document.getElementById('shuffle').addEventListener('click', () => { S.seed = S.seed % 99 + 1; render(); });
+S.preset = PRESETS[0][0];
+const hash = new URLSearchParams(location.hash.slice(1));
+if (hash.get('p')) { const p = PRESETS.find(x => x[0] === hash.get('p')); if (p) { S = { ...p[2], preset: p[0] }; presetNote = p[3]; } }
+render();
+</script>
+</body>
+</html>

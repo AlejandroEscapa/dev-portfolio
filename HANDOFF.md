@@ -28,7 +28,7 @@ Ruta de prueba: `/es/projects/bd-peliculas` y `/es/projects/gamevision`.
 
 ## Reglas a mantener
 
-No commitear `.claude/launch.json`. EN/ES sincronizados. No reintroducir el shell de escritorio. Contenido solo verificado (`AGENTS.md`).
+Escritorio (desde 1025 px) al zoom del 90 % de Chrome: `zoom: .9` en `html` y unidades de pantalla solo con `--vw`/`--vh`/`--svh` (DESIGN.md, «Escala de escritorio»); no revertir al proponer o aplicar mejoras. No commitear `.claude/launch.json`. EN/ES sincronizados. No reintroducir el shell de escritorio. Contenido solo verificado (`AGENTS.md`).
 
 ## Cómo seguir
 

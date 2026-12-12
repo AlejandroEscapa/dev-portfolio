@@ -74,6 +74,13 @@ portfolio owner asks to change that configuration.
 - `src/styles/tokens/*.json` is the source of truth for shared colors,
   typography, and layout values. Regenerate `src/styles/generated/*` with
   `npm run tokens`; do not hand-edit generated files.
+- Desktop scale (owner decision, restated on 11/12/2026): from 1025 px the site must look like Chrome at 90 % zoom, not
+  100 %. `src/index.css` sets `--zoom: .9` and `html { zoom: var(--zoom) }` inside `@media (min-width: 1025px)`, on top
+  of the fluid root size (`clamp(90%, …, 100%)`). Never remove or bypass it, and never write raw `vw`/`vh`/`svh`
+  in hand-written CSS: use `calc(N * var(--vw))`, `var(--vh)` and `var(--svh)`, which undo the zoom exactly as the
+  browser's own zoom would. Guarded by `src/styles/desktop-zoom.test.ts` and `tests/desktop-scale.spec.ts`. Judge
+  desktop screenshots and mockups with the zoom applied: a desktop mockup either loads the real site or sets the same
+  `zoom: .9`; tell the owner when one cannot.
 - Preserve keyboard access, visible focus, semantic links/buttons, responsive
   layouts down to 320px, and `prefers-reduced-motion` behavior.
 - Keep route and locale state usable on direct navigation, reload, and browser
@@ -111,10 +118,17 @@ portfolio owner asks to change that configuration.
   modality stays out of public copy.
 - Education and Certifications are two sections, each with its own `h2`. Every certification links to «Ver credencial»
   except BIG School, which has no verified URL: it shows the unavailable state until the owner provides one.
-- Hero (option IX of `docs/maquetas/2026-12-11-propuestas-hero-como-trabajo-copy-trayectoria.html`): no slogan. The
-  `h1` is the name in two lines as the headline; after a 1 px rule, one line with `home.role` · «Desarrollo asistido
-  con IA» · León on the left and four ink-masked SVGs (PHP, Android, iOS with the Swift logo, Claude) on the right.
-  Then the band in thirds (Ahora / Recorrido / actions).
+- Hero (option A of `docs/maquetas/2026-12-12-hero-revista-alternativas.html`, approved by the owner on 12/12/2026): no
+  slogan. The `h1` is the name in two lines («Alejandro» / «Olivares Escapa») made of magazine cut-out letters
+  (`CutoutName`, data in `src/data/hero-name.ts`): each letter is real text in one of six self-hosted poster fonts (Alfa
+  Slab One, Anton, Archivo Black, Bebas Neue, Rubik Mono One, Ultra; latin subset) on a clip-path paper in the
+  «Revista» palette (yellow, blue, pink, orange, green, white, black), with ink letters, a dot screen and a small tilt
+  that settles on hover. These colours belong to the name only: they are not tokens and are not reused elsewhere. The
+  accessible name is the plain name; the letters are `aria-hidden`. Size: `min((100vw - 32px) / 9.8, clamp(1.5rem,
+  5.2vw + 14px, 6.75rem))`, always two lines, about two thirds of the width on desktop. After a 1 px rule, `home.role` ·
+  «Desarrollo asistido con IA» · «León, España» (`clamp(1.375rem, 3 * var(--vw), 2.65rem)`; it breaks only after a «·»)
+  on the left and four ink-masked SVGs (PHP, Android, iOS with the Swift logo, Claude; 32–46 px, PHP 1.4× wide) on the
+  right. Then the band in thirds (Ahora / Recorrido / actions). The hero is as tall as its content, not full screen.
 - The language is switched with the text «es / en», without flags. Section titles are only the `h2`, with no copy beside them.
 - Project detail back navigation depends on its origin; preserve the direct-link
   fallback to the archive and the scroll restoration in `RouteScroll`.

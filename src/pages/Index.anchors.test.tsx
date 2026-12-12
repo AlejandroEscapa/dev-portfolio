@@ -39,7 +39,7 @@ describe("home page navigation", () => {
     expect(hero).not.toHaveTextContent("Hoja 001");
     expect(screen.getByRole("heading", { level: 1, name: "Alejandro Olivares Escapa" })).toBeInTheDocument();
     // Sin eslogan: el nombre es el titular y, tras el filete, el puesto y cuatro logos.
-    expect(hero.querySelector(".hero-role")).toHaveTextContent("Full-Stack Developer · AI-assisted development · León");
+    expect(hero.querySelector(".hero-role")).toHaveTextContent("Full-Stack Developer · AI-assisted development · León, Spain");
     const tech = within(hero as HTMLElement).getByRole("list", { name: "Main technologies" });
     expect(within(tech).getAllByRole("listitem").map(item => item.textContent)).toEqual(["PHP", "Android", "iOS", "Claude"]);
     expect(within(hero as HTMLElement).getByRole("link", { name: "View projects" })).toHaveAttribute("href", "/#projects");
