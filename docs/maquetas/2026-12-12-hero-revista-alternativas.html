@@ -24,6 +24,7 @@ p{margin:0}
 .panel .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-block:10px}
 .panel button{font:inherit;color:inherit;background:none;border:1px solid #fff6;padding:7px 12px;cursor:pointer;min-height:36px}
 .panel button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.panel .ink-label{margin-left:14px;color:#a7a39b}
 .panel label{display:flex;gap:8px;align-items:center;cursor:pointer;margin-left:8px}
 .panel .note{flex-basis:100%;color:#cfcac0;font:14px/1.45 Inter,sans-serif;max-width:125ch}
 @media (max-width:760px){.panel{position:static}}
@@ -104,6 +105,11 @@ p{margin:0}
 <div class="panel"><div class="wrap">
   <button type="button" data-alt="a" aria-pressed="true">A · Revista</button>
   <button type="button" data-alt="b" aria-pressed="false">B · Revista ordenada</button>
+  <span class="ink-label">Letra:</span>
+  <button type="button" data-ink="negro">Negro (actual)</button>
+  <button type="button" data-ink="cruzado">Color cruzado</button>
+  <button type="button" data-ink="tono">Tono sobre tono</button>
+  <button type="button" data-ink="azul">Azul tinta</button>
   <label><input type="checkbox" id="full"> Pantalla completa (alto actual)</label>
   <p class="note" id="note"></p>
 </div></div>
@@ -135,12 +141,29 @@ p{margin:0}
 // Composición «Revista» de la ronda 2 (tirada nº 5), fijada letra a letra: [letra, papel, tinta, fuente, tamaño, giro, salto, escala, recorte]
 const NAME = [[["A", "#FAF9F5", "#111", "'Archivo Black'", "0.82em", "0.0deg", "0.012em", "0.93", "polygon(5.8% 4.2%,53.6% 1.8%,98.4% 0.9%,99.3% 45.8%,95.6% 97.6%,49.6% 98%,5.9% 95.7%,5.0% 47%)"], ["l", "#F2C230", "#111", "'Rubik Mono One'", "0.90em", "3.3deg", "-0.010em", "1.02", "polygon(2.8% 3.9%,46.8% 2.1%,98.8% 0.8%,97.5% 45.4%,96.2% 97.5%,47.4% 96.7%,1.7% 97.8%,5.0% 52.8%)"], ["e", "#E8622C", "#111", "Ultra", "0.91em", "-3.4deg", "-0.050em", "1.02", "polygon(1.6% 4.4%,48.4% 2.9%,98% 1.9%,95.2% 46.8%,96.5% 97.9%,52.4% 96%,1.7% 93.3%,0.9% 48.9%)"], ["j", "#FAF9F5", "#111", "'Bebas Neue'", "0.94em", "0.9deg", "0.059em", "0.99", "polygon(5.0% 5.3%,47.2% 2.4%,99.2% 3.9%,98.7% 46.6%,97.6% 94.3%,50.1% 96.9%,5.5% 99.6%,5.0% 50.4%)"], ["a", "#2340A0", "#FAF9F5", "Ultra", "0.88em", "3.6deg", "0.027em", "0.93", "polygon(0.8% 4.4%,52.4% 1.7%,96.9% 1.1%,96.6% 51.7%,99.6% 95.7%,48.9% 98.4%,2.8% 93.5%,1.2% 49.3%)"], ["N", "#FAF9F5", "#111", "Anton", "0.74em", "-4.8deg", "0.017em", "0.93", "polygon(0.6% 2.6%,47% 3.2%,99.2% 3.1%,95.3% 46.9%,94.5% 96.6%,50.2% 98.4%,2.0% 94.3%,4.3% 46.9%)"], ["d", "#111", "#F2C230", "'Archivo Black'", "0.86em", "0.9deg", "-0.051em", "1.05", "polygon(3.6% 4.7%,50.9% 1.7%,98.7% 4.7%,99.7% 53.4%,100% 99%,52.1% 99%,1.7% 97.1%,3.9% 55%)"], ["R", "#2F7A55", "#FAF9F5", "Anton", "0.77em", "2.9deg", "-0.012em", "0.92", "polygon(5.4% 0.9%,52.5% 0.5%,94.7% 2.9%,95.3% 45.3%,98.7% 97.2%,52% 97.4%,2.1% 99.2%,1.3% 50.1%)"], ["O", "#2340A0", "#FAF9F5", "Ultra", "0.75em", "-1.9deg", "0.004em", "0.99", "polygon(5.2% 4.1%,53.4% 0.1%,98.1% 7.0%,95.5% 51.3%,95.7% 95.4%,52% 96.8%,3.1% 94%,1.7% 45.7%)"]], [["O", "#E8622C", "#111", "'Bebas Neue'", "0.80em", "2.6deg", "0.013em", "1.02", "polygon(1.7% 1.4%,53.7% 2.4%,96.9% 6.1%,99.5% 50.5%,94.9% 98.3%,51.6% 98.9%,4.4% 93.1%,3.3% 52.4%)"], ["L", "#2340A0", "#FAF9F5", "'Archivo Black'", "0.78em", "-3.4deg", "-0.038em", "1.04", "polygon(5.6% 5.6%,49.2% 3.4%,96.5% 3.4%,96.6% 53.7%,94.4% 97.4%,50.9% 99.9%,3.6% 100%,1.0% 51.7%)"], ["i", "#F2C230", "#111", "Ultra", "0.92em", "-1.9deg", "-0.036em", "0.98", "polygon(0.1% 6.2%,53.7% 2.5%,98.8% 1.7%,97.7% 47.1%,95.3% 99.7%,52.4% 97.2%,4.5% 97.8%,0.9% 46.2%)"], ["V", "#F2A7BD", "#111", "'Alfa Slab One'", "0.84em", "-0.3deg", "-0.046em", "0.92", "polygon(5.3% 2.8%,51.2% 3.8%,94.2% 3.5%,99.8% 54.6%,98% 98.1%,48.2% 99.7%,5.9% 98.6%,4.5% 50.4%)"], ["a", "#E8622C", "#111", "'Bebas Neue'", "0.93em", "3.5deg", "-0.045em", "0.96", "polygon(3.4% 3.8%,51.5% 3.2%,96% 5.7%,97.4% 52%,95.3% 99.8%,46% 99.5%,2.1% 96.6%,4.9% 48.5%)"], ["r", "#F2C230", "#111", "Anton", "0.84em", "-1.0deg", "0.059em", "0.97", "polygon(3.9% 2.9%,53% 2.6%,95.1% 0.0%,95.8% 52.7%,99.9% 98.2%,48.1% 96.6%,0.8% 99%,5.0% 47.1%)"], ["E", "#FAF9F5", "#111", "'Archivo Black'", "0.78em", "0.1deg", "0.007em", "0.93", "polygon(3.0% 6.5%,46.3% 3.1%,97.5% 6.4%,99.9% 52.3%,98.2% 94.1%,51.3% 96.1%,3.9% 99.4%,1.2% 50.3%)"], ["s", "#F2A7BD", "#111", "Ultra", "0.86em", "4.4deg", "0.020em", "0.91", "polygon(1.1% 5.9%,46.9% 1.3%,94.9% 3.2%,96.1% 50.6%,98.3% 96.3%,47.6% 99.2%,2.9% 99.6%,1.0% 48.6%)"]], [["E", "#E8622C", "#111", "'Archivo Black'", "0.79em", "2.8deg", "-0.028em", "0.95", "polygon(0.3% 3.9%,49.9% 2.3%,96.2% 1.8%,95.9% 47.4%,94.4% 95.2%,53.3% 96.8%,3.1% 93.1%,0.1% 53.9%)"], ["s", "#F2C230", "#111", "'Rubik Mono One'", "0.93em", "0.6deg", "-0.058em", "0.95", "polygon(3.7% 0.2%,53.5% 2.4%,99.1% 6.0%,97.9% 49.5%,99.4% 93.6%,47.8% 99%,2.2% 97.6%,3.9% 54.7%)"], ["c", "#F2A7BD", "#111", "Anton", "0.88em", "0.2deg", "0.027em", "0.96", "polygon(2.2% 2.8%,49.3% 0.8%,99.8% 3.2%,98% 51.2%,98.2% 94.1%,47% 96.7%,1.9% 99.5%,4.2% 47.3%)"], ["a", "#2F7A55", "#FAF9F5", "Ultra", "0.87em", "1.6deg", "0.016em", "0.94", "polygon(3.4% 5.2%,49.9% 1.4%,98.3% 2.9%,96.6% 53.2%,95.9% 98%,51.5% 98.2%,1.6% 95%,2.6% 46.2%)"], ["p", "#111", "#F2C230", "'Archivo Black'", "0.91em", "4.9deg", "-0.015em", "1.05", "polygon(4.3% 5.6%,51.6% 3.8%,99.4% 0.6%,98.8% 46.7%,97.6% 96.6%,50.1% 99.4%,2.4% 99.2%,4.1% 46.9%)"], ["a", "#E8622C", "#111", "Anton", "0.89em", "-2.0deg", "0.057em", "0.92", "polygon(2.5% 3.0%,47% 3.4%,95.5% 3.8%,99.8% 47.9%,94.1% 94.4%,48.1% 99.2%,4.9% 96.1%,1.2% 54.7%)"]]];
 // Logos de B: cada uno en un papel de la misma paleta, con su recorte.
-const TILES = [['#F2C230', '#111'], ['#2340A0', '#FAF9F5'], ['#F2A7BD', '#111'], ['#2F7A55', '#FAF9F5']];
 const TILE_CLIPS = ['polygon(4% 6%,52% 2%,97% 5%,99% 50%,95% 96%,48% 99%,3% 94%,1% 47%)', 'polygon(2% 3%,47% 6%,98% 2%,96% 52%,99% 97%,51% 94%,5% 98%,3% 50%)', 'polygon(5% 2%,50% 5%,96% 3%,98% 47%,97% 95%,53% 98%,2% 96%,4% 52%)', 'polygon(3% 5%,49% 1%,99% 6%,97% 49%,96% 98%,47% 95%,4% 97%,1% 51%)'];
-document.querySelectorAll('.hero-tech li').forEach((li, i) => { li.style.setProperty('--bg', TILES[i][0]); li.style.setProperty('--fg', TILES[i][1]); li.style.setProperty('--clip', TILE_CLIPS[i]); });
+/* Color de la letra según el papel. Todas las parejas tienen un contraste de 3:1 o más (texto grande).
+   Donde hay dos opciones se alternan, para que no se repita la misma pareja seguida. */
+const INK = {
+  negro:   { '#F2C230': ['#111'], '#2340A0': ['#FAF9F5'], '#F2A7BD': ['#111'], '#E8622C': ['#111'], '#2F7A55': ['#FAF9F5'], '#FAF9F5': ['#111'], '#111': ['#F2C230'] },
+  // Solo colores de la paleta: azul sobre amarillo y rosa, amarillo y rosa sobre azul, crema sobre naranja, etc.
+  cruzado: { '#F2C230': ['#2340A0'], '#2340A0': ['#F2C230', '#F2A7BD'], '#F2A7BD': ['#2340A0'], '#E8622C': ['#FAF9F5'], '#2F7A55': ['#F2C230', '#FAF9F5'], '#FAF9F5': ['#2F7A55', '#E8622C', '#2340A0'], '#111': ['#F2A7BD', '#F2C230'] },
+  // Cada papel con una versión oscura o clara de su propio color.
+  tono:    { '#F2C230': ['#6E4A00'], '#2340A0': ['#A9BCF5'], '#F2A7BD': ['#8C1D45'], '#E8622C': ['#5C1A04'], '#2F7A55': ['#BDE5CC'], '#FAF9F5': ['#2340A0'], '#111': ['#9C978E'] },
+  // Como la actual, pero el negro pasa a azul marino de imprenta.
+  azul:    { '#F2C230': ['#16226A'], '#2340A0': ['#FAF9F5'], '#F2A7BD': ['#16226A'], '#E8622C': ['#16226A'], '#2F7A55': ['#FAF9F5'], '#FAF9F5': ['#16226A'], '#111': ['#F2C230'] },
+};
+const TILES = ['#F2C230', '#2340A0', '#F2A7BD', '#2F7A55'];
 const ROWS = [[NAME[0]], [NAME[1], NAME[2]]];
-document.getElementById('letters').innerHTML = ROWS.map(row => `<span class="r">${row.map(w => `<span class="w">${w.map(([ch, bg, fg, ff, fs, r, dy, s, clip]) =>
-  `<span class="c" style="--bg:${bg};--fg:${fg};--ff:${ff};--fs:${fs};--r:${r};--dy:${dy};--s:${s};--clip:${clip}"><i>${ch}</i></span>`).join('')}</span>`).join('')}</span>`).join('');
+const paint = (ink) => {
+  const map = INK[ink], seen = {};
+  const fgFor = (bg) => { const opts = map[bg] || ['#111']; const n = seen[bg] = (seen[bg] ?? -1) + 1; return opts[n % opts.length]; };
+  document.getElementById('letters').innerHTML = ROWS.map(row => `<span class="r">${row.map(w => `<span class="w">${w.map(([ch, bg, fg, ff, fs, r, dy, s, clip]) =>
+    `<span class="c" style="--bg:${bg};--fg:${fgFor(bg)};--ff:${ff};--fs:${fs};--r:${r};--dy:${dy};--s:${s};--clip:${clip}"><i>${ch}</i></span>`).join('')}</span>`).join('')}</span>`).join('');
+  document.querySelectorAll('.hero-tech li').forEach((li, i) => { li.style.setProperty('--bg', TILES[i]); li.style.setProperty('--fg', fgFor(TILES[i])); li.style.setProperty('--clip', TILE_CLIPS[i]); });
+  document.querySelectorAll('[data-ink]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ink === ink));
+};
+document.querySelectorAll('[data-ink]').forEach(b => b.addEventListener('click', () => paint(b.dataset.ink)));
 const NOTES = {
   a: 'A · Revista: la composición que elegiste, letra a letra, en dos líneas: «Alejandro» y «Olivares Escapa», que ocupa unas dos terceras partes del ancho en escritorio y casi todo en móvil, con un tamaño que crece sin saltos. Puesto más grande (hasta 2,8 rem) e iconos de 32 a 46 px en tinta. El hero mide lo que su contenido: se acaba el aire sobrante.',
   b: 'B · Revista ordenada: mismas letras, fuentes y papeles, también en dos líneas, pero rectas y a la misma altura, como dos filas de tipos: se lee de un vistazo. Los cuatro logos van en recortes de color de la misma paleta y enlazan el nombre con la línea del puesto. Puesto e iconos con las mismas medidas que A.'
@@ -149,7 +172,7 @@ const set = (alt) => { document.body.classList.remove('alt-a', 'alt-b'); documen
   document.querySelectorAll('[data-alt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.alt === alt)); document.getElementById('note').textContent = NOTES[alt]; };
 document.querySelectorAll('[data-alt]').forEach(b => b.addEventListener('click', () => set(b.dataset.alt)));
 document.getElementById('full').addEventListener('change', e => document.body.classList.toggle('full', e.target.checked));
-const h = new URLSearchParams(location.hash.slice(1)); set(h.get('alt') === 'b' ? 'b' : 'a'); if (h.get('full')) { document.getElementById('full').checked = true; document.body.classList.add('full'); }
+const h = new URLSearchParams(location.hash.slice(1)); set(h.get('alt') === 'b' ? 'b' : 'a'); paint(INK[h.get('ink')] ? h.get('ink') : 'cruzado'); if (h.get('full')) { document.getElementById('full').checked = true; document.body.classList.add('full'); }
 </script>
 </body>
 </html>
