@@ -7,6 +7,13 @@ import "@fontsource/grenze-gotisch/600.css";
 import "@fontsource/mrs-saint-delafield";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
+// Fuentes de las letras recortadas del nombre (CutoutName): solo el subconjunto latino.
+import "@fontsource/alfa-slab-one/latin-400.css";
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/archivo-black/latin-400.css";
+import "@fontsource/bebas-neue/latin-400.css";
+import "@fontsource/rubik-mono-one/latin-400.css";
+import "@fontsource/ultra/latin-400.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { browserLanguages, readStoredLang, resolveEntryPath } from "@/lib/locale";
 

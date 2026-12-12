@@ -86,5 +86,5 @@ test("header signature links home and the hero name is the page heading", async 
   await page.goto("/es");
   await expect(page.locator(".site-header .wordmark")).toHaveAttribute("href", "/es");
   await expect(page.locator(".site-header .wordmark")).toHaveAccessibleName("Alejandro Olivares Escapa");
-  await expect(page.locator("#home h1")).toHaveText("Alejandro Olivares Escapa");
+  await expect(page.locator("#home h1")).toHaveAccessibleName("Alejandro Olivares Escapa");
 });
