@@ -1,6 +1,6 @@
 # Cierre
 
-**Skill:** `/impeccable audit` · **Depende de:** F0–F7 integradas en `main`
+**Depende de:** F0–F7 integradas en `main`
 
 ## Objetivo
 
@@ -10,7 +10,7 @@ Una pasada final de calidad y una medición que se pueda comparar con la de part
 
 Solo la **accesibilidad manual** (la parte automatizada pasó con `npm run test:e2e`): lector de pantalla, zoom al 200 % y teclado en una pasada real. Es del dueño; al terminarla, borrar este brief y su referencia en ROADMAP.md.
 
-Hecho el 29-11-2026: `/impeccable audit` y CWV en producción (abajo).
+Hecho el 29-11-2026: auditoría de calidad y CWV en producción (abajo).
 
 ## Puntuación de partida (26-11-2026)
 

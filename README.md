@@ -5,7 +5,7 @@ Portfolio personal de Alejandro Olivares Escapa, en inglés y español.
 ## Páginas
 
 - `/` — perfil, proyectos destacados, tecnologías, experiencia, formación y contacto.
-- `/projects` — archivo completo de proyectos en filas editoriales adaptables.
+- `/projects` — archivo completo de proyectos, una hoja por grupo.
 - `/projects/:id` — detalle de un proyecto aprobado.
 - Las mismas tres rutas en español bajo `/es`.
 - Cualquier otra ruta muestra una página 404.
@@ -19,11 +19,9 @@ no envía mensajes automáticamente. Los proyectos combinan ilustraciones CSS
 con medios existentes; revisar la procedencia y autorización antes de añadir
 o publicar capturas, demos u otros recursos.
 
-La experiencia usa dos capítulos plegables independientes, ambos abiertos al
-entrar: desarrollo destacado y experiencia anterior compacta. Las certificaciones
-forman una cuadrícula 2 × 2 que se apila en móvil. La portada filtra los siete
-casos por plataforma; el archivo añade contexto comparativo. Las galerías y el
-fondo aurora compartido respetan movimiento reducido.
+La experiencia es un mapa de periodos con una ficha de detalle. La portada
+muestra los siete casos en una hoja de contactos filtrable por plataforma; el
+archivo los agrupa por tipo. Las cintas y las galerías respetan movimiento reducido.
 
 ## Desarrollo
 
@@ -57,14 +55,3 @@ en [CONTENT.md](docs/content/CONTENT.md). Consultarlos según la fase que se tra
 
 Vercel despliega desde la rama `main` del proyecto `dev-portfolio` al dominio
 [aoe-dev.vercel.app](https://aoe-dev.vercel.app).
-
-## Mapa del proyecto
-
-Graphify genera `graphify-out/graph.html` (interactivo), `GRAPH_REPORT.md`
-(informe) y `graph.json` (datos). El mapa incluye código y documentación del
-portfolio, excluyendo skills y tooling local. No sustituye la verificación de
-fuentes. En una sesión con la skill: `$graphify . --update` actualiza los cambios;
-`$graphify query "¿Cómo se conserva el filtro al volver de una ficha?"` lo consulta.
-
-Los artefactos se generan localmente y no se despliegan con la web. Ver
-[CODEBASE-MAP.md](docs/CODEBASE-MAP.md) para estado, edición y límites de cobertura.
