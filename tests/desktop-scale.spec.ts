@@ -37,13 +37,14 @@ test("visitor text size still applies", async ({ page }) => {
   }
 });
 
-test("desktop is zoomed to 90 % and the hero still fills the screen", async ({ page }) => {
-  for (const [width, height] of [[1440, 900], [1920, 1080], [1280, 720]] as const) {
+// El hero mide lo que su contenido (12/12/2026): en escritorio el nombre, el puesto y la banda caben en la primera pantalla.
+test("desktop is zoomed to 90 % and the whole hero fits the first screen", async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [1920, 1080], [1728, 860]] as const) {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).zoom)).toBe("0.9");
     const bottom = await page.locator(".hero").evaluate(e => e.getBoundingClientRect().bottom);
-    expect(bottom, `${width}×${height}`).toBeGreaterThanOrEqual(height - 1);
+    expect(bottom, `${width}×${height}`).toBeLessThanOrEqual(height);
   }
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto("/");
@@ -77,3 +78,22 @@ test("section headings use the large editorial scale at 1440px", async ({ page }
   await page.goto("/es/projects");
   expect((await metrics("main h1")).size).toBeGreaterThanOrEqual(48);
 });
+
+// Nombre en letras recortadas: siempre dos líneas, sin salirse del ancho, y el puesto con los logos en la misma fila.
+for (const width of [1920, 1440, 1025, 1024, 768, 390, 320]) {
+  test(`hero name keeps two lines and fits at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/es");
+    await page.evaluate(() => document.fonts.ready);
+    const m = await page.evaluate(() => {
+      const top = document.querySelector(".hero-top")!.getBoundingClientRect();
+      const lines = [...document.querySelectorAll(".cutout-line")].map(l => [...l.querySelectorAll(".cutout-letter")].map(c => c.getBoundingClientRect()));
+      const role = document.querySelector(".hero-role")!.getBoundingClientRect(), tech = document.querySelector(".hero-tech")!.getBoundingClientRect();
+      return { lines: lines.length, rows: lines.map(l => new Set(l.map(r => Math.round(r.top / 20))).size <= 2), right: Math.max(...lines.flat().map(r => r.right)), limit: top.right, sameRow: Math.abs(role.top - tech.top) < 60, overflow: document.documentElement.scrollWidth > innerWidth };
+    });
+    expect(m.lines).toBe(2);
+    expect(m.right).toBeLessThanOrEqual(m.limit);
+    expect(m.overflow).toBe(false);
+    if (width > 760) expect(m.sameRow).toBe(true);
+  });
+}

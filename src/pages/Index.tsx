@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { featuredCaseStudies } from "@/data/case-studies";
 import { ProjectWall } from "@/components/ProjectWall";
 import { Experience } from "@/components/Experience";
+import { CutoutName } from "@/components/CutoutName";
 import { Cinta } from "@/components/Cinta";
 import { Tools } from "@/components/Tools";
 import { AiWorkflow } from "@/components/AiWorkflow";
@@ -39,9 +40,10 @@ const Index = () => {
     <main id="main" tabIndex={-1}>
       <section className="hero" id="home">
         <div className="wrap hero-top">
-          <h1 className="hero-name"><span>Alejandro</span>{" "}<span>Olivares Escapa</span></h1>
+          <CutoutName />
           <div className="hero-line">
-            <p className="hero-role">{t("home.role")} · <em>{t("home.role_ai")} · {t("home.place")}</em></p>
+            {/* Si no cabe en una línea se parte solo entre bloques, tras un «·». */}
+            <p className="hero-role"><span>{t("home.role")} ·</span> <em><span>{t("home.role_ai")} ·</span> <span>{t("home.place")}</span></em></p>
             <ul className="hero-tech" aria-label={t("home.tech_label")}>
               {heroTech.map(([name, icon]) => <li key={name} title={name}>
                 <span className="hero-tech-icon" data-icon={icon} style={{ "--icon": `url(/icons/${icon}.svg)` } as CSSProperties} aria-hidden="true" />

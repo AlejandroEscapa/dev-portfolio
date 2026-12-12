@@ -85,24 +85,44 @@
 .footer-links a:hover { color: hsl(var(--primary)); }
 
 /* ── Hero ── */
-/* Opción IX de la maqueta del 11/12/2026: la firma vive en la cabecera. El hero llena la pantalla bajo la cinta (46px)
-   y la cabecera (64px): el nombre en dos líneas es el titular y, tras un filete, una sola línea con el puesto a la
-   izquierda y cuatro logos a la derecha; bloque centrado en vertical. Al pie, banda en tercios. */
-.hero { display: flex; flex-direction: column; min-height: calc(100 * var(--svh) - 46px - 64px); }
+/* Opción A de docs/maquetas/2026-12-12-hero-revista-alternativas.html (12/12/2026): la firma vive en la cabecera. El
+   nombre, en letras recortadas de revista y en dos líneas, es el titular; tras un filete, el puesto a la izquierda y
+   cuatro logos a la derecha. Al pie, banda en tercios. El hero mide lo que su contenido: ya no llena la pantalla. */
+.hero { display: flex; flex-direction: column; }
 .hero > .wrap { width: 100%; }
-.hero-top { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(40px, 5 * var(--vw), 80px); }
-.hero-name { font: 250 clamp(2.75rem, 10.6 * var(--vw), 11rem)/.88 var(--font-display); letter-spacing: -.055em; overflow-wrap: anywhere; }
-.hero-name span { display: block; }
-.hero-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px clamp(24px, 3 * var(--vw), 48px); margin-top: clamp(28px, 3 * var(--vw), 48px); padding-top: clamp(18px, 2 * var(--vw), 28px); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
-/* Puesto y lugar un poco mayores (11/12/2026): hasta un 20 % más que la opción IX original. */
-.hero-role { font: 350 clamp(1.45rem, 2.5 * var(--vw), 2.5rem)/1.15 var(--font-display); letter-spacing: -.03em; }
+.hero-top { display: flex; flex-direction: column; padding-block: clamp(48px, 6.5 * var(--vw), 120px) clamp(40px, 5 * var(--vw), 88px); }
+/* Nombre: «Alejandro» / «Olivares Escapa» en todos los anchos. La línea larga mide 9,44 em; el tamaño crece sin saltos
+   (5,2 vw + 14 px, hasta 6,75 rem) y nunca pasa de lo que cabe (ancho útil / 9,8): llena el ancho a 320 px y ocupa unas
+   dos terceras partes en escritorio. Cada letra es texto real en su fuente sobre un papel recortado con clip-path. */
+.hero-name { margin: 0; font-size: min(calc((100 * var(--vw) - 32px) / 9.8), clamp(1.5rem, 5.2 * var(--vw) + 14px, 6.75rem)); line-height: 1; }
+.cutout { display: block; }
+.cutout-line { display: flex; flex-wrap: nowrap; align-items: center; column-gap: .24em; }
+.cutout-line + .cutout-line { margin-top: .12em; }
+.cutout-word { display: inline-flex; align-items: center; gap: 0 .03em; white-space: nowrap; }
+.cutout-letter { display: inline-grid; place-items: center; min-width: .52em; height: 1.06em; padding: 0 .08em; background-color: var(--paper); color: var(--ink); clip-path: var(--cut);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 22%, transparent 24%); background-size: .07em .07em;
+  transform: translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.cutout-letter i { display: block; font-style: normal; font-weight: 400; font-size: var(--size); font-size-adjust: ex-height .5; line-height: 1; }
+.cutout-letter[data-font="alfa"] i { font-family: "Alfa Slab One", serif; }
+.cutout-letter[data-font="anton"] i { font-family: "Anton", sans-serif; }
+.cutout-letter[data-font="archivo"] i { font-family: "Archivo Black", sans-serif; }
+.cutout-letter[data-font="bebas"] i { font-family: "Bebas Neue", sans-serif; }
+.cutout-letter[data-font="rubik"] i { font-family: "Rubik Mono One", monospace; }
+.cutout-letter[data-font="ultra"] i { font-family: "Ultra", serif; }
+@media (hover: hover) { .hero-name:hover .cutout-letter { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cutout-letter { transition: none; } }
+.hero-line { display: flex; justify-content: space-between; align-items: center; gap: 16px clamp(24px, 3 * var(--vw), 48px); margin-top: clamp(28px, 3 * var(--vw), 48px); padding-top: clamp(18px, 2 * var(--vw), 28px); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
+/* Puesto más grande (12/12/2026). Ocupa lo que dejan los logos y, si no cabe en una línea, se parte en dos solo entre
+   bloques (tras un «·»), nunca a media frase; los logos no bajan de línea en escritorio. */
+.hero-role { flex: 1 1 auto; min-width: 0; font: 350 clamp(1.375rem, 3 * var(--vw), 2.65rem)/1.12 var(--font-display); letter-spacing: -.03em; text-wrap: balance; }
+.hero-role span { white-space: nowrap; }
 .hero-role em { font-style: normal; color: hsl(var(--muted-foreground)); }
-.hero-tech { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(20px, 2.2 * var(--vw), 32px); margin: 0; padding: 0; list-style: none; }
+.hero-tech { --size: clamp(32px, 2.9 * var(--vw), 46px); flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(20px, 2.2 * var(--vw), 34px); margin: 0; padding: 0; list-style: none; }
 .hero-tech li { display: flex; }
 /* Los SVG de /public/icons se usan como máscara: cualquier logo, de color o con degradados, sale en tinta. */
-.hero-tech-icon { width: 30px; height: 30px; background: hsl(var(--foreground)); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.hero-tech-icon { width: var(--size); height: var(--size); background: hsl(var(--foreground)); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 /* El óvalo de PHP es apaisado: más ancho para igualar el peso óptico de los demás. */
-.hero-tech-icon[data-icon="php"] { width: 42px; }
+.hero-tech-icon[data-icon="php"] { width: calc(var(--size) * 1.4); }
 .hero-band-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
 .hero-band-inner > * { padding: 34px clamp(16px, 2 * var(--vw), 32px) 38px; }
 .hero-band-inner > :first-child { padding-left: 0; }
@@ -120,12 +140,12 @@
 .button-primary:hover { background: hsl(var(--primary) / .82); }
 .button:active { transform: translateY(1px); }
 @media (max-width: 760px) {
-  .hero-name { font-size: calc(13.5 * var(--vw)); }
-  .hero-line { justify-content: flex-start; }
+  .hero-line { flex-wrap: wrap; justify-content: flex-start; }
   .hero-band-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-band-inner > * { padding-inline: 0; }
   .hero-band-inner > * + * { box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 }
+@media (max-width: 540px) { .hero-role span { white-space: normal; } }
 
 /* ── Project wall ── */
 .wall-head { display: flex; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: clamp(16px, 2 * var(--vw), 28px); box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
