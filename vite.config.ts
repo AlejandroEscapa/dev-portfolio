@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react-swc";
 import tailwindcss from "@tailwindcss/vite";
 import { spawnSync } from "node:child_process";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 import { existsSync, readFileSync } from "node:fs";
 import { localizePath } from "./src/lib/locale.ts";
 import { allRouteFiles, buildSitemap, renderNotFoundHtml, renderRouteHtml } from "./src/lib/route-html.ts";
@@ -83,7 +82,7 @@ function watchTokensPlugin(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   server: {
     host: "localhost",
     port: 8080,
@@ -94,8 +93,7 @@ export default defineConfig(({ mode }) => ({
     tailwindcss(),
     watchTokensPlugin(),
     routeHtmlPlugin(),
-    mode === "development" && componentTagger(),
-  ].filter(Boolean),
+  ],
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "./src") },
     dedupe: [
