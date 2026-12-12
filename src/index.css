@@ -85,7 +85,7 @@
 .footer-links a:hover { color: hsl(var(--primary)); }
 
 /* ── Hero ── */
-/* Opción A de docs/maquetas/2026-12-12-hero-revista-alternativas.html (12/12/2026): la firma vive en la cabecera. El
+/* Opción A del hero (12/12/2026): la firma vive en la cabecera. El
    nombre, en letras recortadas de revista y en dos líneas, es el titular; tras un filete, el puesto a la izquierda y
    cuatro logos a la derecha. Al pie, banda en tercios. El hero mide lo que su contenido: ya no llena la pantalla. */
 .hero { display: flex; flex-direction: column; }
