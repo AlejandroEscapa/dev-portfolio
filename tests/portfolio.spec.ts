@@ -138,6 +138,8 @@ test("mobile reflows at 320px and reduced motion disables smooth scrolling", asy
 
 test("keyboard users can skip navigation and focus the main content", async ({ page }) => {
   await page.goto("/");
+  // Esperar a que React pinte la página: un Tab antes de la hidratación no llega al enlace (fallaba 1 de cada 5).
+  await page.locator("main h1").waitFor();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
   await page.keyboard.press("Enter");
