@@ -37,14 +37,13 @@ test("visitor text size still applies", async ({ page }) => {
   }
 });
 
-// El hero mide lo que su contenido (12/12/2026): en escritorio el nombre, el puesto y la banda caben en la primera pantalla.
-test("desktop is zoomed to 90 % and the whole hero fits the first screen", async ({ page }) => {
-  for (const [width, height] of [[1440, 900], [1920, 1080], [1728, 860]] as const) {
+test("desktop is zoomed to 90 % and the hero fills the first screen", async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [1920, 1080], [1728, 860], [1280, 720]] as const) {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).zoom)).toBe("0.9");
     const bottom = await page.locator(".hero").evaluate(e => e.getBoundingClientRect().bottom);
-    expect(bottom, `${width}×${height}`).toBeLessThanOrEqual(height);
+    expect(bottom, `${width}×${height}`).toBeGreaterThanOrEqual(height - 1);
   }
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto("/");

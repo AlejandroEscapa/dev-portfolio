@@ -1,4 +1,4 @@
-// Nombre del hero en letras recortadas de revista (opción A de docs/maquetas/2026-12-12-hero-revista-alternativas.html,
+// Nombre del hero en letras recortadas de revista (opción A del hero (12/12/2026),
 // composición «Revista» de la ronda 2, tirada nº 5). Aprobado por el propietario el 12/12/2026. Cada letra es texto real
 // en su propia fuente sobre un papel recortado con clip-path: vectorial y nítido a cualquier tamaño. Los colores son de
 // esta ilustración, no del sistema: no se reutilizan fuera del nombre.

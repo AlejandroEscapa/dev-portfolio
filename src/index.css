@@ -85,12 +85,12 @@
 .footer-links a:hover { color: hsl(var(--primary)); }
 
 /* ── Hero ── */
-/* Opción A de docs/maquetas/2026-12-12-hero-revista-alternativas.html (12/12/2026): la firma vive en la cabecera. El
+/* Opción A del hero (12/12/2026): la firma vive en la cabecera. El
    nombre, en letras recortadas de revista y en dos líneas, es el titular; tras un filete, el puesto a la izquierda y
-   cuatro logos a la derecha. Al pie, banda en tercios. El hero mide lo que su contenido: ya no llena la pantalla. */
-.hero { display: flex; flex-direction: column; }
+   cuatro logos a la derecha. Al pie, banda en tercios. El hero llena la pantalla bajo la cinta (46px) y la cabecera (64px); el contenido queda centrado. */
+.hero { display: flex; flex-direction: column; min-height: calc(100 * var(--svh) - 46px - 64px); }
 .hero > .wrap { width: 100%; }
-.hero-top { display: flex; flex-direction: column; padding-block: clamp(48px, 6.5 * var(--vw), 120px) clamp(40px, 5 * var(--vw), 88px); }
+.hero-top { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(48px, 6.5 * var(--vw), 120px) clamp(40px, 5 * var(--vw), 88px); }
 /* Nombre: «Alejandro» / «Olivares Escapa» en todos los anchos. La línea larga mide 9,44 em; el tamaño crece sin saltos
    (5,2 vw + 14 px, hasta 6,75 rem) y nunca pasa de lo que cabe (ancho útil / 9,8): llena el ancho a 320 px y ocupa unas
    dos terceras partes en escritorio. Cada letra es texto real en su fuente sobre un papel recortado con clip-path. */
