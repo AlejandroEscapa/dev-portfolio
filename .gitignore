@@ -79,3 +79,9 @@ repomix-output.xml
 # Generated maps and local review artifacts
 /graphify-out/
 /.taste-skill/
+
+# === Archivos locales de herramientas de IA (no versionar) ===
+.claude/
+.agents/
+.codex/
+.v2c/
