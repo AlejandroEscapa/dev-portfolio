@@ -37,7 +37,7 @@ Los ratios históricos de muestras de paleta no certifican los estados actuales:
 
 Un solo ritmo para toda la portada (variables en `src/index.css`):
 
-- `--section-pad` (48 → 96 px): aire arriba y abajo de cada sección. Cada frontera entre secciones lleva una marca, con el mismo aire a cada lado: cinta, cambio de fondo (Cómo uso la IA, Hablemos) o, entre dos secciones de papel seguidas, un filete de tinta (`.section-ruled`: Proyectos → Trayectoria; también Formación → Certificaciones).
+- `--section-pad` (56 → 120 px): aire arriba y abajo de cada sección, es decir, hasta el separador. `--rule-gap` (56 → 120 px): aire después del separador, hasta el título; hoy vale lo mismo que `--section-pad` (mismo aire a cada lado) pero se ajusta por separado. Cada frontera entre secciones lleva una marca, con el mismo aire a cada lado: cinta, cambio de fondo (Cómo uso la IA, Hablemos) o, entre dos secciones de papel seguidas, un filete de tinta (`.section-ruled`: Proyectos → Trayectoria; también Formación → Certificaciones).
 - `--title-gap` (28 → 48 px): del título de sección a su contenido, igual en todas.
 - `--block-gap` (40 → 72 px): entre bloques dentro de una sección (flujo y método de la IA, la frase firmada).
 - `--sub-gap` (16 → 24 px): de un título de bloque, o de un título a su entradilla (Hablemos), a lo que sigue.
