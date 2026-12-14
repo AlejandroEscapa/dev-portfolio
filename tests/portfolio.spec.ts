@@ -170,7 +170,8 @@ test("archive navigation starts at the top and Back restores the project section
 test("all cases identify their category and offer available actions", async ({ page }) => {
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
-    await expect(page.locator(".project-kicker")).toContainText(project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project");
+    await expect(page.locator(".case-first .project-metadata")).toContainText(project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project");
+    if (project.status === "in-development") await expect(page.locator(".case-first .project-metadata")).toContainText("In development");
     await expect(page.locator(".project-metadata dd").last()).toBeVisible();
     await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toHaveCount(0);
     await expect(page.locator(".project-actions a.button").first()).toHaveAttribute("href", /^(https:\/\/|mailto:)/);

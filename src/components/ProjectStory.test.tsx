@@ -40,14 +40,18 @@ describe("project story", () => {
     expect(screen.getAllByRole("heading", { name: "How it works" })).toHaveLength(1);
   });
 
-  it("keeps the facts visible when a group or the whole story is missing", () => {
+  it("renders only the groups it has; the facts live in the page strip, not in the story", () => {
     const base = caseStudies[0];
-    for (const story of [{ features: [], details: ["detail1"] }, { features: ["feature1"], details: [] }, { features: [], details: [] }]) {
-      const { container, unmount } = render(<LanguageProvider><ProjectStory project={{ ...base, story }} /></LanguageProvider>);
-      expect(container.querySelectorAll(".project-metadata")).toHaveLength(1);
+    for (const [story, panels, features] of [[{ features: [], details: ["detail1"] }, 1, 0], [{ features: ["feature1"], details: [] }, 0, 1]] as const) {
+      const { container, unmount } = render(<LanguageProvider><ProjectStory project={{ ...base, story: { ...story, features: [...story.features], details: [...story.details] } }} /></LanguageProvider>);
+      expect(container.querySelectorAll(".case-story-panel")).toHaveLength(panels);
+      expect(container.querySelectorAll(".case-story-features")).toHaveLength(features);
       expect(container.querySelector(".case-story-columns")).toBeNull();
+      expect(container.querySelector(".project-metadata")).toBeNull();
       unmount();
     }
+    const { container } = render(<LanguageProvider><ProjectStory project={{ ...base, story: { features: [], details: [] } }} /></LanguageProvider>);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("does not repeat the technologies heading in Casa Húmedo", () => {

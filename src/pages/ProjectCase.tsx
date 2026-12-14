@@ -11,6 +11,7 @@ import NotFound from "./NotFound";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectStory } from "@/components/ProjectStory";
 import { ProjectActions } from "@/components/ProjectActions";
+import { ProjectMetadata } from "@/components/ProjectMetadata";
 import "@/styles/project-showcase.css";
 
 export default function ProjectCase() {
@@ -36,20 +37,23 @@ export default function ProjectCase() {
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
     <main id="main" tabIndex={-1} className="case-page project-showcase">
-      <div className="case-top">
-        <header className="project-header">
-          <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
-          <span className="project-number">{projectNumber(project)}</span>
-          <p className="project-kicker">{t(`case.platform.${project.platform}`)} · {t(`case.category.${project.category}`)}{project.status === "in-development" && <> · {t("case.status.development")}</>}</p>
-          <h1>{t(project.nameKey)}</h1>
-          <p className="project-value">{t(project.summaryKey)}</p>
-          <p className="project-introduction">{t(`case.intro.${project.id}`)}</p>
-          <ProjectActions project={project} />
-        </header>
-        <div className="project-visual">
-          <ProjectGallery key={project.id} project={project} />
-          {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
+      {/* Primera pantalla: cabecera y galería llenan el alto disponible y la franja de datos cierra en el pliegue. */}
+      <div className="case-first">
+        <div className="case-top">
+          <header className="project-header">
+            <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
+            <span className="project-number">{projectNumber(project)}</span>
+            <h1>{t(project.nameKey)}</h1>
+            <p className="project-value">{t(project.summaryKey)}</p>
+            <p className="project-introduction">{t(`case.intro.${project.id}`)}</p>
+            <ProjectActions project={project} />
+            {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
+          </header>
+          <div className="project-visual">
+            <ProjectGallery key={project.id} project={project} />
+          </div>
         </div>
+        <ProjectMetadata project={project} />
       </div>
       <div className="wrap case-rest">
         <ProjectStory key={project.id} project={project} />

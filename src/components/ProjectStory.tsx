@@ -1,4 +1,3 @@
-import { ProjectMetadata } from "@/components/ProjectMetadata";
 import { useLanguage } from "@/context/LanguageContext";
 import { caseStoryTranslations } from "@/i18n/case-story-translations";
 import type { CaseStudy } from "@/data/case-studies";
@@ -9,7 +8,7 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
   const prefix = `case.study.${project.id}`;
   const { features, details, ordered } = project.story;
   const numbered = Boolean(ordered) && details.length > 1;
-  if (!features.length && !details.length) return <ProjectMetadata project={project} />;
+  if (!features.length && !details.length) return null;
 
   const featureGroup = features.length > 0 && <section aria-labelledby="case-features-title">
     <h3 id="case-features-title" className="case-story-heading">{t("case.study.features")}</h3>
@@ -20,8 +19,8 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
       </div>)}
     </div>
   </section>;
-  const panel = <section className="case-story-panel" aria-labelledby={details.length > 0 ? "case-implementation-title" : undefined}>
-    {details.length > 0 && <h3 id="case-implementation-title" className="case-story-heading">{t("case.study.details")}</h3>}
+  const panel = details.length > 0 && <section className="case-story-panel" aria-labelledby="case-implementation-title">
+    <h3 id="case-implementation-title" className="case-story-heading">{t("case.study.details")}</h3>
     {details.map((key, index) => {
       const title = storyText(`${prefix}.${key}.title`);
       return <div className="case-story-step" key={key}>
@@ -32,7 +31,6 @@ export function ProjectStory({ project }: { project: CaseStudy }) {
         <p>{storyText(`${prefix}.${key}.body`)}</p>
       </div>;
     })}
-    <ProjectMetadata project={project} />
   </section>;
 
   return <section className="case-story" aria-labelledby="case-story-title">
