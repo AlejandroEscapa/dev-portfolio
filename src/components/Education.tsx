@@ -15,14 +15,14 @@ export function Education() {
   return <>
     <h2 className="section-title">{t("education.training")}</h2>
     <div className="edu2">{["mobile", "dam"].map(id => <article className="education-card" key={id}>
-      <div className="education-card-header"><span className="lab">{t(`education.${id}.institution`)} · {t(`education.${id}.period`)}</span><img className="education-logo" src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" /></div>
+      <div className="education-card-header"><span className="lab">{t(`education.${id}.institution`)}<span className="lab-sep"> · </span><span className="lab-period">{t(`education.${id}.period`)}</span></span><img className="education-logo" src={id === "mobile" ? "/icons/tokio-school.svg" : "/icons/ies-san-andres.png"} alt="" /></div>
       <h3>{t(`education.${id}.title`)}</h3>
       <p>{t(`education.${id}.description`)}</p>
     </article>)}</div>
-    <h2 className="section-title certs-heading" id="certifications-heading">{t("education.certifications")}</h2>
+    <h3 className="subsection-title certs-heading" id="certifications-heading">{t("education.certifications")}</h3>
     <div className="stubs" role="region" aria-labelledby="certifications-heading">{credentials.map(item => <article className={`stub credential-card credential-card--${item.id}`} key={item.id}>
       {item.logo && <img src={item.logo} alt="" />}
-      <h3>{t(`credential.${item.id}.title`)}</h3>
+      <h4>{t(`credential.${item.id}.title`)}</h4>
       <span className="lab">{item.issuer} · <span className="experience-period">{t(`credential.${item.id}.date`)}</span></span>
       <p className="credential-description">{t(`credential.${item.id}.description`)}</p>
       {item.url ? <a href={item.url} className="cred" target="_blank" rel="noreferrer" aria-label={`${t("credential.view")}: ${t(`credential.${item.id}.title`)}`}>
