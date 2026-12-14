@@ -71,7 +71,8 @@ test("home exposes the approved identity, content and contact path", async ({ pa
   await expect(page.getByRole("button", { name: "Contact me" })).toHaveAttribute("aria-describedby", "contact-email-behavior");
   await expect(page.locator("body")).not.toContainText(/NixNexo|210 issues|9[/]10/i);
   await expect(page.getByRole("heading", { name: /Creators Co./ })).toBeVisible();
-  await expect(page.locator("#education").getByRole("heading", { level: 2 })).toHaveText(["Education", "Certifications"]);
+  await expect(page.locator("#education").getByRole("heading", { level: 2 })).toHaveText(["Education"]);
+  await expect(page.locator("#education").getByRole("heading", { level: 3, name: "Certifications" })).toBeVisible();
 });
 
 test("project routes survive direct navigation, reload and browser history", async ({ page }) => {

@@ -10,10 +10,11 @@ const urls: Record<string, string> = {
 };
 
 describe("education and certifications", () => {
-  it("splits Education and Certifications into two h2 in order", () => {
+  it("keeps one h2 for Education with Certifications as an h3 block and h4 credentials", () => {
     render(<LanguageProvider><Education /></LanguageProvider>);
-    const headings = screen.getAllByRole("heading", { level: 2 }).map(h => h.textContent);
-    expect(headings).toEqual(["Education", "Certifications"]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map(h => h.textContent)).toEqual(["Education"]);
+    expect(screen.getByRole("heading", { level: 3, name: "Certifications" })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 4 })).toHaveLength(4);
   });
 
   it("lists Tokio School before IES San Andrés", () => {

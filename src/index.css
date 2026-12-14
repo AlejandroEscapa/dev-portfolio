@@ -25,12 +25,12 @@
 }
 #root { isolation: isolate; }
 /* Ritmo único de la web. --section-pad: aire arriba y abajo de cada sección, o sea, hasta el separador (cada frontera
-   entre secciones lleva una marca: cinta, cambio de fondo o filete de 1 px). --rule-gap: aire después del separador,
-   hasta el título; hoy igual a --section-pad, pero ajustable por separado. --title-gap: del título de sección a
+   entre secciones lleva una marca: cinta, cambio de fondo o filete de 1 px). --rule-gap: aire después del filete,
+   hasta el título; algo menor que --section-pad para que el título quede ligado a su sección. --title-gap: del título de sección a
    su contenido. --block-gap: entre bloques dentro de una sección. --sub-gap: de un título de bloque a su contenido. */
 :root {
   --section-pad: clamp(56px, 8.5 * var(--vw), 120px);
-  --rule-gap: clamp(56px, 8.5 * var(--vw), 120px);
+  --rule-gap: clamp(56px, 6 * var(--vw), 96px);
   --title-gap: clamp(28px, 3.4 * var(--vw), 48px);
   --block-gap: clamp(40px, 5 * var(--vw), 72px);
   --sub-gap: clamp(16px, 1.6 * var(--vw), 24px);
@@ -345,13 +345,13 @@ section.section-ruled { padding-top: 0; }
 
 /* ── Formación ── */
 .education-section { padding-block: var(--section-pad); }
-/* Certificaciones es una sección propia dentro del mismo bloque: filete y el mismo aire que entre secciones. */
-.education-section .certs-heading { margin-top: var(--section-pad); padding-top: var(--rule-gap); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
+/* Certificaciones es un bloque de Formación: título de bloque y el aire entre bloques, sin filete. */
+.education-section .certs-heading { margin-top: var(--block-gap); }
 .edu2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* La institución va pegada al título que describe; el logo ocupa su propia columna a la altura de ambos. */
 .education-card-header { display: contents; }
 .education-logo { grid-column: 2; grid-row: 1 / 3; align-self: start; width: auto; height: 44px; max-width: 112px; object-fit: contain; }
-.education-card h3, .stub h3 { overflow-wrap: anywhere; }
+.education-card h3, .stub h4 { overflow-wrap: anywhere; }
 .education-card .lab, .stub .lab { display: block; font: 500 .875rem/1.3 var(--font-mono); letter-spacing: .02em; color: hsl(var(--muted-foreground)); }
 .edu2 h3 { font-weight: 400; font-size: clamp(1.4rem, 2.2 * var(--vw), 1.9rem); letter-spacing: -.035em; line-height: 1.05; margin-top: 14px; }
 .edu2 p { margin-top: 10px; color: hsl(var(--muted-foreground)); font-size: .9375rem; }
@@ -365,7 +365,7 @@ section.section-ruled { padding-top: 0; }
 .education-card h3 { grid-column: 1; grid-row: 2; margin-top: 10px; }
 .education-card p { grid-column: 1 / -1; margin-top: 16px; }
 .stub img { width: 40px; height: 40px; object-fit: cover; filter: grayscale(1); margin-bottom: 14px; }
-.stub h3 { max-width: 26ch; min-height: 2lh; font: 500 1rem/1.3 var(--font-display); letter-spacing: -.01em; }
+.stub h4 { max-width: 26ch; min-height: 2lh; font: 500 1rem/1.3 var(--font-display); letter-spacing: -.01em; }
 .stub .lab { margin-top: 4px; }
 .stub .credential-description { margin-top: 10px; font-size: .9375rem; color: hsl(var(--muted-foreground)); }
 .stub .cred { margin-top: auto; padding-top: 16px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font: 500 .9375rem/1 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
@@ -382,6 +382,14 @@ section.section-ruled { padding-top: 0; }
 }
 @media (max-width: 560px) {
   .stubs { grid-template-columns: minmax(0, 1fr); }
+  /* El logo sube encima para que la línea de centro y fechas use todo el ancho. */
+  .education-card { grid-template-columns: minmax(0, 1fr); }
+  .education-logo { grid-column: 1; grid-row: 1; justify-self: start; height: 36px; margin-bottom: 16px; }
+  .education-card .lab { grid-row: 2; }
+  .education-card h3 { grid-row: 3; }
+  /* Centro en una línea y periodo en la siguiente, en vez de partir las fechas. */
+  .education-card .lab-sep { display: none; }
+  .education-card .lab-period { display: block; }
   .stub:nth-child(n) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
   .stub:last-child { box-shadow: none; }
 }

@@ -18,7 +18,7 @@ test("certifications sit in one row on wide screens and in two by two on tablets
   // Los títulos ocupan sus dos líneas por contenido, no solo por la reserva de alto (formación y certificaciones).
   const lines = (selector: string) => page.locator(selector).evaluateAll(items => items.map(item => { const h = item as HTMLElement; h.style.minHeight = "0"; const count = Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)); h.style.minHeight = ""; return count; }));
   expect(await lines(".education-card h3")).toEqual([2, 2]);
-  expect(await lines(".stubs h3")).toEqual([2, 2, 2, 2]);
+  expect(await lines(".stubs h4")).toEqual([2, 2, 2, 2]);
   await page.setViewportSize({ width: 900, height: 800 });
   const boxes = await cards.evaluateAll(items => items.map(item => { const { x, y } = item.getBoundingClientRect(); return { x, y }; }));
   expect(boxes[0].y).toBe(boxes[1].y);
@@ -30,9 +30,10 @@ test("certifications sit in one row on wide screens and in two by two on tablets
   await expect(grid.getByRole("note", { name: "Credential unavailable" })).toBeVisible();
 });
 
-test("education and certifications are separate sections with their own heading", async ({ page }) => {
+test("certifications are a block inside the education section", async ({ page }) => {
   await page.goto("/#education");
-  await expect(page.locator("#education").getByRole("heading", { level: 2 })).toHaveText(["Education", "Certifications"]);
+  await expect(page.locator("#education").getByRole("heading", { level: 2 })).toHaveText(["Education"]);
+  await expect(page.locator("#education").getByRole("heading", { level: 3, name: "Certifications" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Certifications" })).toBeVisible();
 });
 
