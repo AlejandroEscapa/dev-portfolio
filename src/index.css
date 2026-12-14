@@ -103,6 +103,8 @@
 }
 
 /* Nombre y puesto en una sola línea a la izquierda, enlaces a la derecha. */
+/* Sin cinta, el pie se separa con un filete de tinta a sangre, como el resto de fronteras. */
+.site-footer { box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 .footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 24px; }
 .footer-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px .5em; font: 500 .9375rem/1.35 var(--font-sans); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 500 .9375rem/1 var(--font-sans); }
