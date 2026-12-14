@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Link } from "@/components/LocaleLink";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { useLanguage } from "@/context/LanguageContext";
-import type { CaseStudy } from "@/data/case-studies";
+import { isInDevelopment, type CaseStudy } from "@/data/case-studies";
 import { projectNumber } from "@/lib/project-number";
 
 // A contact sheet of project "pieces": equal cells with a gothic number, a plate, a summary and a meta line.
@@ -34,7 +34,7 @@ export function ProjectWall({ projects, title, note, origin, filter, archive = f
         <div className="piece-plate"><ProjectMedia project={project} preview /></div>
         <h3>{t(project.nameKey)}</h3>
         <p className="piece-summary">{t(project.summaryKey)}</p>
-        <span className="piece-meta"><span className="piece-tech">{project.technologies.slice(0, project.status ? 2 : 3).join(" · ")}</span>{project.status && <span className="piece-status">&nbsp;· {t("case.status.development")}</span>}</span>
+        <span className="piece-meta"><span className="piece-tech">{project.technologies.slice(0, isInDevelopment(project) ? 2 : 3).join(" · ")}</span>{isInDevelopment(project) && <span className="piece-status">&nbsp;· {t("case.status.development")}</span>}</span>
       </Link>)}
       {archive && filter === "all" && <Link className="piece-archive" to="/projects" style={{ "--span-3": span(projects.length, 3), "--span-2": span(projects.length, 2) } as CSSProperties}>
         <span className="label">{t("projects.archive_label")}</span>

@@ -13,7 +13,7 @@ export function getRouteMetadata(pathname: string, lang: Lang) {
       : path === "/projects" ? `${t["section.projects"]} - Alejandro Olivares`
       : path === "/" ? `Alejandro Olivares - ${t["home.role"]} · ${t["home.role_secondary"]}`
       : `${lang === "es" ? "Página no encontrada" : "Page Not Found"} - Alejandro Olivares`,
-    description: project ? `${t[project.summaryKey]}${project.status === "in-development" ? ` ${t["case.status.development"]}.` : ""}`
+    description: project ? `${t[project.summaryKey]}${project.state === "in-development" ? ` ${t["case.status.development"]}.` : ""}`
       : path === "/projects" ? t["archive.intro"]
       : path === "/" ? t["home.lede"] : t["not_found.message"],
     canonical: url(lang),

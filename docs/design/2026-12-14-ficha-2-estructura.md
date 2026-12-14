@@ -1,9 +1,11 @@
-# Ficha 2.0 · estructura, borradores y preguntas · 14 de diciembre de 2026
+# Ficha 2.0 · estructura, contenido y guía · 14 de diciembre de 2026
 
-Borrador interno. Parte de [la auditoría](2026-12-14-auditoria-fichas.md). Los textos marcados como **borrador** necesitan
-aprobación del propietario antes de publicarse. Fuentes leídas hoy, solo lectura: los repositorios públicos
-`AlejandroEscapa/GameVisionTFM` (último commit del 03-10-2026) y `AlejandroEscapa/MatchVisionTFM` (16-06-2026), con sus
-README, CHANGELOG, `docs/` (en GameVision) y una comprobación puntual del código.
+Parte de [la auditoría](2026-12-14-auditoria-fichas.md). Implementado en la rama `claude/pensive-albattani-miaomg`; los
+textos están en `src/i18n/case-story-translations.ts` y **necesitan la revisión del propietario antes de llegar a `main`**.
+Fuentes, en solo lectura y con permiso del propietario («tienes permiso para leer lo que quieras»): los repositorios
+`GameVisionTFM` (03-10-2026), `MatchVisionTFM` (16-06-2026), `bd-peliculas` (23-10-2026), `sync-app` (10-07-2026),
+`ae-agent-harness` (12-11-2026) y `heritage-web-design` (Casa Húmedo; confirmado en su `STATE.md`). Se leyeron README,
+documentación y código; cuando el README y el código no coinciden, manda el código.
 
 ## 1. Qué tiene que demostrar una ficha en este portfolio
 
@@ -27,12 +29,12 @@ visual propia y un **presupuesto de texto**, para que la maquetación aguante en
 
 | # | Sección | Contenido | Presupuesto | Forma |
 |---|---|---|---|---|
-| — | **Cabecera** | Nº, nombre, resumen, acciones | Resumen ≤ 110 caracteres | Primera pantalla |
+| — | **Cabecera** | Nº, nombre, resumen, acciones | Resumen ≤ 110 caracteres (Copiloto lo supera: su texto no se toca sin revisión) | Primera pantalla |
 | — | **Franja** | Contexto · Mi papel · Estado · Stack | Una línea por casilla | Cuatro casillas |
-| 01 | **El reto** | Punto de partida: problema, para quién y por qué | 220–360 caracteres | Entradilla grande |
+| 01 | **El reto** | Punto de partida: problema, para quién y por qué | 200–360 caracteres | Entradilla grande |
 | 02 | **Qué construí** | 3–4 capacidades; cada una puede señalar su captura | Título ≤ 32 · texto ≤ 120 | Filas que abren su captura en la galería |
 | 03 | **Decisiones** | 1–3 decisiones: decisión, por qué y qué se descartó | Título ≤ 60 · por qué ≤ 220 · descarte ≤ 90 | Tarjetas numeradas |
-| 04 | **Cómo lo trabajé** | Método, pruebas, fases y uso de IA; opcional | ≤ 3 pasos o hitos | Banda negra |
+| 04 | **Cómo lo trabajé** | Método, pruebas, fases y uso de IA; opcional | ≤ 3 pasos · título ≤ 32 · texto ≤ 200 | Banda negra |
 | 05 | **Estado y siguiente paso** | Qué funciona, qué falta, límites | ≤ 280 caracteres | Cierre con su etiqueta de estado |
 
 Ya no existen:
@@ -49,156 +51,61 @@ La franja pasa de «Plataforma · Contexto · Arquitectura · Tecnologías» a *
 Tipos propuestos:
 
 ```ts
+// Implementado en src/data/case-studies.ts (resumido)
 type CaseStudy = {
-  id: string; nameKey: string; summaryKey: string;           // resumen ≤ 110
-  platform: "Android" | "iOS" | "Web" | "AI";
-  context: { kind: "academic" | "personal" | "professional"; detailKey?: string; year: number };
-  roleKey: string;                                             // «Diseño y desarrollo en solitario»
-  status: { state: "finished" | "evolving" | "in-development" | "concept"; noteKey: string }; // estado y siguiente paso
-  stack: string[];                                             // única lista de tecnologías
-  links: { repository?: string; demo?: string };
-  gallery: ProjectMedia[];                                     // cada medio puede llevar `capability?: string`
-  story: {
-    challengeKey?: string;                                     // 01
-    capabilities: { key: string }[];                           // 02 · título y texto en traducciones
-    decisions?: { key: string }[];                             // 03 · title / why / dropped
-    process?: { key: string }[];                               // 04
-  };
+  id; nameKey; summaryKey; platform; category;                 // category agrupa las tarjetas de la portada
+  contextKey: string;                                          // franja · Contexto (se antepone la plataforma)
+  roleKey: string;                                             // franja · Mi papel
+  state: "finished" | "evolving" | "in-development" | "prototype" | "concept"; // franja · Estado y etiqueta de 05
+  technologies: string[];                                      // franja · Stack (única lista)
+  gallery?: ProjectMedia[];                                    // cada medio puede llevar `capability`
+  demoUrl?; githubUrl?; privateRepository?; mediaNoteKey?;
+  story: { challenge?: boolean; capabilities: string[]; decisions?: string[]; process?: string[]; status?: boolean };
 };
 ```
 
 El enlace entre una capacidad y su captura va en el medio (`gallery[i].capability`). Al pulsar la capacidad, la galería
 salta a esa captura. Así la galería y el texto por fin cuentan lo mismo.
 
-## 3. Borradores con fuentes públicas
+## 3. Guía para añadir o cambiar un proyecto
 
-### Nº 01 · GameVision
+1. **Leer la fuente**, no el README: el código, los ADR, los registros de cambios y las pruebas. Anotar la fecha del último commit.
+2. **Rellenar la franja**: contexto (tipo y año), papel, estado honesto y stack real (lo que importa el código).
+3. **El reto**: el problema y para quién, en 200–360 caracteres. Si no hay fuente para el porqué, la sección no va.
+4. **Qué construí**: 3–4 capacidades visibles para quien usa el producto. Enlazar la captura que lo muestra con `capability`.
+5. **Decisiones**: solo las documentadas o evidentes en el código, cada una con por qué y qué se descartó. Ninguna inventada.
+6. **Cómo lo trabajé**: proceso verificable (fases, pruebas, auditorías, uso de IA), con cifras solo si salen de la fuente.
+7. **Estado**: qué funciona, qué falta y la fecha si puede envejecer.
+8. Escribir ES y EN; `npm test` comprueba claves, presupuestos y enlaces de capturas. Revisión del propietario antes de `main`.
 
-**Lo que dicen las fuentes y la ficha no cuenta:**
-- El TFM se entregó en junio de 2026 (v1.0: búsqueda RAWG, noticias, amigos, perfil, biblioteca, Firebase).
-- Entre el 27-09 y el 03-10-2026 lo llevaste hacia producto:
-  - Una investigación de mercado.
-  - Un plan por fases con debate, verificación en emulador y auditoría de cierre.
-  - 13 ADR.
-  - Actualización completa del toolchain.
-  - Pruebas unitarias y pruebas de reglas de Firestore.
-  - Un proxy de Steam en Cloudflare Workers.
-  - Fases 0–2 cerradas y fase 3 («¿qué juego ahora?» y Rewind) en curso.
-- Es tu caso más fuerte y el que mejor encaja con «Cómo uso la IA»: los ADR recogen que el agente hace los spikes y las
-  propuestas, y tú decides.
+Reglas de contenido: nada de clientes, cargos, notas ni métricas no verificadas; en proyectos del trabajo, nada interno ni
+de clientes (respuesta G2 del propietario); los datos de negocio de los repositorios (precios, empresa, clientes
+potenciales) no se publican sin aprobación expresa.
 
-⚠ El README del repositorio sigue describiendo la v1.0 (con tablas de capturas vacías y un enfoque de pruebas
-aspiracional). Quien llegue desde la ficha verá algo distinto de lo que contamos. Recomiendo actualizarlo, fuera de este
-repositorio.
+## 4. Respuestas del propietario (14-12-2026)
 
-Borrador:
+- **Generales: «Sí a todo».** GameVision es un TFM continuado como proyecto personal (la parte de septiembre y octubre es
+  personal, fuera del máster) y el papel es «Diseño y desarrollo en solitario» en los proyectos personales y de máster.
+- **Cifras de proceso: sí**, siempre que no afecten a la protección de datos si el proyecto es del trabajo. Se publican
+  las de GameVision (13 ADR, 207 pruebas), BD Películas (140) y Sync (88); ninguna de Copiloto.
+- **Capturas nuevas: ahora no.** Se usan las actuales; solo se reordenan (la mejor captura primero y los logos al final).
+- **Enlace de la demo de Casa Húmedo: se deja como está.**
 
-- **Resumen** (100): «Un tracker de videojuegos para Android que te ayuda a decidir qué jugar y guarda lo que has jugado.»
-- **Franja:**
-  - Contexto: «App Android · TFM (Tokio School, 2026), continuado como proyecto personal».
-  - Mi papel: «Diseño y desarrollo en solitario».
-  - Estado: «En evolución».
-  - Stack: «Kotlin, Jetpack Compose, Hilt, Room, Firebase, RAWG, Cloudflare Workers».
-- **01 · El reto:** «Empezó como mi TFM: buscar juegos, leer noticias y seguir a amigos. Después lo llevé hacia producto.
-  Quien sigue sus juegos suele combinar una app social con otra para decidir qué jugar, y deja de registrar al cabo de
-  pocas semanas. GameVision intenta resolver las dos cosas en una sola app nativa.»
-- **02 · Qué construí:**
-  1. Buscar juegos y consultar sus fichas (RAWG) → captura de búsqueda y de ficha.
-  2. Biblioteca y diario de partidas → **sin captura**.
-  3. «¿Qué juego ahora?»: una recomendación explicada según el tiempo que tienes → **sin captura**.
-  4. Amigos y actividad → **sin captura**. Las noticias quedan como dato menor.
-- **03 · Decisiones:**
-  1. *El catálogo va detrás de una interfaz propia.* RAWG estuvo caído 1 día y 15 horas en agosto de 2026 y daba señales
-     de abandono. Cambiar de proveedor es cambiar una línea en la inyección de dependencias. Descarté: llamar a RAWG
-     desde los ViewModels.
-  2. *Steam pasa por un Cloudflare Worker.* La clave de Steam no puede viajar en la app, y Cloud Functions exige el plan
-     de pago de Firebase. El Worker gratuito admite 100.000 peticiones al día, el mismo límite que la API de Steam.
-     Descarté: Firebase Cloud Functions.
-  3. *Una sola identidad por usuario.* El perfil usaba el email como clave y la biblioteca el uid, y las reglas de
-     seguridad tenían que aceptar las dos. Migré todo a uid. Descarté: mantener el email como clave.
-- **04 · Cómo lo trabajé:** «Por fases: cada fase se debate y se decide antes de empezar, se verifica en emulador y
-  cierra con una auditoría de build, pruebas, arquitectura, documentación y estados de pantalla. Las decisiones quedan en
-  ADR. Uso agentes de IA para investigar y proponer; la decisión es mía.»
-- **05 · Estado:** «Datos, tracker y social, cerrados. La fase de decidir y celebrar está en curso; quedan el pulido nativo
-  y la publicación. La monetización está diseñada, no implementada.»
+## 5. Fuentes y notas por proyecto
 
-### Nº 02 · MatchVision
+| Proyecto | Secciones | Fuente de cada dato | Notas |
+|---|---|---|---|
+| GameVision | 01–05 | `docs/metodologia/adr/` (ADR 0001, 0008, 0011), auditorías de fase, 207 `@Test`, `firebase-tests` | El README sigue en la v1.0: conviene actualizarlo fuera de este repositorio. Estado fechado en octubre de 2026 (GV2 sin respuesta). |
+| MatchVision | 02, 05 | Código Swift (FirebaseAuth/Firestore, API-Football, NewsAPI) | Caso mínimo. No se publican «CoreData» ni «Repository»: el código no los usa. Sin reto ni decisiones documentadas. |
+| BD Películas | 01–05 | README («Decisiones de diseño»), `ROADMAP.md`, 140 pruebas, `publicar.py` | La raíz de la demo usa las notas reales; se enlaza solo `/demo`, con notas sintéticas. |
+| Casa Húmedo | 01, 02, 03, 05 | `supabase/migrations/001_initial_schema.sql` (`crear_reserva`), `src/lib/menu-data.ts` (copia local) | La función comprueba bloqueos y aforo, pero sin bloqueo de filas: no se presenta como garantía antisobreventa. `STATE.md` contiene planes comerciales que no se publican. |
+| Sync | 01–05 | README, `CHANGELOG.md` (auditoría, fases A/B), `VitalsScoreCalculator.kt`, 88 pruebas | Fuera: modelo de negocio, precios y empresa del README. Demo con datos ficticios en variante `showcase`. |
+| Copiloto | 02, 04 | Textos ya aprobados | Solo reordenado. Único cambio: el título «Con revisión humana» para el paso 04 (antes «Cómo funciona»); pendiente de visto bueno. |
+| Agent Harness | 01, 02, 03, 05 | `SPEC.md` (VAS v1), `decisions.md`, README | El texto anterior hablaba de «evaluaciones iniciales parciales»; el README dice que aún no hay especialistas evaluados, y así queda. VECTOR y ATLAS se mantienen como conceptos, como estaban aprobados. |
 
-**Fuentes:** el README y el CHANGELOG describen la v1.0 del 08-06-2026; no hay más actividad desde junio.
+## 6. Pendiente
 
-⚠ El README afirma «CoreData para caché local» y «patrón Repository». En el código, `Persistence.swift` es la plantilla de
-Xcode (entidad `Item`), sin uso real, y no hay repositorios ni pruebas. **No hay que publicar esas afirmaciones.** Las
-claves de API están vacías en el código, así que no hay ninguna expuesta.
-
-Borrador:
-
-- **Resumen:** se mantiene.
-- **Franja:**
-  - Contexto: «App iOS · TFM (Tokio School, 2026)».
-  - Mi papel: «Diseño y desarrollo en solitario» (por confirmar).
-  - Estado: «Terminado».
-  - Stack: «Swift, SwiftUI, Firebase Auth y Firestore, API-Football, NewsAPI».
-- **01 · El reto:** **pendiente**, necesita tu porqué.
-- **02 · Qué construí:**
-  1. Partidos por fecha, agrupados por liga.
-  2. Clasificaciones de las cinco grandes ligas.
-  3. Plantillas y fichas de jugadores.
-  4. Equipo favorito sincronizado con tu cuenta.
-
-  Las noticias y la apariencia quedan fuera de la lista. Faltan capturas de partidos y clasificaciones.
-- **03 · Decisiones:** no hay ninguna documentada. Si no recuerdas una real, la sección no aparece.
-- **05 · Estado:** «Terminado como TFM en junio de 2026. Las claves de las APIs se configuran en local.»
-
-## 4. Preguntas para el propietario
-
-Respuestas cortas y en bruto; yo redacto en ES/EN con los presupuestos de la tabla.
-
-**Generales**
-- G1. GameVision: ¿lo presentamos como «TFM continuado como producto personal»? ¿Es correcto que la parte de producto
-  (septiembre y octubre) es trabajo personal, fuera del máster?
-- G2. ¿Se pueden publicar cifras de proceso (13 ADR, número de pruebas) o lo contamos sin números?
-- G3. ¿«Mi papel» es «en solitario» en todos los proyectos personales y de máster?
-
-**GameVision**
-- GV1. ¿Tienes capturas actuales (biblioteca, diario, «¿qué juego ahora?», social)? Las de la galería, ¿son de la v1.0 o
-  de la versión nueva?
-- GV2. ¿Sigue en curso o está en pausa desde octubre?
-
-**MatchVision**
-- MV1. ¿Por qué fútbol e iOS? ¿Había algún requisito del máster (dos plataformas, por ejemplo)?
-- MV2. ¿Hay alguna decisión de la que estés orgulloso (cómo gestionaste los límites de API-Football, el diseño, la cuenta)?
-- MV3. ¿Tienes capturas de partidos y clasificaciones?
-
-**Sync** (código privado)
-- S1. ¿Qué te llevó a hacerla? ¿Es para ti?
-- S2. ¿Por qué empezaste con reglas locales y dejaste la IA para después (privacidad, coste, poder verificar…)?
-- S3. ¿Cómo se calcula la puntuación de bienestar, en una frase y sin cifras privadas?
-- S4. ¿En qué punto está y cuál es el siguiente paso?
-- S5. ¿Siguen las capturas con la etiqueta «AI Insights»?
-
-**BD Películas**
-- B1. ¿El porqué? ¿Te faltaba algo en IMDb o en Letterboxd?
-- B2. ¿Por qué un panel estático generado con Python y no una app con servidor?
-- B3. ¿Qué cubren las pruebas con unittest?
-- B4. La raíz de la demo muestra datos distintos de `/demo`: ¿de dónde salen? ¿Enlazamos solo `/demo`?
-
-**Casa Húmedo**
-- C1. ¿El porqué: un ejercicio, una idea para un local real, practicar Next.js?
-- C2. ¿La reserva guarda datos (Supabase, n8n) o es solo interfaz?
-- C3. La demo pide nombre y teléfono sin aviso: ¿añades un aviso de simulación en la demo o quitamos el enlace?
-
-**Copiloto Incidencias** (sin reescribir hasta tu revisión)
-- P1. ¿Autorizas reordenarlo en la nueva estructura sin añadir datos?
-- P2. ¿Se puede decir algo del resultado («lo uso a diario», «redujo búsquedas») o mejor nada?
-
-**Agent Harness**
-- H1. ¿En qué entornos lo cargas (Claude Code, Cursor…)? Sustituiría a «AI agents» en el stack.
-- H2. ¿VECTOR y ATLAS se presentan como ejemplos de uso?
-- H3. ¿Cuál es el siguiente paso?
-
-## 5. Después
-
-1. Con las respuestas: copy ES/EN y cambio de tipos y datos.
-2. Maqueta de la nueva parte inferior con el contenido real (GameVision como caso completo y MatchVision como caso
-   mínimo, para demostrar que la estructura aguanta con secciones ausentes).
-3. Corrección de la primera pantalla: una sola caja de 5/12 y 7/12, sin el hueco y con la mejor captura primero.
+- Revisión del propietario de todos los textos nuevos (ES y EN) antes de llevarlos a `main`.
+- Capturas de biblioteca, diario y «¿Qué juego ahora?» (GameVision) y de partidos y clasificaciones (MatchVision), cuando
+  el propietario lo decida.
+- El porqué de MatchVision (MV1) y sus decisiones (MV2): si aparecen, se añaden 01 y 03 sin tocar el código.

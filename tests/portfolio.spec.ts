@@ -116,7 +116,7 @@ test("language switch keeps project URLs stable", async ({ page }) => {
   await expect(page).toHaveURL(/\/projects\/gamevision$/);
   await expect(page.getByRole("heading", { name: "GameVision" })).toBeVisible();
   await page.reload();
-  await expect(page.locator(".project-metadata").getByText("Tecnologías", { exact: true })).toBeVisible();
+  await expect(page.locator(".project-metadata").getByText("Mi papel", { exact: true })).toBeVisible();
 });
 
 test("mobile reflows at 320px and reduced motion disables smooth scrolling", async ({ page }) => {
@@ -170,8 +170,8 @@ test("archive navigation starts at the top and Back restores the project section
 test("all cases identify their category and offer available actions", async ({ page }) => {
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
-    await expect(page.locator(".case-first .project-metadata")).toContainText(project.category === "academic" ? "Academic project" : project.category === "professional" ? "Professional context" : "Personal project");
-    if (project.status === "in-development") await expect(page.locator(".case-first .project-metadata")).toContainText("In development");
+    await expect(page.locator(".case-first .project-metadata")).toContainText(project.category === "academic" ? "Master’s" : project.category === "professional" ? "Professional context" : /Personal (project|concept)/);
+    if (project.state === "in-development") await expect(page.locator(".case-first .project-metadata")).toContainText("In development");
     await expect(page.locator(".project-metadata dd").last()).toBeVisible();
     await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toHaveCount(0);
     await expect(page.locator(".project-actions a.button").first()).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
@@ -193,15 +193,17 @@ test("project showcases place the header beside the gallery and the story below"
       expect(Math.abs(header!.y - visual!.y), `${project.id} ${width} columns share their top`).toBeLessThan(1);
       expect(visual!.x, `${project.id} ${width} gallery sits to the right`).toBeGreaterThanOrEqual(header!.x + header!.width - 1);
       expect(story!.y).toBeGreaterThanOrEqual(Math.max(header!.y + header!.height, visual!.y + visual!.height) - 1);
-      const features = await page.locator(".case-story-features").boundingBox();
-      const panel = await page.locator(".case-story-panel").boundingBox();
-      if (width > 1024) expect(panel!.x).toBeGreaterThan(features!.x + features!.width);
-      else expect(panel!.y).toBeGreaterThan(features!.y + features!.height);
+      // Ficha 2.0: cada sección pone número y título a la izquierda y el contenido a la derecha desde 1025 px.
+      const head = await page.locator(".case-section-head").first().boundingBox();
+      const body = await page.locator(".case-section-body").first().boundingBox();
+      if (width > 1024) expect(body!.x).toBeGreaterThanOrEqual(head!.x + head!.width - 1);
+      else expect(body!.y).toBeGreaterThanOrEqual(head!.y + head!.height - 1);
+      await expect(page.locator(".case-section-head h2").first()).toHaveText(project.story.challenge ? /^(The challenge|El reto)$/ : /^(What I built|Qué construí)$/);
       await expect(page.locator(".project-metadata")).toHaveCount(1);
       await expect(page.locator(".case-story .technology-list")).toHaveCount(0);
       await expect(page.locator(".project-actions a").first()).toHaveAttribute("href", /^(https:\/\/|mailto:)/);
       await expect(page.getByRole("link", { name: /^(Next project|Siguiente proyecto)/ })).toBeVisible();
-      if (project.id === "sync-app" || project.id === "casahumedo") {
+      if (project.mediaNoteKey) {
         await expect(page.locator(".project-media-note")).toBeVisible();
       }
     }
@@ -215,12 +217,12 @@ test("project stories fit at the desktop breakpoint and with enlarged text", asy
     for (const project of caseStudies) {
       const route = `${prefix}/projects/${project.id}`;
       await page.goto(route);
-      await page.locator(".case-story-panel").waitFor();
+      await page.locator(".case-section").first().waitFor();
       if (text) await page.addStyleTag({ content: `html { font-size: ${text}; }` });
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${route} ${width}`).toBeLessThanOrEqual(width);
       const outside = await page.locator(".case-story").evaluate(root => {
         const limit = root.getBoundingClientRect();
-        return [...root.querySelectorAll("h2,h3,h4,p,dt,dd")].filter(e => e.getBoundingClientRect().right > limit.right + 1 || e.scrollWidth > e.clientWidth + 2).map(e => e.textContent!.slice(0, 40));
+        return [...root.querySelectorAll("h2,h3,h4,p,dt,dd,button")].filter(e => e.getBoundingClientRect().right > limit.right + 1 || e.scrollWidth > e.clientWidth + 2).map(e => e.textContent!.slice(0, 40));
       });
       expect(outside, `${route} ${width}`).toEqual([]);
     }
@@ -232,12 +234,12 @@ test("showcase headers accommodate longer copy without clipping or overlapping t
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/projects/gamevision");
     for (const text of ["A short project description.", "A project description with context, platform and implementation details. ".repeat(3)]) {
-      await page.locator(".project-introduction").evaluate((element, copy) => { element.textContent = copy; }, text);
+      await page.locator(".project-value").evaluate((element, copy) => { element.textContent = copy; }, text);
       const header = await page.locator(".project-header").boundingBox();
       const gallery = await page.locator(".project-visual").boundingBox();
       if (width > 860) expect(gallery!.x).toBeGreaterThanOrEqual(header!.x + header!.width - 1);
       else expect(gallery!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
-      expect(await page.locator(".project-introduction").evaluate(element => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
+      expect(await page.locator(".project-value").evaluate(element => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
       await expect(page.locator(".project-actions a").first()).toBeVisible();
     }
   }
@@ -250,7 +252,7 @@ test("AI cases offer contact without an unavailable repository button", async ({
     await expect(page.getByRole("link", { name: "Ask about this project" })).toHaveAttribute("href", /^mailto:/);
   }
   const note = page.getByText("Conceptual illustrations, not screenshots of an application.");
-  await expect(page.locator(".case-story").getByText("Conceptual illustrations, not screenshots of an application.")).toBeVisible();
+  await expect(page.locator(".project-header").getByText("Conceptual illustrations, not screenshots of an application.")).toBeVisible();
   await expect(note).toHaveCount(1);
 });
 
@@ -433,9 +435,9 @@ test.describe("spanish routes", () => {
   test("direct links, reload and history work in both languages", async ({ page }) => {
     await page.goto("/es/projects/gamevision");
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
-    await expect(page.locator(".project-metadata").getByText("Tecnologías", { exact: true })).toBeVisible();
+    await expect(page.locator(".project-metadata").getByText("Mi papel", { exact: true })).toBeVisible();
     await page.reload();
-    await expect(page.locator(".project-metadata").getByText("Tecnologías", { exact: true })).toBeVisible();
+    await expect(page.locator(".project-metadata").getByText("Mi papel", { exact: true })).toBeVisible();
     await page.goto("/es/projects");
     await page.getByRole("link", { name: /GameVision/ }).click();
     await expect(page).toHaveURL(/\/es\/projects\/gamevision$/);

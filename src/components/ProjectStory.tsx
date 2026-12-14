@@ -1,44 +1,71 @@
+import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { caseStoryTranslations } from "@/i18n/case-story-translations";
-import type { CaseStudy } from "@/data/case-studies";
+import { storyKey, type CaseStudy } from "@/data/case-studies";
 
-export function ProjectStory({ project }: { project: CaseStudy }) {
+type Props = { project: CaseStudy; onShowCapability?: (capability: string) => void };
+
+/**
+ * Parte inferior de la ficha (Ficha 2.0): El reto · Qué construí · Decisiones · Cómo lo trabajé · Estado.
+ * Siempre en ese orden; una sección sin contenido no se pinta y la numeración sigue seguida.
+ */
+export function ProjectStory({ project, onShowCapability }: Props) {
   const { lang, t } = useLanguage();
-  const storyText = (key: string) => caseStoryTranslations[lang][key] ?? key;
-  const prefix = `case.study.${project.id}`;
-  const { features, details, ordered } = project.story;
-  const numbered = Boolean(ordered) && details.length > 1;
-  if (!features.length && !details.length) return null;
+  const text = (...parts: string[]) => caseStoryTranslations[lang][storyKey(project, ...parts)] ?? storyKey(project, ...parts);
+  const { challenge, capabilities, decisions = [], process = [], status } = project.story;
+  const media = project.gallery ?? [];
 
-  const featureGroup = features.length > 0 && <section aria-labelledby="case-features-title">
-    <h3 id="case-features-title" className="case-story-heading">{t("case.study.features")}</h3>
-    <div className="case-story-features">
-      {features.map(key => <div className="case-story-feature" key={key}>
-        <h4>{storyText(`${prefix}.${key}.title`)}</h4>
-        <p>{storyText(`${prefix}.${key}.body`)}</p>
-      </div>)}
-    </div>
-  </section>;
-  const panel = details.length > 0 && <section className="case-story-panel" aria-labelledby="case-implementation-title">
-    <h3 id="case-implementation-title" className="case-story-heading">{t("case.study.details")}</h3>
-    {details.map((key, index) => {
-      const title = storyText(`${prefix}.${key}.title`);
-      return <div className="case-story-step" key={key}>
-        {title !== t("case.study.details") && <h4>
-          {numbered && <span className="case-story-step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
-          {title}
-        </h4>}
-        <p>{storyText(`${prefix}.${key}.body`)}</p>
-      </div>;
-    })}
-  </section>;
+  const sections: { id: string; body: ReactNode }[] = [];
+  if (challenge) sections.push({ id: "challenge", body: <p className="case-challenge">{text("challenge")}</p> });
+  if (capabilities.length) sections.push({
+    id: "capabilities",
+    body: <ol className="case-capabilities">
+      {capabilities.map(key => {
+        const title = text("cap", key, "title");
+        const linked = onShowCapability && media.some(item => item.capability === key);
+        return <li key={key}>
+          <h3>{title}</h3>
+          <p>{text("cap", key, "body")}</p>
+          {linked && <button type="button" className="case-capability-link" onClick={() => onShowCapability(key)} aria-label={`${t("case.capability.show")}: ${title}`}>
+            {t("case.capability.show")}<ArrowUpRight size={15} aria-hidden="true" />
+          </button>}
+        </li>;
+      })}
+    </ol>,
+  });
+  if (decisions.length) sections.push({
+    id: "decisions",
+    body: <ol className="case-decisions">
+      {decisions.map((key, index) => <li key={key}>
+        <span className="case-decision-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <h3>{text("decision", key, "title")}</h3>
+        <dl>
+          <div><dt>{t("case.decision.why")}</dt><dd>{text("decision", key, "why")}</dd></div>
+          <div className="case-decision-dropped"><dt>{t("case.decision.dropped")}</dt><dd>{text("decision", key, "dropped")}</dd></div>
+        </dl>
+      </li>)}
+    </ol>,
+  });
+  if (process.length) sections.push({
+    id: "process",
+    body: <ol className="case-process">
+      {process.map(key => <li key={key}><h3>{text("process", key, "title")}</h3><p>{text("process", key, "body")}</p></li>)}
+    </ol>,
+  });
+  if (status) sections.push({
+    id: "status",
+    body: <p className="case-status"><span className="case-status-label" data-state={project.state}>{t(`case.state.${project.state}`)}</span>{text("status")}</p>,
+  });
+  if (!sections.length) return null;
 
-  return <section className="case-story" aria-labelledby="case-story-title">
-    <h2 id="case-story-title">{t("case.study.title")}</h2>
-    {project.detailKey && <p className="case-story-intro">{t(project.detailKey)}</p>}
-    {project.story.noteKey && <p className="case-story-note">{t(project.story.noteKey)}</p>}
-    {features.length > 0 && details.length > 0
-      ? <div className="case-story-columns">{featureGroup}{panel}</div>
-      : <>{featureGroup}{panel}</>}
-  </section>;
+  return <div className="case-story" id="case-story">
+    {sections.map((section, index) => <section key={section.id} className={`case-section case-section--${section.id}`} aria-labelledby={`case-${section.id}-title`}>
+      <header className="case-section-head">
+        <span className="case-section-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <h2 id={`case-${section.id}-title`}>{t(`case.section.${section.id}`)}</h2>
+      </header>
+      <div className="case-section-body">{section.body}</div>
+    </section>)}
+  </div>;
 }

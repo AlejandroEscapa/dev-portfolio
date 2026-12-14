@@ -2,26 +2,26 @@
 /* `cqw` mide el ancho real de la página (sin barra de desplazamiento) para alinear el texto con el borde de `.wrap`. */
 .project-showcase { container-type: inline-size; min-height: calc(100 * var(--svh) - 10rem); }
 .case-first { --strip-reserve: calc(2 * clamp(16px, 1.6 * var(--vw), 24px) + 1.1375rem + 6px + 2.975rem + 1px); --edge: max(var(--wrap-pad), calc((100cqw - 104rem) / 2 + var(--wrap-pad))); --vis-pad: clamp(20px, 2.5 * var(--vw), 48px); --stage-pad: clamp(14px, 1.8 * var(--vw), 32px); }
-.case-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-/* Cabecera anclada a los bordes del marco: «volver» a la altura de su borde superior y el bloque de título cerrando en
-   su borde inferior. Así, al pasar de un proyecto a otro, nada cambia de sitio salvo el texto. */
-.project-header { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: var(--vis-pad) clamp(24px, 3.5 * var(--vw), 64px) var(--vis-pad) var(--edge); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
-.project-header .back-link { margin-bottom: auto; }
-.project-number { display: block; margin-top: clamp(24px, 3 * var(--svh), 48px); font: 600 clamp(2.4rem, 4 * var(--vw), 3.6rem)/1 var(--font-gothic); letter-spacing: 0; }
-.project-showcase h1 { max-width: 12ch; margin: .625rem 0 0; font-weight: 250; font-size: clamp(3rem, 6.4 * var(--vw), 6.4rem); line-height: .9; letter-spacing: -.055em; overflow-wrap: anywhere; }
-.project-value { max-width: 36ch; margin-top: var(--sub-gap); font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.45; text-wrap: pretty; }
-.project-introduction { max-width: 52ch; margin-top: .75rem; color: hsl(var(--muted-foreground)); line-height: 1.65; text-wrap: pretty; }
+/* Una sola rejilla dentro de `.wrap`: texto en 5/12 y escenario en 7/12. El filete vertical de la cabecera cae
+   justo sobre el de la franja (2,5 + 2,5 | 2,5 + 4,5), así que arriba y abajo comparten la misma línea. */
+.case-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); width: 100%; }
+.project-header { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: var(--vis-pad) clamp(24px, 3 * var(--vw), 56px) var(--vis-pad) 0; box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
+/* «Volver» se queda arriba; el bloque de título se agrupa y se centra en el alto que sobra (sin hueco único). */
+.project-heading { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-block: auto; padding-top: clamp(16px, 2 * var(--svh), 32px); }
+.project-number { display: block; font: 600 clamp(2.2rem, 3.4 * var(--vw), 3.2rem)/1 var(--font-gothic); letter-spacing: 0; }
+.project-showcase h1 { max-width: 100%; margin: .625rem 0 0; font-weight: 250; font-size: clamp(2.8rem, 5 * var(--vw), 5.4rem); line-height: .9; letter-spacing: -.055em; overflow-wrap: break-word; text-wrap: balance; }
+.project-value { max-width: 34ch; margin-top: var(--sub-gap); font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.45; text-wrap: pretty; }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: clamp(24px, 2.4 * var(--vw), 36px); }
 .project-actions .button { min-height: 44px; padding-block: .7rem; line-height: 1.3; }
 .button-quiet { background: transparent; color: hsl(var(--foreground)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
 .button-quiet:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 /* La nota sobre las capturas va con el texto: así el escenario mide lo mismo en todos los proyectos. */
-.project-media-note { max-width: 52ch; margin-top: var(--sub-gap); padding-top: 12px; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
+.project-media-note { max-width: 46ch; margin-top: var(--sub-gap); padding-top: 12px; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
 
 /* Escenario: el marco blanco llena la columna (mismo tamaño en todos los proyectos) y cada pieza se encaja entera
    dentro, centrada y sin recortes. Las imágenes van posicionadas para que su tamaño natural no estire la fila. */
-.project-visual { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--vis-pad); background: hsl(var(--card)); }
-.project-showcase .case-gallery { display: flex; flex-direction: column; flex: none; min-width: 0; height: clamp(22rem, calc(100 * var(--svh) - 46px - 64px - 2 * var(--vis-pad) - var(--strip-reserve)), 62rem); overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: #fff; /* white on purpose: screenshots keep their own white page, not Hoja paper */ touch-action: pan-y; }
+.project-visual { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--vis-pad) 0 var(--vis-pad) clamp(24px, 3 * var(--vw), 56px); }
+.project-showcase .case-gallery { display: flex; flex-direction: column; flex: none; min-width: 0; height: clamp(22rem, calc(100 * var(--svh) - 46px - 64px - 2 * var(--vis-pad) - var(--strip-reserve)), 62rem); overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: hsl(var(--card)); /* un solo marco: papel con filete de tinta; las capturas conservan su página blanca como láminas */ touch-action: pan-y; }
 .project-showcase .case-gallery:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
 .gallery-slide { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; width: 100%; }
 
@@ -70,37 +70,50 @@
 .project-showcase .case-gallery[data-media-count="0"] .project-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; height: auto; min-height: clamp(12rem, 22 * var(--vw), 17rem); padding: clamp(1.25rem, 3 * var(--vw), 2rem); }
 .project-showcase .case-gallery[data-media-count="0"] .project-diagram { max-width: 54rem; }
 
-/* Franja de datos: cuatro casillas iguales a sangre; la central continúa el filete vertical y el texto arranca en el
-   borde de `.wrap`. Con tres datos, la última ocupa dos casillas; con dos, cada una ocupa media franja. */
-.project-metadata { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
-.project-metadata > div { min-width: 0; padding: clamp(16px, 1.6 * var(--vw), 24px) clamp(20px, 2.5 * var(--vw), 48px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
-.project-metadata > div:first-child { padding-left: var(--edge); }
-.project-metadata > div:last-child { box-shadow: none; }
-/* Con cuatro datos, la mitad derecha da más aire a Tecnologías (la lista más larga) sin mover la línea central. */
-.project-metadata[data-count="4"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.2fr); }
-.project-metadata[data-count="3"] > div:last-child, .project-metadata[data-count="2"] > div { grid-column: span 2; }
+/* Franja de datos: filetes a sangre y texto dentro de `.wrap`. Columnas 2,5 · 2,5 · 2,5 · 4,5 sobre 12: la segunda
+   línea coincide con el filete de la cabecera y el stack, la lista más larga, tiene la casilla ancha. */
+.project-metadata { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 2.5fr) minmax(0, 2.5fr) minmax(0, 4.5fr); margin: 0; padding-inline: var(--edge); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
+.project-metadata > div { min-width: 0; padding: clamp(16px, 1.6 * var(--vw), 24px) clamp(16px, 1.8 * var(--vw), 32px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
+.project-metadata > div:first-child { padding-left: 0; }
+.project-metadata > div:last-child { padding-right: 0; box-shadow: none; }
+.project-metadata > div[data-state="in-development"] dd::before, .project-metadata > div[data-state="evolving"] dd::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: hsl(var(--foreground)); vertical-align: .1em; }
 .project-metadata dt { color: hsl(var(--muted-foreground)); font: 500 .875rem/1.3 var(--font-mono); overflow-wrap: anywhere; }
 .project-metadata dd { margin: 6px 0 0; font-weight: 500; font-size: 1.0625rem; line-height: 1.4; overflow-wrap: anywhere; }
 
-/* Story */
+/* Historia (Ficha 2.0): cada sección es una fila con su número y título a la izquierda (mismo 5/12 que la cabecera)
+   y el contenido a la derecha. Formas propias: entradilla, lista con enlace a la galería, decisiones, pasos y cierre. */
 .case-rest { padding-block: var(--section-pad) 0; }
-.project-showcase .case-story { margin: 0; overflow-wrap: anywhere; }
-.project-showcase .case-story > h2 { font-size: min(var(--text-section-title), 2.4rem); font-weight: 400; }
-.case-story-intro { max-width: 62ch; margin-top: var(--sub-gap); font-size: 1.25rem; line-height: 1.6; text-wrap: pretty; }
-.case-story-note { max-width: 62ch; margin-top: 1rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
-.case-story-columns { display: grid; gap: 2.5rem; margin-top: var(--block-gap); }
-.case-story > section { margin-top: var(--block-gap); }
-.case-story-heading { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 400; }
-.case-story-features { display: grid; margin-top: var(--sub-gap); }
-.case-story-feature { padding: 18px 0; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
-.case-story-feature h4, .case-story-step h4 { margin: 0 0 .25rem; font-size: 1.2rem; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
-.case-story-feature p { max-width: 62ch; color: hsl(var(--muted-foreground)); line-height: 1.65; text-wrap: pretty; }
-.case-story-panel { display: flex; flex-direction: column; min-width: 0; padding: clamp(1.5rem, 3 * var(--vw), 2.5rem); border-radius: 0; background: hsl(var(--foreground)); color: hsl(var(--background)); }
-.case-story-panel ::selection { background: hsl(var(--background)); color: hsl(var(--foreground)); }
-.case-story-step { margin-top: 1.1rem; }
-.case-story-step h4 { display: flex; align-items: baseline; gap: .75rem; overflow-wrap: anywhere; }
-.case-story-step p { max-width: 62ch; line-height: 1.65; text-wrap: pretty; }
-.case-story-step-number { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.case-story { overflow-wrap: break-word; }
+.case-section { display: grid; gap: var(--sub-gap); padding-block: var(--title-gap) var(--block-gap); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
+.case-section-head { display: flex; align-items: baseline; gap: 14px; }
+.case-section-number { flex: none; color: hsl(var(--muted-foreground)); font: 500 .875rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.case-section-head h2 { margin: 0; font-size: clamp(1.75rem, 2.6 * var(--vw), 2.4rem); font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
+.case-section-body { min-width: 0; }
+.case-challenge { max-width: 40ch; font-size: clamp(1.3rem, 2 * var(--vw), 1.75rem); line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; }
+.case-capabilities, .case-decisions, .case-process { margin: 0; padding: 0; list-style: none; }
+.case-capabilities { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 clamp(24px, 3 * var(--vw), 48px); }
+.case-capabilities li { display: flex; flex-direction: column; align-items: flex-start; padding: 18px 0 22px; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
+.case-capabilities h3, .case-decisions h3, .case-process h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; }
+.case-capabilities p, .case-process p { max-width: 52ch; margin-top: .375rem; color: hsl(var(--muted-foreground)); line-height: 1.6; text-wrap: pretty; }
+.case-capability-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: auto; padding: 8px 0 0; border: 0; background: none; color: hsl(var(--foreground)); font: 500 .875rem/1 var(--font-mono); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.case-capability-link:hover { color: hsl(var(--primary)); }
+.case-capability-link:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+.case-decisions { display: grid; }
+.case-decisions li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 4px 0; padding: 20px 0 24px; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
+.case-decisions li:first-child { box-shadow: none; padding-top: 0; }
+.case-decision-number { grid-row: span 2; font: 600 1.6rem/1 var(--font-gothic); }
+.case-decisions dl { display: grid; gap: 12px clamp(24px, 3 * var(--vw), 48px); margin: 8px 0 0; }
+.case-decisions dt { color: hsl(var(--muted-foreground)); font: 500 .8125rem/1.3 var(--font-mono); }
+.case-decisions dd { margin: 4px 0 0; line-height: 1.6; text-wrap: pretty; }
+.case-decision-dropped dd { color: hsl(var(--muted-foreground)); }
+/* Cómo lo trabajé: banda de tinta, la única pieza oscura de la ficha. */
+.case-process { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1px; background: hsl(var(--foreground)); box-shadow: 0 0 0 1px hsl(var(--foreground)); }
+.case-process li { padding: clamp(18px, 2 * var(--vw), 28px); background: hsl(var(--foreground)); color: hsl(var(--background)); box-shadow: inset 1px 0 0 hsl(var(--muted-foreground)); }
+.case-process li:first-child { box-shadow: none; }
+.case-process p { color: hsl(var(--background) / .78); }
+.case-process ::selection { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.case-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+.case-status-label { flex: none; padding: 5px 10px; box-shadow: inset 0 0 0 1px hsl(var(--foreground)); font: 500 .8125rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
 
 .project-next { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: var(--section-pad); padding-block: 40px; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 .project-next b { overflow-wrap: anywhere; font: 250 clamp(2.6rem, 7 * var(--vw), 6rem)/.9 var(--font-display); letter-spacing: -.055em; transition: letter-spacing .4s; }
@@ -112,24 +125,27 @@
   .case-first { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100 * var(--svh) - 46px - 64px); }
 }
 @media (min-width: 1025px) {
-  .case-story-columns { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: clamp(2rem, 5 * var(--vw), 4.5rem); }
+  .case-section { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; }
+  .case-section-head { flex-direction: column; gap: 10px; padding-right: clamp(24px, 3 * var(--vw), 56px); }
+  .case-decisions dl { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
   .case-top { grid-template-columns: minmax(0, 1fr); }
-  .project-header { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
-  .project-showcase h1 { max-width: none; font-size: clamp(2.8rem, 15 * var(--vw), 4.5rem); }
+  .project-header { padding-right: 0; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+  .project-visual { padding-left: 0; }
+  .project-showcase h1 { font-size: clamp(2.8rem, 15 * var(--vw), 4.5rem); }
   /* Apilado: el escenario tiene alto propio (más alto para capturas de móvil) y la franja pasa a 2 × 2. */
   .project-showcase .case-gallery { height: auto; }
   .project-showcase .case-gallery .project-media, .gallery-slide { flex: none; }
   .project-showcase .case-gallery .project-media { height: clamp(16rem, 80 * var(--vw), 26rem); }
   .project-showcase .case-gallery[data-shape="mobile"] .project-media { height: min(70 * var(--vh), 36rem); }
   .project-showcase .case-gallery .project-media--casahumedo { height: auto; aspect-ratio: 16 / 9; }
-  .project-metadata, .project-metadata[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 0; }
   .project-metadata > div, .project-metadata > div:first-child, .project-metadata > div:last-child { padding-inline: var(--wrap-pad); box-shadow: inset -1px -1px 0 hsl(var(--foreground)); }
-  .project-metadata > div:nth-child(2n), .project-metadata[data-count="3"] > div:last-child, .project-metadata[data-count="2"] > div { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+  .project-metadata > div:nth-child(2n) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
 }
 @media (max-width: 480px) {
-  .project-metadata, .project-metadata[data-count="4"] { grid-template-columns: minmax(0, 1fr); }
+  .project-metadata { grid-template-columns: minmax(0, 1fr); }
   .project-metadata > div, .project-metadata > div:first-child, .project-metadata > div:last-child, .project-metadata > div:nth-child(2n) { grid-column: auto; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
 }
 @media (max-width: 760px) {
