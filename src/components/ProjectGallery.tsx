@@ -4,13 +4,23 @@ import type { CaseStudy, ProjectMedia as Media } from "@/data/case-studies";
 import { useLanguage } from "@/context/LanguageContext";
 import { ProjectMedia } from "@/components/ProjectMedia";
 
-export function ProjectGallery({ project }: { project: CaseStudy }) {
+type Props = { project: CaseStudy; index?: number; onIndexChange?: (index: number) => void };
+
+// La página puede controlar la diapositiva (las capacidades de «Qué construí» saltan a su captura); si no, la lleva ella.
+export function ProjectGallery({ project, index: controlled, onIndexChange }: Props) {
   const { t } = useLanguage();
-  const [index, setIndex] = useState(0);
+  const [own, setOwn] = useState(0);
   const galleryRef = useRef<HTMLElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
+  // Se guarda la imagen precargada: si el recolector la libera, el navegador puede volver a pedirla al mostrarla.
+  const preloaded = useRef<HTMLImageElement | null>(null);
   const media: Media[] = project.gallery ?? (project.media ? [project.media] : []);
   const total = media.length;
+  const index = Math.max(0, Math.min(total - 1, controlled ?? own));
+  const setIndex = (value: number) => {
+    const clamped = Math.max(0, Math.min(total - 1, value));
+    if (onIndexChange) onIndexChange(clamped); else setOwn(clamped);
+  };
   const current = media[index];
   const next = media[index + 1];
   const nextImage = next?.type === "video" ? next.poster : next?.src;
@@ -21,6 +31,7 @@ export function ProjectGallery({ project }: { project: CaseStudy }) {
       const image = new Image();
       image.fetchPriority = "low";
       image.src = nextImage;
+      preloaded.current = image;
     };
     if (!currentImage || currentImage.complete) preload();
     else {
@@ -35,7 +46,7 @@ export function ProjectGallery({ project }: { project: CaseStudy }) {
   const shape = media.some(item => item.type === "image" && item.shape === "mobile") ? "mobile" : undefined;
   const kind = current?.type === "image" && current.role === "logo" ? "logo" : "media";
   if (total <= 1) return <section className={`case-gallery case-gallery--${project.id}`} data-media-count={total} data-media-kind={kind} data-shape={shape} aria-label={t("gallery.label")}><ProjectMedia showcase project={{ ...project, media: current }} /></section>;
-  return <section ref={galleryRef} className={`case-gallery case-gallery--${project.id}`} data-media-count={total} data-media-kind={kind} data-shape={shape} tabIndex={0} aria-label={t("gallery.label")} aria-roledescription="carousel" onPointerDown={event => {
+  return <section ref={galleryRef} id="case-gallery" className={`case-gallery case-gallery--${project.id}`} data-media-count={total} data-media-kind={kind} data-shape={shape} tabIndex={0} aria-label={t("gallery.label")} aria-roledescription="carousel" onPointerDown={event => {
     if (event.pointerType === "mouse" || (event.target as HTMLElement).closest("button, video, input, a")) return;
     pointer.current = { x: event.clientX, y: event.clientY };
   }} onPointerCancel={() => { pointer.current = null; }} onPointerUp={event => {
@@ -44,11 +55,11 @@ export function ProjectGallery({ project }: { project: CaseStudy }) {
     if (!start) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) setIndex(value => Math.max(0, Math.min(total - 1, value + (dx < 0 ? 1 : -1))));
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) setIndex(index + (dx < 0 ? 1 : -1));
   }} onKeyDown={event => {
     if (event.target instanceof HTMLVideoElement) return;
-    if (event.key === "ArrowRight") { event.preventDefault(); setIndex(value => Math.min(total - 1, value + 1)); }
-    if (event.key === "ArrowLeft") { event.preventDefault(); setIndex(value => Math.max(0, value - 1)); }
+    if (event.key === "ArrowRight") { event.preventDefault(); setIndex(index + 1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); setIndex(index - 1); }
   }}>
     <div className="gallery-slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} / ${total}`}>
       <ProjectMedia key={index} showcase project={{ ...project, media: current }} />

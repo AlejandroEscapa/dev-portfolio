@@ -1,6 +1,6 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -11,6 +11,7 @@ import NotFound from "./NotFound";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectStory } from "@/components/ProjectStory";
 import { ProjectActions } from "@/components/ProjectActions";
+import { ProjectMetadata } from "@/components/ProjectMetadata";
 import "@/styles/project-showcase.css";
 
 export default function ProjectCase() {
@@ -30,29 +31,45 @@ export default function ProjectCase() {
     }
   };
   const project = caseStudies.find((item) => item.id === id);
+  // Diapositiva de la galería, compartida con «Qué construí». Vuelve a 0 al cambiar de proyecto.
+  const [slide, setSlide] = useState({ id, index: 0 });
   if (!project) return <NotFound />;
+  const slideIndex = slide.id === project.id ? slide.index : 0;
+  const showCapability = (capability: string) => {
+    const index = (project.gallery ?? []).findIndex(item => item.capability === capability);
+    if (index < 0) return;
+    setSlide({ id: project.id, index });
+    const gallery = document.getElementById("case-gallery");
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    gallery?.scrollIntoView?.({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    gallery?.focus({ preventScroll: true });
+  };
   const position = featuredCaseStudies.findIndex((item) => item.id === project.id);
   const next = featuredCaseStudies[(position + 1) % featuredCaseStudies.length];
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
     <main id="main" tabIndex={-1} className="case-page project-showcase">
-      <div className="case-top">
-        <header className="project-header">
-          <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
-          <span className="project-number">{projectNumber(project)}</span>
-          <p className="project-kicker">{t(`case.platform.${project.platform}`)} · {t(`case.category.${project.category}`)}{project.status === "in-development" && <> · {t("case.status.development")}</>}</p>
-          <h1>{t(project.nameKey)}</h1>
-          <p className="project-value">{t(project.summaryKey)}</p>
-          <p className="project-introduction">{t(`case.intro.${project.id}`)}</p>
-          <ProjectActions project={project} />
-        </header>
-        <div className="project-visual">
-          <ProjectGallery key={project.id} project={project} />
-          {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
+      {/* Primera pantalla: una rejilla 5/12 + 7/12 dentro de `.wrap` llena el alto disponible y la franja cierra en el pliegue. */}
+      <div className="case-first">
+        <div className="case-top wrap">
+          <header className="project-header">
+            <Link className="back-link" to={backTo} onClick={goBack}><ArrowLeft size={17} />{backLabel}</Link>
+            <div className="project-heading">
+              <span className="project-number">{projectNumber(project)}</span>
+              <h1>{t(project.nameKey)}</h1>
+              <p className="project-value">{t(project.summaryKey)}</p>
+              <ProjectActions project={project} />
+              {project.mediaNoteKey && <p className="project-media-note">{t(project.mediaNoteKey)}</p>}
+            </div>
+          </header>
+          <div className="project-visual">
+            <ProjectGallery key={project.id} project={project} index={slideIndex} onIndexChange={index => setSlide({ id: project.id, index })} />
+          </div>
         </div>
+        <ProjectMetadata project={project} />
       </div>
       <div className="wrap case-rest">
-        <ProjectStory key={project.id} project={project} />
+        <ProjectStory key={project.id} project={project} onShowCapability={showCapability} />
         <Link className="project-next" to={`/projects/${next.id}`}><span className="label">{t("case.next")} · {projectNumber(next)}</span><b>{t(next.nameKey)}</b></Link>
       </div>
     </main>

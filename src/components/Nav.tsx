@@ -2,12 +2,14 @@ import { Link, NavLink } from "@/components/LocaleLink";
 import { Cinta } from "@/components/Cinta";
 import { useLanguage } from "@/context/LanguageContext";
 
+// Mismo orden que la portada. «Hablemos» va aparte, a la derecha junto al idioma (en el menú móvil, al final).
 const links = [
   ["nav.projects", "/projects"],
-  ["nav.stack", "/#stack"],
   ["nav.experience", "/#experience"],
-  ["nav.contact", "/#contact"],
+  ["nav.stack", "/#stack"],
+  ["nav.ai", "/#ai-workflow"],
 ] as const;
+const contact = ["nav.contact", "/#contact"] as const;
 
 export function Nav() {
   const { lang, toggleLang, t } = useLanguage();
@@ -32,13 +34,12 @@ export function Nav() {
       }}>
         <summary aria-label={t("nav.open_menu")}><span></span><span></span></summary>
         <nav aria-label={t("nav.primary")}>
-          {links.map(([label, href]) => href.startsWith("/#")
-            ? <Link key={href} to={href}>{t(label)}</Link>
-            : <Link key={href} to={href}>{t(label)}</Link>)}
+          {[...links, contact].map(([label, href]) => <Link key={href} to={href}>{t(label)}</Link>)}
         </nav>
       </details>
       <Link className="wordmark" to="/" aria-label={t("home.identity")}><span aria-hidden="true">Alejandro</span></Link>
       <div className="header-actions">
+        <Link className="header-contact" to={contact[1]}>{t(contact[0])}</Link>
         <button className="language-toggle" type="button" onClick={toggleLang} aria-label={t(lang === "en" ? "nav.switch_to_spanish" : "nav.switch_to_english")}>
           <span className={lang === "es" ? "is-current" : undefined}>es</span> / <span className={lang === "en" ? "is-current" : undefined}>en</span>
         </button>

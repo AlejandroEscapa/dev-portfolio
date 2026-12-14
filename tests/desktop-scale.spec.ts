@@ -50,6 +50,28 @@ test("desktop is zoomed to 90 % and the hero fills the first screen", async ({ p
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).zoom)).toBe("1");
 });
 
+test("project pages fill the first screen and every project gets the same gallery stage", async ({ page }) => {
+  test.setTimeout(90_000);
+  const ids = ["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "agent-harness"];
+  for (const [width, height] of [[1440, 900], [1920, 1080], [1728, 860]] as const) {
+    await page.setViewportSize({ width, height });
+    const stages = new Set<string>();
+    for (const id of ids) {
+      await page.goto(`/es/projects/${id}`);
+      await page.locator("main h1").waitFor();
+      // La franja de datos cierra exactamente en el borde inferior de la pantalla.
+      const strip = await page.locator(".case-first > .project-metadata").evaluate(e => e.getBoundingClientRect().bottom);
+      expect(Math.abs(strip - height), `${id} ${width}×${height}`).toBeLessThanOrEqual(1);
+      const stage = await page.locator(".case-gallery").evaluate(e => { const r = e.getBoundingClientRect(); return `${Math.round(r.width)}×${Math.round(r.height)}`; });
+      stages.add(stage);
+      // El texto de la cabecera arranca en el mismo borde que la navegación.
+      const [text, nav] = await Promise.all([page.locator(".project-header .back-link").evaluate(e => e.getBoundingClientRect().left), page.locator(".desktop-nav a").first().evaluate(e => e.getBoundingClientRect().left)]);
+      expect(Math.abs(text - nav), `${id} ${width}`).toBeLessThanOrEqual(1);
+    }
+    expect([...stages], `${width}×${height}`).toHaveLength(1);
+  }
+});
+
 test("the scale is relative to the browser font size", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

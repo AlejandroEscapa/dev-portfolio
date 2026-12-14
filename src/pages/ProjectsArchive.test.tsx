@@ -26,7 +26,7 @@ describe("project routes", () => {
     renderRoute("/projects/gamevision");
     expect(screen.getByRole("heading", { name: "GameVision" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /View repository/i })).toHaveAttribute("href", "https://github.com/AlejandroEscapa/GameVisionTFM");
-    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-logo.webp");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-search.webp");
   });
 
   it("keeps a sparse case sparse when verified detail is unavailable", () => {
@@ -51,43 +51,50 @@ describe("project routes", () => {
     expect(screen.getByRole("link", { name: "Ask about this project" }).getAttribute("href")).toMatch(/^mailto:/);
   });
 
-  it("navigates GameVision from its logo through all four captures", () => {
+  it("navigates GameVision from its best capture to the logo, which closes the gallery", () => {
     renderRoute("/projects/gamevision");
     const previous = screen.getByRole("button", { name: "Previous image or video" });
     const next = screen.getByRole("button", { name: "Next image or video" });
     expect(screen.getAllByRole("button", { name: /Go to slide/i })).toHaveLength(4);
     expect(previous).toBeDisabled();
-    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-logo.webp");
-    for (const name of ["search", "detail", "news"]) {
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-search.webp");
+    for (const name of ["detail", "news", "logo"]) {
       fireEvent.click(next);
       expect(screen.getByRole("img")).toHaveAttribute("src", `/images/projects/gamevision-${name}.webp`);
       expect(previous).toBeEnabled();
     }
     expect(next).toBeDisabled();
     fireEvent.click(previous);
-    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-detail.webp");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-news.webp");
   });
 
-  it("starts MatchVision with its logo and shows the selected cropped screens", () => {
+  it("jumps the gallery to the capture of a capability in «What I built»", () => {
+    renderRoute("/projects/gamevision");
+    fireEvent.click(screen.getByRole("button", { name: "Friends and news: See it in the gallery" }));
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-news.webp");
+    expect(screen.getByRole("button", { name: "Go to slide 3" })).toHaveAttribute("aria-current", "true");
+  });
+
+  it("starts MatchVision with a screen and leaves its logo for the end", () => {
     renderRoute("/projects/matchvision");
     expect(screen.getAllByRole("button", { name: /Go to slide/i })).toHaveLength(5);
-    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/matchvision-logo.webp");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/matchvision-home.webp");
     const next = screen.getByRole("button", { name: "Next image or video" });
-    for (const name of ["home", "news", "profile", "settings"]) {
+    for (const name of ["news", "profile", "settings", "logo"]) {
       fireEvent.click(next);
       expect(screen.getByRole("img")).toHaveAttribute("src", `/images/projects/matchvision-${name}.webp`);
     }
     expect(next).toBeDisabled();
   });
 
-  it("shows the Sync logo followed by all six selected demo captures", () => {
+  it("shows the six Sync demo captures and then its logo", () => {
     renderRoute("/projects/sync-app");
     expect(screen.getAllByRole("button", { name: /Go to slide/i })).toHaveLength(7);
-    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/sync-logo.png");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/sync-panel1.webp");
     const next = screen.getByRole("button", { name: "Next image or video" });
-    for (const name of ["panel1", "panel2", "metricas1", "metricas2", "analisis1-png", "patrones"]) {
+    for (const name of ["panel2.webp", "metricas1.webp", "metricas2.webp", "analisis1-png.webp", "patrones.webp", "logo.png"]) {
       fireEvent.click(next);
-      expect(screen.getByRole("img")).toHaveAttribute("src", `/images/projects/sync-${name}.webp`);
+      expect(screen.getByRole("img")).toHaveAttribute("src", `/images/projects/sync-${name}`);
     }
     expect(next).toBeDisabled();
   });

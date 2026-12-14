@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { featuredCaseStudies } from "@/data/case-studies";
+import { featuredCaseStudies, isInDevelopment } from "@/data/case-studies";
 import { translations } from "@/i18n/translations";
 import { ProjectWall } from "./ProjectWall";
 
@@ -60,8 +60,8 @@ describe("ProjectWall", () => {
     pieces.forEach((piece, index) => {
       const project = featuredCaseStudies[index];
       expect(piece.querySelector(".piece-summary")).toHaveTextContent(en[project.summaryKey]);
-      expect(piece.querySelector(".piece-meta")?.textContent).toMatch(new RegExp(`^${project.technologies.slice(0, project.status ? 2 : 3).join(" · ")}`));
-      if (project.status) expect(piece.querySelector(".piece-tech")?.textContent).toBe(project.technologies.slice(0, 2).join(" · "));
+      expect(piece.querySelector(".piece-meta")?.textContent).toMatch(new RegExp(`^${project.technologies.slice(0, isInDevelopment(project) ? 2 : 3).join(" · ")}`));
+      if (isInDevelopment(project)) expect(piece.querySelector(".piece-tech")?.textContent).toBe(project.technologies.slice(0, 2).join(" · "));
     });
   });
 

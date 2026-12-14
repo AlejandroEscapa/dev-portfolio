@@ -9,7 +9,7 @@ describe("project actions", () => {
     render(<LanguageProvider><ProjectActions project={{ ...caseStudies[0], demoUrl: "https://example.com/demo" }} /></LanguageProvider>);
     expect(screen.getByRole("link", { name: /View demo/ })).toHaveAttribute("href", "https://example.com/demo");
     expect(screen.getByRole("link", { name: /View repository/ })).toHaveAttribute("href", caseStudies[0].githubUrl);
-    expect(screen.getByRole("link", { name: "About the project" })).toHaveAttribute("href", "#case-story-title");
+    expect(screen.getByRole("link", { name: "About the project" })).toHaveAttribute("href", "#case-story");
   });
 
   it("does not advertise a private repository or a missing demo", () => {

@@ -1,37 +1,41 @@
-/* Project case · Hoja 001. Header column + paper gallery column, story below, next-project line. */
-.project-showcase { min-height: calc(100 * var(--svh) - 10rem); }
-.case-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
-.project-header { min-width: 0; padding: clamp(28px, 4 * var(--vw), 56px) clamp(16px, 3.5 * var(--vw), 48px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
-.project-header .back-link { margin-bottom: 1.5rem; }
-.project-number { display: block; margin-top: 1.5rem; font: 600 clamp(2.4rem, 4 * var(--vw), 3.6rem)/1 var(--font-gothic); letter-spacing: 0; }
-.project-showcase h1 { max-width: 12ch; margin: .625rem 0 0; font-weight: 250; font-size: clamp(3rem, 6.4 * var(--vw), 6.4rem); line-height: .9; letter-spacing: -.055em; overflow-wrap: anywhere; }
-.project-kicker { margin: 1rem 0 0; color: hsl(var(--muted-foreground)); font: 500 .875rem/1.5 var(--font-mono); letter-spacing: .02em; }
-.project-value { max-width: 36ch; margin-top: 1.5rem; font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.45; }
-.project-introduction { max-width: 45rem; margin-top: .75rem; color: hsl(var(--muted-foreground)); line-height: 1.65; }
-.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: 2rem; }
+/* Project case · Hoja 001. Primera pantalla (cabecera + escenario de galería + franja de datos), historia debajo. */
+/* `cqw` mide el ancho real de la página (sin barra de desplazamiento) para alinear el texto con el borde de `.wrap`. */
+.project-showcase { container-type: inline-size; min-height: calc(100 * var(--svh) - 10rem); }
+.case-first { --strip-reserve: calc(2 * clamp(16px, 1.6 * var(--vw), 24px) + 1.1375rem + 6px + 2.9rem + 1px); --edge: max(var(--wrap-pad), calc((100cqw - 104rem) / 2 + var(--wrap-pad))); --vis-pad: clamp(20px, 2.5 * var(--vw), 48px); --stage-pad: clamp(14px, 1.8 * var(--vw), 32px); }
+/* Una sola rejilla dentro de `.wrap`: texto en 5/12 y escenario en 7/12. El filete vertical de la cabecera cae
+   justo sobre el de la franja (2,5 + 2,5 | 2,5 + 4,5), así que arriba y abajo comparten la misma línea. */
+.case-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); width: 100%; }
+.project-header { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: var(--vis-pad) clamp(24px, 3 * var(--vw), 56px) var(--vis-pad) 0; box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
+/* «Volver» se queda arriba; el bloque de título se agrupa y se centra en el alto que sobra (sin hueco único). */
+.project-heading { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-block: auto; padding-top: clamp(16px, 2 * var(--svh), 32px); }
+.project-number { display: block; font: 600 clamp(2.2rem, 3.4 * var(--vw), 3.2rem)/1 var(--font-gothic); letter-spacing: 0; }
+.project-showcase h1 { max-width: 100%; margin: .625rem 0 0; font-weight: 250; font-size: clamp(2.8rem, 5 * var(--vw), 5.4rem); line-height: .9; letter-spacing: -.055em; overflow-wrap: break-word; text-wrap: balance; }
+.project-value { max-width: 34ch; margin-top: var(--sub-gap); font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.45; text-wrap: pretty; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: clamp(24px, 2.4 * var(--vw), 36px); }
 .project-actions .button { min-height: 44px; padding-block: .7rem; line-height: 1.3; }
 .button-quiet { background: transparent; color: hsl(var(--foreground)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
 .button-quiet:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+/* La nota sobre las capturas va con el texto: así el escenario mide lo mismo en todos los proyectos. */
+.project-media-note { max-width: 46ch; margin-top: var(--sub-gap); padding-top: 12px; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
 
-.project-visual { min-width: 0; align-self: stretch; display: grid; align-content: center; gap: .75rem; padding: clamp(20px, 3 * var(--vw), 48px); background: hsl(var(--card)); }
-.project-showcase .case-gallery { min-width: 0; overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: #fff; /* white on purpose: screenshots keep their own white page, not Hoja paper */ touch-action: pan-y; }
+/* Escenario: el marco blanco llena la columna (mismo tamaño en todos los proyectos) y cada pieza se encaja entera
+   dentro, centrada y sin recortes. Las imágenes van posicionadas para que su tamaño natural no estire la fila. */
+.project-visual { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--vis-pad) 0 var(--vis-pad) clamp(24px, 3 * var(--vw), 56px); }
+.project-showcase .case-gallery { display: flex; flex-direction: column; flex: none; min-width: 0; height: clamp(22rem, calc(100 * var(--svh) - 46px - 64px - 2 * var(--vis-pad) - var(--strip-reserve)), 62rem); overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: hsl(var(--card)); /* un solo marco: papel con filete de tinta; las capturas conservan su página blanca como láminas */ touch-action: pan-y; }
 .project-showcase .case-gallery:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
-.project-media-note { max-width: 65ch; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; }
-.gallery-slide { width: 100%; }
+.gallery-slide { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; width: 100%; }
 
 .project-showcase .project-media { position: relative; overflow: hidden; width: 100%; border-radius: 0; }
 .project-showcase .project-media img, .project-showcase .project-media video { display: block; }
-.project-showcase .case-gallery .project-media { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: clamp(22rem, 38 * var(--vw), 34rem); min-height: 0; padding: 1rem; background: transparent; box-shadow: none; }
-.project-showcase .case-gallery .project-media img { width: auto; height: auto; max-width: min(100%, var(--media-width, 100%)); max-height: min(100%, var(--media-height, 100%)); object-fit: contain; object-position: center; }
-.project-showcase .case-gallery .project-media video { width: 100%; height: 100%; max-height: 100%; object-fit: contain; background: transparent; }
-/* Logos recortados a su silueta: se dibujan a un ancho fijo de la placa y los cuadrados quedan topados por alto. */
-.project-showcase .case-gallery[data-media-kind="logo"] .project-media img { width: auto; max-width: var(--logo-width, 58%); height: auto; max-height: 52%; object-fit: contain; mix-blend-mode: darken; }
-.project-showcase .case-gallery[data-media-count="1"][data-media-kind="logo"] .project-media { height: clamp(14rem, 26 * var(--vw), 20rem); }
-.project-showcase .case-gallery[data-shape="mobile"] .project-media { height: min(70 * var(--vh), 40rem); }
+.project-showcase .case-gallery .project-media { flex: 1 1 0; min-height: 0; padding: 0; background: transparent; box-shadow: none; }
+.project-showcase .case-gallery .project-media img { position: absolute; inset: var(--stage-pad); width: auto; height: auto; max-width: calc(100% - 2 * var(--stage-pad)); max-height: calc(100% - 2 * var(--stage-pad)); margin: auto; object-fit: contain; }
+.project-showcase .case-gallery .project-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+/* Logos recortados a su silueta: la mitad del ancho como máximo y nunca más del 40 % del alto. */
+.project-showcase .case-gallery[data-media-kind="logo"] .project-media img { max-width: 50%; max-height: 40%; mix-blend-mode: darken; }
 .project-showcase .case-gallery .project-media--bd-peliculas { background: hsl(var(--background)); }
-/* Casa Húmedo: fixed 16:9 frame, each piece fits whole on a dark ground. */
-.project-showcase .case-gallery .project-media--casahumedo { aspect-ratio: 16 / 9; height: auto; padding: 0; background: #080808; }
-.project-showcase .case-gallery .project-media--casahumedo img, .project-showcase .case-gallery .project-media--casahumedo video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
+/* Casa Húmedo: cada pieza 16:9 entera sobre fondo oscuro, que ocupa todo el escenario. */
+.project-showcase .case-gallery .project-media--casahumedo { background: #080808; }
+.project-showcase .case-gallery .project-media--casahumedo img { inset: 0; max-width: 100%; max-height: 100%; }
 .project-media-empty { max-width: 32ch; color: hsl(var(--muted-foreground)); line-height: 1.65; text-align: center; }
 .project-video-toggle { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .project-video-indicator { position: absolute; inset: 50% auto auto 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: #fff; background: rgb(0 0 0 / .7); opacity: 0; transform: translate(-50%, -50%); }
@@ -66,55 +70,89 @@
 .project-showcase .case-gallery[data-media-count="0"] .project-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; height: auto; min-height: clamp(12rem, 22 * var(--vw), 17rem); padding: clamp(1.25rem, 3 * var(--vw), 2rem); }
 .project-showcase .case-gallery[data-media-count="0"] .project-diagram { max-width: 54rem; }
 
-/* Story */
-.case-rest { padding-block: clamp(40px, 6 * var(--vw), 80px) 0; }
-.project-metadata { display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 2rem 0 0; }
-.project-metadata > div { display: contents; }
-.project-metadata dt, .project-metadata dd { margin: 0; padding: 10px 0; box-shadow: inset 0 -1px 0 hsl(var(--smoke)); }
-.project-metadata dt { padding-right: 1.5rem; color: hsl(var(--muted-foreground)); font: 500 .875rem/1.6 var(--font-mono); }
-.project-metadata dd { min-width: 0; font-weight: 500; line-height: 1.6; overflow-wrap: anywhere; }
-.project-showcase .case-story { margin: 0; overflow-wrap: anywhere; }
-.project-showcase .case-story > h2 { font-size: min(var(--text-section-title), 2.4rem); font-weight: 400; }
-.case-story-intro { max-width: 62ch; margin-top: 1rem; font-size: 1.25rem; line-height: 1.6; text-wrap: pretty; }
-.case-story-note { max-width: 62ch; margin-top: 1rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
-.case-story-columns { display: grid; gap: 2.5rem; margin-top: 3rem; }
-.case-story > section { margin-top: 3rem; }
-.case-story-heading { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 400; }
-.case-story-features { display: grid; margin-top: 1rem; }
-.case-story-feature { padding: 18px 0; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
-.case-story-feature h4, .case-story-step h4 { margin: 0 0 .25rem; font-size: 1.2rem; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
-.case-story-feature p { max-width: 62ch; color: hsl(var(--muted-foreground)); line-height: 1.65; text-wrap: pretty; }
-.case-story-panel { display: flex; flex-direction: column; min-width: 0; padding: clamp(1.5rem, 3 * var(--vw), 2.5rem); border-radius: 0; background: hsl(var(--foreground)); color: hsl(var(--background)); }
-.case-story-panel ::selection { background: hsl(var(--background)); color: hsl(var(--foreground)); }
-.case-story-step { margin-top: 1.1rem; }
-.case-story-step h4 { display: flex; align-items: baseline; gap: .75rem; overflow-wrap: anywhere; }
-.case-story-step p { max-width: 62ch; line-height: 1.65; text-wrap: pretty; }
-.case-story-step-number { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
-.case-story-panel .project-metadata { margin-top: 1.75rem; }
-.case-story-panel .project-metadata:first-child { margin-top: 0; }
-.case-story-panel .project-metadata dt { color: hsl(var(--smoke)); }
-.case-story-panel .project-metadata dt, .case-story-panel .project-metadata dd { box-shadow: inset 0 -1px 0 hsl(var(--background) / .35); }
+/* Franja de datos: filetes a sangre y texto dentro de `.wrap`. Columnas 2,5 · 2,5 · 2 · 5 sobre 12: la segunda
+   línea coincide con el filete de la cabecera y el stack, la lista más larga, tiene la casilla ancha. */
+.project-metadata { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 2.5fr) minmax(0, 2fr) minmax(0, 5fr); margin: 0; padding-inline: var(--edge); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
+.project-metadata > div { min-width: 0; padding: clamp(16px, 1.6 * var(--vw), 24px) clamp(16px, 1.8 * var(--vw), 32px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
+.project-metadata > div:first-child { padding-left: 0; }
+.project-metadata > div:last-child { padding-right: 0; box-shadow: none; }
+.project-metadata > div[data-state="in-development"] dd::before, .project-metadata > div[data-state="evolving"] dd::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: hsl(var(--foreground)); vertical-align: .1em; }
+.project-metadata dt { color: hsl(var(--muted-foreground)); font: 500 .875rem/1.3 var(--font-mono); overflow-wrap: anywhere; }
+.project-metadata dd { margin: 6px 0 0; font-weight: 500; font-size: 1rem; line-height: 1.45; overflow-wrap: break-word; text-wrap: pretty; }
 
-.project-next { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: clamp(56px, 8 * var(--vw), 112px); padding-block: 40px; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
+/* Historia (Ficha 2.0): cada sección es una fila con su número y título a la izquierda (mismo 5/12 que la cabecera)
+   y el contenido a la derecha. Formas propias: entradilla, lista con enlace a la galería, decisiones, pasos y cierre. */
+.case-rest { padding-block: var(--section-pad) 0; }
+.case-story { overflow-wrap: break-word; }
+.case-section { display: grid; gap: var(--sub-gap); padding-block: var(--title-gap) var(--block-gap); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
+.case-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; }
+@media (max-width: 1024px) { .case-section-head .case-gallery-link { flex-basis: 100%; justify-content: flex-start; } }
+.case-section-number { flex: none; color: hsl(var(--muted-foreground)); font: 500 .875rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.case-section-head h2 { margin: 0; font-size: clamp(1.75rem, 2.6 * var(--vw), 2.4rem); font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
+.case-section-body { min-width: 0; }
+.case-challenge { max-width: 52ch; font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.55; text-wrap: pretty; }
+.case-capabilities, .case-decisions, .case-process { margin: 0; padding: 0; list-style: none; }
+.case-capabilities { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 clamp(24px, 3 * var(--vw), 48px); }
+.case-capabilities li { padding: 18px 0 22px; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
+.case-capabilities h3, .case-decisions h3, .case-process h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; }
+.case-capabilities p, .case-process p { max-width: 52ch; margin-top: .375rem; color: hsl(var(--muted-foreground)); line-height: 1.6; text-wrap: pretty; }
+/* Una capacidad con captura convierte su título en enlace a la galería: todas las tarjetas tienen la misma forma. */
+.case-capability-title { display: inline-flex; align-items: baseline; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; cursor: pointer; }
+.case-capability-title svg { flex: none; align-self: center; }
+.case-capability-title:hover { text-decoration-color: hsl(var(--primary)); }
+.case-capability-title:focus-visible, .case-gallery-link:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+.case-gallery-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: hsl(var(--foreground)); font: 500 .875rem/1 var(--font-mono); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.case-gallery-link:hover { color: hsl(var(--primary)); }
+.case-decisions { display: grid; }
+.case-decisions li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 4px 0; padding: 20px 0 24px; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
+.case-decisions li:first-child { box-shadow: none; padding-top: 0; }
+.case-decision-number { grid-row: span 2; font: 600 1.6rem/1 var(--font-gothic); }
+.case-decisions dl { display: grid; gap: 12px clamp(24px, 3 * var(--vw), 48px); margin: 8px 0 0; }
+.case-decisions dt { color: hsl(var(--muted-foreground)); font: 500 .8125rem/1.3 var(--font-mono); }
+.case-decisions dd { margin: 4px 0 0; line-height: 1.6; text-wrap: pretty; }
+.case-decision-dropped dd { color: hsl(var(--muted-foreground)); }
+/* Cómo lo trabajé: pasos en columnas sobre papel, con el mismo filete que «Qué construí». */
+.case-process { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 clamp(24px, 3 * var(--vw), 48px); }
+.case-process li { padding: 18px 0 22px; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
+.case-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+.case-status-label { flex: none; padding: 5px 10px; box-shadow: inset 0 0 0 1px hsl(var(--foreground)); font: 500 .8125rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+
+.project-next { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: var(--section-pad); padding-block: 40px; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 .project-next b { overflow-wrap: anywhere; font: 250 clamp(2.6rem, 7 * var(--vw), 6rem)/.9 var(--font-display); letter-spacing: -.055em; transition: letter-spacing .4s; }
 .project-next:hover b, .project-next:focus-visible b { letter-spacing: -.035em; }
 
+@media (min-width: 861px) {
+  /* Pantalla completa garantizada: aviso + cabecera (46 + 64 px, como el hero) y este bloque suman el alto visible.
+     La franja queda anclada abajo y hace de pliegue; si el texto no cabe, el bloque crece en vez de recortar. */
+  .case-first { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100 * var(--svh) - 46px - 64px); }
+}
 @media (min-width: 1025px) {
-  /* Las dos columnas cierran en la misma línea: la lista con un filete y el panel con su ficha técnica abajo. */
-  .case-story-columns { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; gap: clamp(2rem, 5 * var(--vw), 4.5rem); }
-  .case-story-columns > section:first-child { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
-  .case-story-panel .project-metadata:last-child:not(:first-child) { margin-top: auto; padding-top: 1.75rem; }
+  .case-section { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; }
+  .case-section-head { flex-direction: column; gap: 10px; padding-right: clamp(24px, 3 * var(--vw), 56px); }
+  .case-decisions dl { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
   .case-top { grid-template-columns: minmax(0, 1fr); }
-  .project-header { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
-  .project-showcase h1 { max-width: none; font-size: clamp(2.8rem, 15 * var(--vw), 4.5rem); }
+  .project-header { padding-right: 0; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+  .project-visual { padding-left: 0; }
+  .project-showcase h1 { font-size: clamp(2.8rem, 15 * var(--vw), 4.5rem); }
+  /* Apilado: el escenario tiene alto propio (más alto para capturas de móvil) y la franja pasa a 2 × 2. */
+  .project-showcase .case-gallery { height: auto; }
+  .project-showcase .case-gallery .project-media, .gallery-slide { flex: none; }
+  .project-showcase .case-gallery .project-media { height: clamp(16rem, 80 * var(--vw), 26rem); }
+  .project-showcase .case-gallery[data-shape="mobile"] .project-media { height: min(70 * var(--vh), 36rem); }
+  .project-showcase .case-gallery .project-media--casahumedo { height: auto; aspect-ratio: 16 / 9; }
+  .project-metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 0; }
+  .project-metadata > div, .project-metadata > div:first-child, .project-metadata > div:last-child { padding-inline: var(--wrap-pad); box-shadow: inset -1px -1px 0 hsl(var(--foreground)); }
+  .project-metadata > div:nth-child(2n) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+}
+@media (max-width: 480px) {
+  .project-metadata { grid-template-columns: minmax(0, 1fr); }
+  .project-metadata > div, .project-metadata > div:first-child, .project-metadata > div:last-child, .project-metadata > div:nth-child(2n) { grid-column: auto; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
 }
 @media (max-width: 760px) {
   .project-actions .button { white-space: normal; }
-  .project-showcase .case-gallery .project-media { height: clamp(16rem, 76 * var(--vw), 22rem); padding: .75rem; }
   .project-showcase .case-gallery[data-media-kind="logo"] .project-media img { max-width: 58%; }
-  .project-showcase .case-gallery[data-media-count="1"][data-media-kind="logo"] .project-media { height: 14rem; }
   .project-showcase .case-gallery .gallery-controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0; }
   .project-showcase .gallery-controls > button:first-child { grid-column: 1; grid-row: 1; }
   .project-showcase .gallery-controls > button:last-child { grid-column: 3; grid-row: 1; }

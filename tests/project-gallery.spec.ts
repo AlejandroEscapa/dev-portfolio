@@ -3,12 +3,12 @@ import { expect, test } from "@playwright/test";
 test("the next gallery image is prepared without fetching later slides", async ({ page }) => {
   await page.goto("/projects/gamevision");
   await expect.poll(() => page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname)))
-    .toContain("/images/projects/gamevision-search.webp");
+    .toContain("/images/projects/gamevision-detail.webp");
   const requested = await page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname));
-  expect(requested).not.toContain("/images/projects/gamevision-detail.webp");
+  expect(requested).not.toContain("/images/projects/gamevision-news.webp");
   await page.getByRole("button", { name: "Next image or video" }).click();
   await expect.poll(() => page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname)))
-    .toContain("/images/projects/gamevision-detail.webp");
+    .toContain("/images/projects/gamevision-news.webp");
 });
 
 test("the next video poster is prepared without fetching the video", async ({ page }) => {
@@ -23,24 +23,26 @@ test("the next video poster is prepared without fetching the video", async ({ pa
 
 test("a preloaded image is reused with revalidation cache headers", async ({ page }) => {
   let requests = 0;
-  await page.route("**/images/projects/gamevision-search.webp", async route => {
+  await page.route("**/images/projects/gamevision-detail.webp", async route => {
     requests++;
     const response = await route.fetch();
     await route.fulfill({ response, headers: { ...response.headers(), "cache-control": "public, max-age=0, must-revalidate" } });
   });
-  const loaded = page.waitForResponse(response => response.url().endsWith("/gamevision-search.webp"));
+  const loaded = page.waitForResponse(response => response.url().endsWith("/gamevision-detail.webp"));
   await page.goto("/projects/gamevision");
   await loaded;
+  // Esperar a que la precarga termine de descargar (no solo a las cabeceras) para que la prueba no dependa del ritmo.
+  await page.waitForFunction(() => performance.getEntriesByType("resource").some(entry => entry.name.endsWith("/gamevision-detail.webp") && (entry as PerformanceResourceTiming).responseEnd > 0));
   await page.getByRole("button", { name: "Next image or video" }).click();
   await page.locator(".gallery-slide img").evaluate(image => (image as HTMLImageElement).decode());
   expect(requests).toBe(1);
 });
 
 test("a failed image still prepares the next slide", async ({ page }) => {
-  await page.route("**/images/projects/gamevision-logo.webp", route => route.abort());
+  await page.route("**/images/projects/gamevision-search.webp", route => route.abort());
   await page.goto("/projects/gamevision");
   await expect.poll(() => page.evaluate(() => performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname)))
-    .toContain("/images/projects/gamevision-search.webp");
+    .toContain("/images/projects/gamevision-detail.webp");
 });
 
 test("project gallery shows only available slides and supports keyboard navigation", async ({ page }) => {
@@ -98,6 +100,6 @@ test("Sync gallery controls fit a narrow screen and reach every capture", async 
   }));
   expect(withinViewport).toBeTruthy();
   await gallery.getByRole("button", { name: "Go to slide 7" }).click();
-  await expect(gallery.locator("img")).toHaveAttribute("src", "/images/projects/sync-patrones.webp");
+  await expect(gallery.locator("img")).toHaveAttribute("src", "/images/projects/sync-logo.png");
   await expect(gallery.getByRole("button", { name: "Next image or video" })).toBeDisabled();
 });
