@@ -12,7 +12,7 @@ describe("SiteFooter", () => {
     renderFooter();
     expect(screen.getByText("Alejandro Olivares Escapa", { selector: ".footer-name", exact: false })).toBeInTheDocument();
     const en = translations.en;
-    expect(screen.getByText(`${en["home.role"]} · ${en["footer.location"]}`)).toBeInTheDocument();
+    expect(screen.getByText(`· ${en["home.role"]} · ${en["footer.location"]}`)).toBeInTheDocument();
   });
   it("links GitHub, LinkedIn and Email", () => {
     renderFooter();

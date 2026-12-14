@@ -56,7 +56,7 @@ const Index = () => {
           <div className="hero-band-inner">
             <div className="hero-note">
               <p className="label hero-now">{t("experience.now")}</p>
-              <p><strong>Creators Co.</strong> · {t("home.now")}</p>
+              <p><strong>Creators Co.</strong> {t("home.now")}</p>
             </div>
             <div className="hero-note">
               <p className="label">{t("home.path_label")}</p>
@@ -64,7 +64,7 @@ const Index = () => {
             </div>
             <div className="hero-actions">
               <Link className="button button-primary" to="/#projects">{t("home.projects")}<ArrowDownRight size={17} aria-hidden="true" /></Link>
-              <Link className="hero-write" to="/#contact">{t("home.write")}</Link>
+              <Link className="button button-quiet" to="/#contact">{t("home.write")}</Link>
             </div>
           </div>
         </div>

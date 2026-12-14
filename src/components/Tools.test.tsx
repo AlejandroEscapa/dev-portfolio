@@ -31,7 +31,7 @@ describe("my stack", () => {
 
   it("explains the ink and grey key", () => {
     render(<LanguageProvider><Tools /></LanguageProvider>);
-    expect(screen.getByText("at work (production and internships)")).toBeInTheDocument();
+    expect(screen.getByText("in production")).toBeInTheDocument();
     expect(screen.getByText("in projects")).toBeInTheDocument();
   });
 });

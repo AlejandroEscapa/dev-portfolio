@@ -13,8 +13,6 @@
 .project-value { max-width: 34ch; margin-top: var(--sub-gap); font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.45; text-wrap: pretty; }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: clamp(24px, 2.4 * var(--vw), 36px); }
 .project-actions .button { min-height: 44px; padding-block: .7rem; line-height: 1.3; }
-.button-quiet { background: transparent; color: hsl(var(--foreground)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
-.button-quiet:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 /* La nota sobre las capturas va con el texto: así el escenario mide lo mismo en todos los proyectos. */
 .project-media-note { max-width: 46ch; margin-top: var(--sub-gap); padding-top: 12px; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
 
