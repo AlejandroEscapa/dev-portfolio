@@ -171,7 +171,7 @@ test("archive navigation starts at the top and Back restores the project section
 test("all cases identify their category and offer available actions", async ({ page }) => {
   for (const project of caseStudies) {
     await page.goto(`/projects/${project.id}`);
-    await expect(page.locator(".case-first .project-metadata")).toContainText(project.category === "academic" ? /Master’s|Thesis/ : project.category === "professional" ? "Professional context" : "Personal");
+    await expect(page.locator(".case-first .project-metadata")).toContainText(project.category === "academic" ? /Master’s|Thesis/ : project.category === "professional" ? "Professional" : "Personal");
     if (project.state === "in-development") await expect(page.locator(".case-first .project-metadata")).toContainText("In development");
     await expect(page.locator(".project-metadata dd").last()).toBeVisible();
     await expect(page.getByRole("button", { name: "GitHub repository unavailable" })).toHaveCount(0);
@@ -275,7 +275,7 @@ test("reduced motion stops the cintas and keeps the experience readable", async 
   await page.goto("/#experience");
   await expect(page.getByRole("heading", { name: /Creators Co./ })).toBeVisible();
   const runs = page.locator(".cinta .run");
-  expect(await runs.count()).toBeGreaterThanOrEqual(3);
+  expect(await runs.count()).toBe(2);
   for (const run of await runs.all()) expect(await run.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
   await expect(page.locator("#experience .rec-map .rec-block")).toHaveCount(9);
 });

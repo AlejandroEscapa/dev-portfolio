@@ -8,7 +8,7 @@ import { featuredCaseStudies } from "@/data/case-studies";
 import { ProjectWall } from "@/components/ProjectWall";
 import { Experience } from "@/components/Experience";
 import { CutoutName } from "@/components/CutoutName";
-import { Cinta } from "@/components/Cinta";
+import { CintaCruzada, type TickerItem } from "@/components/Cinta";
 import { Tools } from "@/components/Tools";
 import { AiWorkflow } from "@/components/AiWorkflow";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -20,8 +20,15 @@ import { contactMailto } from "@/lib/contact-mailto";
 // de pantalla y SVG de /public/icons.
 const heroTech = [["PHP", "php"], ["Android", "android"], ["iOS", "swift"], ["Claude", "claude"]] as const;
 
+// Stack de la cinta gótica, antes de «Mi stack».
+const cintaStack = ["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "MySQL", "TypeScript", "JavaScript", "Java", "Android", "Magento", "Odoo", "Business Central"];
+
 const Index = () => {
   const { t } = useLanguage();
+  // Teletipo: dónde he trabajado y qué he construido, intercalados; los proyectos salen del catálogo, en su orden.
+  const projectTicker: TickerItem[] = featuredCaseStudies.map(project => [t(project.nameKey), project.platform === "AI" ? t("case.platform.ai") : project.platform]);
+  const workTicker: TickerItem[] = [["Creators Co.", t("cinta.wms")], ["MAS Ingeniería", t("cinta.ticker.frontend")], ["Leasba", t("cinta.ticker.erp")]];
+  const ticker = projectTicker.flatMap((item, index) => index % 2 === 0 && workTicker[index / 2] ? [workTicker[index / 2], item] : [item]);
   const location = useLocation();
   const navigate = useNavigate();
   const requestedPlatform = new URLSearchParams(location.search).get("platform");
@@ -84,7 +91,7 @@ const Index = () => {
         <Experience />
       </section>
 
-      <Cinta words={["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "MySQL", "TypeScript", "JavaScript", "Java", "Android", "Magento", "Odoo", "Business Central"]} variant="slow" />
+      <CintaCruzada words={cintaStack} ticker={ticker} />
       <section className="wrap como-section" id="stack">
         <h2 className="section-title">{t("section.stack")}</h2>
         <Tools />

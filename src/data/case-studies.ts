@@ -18,8 +18,10 @@ export type CaseStudy = {
   summaryKey: string;
   platform: "Android" | "iOS" | "Web" | "AI";
   category: "academic" | "personal" | "professional";
-  /** Franja: Contexto · Mi papel · Estado · Stack. */
+  /** Franja: Plataforma · Origen · Año · Mi papel · Estado · Stack. `contextKey` es el origen, sin año. */
   contextKey: string;
+  /** Año del proyecto; sin año verificado, la franja omite la casilla. */
+  year?: number;
   roleKey: string;
   state: ProjectState;
   technologies: string[];
@@ -51,6 +53,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "Android",
     category: "academic",
     contextKey: "case.context.gamevision",
+    year: 2026,
     roleKey: "case.role.solo",
     state: "evolving",
     story: { challenge: true, capabilities: ["discover", "library", "next", "social"], decisions: ["catalog", "steam", "identity"], process: ["phases", "records", "tests"], status: true },
@@ -71,6 +74,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "iOS",
     category: "academic",
     contextKey: "case.context.matchvision",
+    year: 2026,
     roleKey: "case.role.solo",
     state: "finished",
     story: { capabilities: ["matches", "standings", "players", "favourite"], status: true },
@@ -92,6 +96,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "Web",
     category: "personal",
     contextKey: "case.context.bd-peliculas",
+    year: 2026,
     roleKey: "case.role.solo",
     state: "finished",
     story: { challenge: true, capabilities: ["panel", "reasons", "taste", "list"], decisions: ["delta", "gaps", "static"], process: ["tests", "publish"], status: true },
@@ -113,6 +118,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "Web",
     category: "personal",
     contextKey: "case.context.casahumedo",
+    year: 2026,
     roleKey: "case.role.solo",
     state: "concept",
     mediaNoteKey: "case.casahumedo.demo_note",
@@ -136,6 +142,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "Android",
     category: "personal",
     contextKey: "case.context.sync-app",
+    year: 2026,
     roleKey: "case.role.solo",
     state: "in-development",
     mediaNoteKey: "case.sync.demo_note",
@@ -177,6 +184,7 @@ export const caseStudies: CaseStudy[] = [
     platform: "AI",
     category: "personal",
     contextKey: "case.context.agent-harness",
+    year: 2026,
     roleKey: "case.role.solo",
     state: "in-development",
     mediaNoteKey: "case.harness.art_note",

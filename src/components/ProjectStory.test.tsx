@@ -17,7 +17,10 @@ describe("project story (Ficha 2.0)", () => {
     expect(decisions).toHaveLength(3);
     expect(decisions[0]).toHaveTextContent(en["case.study.gamevision.decision.catalog.why"]);
     expect(decisions[0]).toHaveTextContent(`Ruled out${en["case.study.gamevision.decision.catalog.dropped"]}`);
-    expect(container.querySelector(".case-status-label")).toHaveTextContent("Evolving");
+    expect(decisions[0].querySelector(".case-decision-dropped s")).toHaveTextContent(en["case.study.gamevision.decision.catalog.dropped"]);
+    // El estado vive en la franja: la sección de cierre no repite la etiqueta.
+    expect(container.querySelector(".case-status-label")).toBeNull();
+    expect(container.querySelector(".case-status")).toHaveTextContent(en["case.study.gamevision.status"]);
   });
 
   it("omits empty sections and keeps the numbering continuous", () => {

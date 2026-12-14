@@ -25,13 +25,14 @@ export function ProjectStory({ project, onShowCapability }: Props) {
       {t("case.capability.show")}<ArrowUpRight size={15} aria-hidden="true" />
     </button>,
     body: <ol className="case-capabilities">
-      {capabilities.map(key => {
+      {capabilities.map((key, index) => {
         const title = text("cap", key, "title");
         return <li key={key}>
-          <h3>{linked(key)
+          <span className="case-item-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div><h3>{linked(key)
             ? <button type="button" className="case-capability-title" onClick={() => onShowCapability!(key)} aria-label={`${title}: ${t("case.capability.show")}`}>{title}<ArrowUpRight size={15} aria-hidden="true" /></button>
             : title}</h3>
-          <p>{text("cap", key, "body")}</p>
+          <p>{text("cap", key, "body")}</p></div>
         </li>;
       })}
     </ol>,
@@ -40,12 +41,12 @@ export function ProjectStory({ project, onShowCapability }: Props) {
     id: "decisions",
     body: <ol className="case-decisions">
       {decisions.map((key, index) => <li key={key}>
-        <span className="case-decision-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-        <h3>{text("decision", key, "title")}</h3>
-        <dl>
-          <div><dt>{t("case.decision.why")}</dt><dd>{text("decision", key, "why")}</dd></div>
-          <div className="case-decision-dropped"><dt>{t("case.decision.dropped")}</dt><dd>{text("decision", key, "dropped")}</dd></div>
-        </dl>
+        <span className="case-item-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <div>
+          <h3>{text("decision", key, "title")}</h3>
+          <p className="case-decision-why">{text("decision", key, "why")}</p>
+          <p className="case-decision-dropped"><span className="case-decision-label">{t("case.decision.dropped")}</span><s>{text("decision", key, "dropped")}</s></p>
+        </div>
       </li>)}
     </ol>,
   });
@@ -57,7 +58,8 @@ export function ProjectStory({ project, onShowCapability }: Props) {
   });
   if (status) sections.push({
     id: "status",
-    body: <p className="case-status"><span className="case-status-label" data-state={project.state}>{t(`case.state.${project.state}`)}</span>{text("status")}</p>,
+    // Sin etiqueta de estado: ya está en la franja de la primera pantalla.
+    body: <p className="case-status">{text("status")}</p>,
   });
   if (!sections.length) return null;
 

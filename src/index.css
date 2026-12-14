@@ -46,15 +46,28 @@
 }
 
 /* ── Shell ── */
-.cinta { background: hsl(var(--foreground)); color: hsl(var(--background)); overflow: hidden; height: 46px; display: flex; align-items: center; }
+/* Cinta de papel con filetes de tinta arriba y abajo (14/12/2026: ya no hay bandas negras ni cinta en cabecera o pie). */
+.cinta { background: hsl(var(--background)); color: hsl(var(--foreground)); overflow: hidden; height: 44px; display: flex; align-items: center; box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
 .cinta .run { display: flex; white-space: nowrap; animation: cinta-run 38s linear infinite; will-change: transform; }
 /* Grenze Gotisch asienta la tinta bajo el centro de la caja: se sube 1.5px para centrar ópticamente mayúsculas y minúsculas. */
 /* Ritmo simétrico: palabra · aire · rombo · aire · palabra. Cada span lleva su rombo detrás, así el bucle no se descuadra. */
 .cinta { --cinta-air: 30px; }
 .cinta span { font: 600 21px/1 var(--font-gothic); letter-spacing: .01em; display: flex; align-items: center; position: relative; top: -1.5px; }
 .cinta span::after { content: ""; flex: none; width: 5px; height: 5px; background: hsl(var(--primary)); transform: rotate(45deg); margin-inline: var(--cinta-air); margin-top: 3px; }
+/* Teletipo: nombre en mono seminegrita y qué es en mayúsculas espaciadas, en gris. */
+.cinta.ticker span { top: 0; gap: 10px; align-items: baseline; font: 500 .8125rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.cinta.ticker b { font-weight: 600; font-size: .9375rem; letter-spacing: 0; text-transform: none; color: hsl(var(--foreground)); }
+.cinta.ticker span::after { align-self: center; margin-top: 0; margin-left: calc(var(--cinta-air) - 10px); }
 .cinta.slow .run, .cinta.slow-reverse .run { animation-duration: 60s; }
 .cinta.slow-reverse .run { animation-direction: reverse; }
+/* Cruce suave: dos cintas inclinadas menos de 2° en sentidos opuestos, más anchas que la página para que no asomen
+   las esquinas. El bloque ya trae su aire, así que recorta un poco el de las secciones vecinas. */
+.cinta-cross { position: relative; height: 132px; margin-block: -16px; overflow: hidden; }
+.cinta-cross .cinta { position: absolute; left: -4%; right: -4%; top: 32px; transform: rotate(-1.8deg); }
+.cinta-cross .cinta.ticker { top: 56px; transform: rotate(1.4deg); }
+.cinta-cross .cinta.slow .run { animation-duration: 70s; }
+/* En pantallas estrechas el mismo ángulo apenas se nota: más inclinación y más separación para que se lean las dos. */
+@media (max-width: 760px) { .cinta-cross .cinta { top: 20px; transform: rotate(-3deg); } .cinta-cross .cinta.ticker { top: 62px; transform: rotate(3deg); } }
 @keyframes cinta-run { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .cinta .run { animation: none; } }
 
@@ -99,8 +112,8 @@
 /* ── Hero ── */
 /* Opción A del hero (12/12/2026): la firma vive en la cabecera. El
    nombre, en letras recortadas de revista y en dos líneas, es el titular; tras un filete, el puesto a la izquierda y
-   cuatro logos a la derecha. Al pie, banda en tercios. El hero llena la pantalla bajo la cinta (46px) y la cabecera (64px); el contenido queda centrado. */
-.hero { display: flex; flex-direction: column; min-height: calc(100 * var(--svh) - 46px - 64px); }
+   cuatro logos a la derecha. Al pie, banda en tercios. El hero llena la pantalla bajo la cabecera (64px), sin cinta encima; el contenido queda centrado. */
+.hero { display: flex; flex-direction: column; min-height: calc(100 * var(--svh) - 64px); }
 .hero > .wrap { width: 100%; }
 .hero-top { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(48px, 6.5 * var(--vw), 120px) clamp(40px, 5 * var(--vw), 88px); }
 /* Nombre: «Alejandro» / «Olivares Escapa» en todos los anchos. La línea larga mide 9,44 em; el tamaño crece sin saltos
