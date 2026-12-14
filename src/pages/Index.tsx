@@ -80,16 +80,16 @@ const Index = () => {
         </ProjectWall>
       </section>
 
+      <section className="wrap story-section section-ruled" id="experience">
+        <Experience />
+      </section>
+
       <Cinta words={["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "MySQL", "TypeScript", "JavaScript", "Java", "Android", "Magento", "Odoo", "Business Central"]} variant="slow" />
       <section className="wrap como-section" id="stack">
         <h2 className="section-title">{t("section.stack")}</h2>
         <Tools />
       </section>
       <AiWorkflow />
-
-      <section className="wrap story-section" id="experience">
-        <Experience />
-      </section>
 
       <section className="wrap education-section" id="education">
         <Education />
@@ -98,7 +98,7 @@ const Index = () => {
       <section className="contact-section" id="contact">
         <div className="wrap cita">
           <div>
-            <h2>{t("home.contact_heading")}</h2>
+            <h2 className="section-title">{t("home.contact_heading")}</h2>
             <p className="inv">{t("contact.invitation")}</p>
             <p className="label contact-email"><a href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email}</a></p>
             <div className="contact-icons">
