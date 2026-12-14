@@ -7,7 +7,7 @@ describe("route metadata", () => {
   it("keeps the home identity consistent with the selected language", () => {
     for (const lang of ["en", "es"] as const) {
       const role = translations[lang]["home.role"];
-      expect(getRouteMetadata("/", lang).title).toBe(`Alejandro Olivares - ${role} · ${translations[lang]["home.role_secondary"]}`);
+      expect(getRouteMetadata("/", lang).title).toBe(`Alejandro Olivares - ${role}`);
       expect(getRouteMetadata("/", lang).description).toBe(translations[lang]["home.lede"]);
     }
   });
@@ -30,7 +30,7 @@ describe("route metadata", () => {
       title: "GameVision - Alejandro Olivares",
       canonical: "https://aoe-dev.vercel.app/es/projects/gamevision",
     });
-    expect(getRouteMetadata("/projects/missing", "en").title).toBe("Page Not Found - Alejandro Olivares");
+    expect(getRouteMetadata("/projects/missing", "en").title).toBe("Page not found - Alejandro Olivares");
     expect(getRouteMetadata("/missing", "es").title).toBe("Página no encontrada - Alejandro Olivares");
   });
 
