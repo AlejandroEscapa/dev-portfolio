@@ -5,7 +5,7 @@ import type { CaseStudy } from "@/data/case-studies";
 export function ProjectMetadata({ project }: { project: CaseStudy }) {
   const { t } = useLanguage();
   const facts = [
-    { label: "case.metadata.context", value: `${t(`case.platform.${project.platform}`)} · ${t(project.contextKey)}` },
+    { label: "case.metadata.context", value: `${project.platform === "AI" ? t("case.platform.ai") : project.platform} · ${t(project.contextKey)}` },
     { label: "case.metadata.role", value: t(project.roleKey) },
     { label: "case.metadata.state", value: t(`case.state.${project.state}`), state: project.state },
     { label: "case.technologies", value: project.technologies.join(", ") },

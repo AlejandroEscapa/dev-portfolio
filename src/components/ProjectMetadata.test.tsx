@@ -9,7 +9,7 @@ describe("project metadata strip", () => {
     render(<LanguageProvider><ProjectMetadata project={caseStudies.find(p => p.id === "gamevision")!} /></LanguageProvider>);
     expect(screen.getAllByRole("term").map(d => d.textContent)).toEqual(["Context", "My role", "Status", "Stack"]);
     expect(screen.getAllByRole("definition").map(d => d.textContent)).toEqual([
-      "Android app · Master’s project (2026), now a personal project",
+      "Android · Thesis 2026, now personal",
       "Solo design and development",
       "Evolving",
       "Kotlin, Jetpack Compose, RAWG, Firebase, Room, Hilt, Cloudflare Workers",

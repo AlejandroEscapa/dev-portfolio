@@ -16,20 +16,22 @@ export function ProjectStory({ project, onShowCapability }: Props) {
   const { challenge, capabilities, decisions = [], process = [], status } = project.story;
   const media = project.gallery ?? [];
 
-  const sections: { id: string; body: ReactNode }[] = [];
+  const sections: { id: string; body: ReactNode; aside?: ReactNode }[] = [];
   if (challenge) sections.push({ id: "challenge", body: <p className="case-challenge">{text("challenge")}</p> });
+  const linked = (key: string) => Boolean(onShowCapability) && media.some(item => item.capability === key);
   if (capabilities.length) sections.push({
     id: "capabilities",
+    aside: onShowCapability && capabilities.some(linked) && <button type="button" className="case-gallery-link" onClick={() => onShowCapability(capabilities.find(linked)!)}>
+      {t("case.capability.show")}<ArrowUpRight size={15} aria-hidden="true" />
+    </button>,
     body: <ol className="case-capabilities">
       {capabilities.map(key => {
         const title = text("cap", key, "title");
-        const linked = onShowCapability && media.some(item => item.capability === key);
         return <li key={key}>
-          <h3>{title}</h3>
+          <h3>{linked(key)
+            ? <button type="button" className="case-capability-title" onClick={() => onShowCapability!(key)} aria-label={`${title}: ${t("case.capability.show")}`}>{title}<ArrowUpRight size={15} aria-hidden="true" /></button>
+            : title}</h3>
           <p>{text("cap", key, "body")}</p>
-          {linked && <button type="button" className="case-capability-link" onClick={() => onShowCapability(key)} aria-label={`${t("case.capability.show")}: ${title}`}>
-            {t("case.capability.show")}<ArrowUpRight size={15} aria-hidden="true" />
-          </button>}
         </li>;
       })}
     </ol>,
@@ -64,6 +66,7 @@ export function ProjectStory({ project, onShowCapability }: Props) {
       <header className="case-section-head">
         <span className="case-section-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         <h2 id={`case-${section.id}-title`}>{t(`case.section.${section.id}`)}</h2>
+        {section.aside}
       </header>
       <div className="case-section-body">{section.body}</div>
     </section>)}

@@ -12,6 +12,8 @@ export function ProjectGallery({ project, index: controlled, onIndexChange }: Pr
   const [own, setOwn] = useState(0);
   const galleryRef = useRef<HTMLElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
+  // Se guarda la imagen precargada: si el recolector la libera, el navegador puede volver a pedirla al mostrarla.
+  const preloaded = useRef<HTMLImageElement | null>(null);
   const media: Media[] = project.gallery ?? (project.media ? [project.media] : []);
   const total = media.length;
   const index = Math.max(0, Math.min(total - 1, controlled ?? own));
@@ -29,6 +31,7 @@ export function ProjectGallery({ project, index: controlled, onIndexChange }: Pr
       const image = new Image();
       image.fetchPriority = "low";
       image.src = nextImage;
+      preloaded.current = image;
     };
     if (!currentImage || currentImage.complete) preload();
     else {

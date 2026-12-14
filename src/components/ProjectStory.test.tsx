@@ -32,16 +32,19 @@ describe("project story (Ficha 2.0)", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("links a capability to its screenshot only when the gallery has one", () => {
+  it("turns a capability title into a gallery link only when the gallery has its capture", () => {
     const show = vi.fn();
     render(<LanguageProvider><ProjectStory project={find("gamevision")} onShowCapability={show} /></LanguageProvider>);
-    const links = screen.getAllByRole("button", { name: /^See it in the gallery:/ });
+    const links = screen.getAllByRole("button", { name: /: See it in the gallery$/ });
     expect(links.map(link => link.getAttribute("aria-label"))).toEqual([
-      `See it in the gallery: ${en["case.study.gamevision.cap.discover.title"]}`,
-      `See it in the gallery: ${en["case.study.gamevision.cap.social.title"]}`,
+      `${en["case.study.gamevision.cap.discover.title"]}: See it in the gallery`,
+      `${en["case.study.gamevision.cap.social.title"]}: See it in the gallery`,
     ]);
+    expect(screen.getByRole("heading", { level: 3, name: en["case.study.gamevision.cap.library.title"] })).not.toContainHTML("button");
     fireEvent.click(links[1]);
-    expect(show).toHaveBeenCalledWith("social");
+    expect(show).toHaveBeenLastCalledWith("social");
+    fireEvent.click(screen.getByRole("button", { name: "See it in the gallery" }));
+    expect(show).toHaveBeenLastCalledWith("discover");
   });
 
   it("does not offer gallery links without a handler", () => {

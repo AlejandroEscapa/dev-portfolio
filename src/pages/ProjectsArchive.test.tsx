@@ -70,7 +70,7 @@ describe("project routes", () => {
 
   it("jumps the gallery to the capture of a capability in «What I built»", () => {
     renderRoute("/projects/gamevision");
-    fireEvent.click(screen.getByRole("button", { name: /^See it in the gallery: Friends and news/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Friends and news: See it in the gallery" }));
     expect(screen.getByRole("img")).toHaveAttribute("src", "/images/projects/gamevision-news.webp");
     expect(screen.getByRole("button", { name: "Go to slide 3" })).toHaveAttribute("aria-current", "true");
   });
