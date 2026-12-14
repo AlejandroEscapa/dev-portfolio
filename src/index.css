@@ -103,8 +103,6 @@
 }
 
 /* Nombre y puesto en una sola línea a la izquierda, enlaces a la derecha. */
-/* Sin cinta, el pie se separa con un filete de tinta a sangre, como el resto de fronteras. */
-.site-footer { box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 .footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 24px; }
 .footer-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px .5em; font: 500 .9375rem/1.35 var(--font-sans); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 500 .9375rem/1 var(--font-sans); }
@@ -223,6 +221,13 @@
 .piece-archive-go::after { content: ""; width: 28px; height: 1px; background: currentColor; transition: width .35s cubic-bezier(.16, 1, .3, 1); }
 .piece-archive:hover .piece-archive-go::after, .piece-archive:focus-visible .piece-archive-go::after { width: 44px; }
 .piece-archive-signature { font: 400 clamp(2rem, 3 * var(--vw), 2.8rem)/.8 var(--font-signature); }
+/* Escritorio (zoom 90 %): sin solapes; cada celda dibuja derecha y abajo, la primera fila arriba y la primera columna a la izquierda. */
+@media (min-width: 1025px) {
+  .pieces { padding: 0; }
+  .pieces > * { margin: 0; border-width: 0 1px 1px 0; }
+  .pieces > :nth-child(-n+3) { border-top-width: 1px; }
+  .pieces > :nth-child(3n+1) { border-left-width: 1px; }
+}
 @media (max-width: 900px) { .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .piece-archive { grid-column: span var(--span-2); } }
 @media (max-width: 480px) { .pieces { grid-template-columns: minmax(0, 1fr); } .piece-archive { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { .piece, .piece-plate img, .piece-archive, .piece-archive-go::after { transition: none; } }
@@ -260,6 +265,13 @@
 .stack-row small { align-self: start; font: 500 .8125rem/1.2 var(--font-mono); color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
 .stack-row li[data-context="projects"] .stack-icon { background: hsl(var(--smoke)); }
 .stack-row li[data-context="projects"] b { color: hsl(var(--muted-foreground)); }
+/* Escritorio: cada filete se dibuja una sola vez (la fila pone el inferior, cada celda su derecho);
+   con el zoom del 90 % dos sombras superpuestas redondean distinto y la línea se ve doble. */
+@media (min-width: 761px) {
+  .stack-row { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+  .stack-row h3, .stack-row ul, .stack-row li { box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
+  .stack-row li:nth-child(5n) { box-shadow: none; }
+}
 .stack-key { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; font: 500 .8125rem/1.5 var(--font-mono); color: hsl(var(--muted-foreground)); }
 .stack-key span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .5em; vertical-align: -.1em; background: hsl(var(--foreground)); }
 .stack-key span + span::before { background: hsl(var(--smoke)); }

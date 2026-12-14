@@ -20,9 +20,9 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "LinkedIn" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:/);
   });
-  it("renders no cinta and no signature", () => {
+  it("opens with the paper cinta and renders no signature", () => {
     const { container } = renderFooter();
     expect(container.querySelector(".footer-signature")).toBeNull();
-    expect(container.querySelector(".cinta")).toBeNull();
+    expect(container.querySelector(".site-footer > .cinta")).not.toBeNull();
   });
 });

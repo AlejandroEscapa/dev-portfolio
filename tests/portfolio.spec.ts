@@ -275,7 +275,7 @@ test("reduced motion stops the cintas and keeps the experience readable", async 
   await page.goto("/#experience");
   await expect(page.getByRole("heading", { name: /Creators Co./ })).toBeVisible();
   const runs = page.locator(".cinta .run");
-  expect(await runs.count()).toBe(2);
+  expect(await runs.count()).toBe(3);
   for (const run of await runs.all()) expect(await run.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
   await expect(page.locator("#experience .rec-map .rec-block")).toHaveCount(9);
 });
