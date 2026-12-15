@@ -10,6 +10,27 @@ import { heroNameWords } from "@/data/hero-name";
 //    papel movido por una corriente. También en táctil, donde es la única vida del nombre.
 // Solo se animan transform y opacity: la sombra es un ::before del envoltorio (index.css), no un filter.
 const INTRO_KEY = "hoja.cutout-intro";
+const PIECES = heroNameWords.flat().length;
+const between = (min: number, max: number) => min + Math.random() * (max - min);
+
+/**
+ * «Pegar» informal (15/12/2026): cada visita sortea cómo cae cada recorte. El orden es aproximado (izquierda a derecha
+ * con saltos de hasta ±5 posiciones, nunca estricto) y cada uno parte con su tamaño, giro, desplazamiento y duración.
+ * Total: unos 1,3–1,5 s.
+ */
+function pasteOrder() {
+  const rank = Array.from({ length: PIECES }, (_, n) => ({ n, key: n + between(-5, 5) }))
+    .sort((a, b) => a.key - b.key)
+    .reduce<number[]>((ranks, { n }, position) => { ranks[n] = position; return ranks; }, []);
+  return rank.map(position => ({
+    "--delay": `${Math.round(80 + position * 38 + between(0, 40))}ms`,
+    "--dur": `${Math.round(between(440, 660))}ms`,
+    "--from": `${(Math.random() < 0.5 ? -1 : 1) * between(3, 13)}deg`,
+    "--from-s": between(1.12, 1.5).toFixed(2),
+    "--from-x": `${between(-0.09, 0.09).toFixed(3)}em`,
+    "--from-y": `${between(-0.32, -0.1).toFixed(3)}em`,
+  }) as CSSProperties);
+}
 const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
 /** Nombre del hero en letras de recorte. Los lectores de pantalla oyen el nombre; las letras sueltas van ocultas. */
@@ -23,6 +44,7 @@ export function CutoutName() {
       return true;
     } catch { return false; }
   });
+  const [paste] = useState(() => intro ? pasteOrder() : null);
 
   useEffect(() => {
     const name = ref.current;
@@ -73,11 +95,11 @@ export function CutoutName() {
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
 
-    // Cada 1,6–2,4 s se despega un recorte (a veces dos, nunca vecinos ni de los últimos), sube despacio y se asienta.
+    // Cada 1–1,6 s se despega un recorte (a veces dos, nunca vecinos ni de los últimos), sube despacio y se asienta.
     // Se calla con el cursor encima (y 1,5 s después), con el hero fuera de pantalla o la pestaña oculta.
     const breathe = () => {
       if (visible && !document.hidden && !pointer && performance.now() >= quietUntil) {
-        const count = Math.random() < 0.2 ? 2 : 1;
+        const count = Math.random() < 0.25 ? 2 : 1;
         const picks: number[] = [];
         for (let tries = 0; picks.length < count && tries < 40; tries++) {
           const i = Math.floor(Math.random() * pieces.length);
@@ -95,9 +117,9 @@ export function CutoutName() {
         }
         schedule();
       }
-      later(breathe, 1600 + Math.random() * 800);
+      later(breathe, 1000 + Math.random() * 600);
     };
-    later(breathe, intro ? 2000 : 1200);
+    later(breathe, intro ? 1800 : 1000);
     const observer = typeof IntersectionObserver === "function" ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }) : null;
     observer?.observe(area);
 
@@ -139,13 +161,11 @@ export function CutoutName() {
               <span className="cutout-word" key={wi}>
                 {word.map((l, i) => {
                   const n = index++;
-                  // Escalonado no uniforme y giro de partida alterno: parece pegado a mano, no una cuenta atrás.
-                  const delay = 120 + n * 34 + ((n * 37) % 5) * 14;
-                  const from = (n % 2 ? 1 : -1) * (5 + ((n * 13) % 5));
                   return (
                     // La forma (--cut, --dy, --rotate, --scale) va en el envoltorio: la comparten la letra y su sombra.
+                    // Con la entrada, también cómo cae (pasteOrder).
                     <span key={i} className="cutout-piece" data-dark={l.paper === "#111" ? "" : undefined} style={{
-                      "--delay": `${delay}ms`, "--from": `${from}deg`, "--rotate": `${l.rotate}deg`,
+                      ...paste?.[n], "--rotate": `${l.rotate}deg`,
                       "--dy": `${l.dy}em`, "--scale": l.scale, "--cut": `polygon(${l.cut})`,
                     } as CSSProperties}>
                       <span className="cutout-letter" data-font={l.font} style={{ "--paper": l.paper, "--ink": l.ink, "--size": `${l.size}em` } as CSSProperties}><i>{l.ch}</i></span>

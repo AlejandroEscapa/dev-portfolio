@@ -153,14 +153,16 @@
 /* «Papel al aire» (15/12/2026): sin cursor encima, CutoutName despega de vez en cuando un recorte (o dos) con --lift
    bajo; [data-air] alarga las transiciones para que suba y se asiente despacio. */
 .cutout-piece[data-air], .cutout-piece[data-air]::before, .cutout-piece[data-air] .cutout-letter { transition-duration: .5s; transition-timing-function: cubic-bezier(.45, 0, .25, 1); }
-.hero-name[data-intro] .cutout-piece { animation: cutout-paste .56s var(--delay) cubic-bezier(.3, 1.35, .45, 1) backwards; }
-.hero-name[data-intro] .cutout-piece::before { animation: cutout-paste-shadow .56s var(--delay) cubic-bezier(.3, 1.35, .45, 1) backwards; }
+/* Cada recorte trae de CutoutName (pasteOrder) su retraso, duración, tamaño, giro y desplazamiento de partida. */
+.hero-name[data-intro] .cutout-piece { animation: cutout-paste var(--dur, .56s) var(--delay, 0s) cubic-bezier(.3, 1.35, .45, 1) backwards; }
+.hero-name[data-intro] .cutout-piece::before { animation: cutout-paste-shadow var(--dur, .56s) var(--delay, 0s) cubic-bezier(.3, 1.35, .45, 1) backwards; }
 @keyframes cutout-paste {
-  from { transform: perspective(5em) translate3d(.05em, -.22em, 0) rotate(var(--from)) scale(1.28); }
+  from { transform: perspective(5em) translate3d(var(--from-x, .05em), var(--from-y, -.22em), 0) rotate(var(--from, 0deg)) scale(var(--from-s, 1.28)); }
   to { transform: perspective(5em) translate3d(0, 0, 0) rotate(0deg) scale(1); }
 }
 @keyframes cutout-paste-shadow {
-  from { opacity: .9; transform: translate(.09em, .16em) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
+  /* Cuanto más alto cae el recorte (--from-s), más lejos su sombra. */
+  from { opacity: .9; transform: translate(calc((var(--from-s, 1.28) - 1) * .32em), calc((var(--from-s, 1.28) - 1) * .57em)) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
   70% { opacity: .5; transform: translate(.01em, .02em) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
   to { opacity: 0; transform: translate(0, 0) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
 }
