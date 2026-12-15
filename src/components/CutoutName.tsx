@@ -6,6 +6,8 @@ import { heroNameWords } from "@/data/hero-name";
 //    escalonado no uniforme. Las letras se ven desde el primer pintado (sin opacidad 0) para no retrasar el LCP.
 // 2. «Levantar»: con un puntero fino, los recortes cercanos al cursor se despegan del papel (sombra dura, sin
 //    desenfoque), se enderezan y se inclinan hacia el cursor. Sin movimiento reducido ni pantallas táctiles.
+// 3. «Papel al aire» (15/12/2026): sin cursor encima, de vez en cuando un recorte se despega un poco y se asienta, como
+//    papel movido por una corriente. También en táctil, donde es la única vida del nombre.
 // Solo se animan transform y opacity: la sombra es un ::before del envoltorio (index.css), no un filter.
 const INTRO_KEY = "hoja.cutout-intro";
 const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -25,11 +27,22 @@ export function CutoutName() {
   useEffect(() => {
     const name = ref.current;
     const area = name?.closest<HTMLElement>(".hero") ?? name;
-    if (!name || !area || reduceMotion() || !window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) return;
+    if (!name || !area || reduceMotion()) return;
+    const fine = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches ?? false;
     const pieces = [...name.querySelectorAll<HTMLElement>(".cutout-piece")];
     let rects: { x: number; y: number }[] | null = null;
     let frame = 0;
     let pointer: { x: number; y: number } | null = null;
+    // «Papel al aire»: recortes despegados ahora mismo, con su inclinación.
+    const air = new Map<number, { lift: number; rx: number; ry: number }>();
+    const recent: number[] = [];
+    let visible = true;
+    let quietUntil = 0;
+    const timers = new Set<number>();
+    const later = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(() => { timers.delete(id); fn(); }, ms);
+      timers.add(id);
+    };
     // Centros medidos en reposo: se invalidan al hacer scroll, al cambiar el tamaño y al terminar la entrada.
     const measure = () => pieces.map(piece => {
       const r = piece.getBoundingClientRect();
@@ -37,44 +50,83 @@ export function CutoutName() {
     });
     const paint = () => {
       frame = 0;
-      if (!rects) rects = measure();
+      if (pointer && !rects) rects = measure();
       const radius = name.getBoundingClientRect().height * 0.62;
       pieces.forEach((piece, i) => {
-        const c = rects![i];
-        const dx = pointer ? pointer.x - c.x : 0;
-        const dy = pointer ? pointer.y - c.y : 0;
-        const near = pointer ? Math.max(0, 1 - Math.hypot(dx, dy) / radius) : 0;
-        const lift = near * near * (3 - 2 * near); // suavizado
+        let lift = 0, rx = 0, ry = 0;
+        if (pointer && rects) {
+          const dx = pointer.x - rects[i].x;
+          const dy = pointer.y - rects[i].y;
+          const near = Math.max(0, 1 - Math.hypot(dx, dy) / radius);
+          lift = near * near * (3 - 2 * near); // suavizado
+          ry = Math.max(-1, Math.min(1, dx / radius)) * 22 * lift;
+          rx = Math.max(-1, Math.min(1, -dy / radius)) * 22 * lift;
+        }
+        const drift = air.get(i);
+        if (drift && drift.lift > lift) ({ lift, rx, ry } = drift);
         piece.style.setProperty("--lift", lift.toFixed(3));
-        piece.style.setProperty("--ry", `${(Math.max(-1, Math.min(1, dx / radius)) * 22 * lift).toFixed(2)}deg`);
-        piece.style.setProperty("--rx", `${(Math.max(-1, Math.min(1, -dy / radius)) * 22 * lift).toFixed(2)}deg`);
+        piece.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        piece.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
         // El papel más levantado queda por encima de sus vecinos (y su sombra cae sobre ellos, no debajo).
         piece.style.zIndex = lift > 0.01 ? String(1 + Math.round(lift * 10)) : "";
       });
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+
+    // Cada 1,6–2,4 s se despega un recorte (a veces dos, nunca vecinos ni de los últimos), sube despacio y se asienta.
+    // Se calla con el cursor encima (y 1,5 s después), con el hero fuera de pantalla o la pestaña oculta.
+    const breathe = () => {
+      if (visible && !document.hidden && !pointer && performance.now() >= quietUntil) {
+        const count = Math.random() < 0.2 ? 2 : 1;
+        const picks: number[] = [];
+        for (let tries = 0; picks.length < count && tries < 40; tries++) {
+          const i = Math.floor(Math.random() * pieces.length);
+          if (recent.includes(i) || air.has(i) || picks.some(p => Math.abs(p - i) < 2)) continue;
+          picks.push(i);
+        }
+        for (const i of picks) {
+          const piece = pieces[i];
+          piece.dataset.air = "";
+          air.set(i, { lift: 0.4, rx: (Math.random() * 2 - 1) * 7, ry: (Math.random() * 2 - 1) * 7 });
+          recent.push(i);
+          if (recent.length > 4) recent.shift();
+          later(() => { air.delete(i); schedule(); }, 520);
+          later(() => { delete piece.dataset.air; }, 1100);
+        }
+        schedule();
+      }
+      later(breathe, 1600 + Math.random() * 800);
+    };
+    later(breathe, intro ? 2000 : 1200);
+    const observer = typeof IntersectionObserver === "function" ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }) : null;
+    observer?.observe(area);
+
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
       // Las coordenadas del puntero y las de getBoundingClientRect comparten espacio también con el zoom CSS del 90 %.
       pointer = { x: event.clientX, y: event.clientY };
       schedule();
     };
-    const leave = () => { pointer = null; schedule(); };
+    const leave = () => { pointer = null; quietUntil = performance.now() + 1500; schedule(); };
     const invalidate = () => { rects = null; };
-    area.addEventListener("pointermove", move);
-    area.addEventListener("pointerleave", leave);
-    name.addEventListener("animationend", invalidate);
-    window.addEventListener("scroll", invalidate, { passive: true });
-    window.addEventListener("resize", invalidate);
+    if (fine) {
+      area.addEventListener("pointermove", move);
+      area.addEventListener("pointerleave", leave);
+      name.addEventListener("animationend", invalidate);
+      window.addEventListener("scroll", invalidate, { passive: true });
+      window.addEventListener("resize", invalidate);
+    }
     return () => {
       cancelAnimationFrame(frame);
+      timers.forEach(id => window.clearTimeout(id));
+      observer?.disconnect();
       area.removeEventListener("pointermove", move);
       area.removeEventListener("pointerleave", leave);
       name.removeEventListener("animationend", invalidate);
       window.removeEventListener("scroll", invalidate);
       window.removeEventListener("resize", invalidate);
     };
-  }, []);
+  }, [intro]);
 
   let index = 0;
   return (

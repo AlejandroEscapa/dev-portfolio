@@ -16,12 +16,12 @@ describe("ProjectWall", () => {
     expect(links.map(link => link.getAttribute("href"))).toEqual(featuredCaseStudies.map(project => `/projects/${project.id}`));
   });
 
-  it("passes projectOrigin and projectFilter as navigation state", async () => {
+  it("passes projectOrigin, projectFilter and the home it came from as navigation state", async () => {
     let seen: unknown;
     const Probe = () => { seen = useLocation().state; return null; };
     const { container } = render(<MemoryRouter><LanguageProvider><ProjectWall projects={featuredCaseStudies} title="Sheet" origin="home" filter="iOS" /><Probe /></LanguageProvider></MemoryRouter>);
     fireEvent.click(container.querySelector("a") as HTMLAnchorElement);
-    await waitFor(() => expect(seen).toEqual({ projectOrigin: "home", projectFilter: "iOS" }));
+    await waitFor(() => expect(seen).toEqual({ projectOrigin: "home", projectFilter: "iOS", projectFrom: "/" }));
   });
 
   it("numbers pieces by catalogue index, not filtered index", () => {

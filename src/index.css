@@ -150,6 +150,9 @@
   transform: translate(calc(var(--lift) * .055em), calc(var(--lift) * .095em)) translateY(var(--dy)) rotate(calc(var(--rotate) * (1 - var(--lift)))) scale(var(--scale));
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .22s cubic-bezier(.23, 1, .32, 1); }
 .cutout-piece[data-dark]::before { background: hsl(var(--muted-foreground)); opacity: calc(var(--lift) * .9); }
+/* «Papel al aire» (15/12/2026): sin cursor encima, CutoutName despega de vez en cuando un recorte (o dos) con --lift
+   bajo; [data-air] alarga las transiciones para que suba y se asiente despacio. */
+.cutout-piece[data-air], .cutout-piece[data-air]::before, .cutout-piece[data-air] .cutout-letter { transition-duration: .5s; transition-timing-function: cubic-bezier(.45, 0, .25, 1); }
 .hero-name[data-intro] .cutout-piece { animation: cutout-paste .56s var(--delay) cubic-bezier(.3, 1.35, .45, 1) backwards; }
 .hero-name[data-intro] .cutout-piece::before { animation: cutout-paste-shadow .56s var(--delay) cubic-bezier(.3, 1.35, .45, 1) backwards; }
 @keyframes cutout-paste {
@@ -490,4 +493,15 @@ section.section-ruled { padding-top: 0; }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: .36s .06s cubic-bezier(.22, 1, .36, 1) both vt-in; }
 @keyframes vt-in { from { opacity: 0; } }
+/* Vuelta (15/12/2026, html[data-vt="back"], lib/case-transition): el escenario de la ficha se encoge hasta su placa y el
+   h1 hasta su h3; al final del vuelo se funden con la placa en gris. Algo más corta que la ida. La portada se funde
+   encima de la ficha, que queda opaca debajo, como en la ida. */
+:root[data-vt="back"]::view-transition-group(case-stage), :root[data-vt="back"]::view-transition-group(case-title) { animation-duration: .5s; }
+:root[data-vt="back"]::view-transition-old(case-stage), :root[data-vt="back"]::view-transition-old(case-title) { opacity: 1; height: 100%; animation: .5s cubic-bezier(.22, 1, .36, 1) both vt-hand-out; }
+:root[data-vt="back"]::view-transition-old(case-stage) { object-fit: contain; }
+:root[data-vt="back"]::view-transition-old(case-title) { width: auto; }
+:root[data-vt="back"]::view-transition-new(case-stage), :root[data-vt="back"]::view-transition-new(case-title) { animation: .5s cubic-bezier(.22, 1, .36, 1) both vt-hand-in; }
+:root[data-vt="back"]::view-transition-new(root) { animation-duration: .3s; animation-delay: 0s; }
+@keyframes vt-hand-out { 0%, 55% { opacity: 1; } to { opacity: 0; } }
+@keyframes vt-hand-in { 0%, 45% { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
