@@ -142,3 +142,21 @@ for (const width of [1920, 1440, 1025, 1024, 768, 390, 320]) {
     if (width > 760) expect(m.sameRow).toBe(true);
   });
 }
+
+test("header links land each section right under the header, from home and from a project", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const start of ["/", "/projects/gamevision"]) {
+    for (const hash of ["experience", "stack", "ai-workflow"]) {
+      await page.goto(start);
+      await page.locator(`.desktop-nav a[href$="#${hash}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`#${hash}$`));
+      await expect.poll(() => page.evaluate(id => {
+        const header = document.querySelector(".site-header")!.getBoundingClientRect().bottom;
+        // Mi stack baja 16 px para que la cinta cruzada no asome; el resto queda pegado a la cabecera (1 px bajo su filete).
+        const expected = id === "stack" ? -15 : 0;
+        return Math.abs(document.getElementById(id)!.getBoundingClientRect().top - header - expected) <= 2;
+      }, hash)).toBe(true);
+    }
+  }
+});

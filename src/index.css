@@ -4,7 +4,9 @@
 /* ── Base · Hoja 001 ── */
 @layer base {
   * { box-sizing: border-box; }
-  html { scroll-padding-top: calc(var(--nav-height) + 1rem); overflow-anchor: none; }
+  /* Las anclas dejan la sección justo bajo la cabecera; 1 px menos para que su filete superior quede bajo el de la
+     cabecera y no se vea doble. El aire hasta el título lo pone el propio --section-pad. */
+  html { scroll-padding-top: calc(var(--nav-height) - 1px); overflow-anchor: none; }
   body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground)); font: 400 16px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
   h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); line-height: .95; letter-spacing: -.03em; text-wrap: balance; }
   p { margin: 0; text-wrap: pretty; }
@@ -73,7 +75,7 @@
 
 .site-header { position: sticky; top: 0; z-index: 20; background: hsl(var(--background)); }
 /* Tres columnas: navegación a la izquierda, firma en el centro exacto, idioma y menú a la derecha. */
-.site-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0 24px; min-height: 64px; background: linear-gradient(hsl(var(--foreground)) 0 0) bottom / 100% 1px no-repeat content-box; }
+.site-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0 24px; min-height: var(--nav-height); background: linear-gradient(hsl(var(--foreground)) 0 0) bottom / 100% 1px no-repeat content-box; }
 /* Firma «Alejandro» que se escribe al cargar. La caja mide el cuerpo de las minúsculas (.5em): la J y el bucle de la A
    sobresalen sin crecer la barra y se compensan entre sí, así el centro óptico cae en el eje de la cabecera. */
 .wordmark { grid-column: 2; position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 4px; }
@@ -253,6 +255,8 @@
 /* Una fila por área: nombre a la izquierda y hasta cinco casillas con el logo centrado. En tinta lo usado en el
    trabajo, en gris lo de proyectos; el final de una fila corta es un solo hueco, sin filetes intermedios. */
 .como-section { padding-block: var(--section-pad); }
+/* La cinta cruzada se monta 16 px sobre Mi stack: el ancla baja esos 16 px para que no asome bajo la cabecera. */
+#stack { scroll-margin-top: -16px; }
 .stack { box-shadow: inset 1px 1px 0 hsl(var(--foreground)); }
 .stack-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 5fr); }
 .stack-row h3 { display: flex; overflow-wrap: anywhere; align-items: center; padding: clamp(14px, 1.6 * var(--vw), 24px); font: 400 clamp(1.15rem, 1.7 * var(--vw), 1.6rem)/1.05 var(--font-display); letter-spacing: -.025em; box-shadow: inset -1px -1px 0 hsl(var(--foreground)); }
