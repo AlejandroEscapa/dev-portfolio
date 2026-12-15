@@ -53,8 +53,11 @@ test("reduced motion keeps the name still and navigates without transitions", as
   expect(await transitions(page)).toEqual([]);
 });
 
-test("without a cursor the name drifts one or two non-adjacent cut-outs at a time", async ({ page }) => {
+test("the name keeps drifting one or two non-adjacent cut-outs at a time while the cursor rests on the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1728, height: 860 });
   await page.goto("/");
+  // El cursor quieto dentro del hero (lejos del nombre) no debe callar el aire.
+  await page.mouse.move(1300, 700);
   const seen = new Set<number>();
   for (let i = 0; i < 60; i++) {
     const up = await page.locator(".cutout-piece").evaluateAll(els => els.flatMap((el, index) => parseFloat(el.style.getPropertyValue("--lift") || "0") > .05 ? [index] : []));

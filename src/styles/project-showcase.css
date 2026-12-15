@@ -11,9 +11,12 @@
 .project-number { display: block; font: 600 clamp(2.2rem, 3.4 * var(--vw), 3.2rem)/1 var(--font-gothic); letter-spacing: 0; }
 /* Alineación óptica (15/12/2026): a este tamaño la primera letra del título (Bricolage, peso 250) deja de 0,05 a 0,085 em
    de aire propio, y el número gótico casi ninguno; sin compensar, el título y el texto parecen entrar respecto al Nº. */
-.project-showcase h1 { max-width: calc(100% + .065em); margin: .625rem 0 0 -.065em; font-weight: 250; font-size: clamp(2.8rem, 5 * var(--vw), 5.4rem); line-height: .9; letter-spacing: -.055em; overflow-wrap: break-word; text-wrap: balance; }
-.project-value { max-width: 34ch; margin-top: var(--sub-gap); font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.45; text-wrap: pretty; }
-.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: clamp(24px, 2.4 * var(--vw), 36px); }
+.project-showcase h1 { max-width: calc(100% + .065em); margin: .375rem 0 0 -.065em; font-weight: 250; font-size: clamp(2.8rem, 5 * var(--vw), 5.4rem); line-height: .9; letter-spacing: -.055em; overflow-wrap: break-word; text-wrap: balance; }
+/* Ritmo de la cabecera (15/12/2026), medido en tinta: Nº → título 20 px, título → resumen 27 px y resumen → acciones
+   44 px en escritorio (16 · 22 · 32 en móvil). El resumen se agrupa con el título (la caída del h1 ya suma aire, por eso
+   media --sub-gap) y las acciones abren otro grupo. */
+.project-value { max-width: 34ch; margin-top: calc(var(--sub-gap) / 2); font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.45; text-wrap: pretty; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: clamp(28px, 2.8 * var(--vw), 44px); }
 .project-actions .button { min-height: 44px; padding-block: .7rem; line-height: 1.3; }
 /* La nota sobre las capturas va con el texto: así el escenario mide lo mismo en todos los proyectos. */
 .project-media-note { max-width: 46ch; margin-top: var(--sub-gap); padding-top: 12px; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
@@ -186,3 +189,5 @@
    fundido corto. Con movimiento reducido no hay transición. */
 .project-showcase .case-gallery { view-transition-name: case-stage; }
 .project-showcase .project-heading h1 { view-transition-name: case-title; }
+/* En la vuelta solo vuela el escenario: el título se va con la ficha. */
+:root[data-vt="back"] .project-showcase .project-heading h1 { view-transition-name: none; }

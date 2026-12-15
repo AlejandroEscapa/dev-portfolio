@@ -33,8 +33,9 @@ function clearShared() {
   document.querySelectorAll<HTMLElement>("[data-vt-shared]").forEach(el => { el.style.viewTransitionName = ""; el.removeAttribute("data-vt-shared"); });
 }
 
-function nameShared(piece: Element) {
+function nameShared(piece: Element, only?: string) {
   for (const [selector, name] of SHARED) {
+    if (only && name !== only) continue;
     const el = piece.querySelector<HTMLElement>(selector);
     if (el) { el.style.viewTransitionName = name; el.setAttribute("data-vt-shared", ""); }
   }
@@ -61,7 +62,7 @@ let replaying = false;
 
 /**
  * Vuelta: al volver con el historial (o con «Volver», que usa el historial) de una ficha a la portada, el escenario
- * se encoge hasta su placa. El navegador ya ha cambiado la URL al disparar `popstate`: este oyente (captura, registrado
+ * se encoge hasta su placa y se funde con ella; el título no vuela. El navegador ya ha cambiado la URL al disparar `popstate`: este oyente (captura, registrado
  * antes que el del router) detiene el evento, abre la transición y lo vuelve a emitir dentro de ella para que React
  * Router pinte la portada. Antes de la captura deja la portada en su scroll guardado y nombra la placa de destino.
  * Si el navegador ya anima la vuelta (gesto de deslizar en Safari), no se añade otra.
@@ -84,7 +85,8 @@ export function installCaseReturn() {
       if (saved) window.scrollTo({ left: saved.x, top: saved.y, behavior: "instant" });
       const piece = [...document.querySelectorAll<HTMLAnchorElement>(".pieces .piece")].find(link => link.pathname.endsWith(`/projects/${caseId}`));
       if (piece) {
-        nameShared(piece);
+        // En la vuelta solo vuela el escenario; el título se va con la ficha (más sobrio).
+        nameShared(piece, "case-stage");
         await until(() => imageReady(piece, ".piece-plate img"), 600);
       }
     });

@@ -150,20 +150,24 @@
   transform: translate(calc(var(--lift) * .055em), calc(var(--lift) * .095em)) translateY(var(--dy)) rotate(calc(var(--rotate) * (1 - var(--lift)))) scale(var(--scale));
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .22s cubic-bezier(.23, 1, .32, 1); }
 .cutout-piece[data-dark]::before { background: hsl(var(--muted-foreground)); opacity: calc(var(--lift) * .9); }
-/* «Papel al aire» (15/12/2026): sin cursor encima, CutoutName despega de vez en cuando un recorte (o dos) con --lift
-   bajo; [data-air] alarga las transiciones para que suba y se asiente despacio. */
+/* «Papel al aire» (15/12/2026): CutoutName despega de vez en cuando un recorte (o dos) con --lift bajo, aunque el
+   cursor esté en la pantalla (respeta los que el cursor levanta); [data-air] alarga las transiciones para que suba y se asiente despacio. */
 .cutout-piece[data-air], .cutout-piece[data-air]::before, .cutout-piece[data-air] .cutout-letter { transition-duration: .5s; transition-timing-function: cubic-bezier(.45, 0, .25, 1); }
-/* Cada recorte trae de CutoutName (pasteOrder) su retraso, duración, tamaño, giro y desplazamiento de partida. */
-.hero-name[data-intro] .cutout-piece { animation: cutout-paste var(--dur, .56s) var(--delay, 0s) cubic-bezier(.3, 1.35, .45, 1) backwards; }
-.hero-name[data-intro] .cutout-piece::before { animation: cutout-paste-shadow var(--dur, .56s) var(--delay, 0s) cubic-bezier(.3, 1.35, .45, 1) backwards; }
+/* Entrada (15/12/2026, pulida): con data-intro="wait" el nombre espera oculto a sus fuentes (CutoutName, tope 0,6 s);
+   con data-intro="" cada recorte trae de pasteOrder su retraso, duración, tamaño, giro y desplazamiento, aparece y se
+   posa con una deceleración larga, sin rebote. La sombra acompaña la primera mitad y desaparece al apoyarse. */
+.hero-name[data-intro="wait"] .cutout-piece { opacity: 0; }
+.hero-name[data-intro=""] .cutout-piece { animation: cutout-paste var(--dur, .7s) var(--delay, 0s) cubic-bezier(.16, 1, .3, 1) backwards; }
+.hero-name[data-intro=""] .cutout-piece::before { animation: cutout-paste-shadow var(--dur, .7s) var(--delay, 0s) cubic-bezier(.16, 1, .3, 1) backwards; }
 @keyframes cutout-paste {
-  from { transform: perspective(5em) translate3d(var(--from-x, .05em), var(--from-y, -.22em), 0) rotate(var(--from, 0deg)) scale(var(--from-s, 1.28)); }
-  to { transform: perspective(5em) translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  from { opacity: 0; transform: perspective(5em) translate3d(var(--from-x, 0em), var(--from-y, -.08em), 0) rotate(var(--from, 0deg)) scale(var(--from-s, 1.08)); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: perspective(5em) translate3d(0, 0, 0) rotate(0deg) scale(1); }
 }
 @keyframes cutout-paste-shadow {
-  /* Cuanto más alto cae el recorte (--from-s), más lejos su sombra. */
-  from { opacity: .9; transform: translate(calc((var(--from-s, 1.28) - 1) * .32em), calc((var(--from-s, 1.28) - 1) * .57em)) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
-  70% { opacity: .5; transform: translate(.01em, .02em) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
+  /* Cuanto más elevado aparece el recorte (--from-s), más separada su sombra. */
+  from { opacity: .45; transform: translate(calc((var(--from-s, 1.08) - 1) * .5em), calc((var(--from-s, 1.08) - 1) * .9em)) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
+  60% { opacity: 0; }
   to { opacity: 0; transform: translate(0, 0) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -495,15 +499,14 @@ section.section-ruled { padding-top: 0; }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: .36s .06s cubic-bezier(.22, 1, .36, 1) both vt-in; }
 @keyframes vt-in { from { opacity: 0; } }
-/* Vuelta (15/12/2026, html[data-vt="back"], lib/case-transition): el escenario de la ficha se encoge hasta su placa y el
-   h1 hasta su h3; al final del vuelo se funden con la placa en gris. Algo más corta que la ida. La portada se funde
-   encima de la ficha, que queda opaca debajo, como en la ida. */
-:root[data-vt="back"]::view-transition-group(case-stage), :root[data-vt="back"]::view-transition-group(case-title) { animation-duration: .5s; }
-:root[data-vt="back"]::view-transition-old(case-stage), :root[data-vt="back"]::view-transition-old(case-title) { opacity: 1; height: 100%; animation: .5s cubic-bezier(.22, 1, .36, 1) both vt-hand-out; }
-:root[data-vt="back"]::view-transition-old(case-stage) { object-fit: contain; }
-:root[data-vt="back"]::view-transition-old(case-title) { width: auto; }
-:root[data-vt="back"]::view-transition-new(case-stage), :root[data-vt="back"]::view-transition-new(case-title) { animation: .5s cubic-bezier(.22, 1, .36, 1) both vt-hand-in; }
-:root[data-vt="back"]::view-transition-new(root) { animation-duration: .3s; animation-delay: 0s; }
-@keyframes vt-hand-out { 0%, 55% { opacity: 1; } to { opacity: 0; } }
-@keyframes vt-hand-in { 0%, 45% { opacity: 0; } to { opacity: 1; } }
+/* Vuelta (15/12/2026, html[data-vt="back"], lib/case-transition), sobria: solo vuela el escenario. Se encoge hasta su
+   placa con una deceleración larga (.56 s) y a mitad de recorrido se funde con la placa en gris; el título no cruza la
+   pantalla, se va con la ficha (sin nombre compartido en la vuelta, ver project-showcase.css). La portada aparece en
+   .24 s sobre la ficha, que queda opaca debajo, como en la ida. */
+:root[data-vt="back"]::view-transition-group(case-stage) { animation-duration: .56s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+:root[data-vt="back"]::view-transition-old(case-stage) { opacity: 1; height: 100%; object-fit: contain; animation: .56s linear both vt-back-out; }
+:root[data-vt="back"]::view-transition-new(case-stage) { animation: .56s linear both vt-back-in; }
+:root[data-vt="back"]::view-transition-new(root) { animation-duration: .24s; animation-delay: 0s; }
+@keyframes vt-back-out { 0%, 18% { opacity: 1; } 62%, 100% { opacity: 0; } }
+@keyframes vt-back-in { 0%, 26% { opacity: 0; } 70%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

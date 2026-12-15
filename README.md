@@ -21,7 +21,7 @@ o publicar capturas, demos u otros recursos.
 
 La experiencia es un mapa de periodos con una ficha de detalle. La portada
 muestra los siete casos en una hoja de contactos filtrable por plataforma; el
-archivo los agrupa por tipo. Las cintas y las galerías respetan movimiento reducido.
+archivo los agrupa por tipo. Las cintas, las galerías, el nombre animado del hero y la transición placa ⇄ ficha respetan movimiento reducido.
 
 ## Desarrollo
 
