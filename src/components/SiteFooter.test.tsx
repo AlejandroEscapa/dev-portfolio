@@ -12,7 +12,7 @@ describe("SiteFooter", () => {
     renderFooter();
     expect(screen.getByText("Alejandro Olivares Escapa", { selector: ".footer-name", exact: false })).toBeInTheDocument();
     const en = translations.en;
-    expect(screen.getByText(`${en["home.role"]} · ${en["footer.location"]}`)).toBeInTheDocument();
+    expect(screen.getByText(`· ${en["home.role"]} · ${en["footer.location"]}`)).toBeInTheDocument();
   });
   it("links GitHub, LinkedIn and Email", () => {
     renderFooter();
@@ -20,9 +20,9 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "LinkedIn" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:/);
   });
-  it("renders a cinta and no signature", () => {
+  it("opens with the paper cinta and renders no signature", () => {
     const { container } = renderFooter();
     expect(container.querySelector(".footer-signature")).toBeNull();
-    expect(container.querySelector(".cinta")).not.toBeNull();
+    expect(container.querySelector(".site-footer > .cinta")).not.toBeNull();
   });
 });

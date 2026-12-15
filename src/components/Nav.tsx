@@ -1,5 +1,4 @@
 import { Link, NavLink } from "@/components/LocaleLink";
-import { Cinta } from "@/components/Cinta";
 import { useLanguage } from "@/context/LanguageContext";
 
 // Mismo orden que la portada. «Hablemos» va aparte, a la derecha junto al idioma (en el menú móvil, al final).
@@ -15,7 +14,6 @@ export function Nav() {
   const { lang, toggleLang, t } = useLanguage();
   return (
     <>
-    <Cinta words={[t("cinta.software"), t("footer.location"), t("cinta.systems_integration"), t("cinta.ai"), t("cinta.wms"), "Magento", "Odoo", t("cinta.android")]} />
     <header className="site-header">
       <div className="wrap site-header-inner">
       <nav aria-label={t("nav.primary")} className="desktop-nav">

@@ -72,6 +72,30 @@ test("project pages fill the first screen and every project gets the same galler
   }
 });
 
+test("the project data strip continues the header rule and keeps every fact on one line", async ({ page }) => {
+  test.setTimeout(120_000);
+  const ids = ["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "agent-harness"];
+  for (const width of [1025, 1100, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const lang of ["", "/es"]) for (const id of ids) {
+      await page.goto(`${lang}/projects/${id}`);
+      await page.locator("main h1").waitFor();
+      const { offset, wrapped } = await page.evaluate(() => {
+        const strip = document.querySelector(".project-metadata")!;
+        const rule = document.querySelector(".project-header")!.getBoundingClientRect().right;
+        const cells = [...strip.children];
+        const lineHeight = parseFloat(getComputedStyle(strip.querySelector("dd")!).lineHeight);
+        return {
+          offset: Math.min(...cells.map(cell => Math.abs(cell.getBoundingClientRect().right - rule))),
+          wrapped: cells.filter(cell => cell.querySelector("dd")!.getBoundingClientRect().height > lineHeight * 1.5).map(cell => cell.querySelector("dt")!.textContent),
+        };
+      });
+      expect(offset, `${lang}/${id} ${width}`).toBeLessThanOrEqual(1);
+      expect(wrapped, `${lang}/${id} ${width}`).toEqual([]);
+    }
+  }
+});
+
 test("the scale is relative to the browser font size", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
@@ -118,3 +142,24 @@ for (const width of [1920, 1440, 1025, 1024, 768, 390, 320]) {
     if (width > 760) expect(m.sameRow).toBe(true);
   });
 }
+
+test("header links land each section right under the header, from home and from a project", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const start of ["/", "/projects/gamevision"]) {
+    for (const hash of ["experience", "stack", "ai-workflow"]) {
+      await page.goto(start);
+      await page.locator(`.desktop-nav a[href$="#${hash}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`#${hash}$`));
+      await expect.poll(() => page.evaluate(id => {
+        // La URL cambia un instante antes de que se monte la portada: sin la sección, se vuelve a intentar.
+        const section = document.getElementById(id);
+        const header = document.querySelector(".site-header");
+        if (!section || !header) return false;
+        // Mi stack baja 16 px para que la cinta cruzada no asome; el resto queda pegado a la cabecera (1 px bajo su filete).
+        const expected = id === "stack" ? -15 : 0;
+        return Math.abs(section.getBoundingClientRect().top - header.getBoundingClientRect().bottom - expected) <= 2;
+      }, hash)).toBe(true);
+    }
+  }
+});

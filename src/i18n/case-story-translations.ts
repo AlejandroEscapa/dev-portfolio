@@ -100,7 +100,7 @@ export const caseStoryTranslations: Record<Lang, Translations> = {
     "case.study.sync-app.decision.demo.dropped": "Turning the demo on in every debug build.",
     "case.study.sync-app.process.audit.title": "Audit and fixes",
     "case.study.sync-app.process.audit.body": "After an external audit, I fixed the build, the tests and the design debt in phases. 88 unit tests pass today.",
-    "case.study.sync-app.status": "In development. Health Connect reading, the score, the analysis and the reports work; dark mode and transitions still need checking on a device. Cross-device sync and AI coaching come next.",
+    "case.study.sync-app.status": "Health Connect reading, the score, the analysis and the reports work; dark mode and transitions still need checking on a device. Cross-device sync and AI coaching come next.",
 
     "case.study.copiloto-cerebro.cap.feature1.title": "Gather context",
     "case.study.copiloto-cerebro.cap.feature1.body": "Finds relevant history and knowledge for an incident.",
@@ -128,7 +128,7 @@ export const caseStoryTranslations: Record<Lang, Translations> = {
     "case.study.agent-harness.decision.library.title": "A library of files, with no runtime of its own",
     "case.study.agent-harness.decision.library.why": "Definitions are versioned in Git and the target environment provides execution and permissions. Reading a file installs nothing, so compatibility is checked in each environment.",
     "case.study.agent-harness.decision.library.dropped": "Its own server and memory in the first version.",
-    "case.study.agent-harness.status": "In development. The VAS v1 standard and its templates are approved, but no specialist has been formally evaluated yet. The VECTOR and ATLAS concepts explore its use in career guidance and financial research.",
+    "case.study.agent-harness.status": "The VAS v1 standard and its templates are approved, but no specialist has been formally evaluated yet. The VECTOR and ATLAS concepts explore its use in career guidance and financial research.",
   },
   es: {
     "case.study.gamevision.challenge": "Empezó como mi TFM: buscar juegos, leer noticias y seguir a amigos. Después lo llevé hacia producto. Quien sigue sus juegos suele usar una app para registrarlos y otra para decidir qué jugar, y deja de registrar en pocas semanas. GameVision reúne las dos cosas en una app nativa.",
@@ -226,7 +226,7 @@ export const caseStoryTranslations: Record<Lang, Translations> = {
     "case.study.sync-app.decision.demo.dropped": "Activar la demo en todas las compilaciones de depuración.",
     "case.study.sync-app.process.audit.title": "Auditoría y corrección",
     "case.study.sync-app.process.audit.body": "Tras una auditoría externa, corregí por fases la compilación, las pruebas y la deuda de diseño. Hoy pasan 88 pruebas unitarias.",
-    "case.study.sync-app.status": "En desarrollo. La lectura de Health Connect, la puntuación, los análisis y los informes funcionan; el modo oscuro y las transiciones faltan por verificar en dispositivo. Después llegan la sincronización entre dispositivos y el coaching con IA.",
+    "case.study.sync-app.status": "La lectura de Health Connect, la puntuación, los análisis y los informes funcionan; el modo oscuro y las transiciones faltan por verificar en dispositivo. Después llegan la sincronización entre dispositivos y el coaching con IA.",
 
     "case.study.copiloto-cerebro.cap.feature1.title": "Reunir contexto",
     "case.study.copiloto-cerebro.cap.feature1.body": "Localiza antecedentes y conocimiento relevante para una incidencia.",
@@ -254,6 +254,6 @@ export const caseStoryTranslations: Record<Lang, Translations> = {
     "case.study.agent-harness.decision.library.title": "Una biblioteca de archivos, sin runtime propio",
     "case.study.agent-harness.decision.library.why": "Las definiciones se versionan en Git y el entorno de destino aporta la ejecución y los permisos. Leer un archivo no instala nada, así que la compatibilidad se comprueba en cada entorno.",
     "case.study.agent-harness.decision.library.dropped": "Servidor y memoria propios en la primera versión.",
-    "case.study.agent-harness.status": "En desarrollo. El estándar VAS v1 y sus plantillas están aprobados, pero aún no hay especialistas evaluados formalmente. Los conceptos VECTOR y ATLAS exploran su uso en orientación profesional e investigación financiera.",
+    "case.study.agent-harness.status": "El estándar VAS v1 y sus plantillas están aprobados, pero aún no hay especialistas evaluados formalmente. Los conceptos VECTOR y ATLAS exploran su uso en orientación profesional e investigación financiera.",
   },
 };

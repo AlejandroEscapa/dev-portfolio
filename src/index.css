@@ -4,7 +4,9 @@
 /* ── Base · Hoja 001 ── */
 @layer base {
   * { box-sizing: border-box; }
-  html { scroll-padding-top: calc(var(--nav-height) + 1rem); overflow-anchor: none; }
+  /* Las anclas dejan la sección justo bajo la cabecera; 1 px menos para que su filete superior quede bajo el de la
+     cabecera y no se vea doble. El aire hasta el título lo pone el propio --section-pad. */
+  html { scroll-padding-top: calc(var(--nav-height) - 1px); overflow-anchor: none; }
   body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground)); font: 400 16px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
   h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); line-height: .95; letter-spacing: -.03em; text-wrap: balance; }
   p { margin: 0; text-wrap: pretty; }
@@ -46,21 +48,34 @@
 }
 
 /* ── Shell ── */
-.cinta { background: hsl(var(--foreground)); color: hsl(var(--background)); overflow: hidden; height: 46px; display: flex; align-items: center; }
+/* Cinta de papel con filetes de tinta arriba y abajo (14/12/2026: ya no hay bandas negras ni cinta en cabecera o pie). */
+.cinta { background: hsl(var(--background)); color: hsl(var(--foreground)); overflow: hidden; height: 44px; display: flex; align-items: center; box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
 .cinta .run { display: flex; white-space: nowrap; animation: cinta-run 38s linear infinite; will-change: transform; }
 /* Grenze Gotisch asienta la tinta bajo el centro de la caja: se sube 1.5px para centrar ópticamente mayúsculas y minúsculas. */
 /* Ritmo simétrico: palabra · aire · rombo · aire · palabra. Cada span lleva su rombo detrás, así el bucle no se descuadra. */
 .cinta { --cinta-air: 30px; }
 .cinta span { font: 600 21px/1 var(--font-gothic); letter-spacing: .01em; display: flex; align-items: center; position: relative; top: -1.5px; }
 .cinta span::after { content: ""; flex: none; width: 5px; height: 5px; background: hsl(var(--primary)); transform: rotate(45deg); margin-inline: var(--cinta-air); margin-top: 3px; }
+/* Teletipo: nombre en mono seminegrita y qué es en mayúsculas espaciadas, en gris. */
+.cinta.ticker span { top: 0; gap: 10px; align-items: baseline; font: 500 .8125rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.cinta.ticker b { font-weight: 600; font-size: .9375rem; letter-spacing: 0; text-transform: none; color: hsl(var(--foreground)); }
+.cinta.ticker span::after { align-self: center; margin-top: 0; margin-left: calc(var(--cinta-air) - 10px); }
 .cinta.slow .run, .cinta.slow-reverse .run { animation-duration: 60s; }
 .cinta.slow-reverse .run { animation-direction: reverse; }
+/* Cruce suave: dos cintas inclinadas menos de 2° en sentidos opuestos, más anchas que la página para que no asomen
+   las esquinas. El bloque ya trae su aire, así que recorta un poco el de las secciones vecinas. */
+.cinta-cross { position: relative; height: 132px; margin-block: -16px; overflow: hidden; }
+.cinta-cross .cinta { position: absolute; left: -4%; right: -4%; top: 32px; transform: rotate(-1.8deg); will-change: transform; backface-visibility: hidden; outline: 1px solid transparent; }
+.cinta-cross .cinta.ticker { top: 56px; transform: rotate(1.4deg); }
+.cinta-cross .cinta.slow .run { animation-duration: 70s; }
+/* En pantallas estrechas el mismo ángulo apenas se nota: más inclinación y más separación para que se lean las dos. */
+@media (max-width: 760px) { .cinta-cross .cinta { top: 20px; transform: rotate(-3deg); } .cinta-cross .cinta.ticker { top: 62px; transform: rotate(3deg); } }
 @keyframes cinta-run { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .cinta .run { animation: none; } }
 
 .site-header { position: sticky; top: 0; z-index: 20; background: hsl(var(--background)); }
 /* Tres columnas: navegación a la izquierda, firma en el centro exacto, idioma y menú a la derecha. */
-.site-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0 24px; min-height: 64px; background: linear-gradient(hsl(var(--foreground)) 0 0) bottom / 100% 1px no-repeat content-box; }
+.site-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0 24px; min-height: var(--nav-height); background: linear-gradient(hsl(var(--foreground)) 0 0) bottom / 100% 1px no-repeat content-box; }
 /* Firma «Alejandro» que se escribe al cargar. La caja mide el cuerpo de las minúsculas (.5em): la J y el bucle de la A
    sobresalen sin crecer la barra y se compensan entre sí, así el centro óptico cae en el eje de la cabecera. */
 .wordmark { grid-column: 2; position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 4px; }
@@ -91,7 +106,7 @@
 
 /* Nombre y puesto en una sola línea a la izquierda, enlaces a la derecha. */
 .footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 24px; }
-.footer-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: 500 .9375rem/1.35 var(--font-sans); }
+.footer-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px .5em; font: 500 .9375rem/1.35 var(--font-sans); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 500 .9375rem/1 var(--font-sans); }
 .footer-links a { text-decoration: underline; text-underline-offset: 4px; }
 .footer-links a:hover { color: hsl(var(--primary)); }
@@ -99,8 +114,8 @@
 /* ── Hero ── */
 /* Opción A del hero (12/12/2026): la firma vive en la cabecera. El
    nombre, en letras recortadas de revista y en dos líneas, es el titular; tras un filete, el puesto a la izquierda y
-   cuatro logos a la derecha. Al pie, banda en tercios. El hero llena la pantalla bajo la cinta (46px) y la cabecera (64px); el contenido queda centrado. */
-.hero { display: flex; flex-direction: column; min-height: calc(100 * var(--svh) - 46px - 64px); }
+   cuatro logos a la derecha. Al pie, banda en tercios. El hero llena la pantalla bajo la cabecera (64px), sin cinta encima; el contenido queda centrado. */
+.hero { display: flex; flex-direction: column; min-height: calc(100 * var(--svh) - 64px); }
 .hero > .wrap { width: 100%; }
 .hero-top { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(48px, 6.5 * var(--vw), 120px) clamp(40px, 5 * var(--vw), 88px); }
 /* Nombre: «Alejandro» / «Olivares Escapa» en todos los anchos. La línea larga mide 9,44 em; el tamaño crece sin saltos
@@ -136,25 +151,30 @@
 /* El óvalo de PHP es apaisado: más ancho para igualar el peso óptico de los demás. */
 .hero-tech-icon[data-icon="php"] { width: calc(var(--size) * 1.4); }
 .hero-band-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
-.hero-band-inner > * { padding: 34px clamp(16px, 2 * var(--vw), 32px) 38px; }
+/* Mismo aire arriba y abajo; el primer cuadro arranca en el filete izquierdo y el de acciones centra sus botones. */
+.hero-band-inner > * { padding: 36px clamp(20px, 2.4 * var(--vw), 40px); }
 .hero-band-inner > :first-child { padding-left: 0; }
 .hero-band-inner > * + * { box-shadow: inset 1px 0 0 hsl(var(--foreground)); }
 /* Ahora y Recorrido son gemelos: misma etiqueta mono con mayúscula inicial sobre el texto. */
 .hero-note .label { margin-bottom: 12px; }
-.hero-note p:not(.label) { max-width: 40ch; font-size: 1rem; line-height: 1.55; }
+.hero-note p:not(.label) { max-width: 40ch; font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
 .hero-now { text-transform: capitalize; }
-/* Tercer cuadro: las dos acciones juntas, como un par, centradas en vertical. */
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(14px, 1.6 * var(--vw), 28px); }
-.hero-write { display: inline-flex; align-items: center; min-height: 48px; font: 500 .9375rem/1 var(--font-sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.hero-write:hover { text-decoration-color: hsl(var(--primary)); }
+/* Tercer cuadro: las dos acciones como un par de botones de la misma altura (rojo y de filete, como en las fichas),
+   centradas en el cuadro en los dos ejes. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 10px; }
+/* En tableta el tercio es estrecho: los dos botones se apilan al ancho del cuadro, en vez de partirse desiguales. */
+@media (min-width: 761px) and (max-width: 1100px) { .hero-actions { flex-flow: column nowrap; align-items: stretch; justify-content: center; } .hero-actions .button { justify-content: space-between; } }
 .button { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; min-width: 44px; padding: 0 22px; border: 0; border-radius: 0; cursor: pointer; font: 600 .9375rem/1 var(--font-sans); transition: background .2s, transform .2s; }
 .button-primary { background: hsl(var(--primary)); color: #fff; }
 .button-primary:hover { background: hsl(var(--primary) / .82); }
 .button:active { transform: translateY(1px); }
+.button-quiet { background: transparent; color: hsl(var(--foreground)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
+.button-quiet:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 @media (max-width: 760px) {
   .hero-line { flex-wrap: wrap; justify-content: flex-start; }
   .hero-band-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-band-inner > * { padding-inline: 0; }
+  .hero-actions { justify-content: flex-start; }
   .hero-band-inner > * + * { box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 }
 @media (max-width: 540px) { .hero-role span { white-space: normal; } }
@@ -202,6 +222,13 @@
 .piece-archive-go::after { content: ""; width: 28px; height: 1px; background: currentColor; transition: width .35s cubic-bezier(.16, 1, .3, 1); }
 .piece-archive:hover .piece-archive-go::after, .piece-archive:focus-visible .piece-archive-go::after { width: 44px; }
 .piece-archive-signature { font: 400 clamp(2rem, 3 * var(--vw), 2.8rem)/.8 var(--font-signature); }
+/* Escritorio (zoom 90 %): sin solapes; cada celda dibuja derecha y abajo, la primera fila arriba y la primera columna a la izquierda. */
+@media (min-width: 1025px) {
+  .pieces { padding: 0; }
+  .pieces > * { margin: 0; border-width: 0 1px 1px 0; }
+  .pieces > :nth-child(-n+3) { border-top-width: 1px; }
+  .pieces > :nth-child(3n+1) { border-left-width: 1px; }
+}
 @media (max-width: 900px) { .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .piece-archive { grid-column: span var(--span-2); } }
 @media (max-width: 480px) { .pieces { grid-template-columns: minmax(0, 1fr); } .piece-archive { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { .piece, .piece-plate img, .piece-archive, .piece-archive-go::after { transition: none; } }
@@ -228,6 +255,8 @@
 /* Una fila por área: nombre a la izquierda y hasta cinco casillas con el logo centrado. En tinta lo usado en el
    trabajo, en gris lo de proyectos; el final de una fila corta es un solo hueco, sin filetes intermedios. */
 .como-section { padding-block: var(--section-pad); }
+/* La cinta cruzada se monta 16 px sobre Mi stack: el ancla baja esos 16 px para que no asome bajo la cabecera. */
+#stack { scroll-margin-top: -16px; }
 .stack { box-shadow: inset 1px 1px 0 hsl(var(--foreground)); }
 .stack-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 5fr); }
 .stack-row h3 { display: flex; overflow-wrap: anywhere; align-items: center; padding: clamp(14px, 1.6 * var(--vw), 24px); font: 400 clamp(1.15rem, 1.7 * var(--vw), 1.6rem)/1.05 var(--font-display); letter-spacing: -.025em; box-shadow: inset -1px -1px 0 hsl(var(--foreground)); }
@@ -239,6 +268,13 @@
 .stack-row small { align-self: start; font: 500 .8125rem/1.2 var(--font-mono); color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
 .stack-row li[data-context="projects"] .stack-icon { background: hsl(var(--smoke)); }
 .stack-row li[data-context="projects"] b { color: hsl(var(--muted-foreground)); }
+/* Escritorio: cada filete se dibuja una sola vez (la fila pone el inferior, cada celda su derecho);
+   con el zoom del 90 % dos sombras superpuestas redondean distinto y la línea se ve doble. */
+@media (min-width: 761px) {
+  .stack-row { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+  .stack-row h3, .stack-row ul, .stack-row li { box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
+  .stack-row li:nth-child(5n) { box-shadow: none; }
+}
 .stack-key { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; font: 500 .8125rem/1.5 var(--font-mono); color: hsl(var(--muted-foreground)); }
 .stack-key span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .5em; vertical-align: -.1em; background: hsl(var(--foreground)); }
 .stack-key span + span::before { background: hsl(var(--smoke)); }

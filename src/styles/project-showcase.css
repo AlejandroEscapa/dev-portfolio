@@ -13,15 +13,13 @@
 .project-value { max-width: 34ch; margin-top: var(--sub-gap); font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.45; text-wrap: pretty; }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: clamp(24px, 2.4 * var(--vw), 36px); }
 .project-actions .button { min-height: 44px; padding-block: .7rem; line-height: 1.3; }
-.button-quiet { background: transparent; color: hsl(var(--foreground)); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
-.button-quiet:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 /* La nota sobre las capturas va con el texto: así el escenario mide lo mismo en todos los proyectos. */
 .project-media-note { max-width: 46ch; margin-top: var(--sub-gap); padding-top: 12px; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.6; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
 
 /* Escenario: el marco blanco llena la columna (mismo tamaño en todos los proyectos) y cada pieza se encaja entera
    dentro, centrada y sin recortes. Las imágenes van posicionadas para que su tamaño natural no estire la fila. */
 .project-visual { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--vis-pad) 0 var(--vis-pad) clamp(24px, 3 * var(--vw), 56px); }
-.project-showcase .case-gallery { display: flex; flex-direction: column; flex: none; min-width: 0; height: clamp(22rem, calc(100 * var(--svh) - 46px - 64px - 2 * var(--vis-pad) - var(--strip-reserve)), 62rem); overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: hsl(var(--card)); /* un solo marco: papel con filete de tinta; las capturas conservan su página blanca como láminas */ touch-action: pan-y; }
+.project-showcase .case-gallery { display: flex; flex-direction: column; flex: none; min-width: 0; height: clamp(22rem, calc(100 * var(--svh) - 64px - 2 * var(--vis-pad) - var(--strip-reserve)), 62rem); overflow: hidden; padding: 10px; border: 1px solid hsl(var(--foreground)); border-radius: 0; background: hsl(var(--card)); /* un solo marco: papel con filete de tinta; las capturas conservan su página blanca como láminas */ touch-action: pan-y; }
 .project-showcase .case-gallery:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
 .gallery-slide { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; width: 100%; }
 
@@ -70,30 +68,47 @@
 .project-showcase .case-gallery[data-media-count="0"] .project-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; height: auto; min-height: clamp(12rem, 22 * var(--vw), 17rem); padding: clamp(1.25rem, 3 * var(--vw), 2rem); }
 .project-showcase .case-gallery[data-media-count="0"] .project-diagram { max-width: 54rem; }
 
-/* Franja de datos: filetes a sangre y texto dentro de `.wrap`. Columnas 2,5 · 2,5 · 2 · 5 sobre 12: la segunda
-   línea coincide con el filete de la cabecera y el stack, la lista más larga, tiene la casilla ancha. */
-.project-metadata { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 2.5fr) minmax(0, 2fr) minmax(0, 5fr); margin: 0; padding-inline: var(--edge); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
-.project-metadata > div { min-width: 0; padding: clamp(16px, 1.6 * var(--vw), 24px) clamp(16px, 1.8 * var(--vw), 32px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
+/* Franja de datos: filetes a sangre y texto dentro de `.wrap`, un dato por casilla, de lo más corto a lo más largo.
+   En escritorio, Plataforma · Año · Estado · Origen llenan los 5/12 de la cabecera (el filete tras Origen continúa el
+   suyo) y Mi papel · Stack los 7/12; anchos medidos para que ningún dato se parta en ES ni EN, con el stack recortado
+   a cuatro. Entre 861 y 1024 px cada casilla mide lo que su dato. */
+.project-metadata { display: grid; grid-template-columns: repeat(5, auto) minmax(14rem, 1fr); margin: 0; padding-inline: var(--edge); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
+.project-metadata[data-count="5"] { grid-template-columns: repeat(4, auto) minmax(14rem, 1fr); }
+@media (min-width: 1025px) {
+  .project-metadata { grid-template-columns: minmax(0, .93fr) minmax(0, .71fr) minmax(0, 1.56fr) minmax(0, 1.8fr) minmax(0, 2.6fr) minmax(0, 4.4fr); }
+  .project-metadata[data-count="5"] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 2.3fr) minmax(0, 2.6fr) minmax(0, 4.4fr); }
+}
+.project-metadata > div { min-width: 0; padding: clamp(16px, 1.6 * var(--vw), 24px) clamp(12px, 1.2 * var(--vw), 20px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
 .project-metadata > div:first-child { padding-left: 0; }
 .project-metadata > div:last-child { padding-right: 0; box-shadow: none; }
 .project-metadata > div[data-state="in-development"] dd::before, .project-metadata > div[data-state="evolving"] dd::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: hsl(var(--foreground)); vertical-align: .1em; }
 .project-metadata dt { color: hsl(var(--muted-foreground)); font: 500 .875rem/1.3 var(--font-mono); overflow-wrap: anywhere; }
 .project-metadata dd { margin: 6px 0 0; font-weight: 500; font-size: 1rem; line-height: 1.45; overflow-wrap: break-word; text-wrap: pretty; }
+/* Portátil estrecho: la letra baja un punto (dos por debajo de 1180 px) para que cada dato siga en una línea. */
+@media (min-width: 1025px) and (max-width: 1199px) { .project-metadata dd { font-size: .875rem; } }
+@media (min-width: 1025px) and (max-width: 1179px) { .project-metadata dt, .project-metadata dd { font-size: .8125rem; } .project-metadata > div { padding-inline: 10px; } .project-metadata > div:first-child { padding-left: 0; } .project-metadata > div:last-child { padding-right: 0; } }
 
-/* Historia (Ficha 2.0): cada sección es una fila con su número y título a la izquierda (mismo 5/12 que la cabecera)
-   y el contenido a la derecha. Formas propias: entradilla, lista con enlace a la galería, decisiones, pasos y cierre. */
-.case-rest { padding-block: var(--section-pad) 0; }
+/* Historia (Ficha 2.0, ritmo del 14/12/2026): cada sección es una fila con su número y título a la izquierda (mismo
+   5/12 que la cabecera) y el contenido a la derecha. Una sola regla para todas: --story-top del filete al número,
+   --story-bottom hasta el siguiente filete; dentro, sin filetes: el orden lo da la numeración gótica. */
+.case-rest { --story-top: clamp(28px, 2.8 * var(--vw), 40px); --story-bottom: clamp(44px, 4.5 * var(--vw), 64px); --story-item-gap: clamp(28px, 2.6 * var(--vw), 40px); padding-block: var(--rule-gap) 0; }
 .case-story { overflow-wrap: break-word; }
-.case-section { display: grid; gap: var(--sub-gap); padding-block: var(--title-gap) var(--block-gap); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
+.case-section { display: grid; gap: var(--sub-gap); padding-block: var(--story-top) var(--story-bottom); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
+/* La primera sección no lleva filete: la franja ya cierra con uno justo encima. */
+.case-section:first-child { padding-top: 0; box-shadow: none; }
 .case-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; }
 @media (max-width: 1024px) { .case-section-head .case-gallery-link { flex-basis: 100%; justify-content: flex-start; } }
 .case-section-number { flex: none; color: hsl(var(--muted-foreground)); font: 500 .875rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
 .case-section-head h2 { margin: 0; font-size: clamp(1.75rem, 2.6 * var(--vw), 2.4rem); font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
 .case-section-body { min-width: 0; }
-.case-challenge { max-width: 52ch; font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.55; text-wrap: pretty; }
+/* Entradilla y cierre comparten letra y medida: las dos secciones de texto corrido se leen igual. */
+.case-stack { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.case-stack li { padding: 8px 12px; font: 500 .875rem/1.2 var(--font-mono); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
+.case-challenge, .case-status { max-width: 52ch; font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.55; text-wrap: pretty; }
 .case-capabilities, .case-decisions, .case-process { margin: 0; padding: 0; list-style: none; }
-.case-capabilities { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 clamp(24px, 3 * var(--vw), 48px); }
-.case-capabilities li { padding: 18px 0 22px; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
+.case-capabilities { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--story-item-gap) clamp(24px, 3 * var(--vw), 48px); }
+.case-capabilities li, .case-decisions li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: start; }
+.case-item-number { font: 600 1.375rem/1.15 var(--font-gothic); font-variant-numeric: tabular-nums; }
 .case-capabilities h3, .case-decisions h3, .case-process h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; }
 .case-capabilities p, .case-process p { max-width: 52ch; margin-top: .375rem; color: hsl(var(--muted-foreground)); line-height: 1.6; text-wrap: pretty; }
 /* Una capacidad con captura convierte su título en enlace a la galería: todas las tarjetas tienen la misma forma. */
@@ -103,33 +118,30 @@
 .case-capability-title:focus-visible, .case-gallery-link:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
 .case-gallery-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: hsl(var(--foreground)); font: 500 .875rem/1 var(--font-mono); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .case-gallery-link:hover { color: hsl(var(--primary)); }
-.case-decisions { display: grid; }
-.case-decisions li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 4px 0; padding: 20px 0 24px; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
-.case-decisions li:first-child { box-shadow: none; padding-top: 0; }
-.case-decision-number { grid-row: span 2; font: 600 1.6rem/1 var(--font-gothic); }
-.case-decisions dl { display: grid; gap: 12px clamp(24px, 3 * var(--vw), 48px); margin: 8px 0 0; }
-.case-decisions dt { color: hsl(var(--muted-foreground)); font: 500 .8125rem/1.3 var(--font-mono); }
-.case-decisions dd { margin: 4px 0 0; line-height: 1.6; text-wrap: pretty; }
-.case-decision-dropped dd { color: hsl(var(--muted-foreground)); }
-/* Cómo lo trabajé: pasos en columnas sobre papel, con el mismo filete que «Qué construí». */
-.case-process { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 clamp(24px, 3 * var(--vw), 48px); }
-.case-process li { padding: 18px 0 22px; box-shadow: inset 0 1px 0 hsl(var(--smoke)); }
-.case-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
-.case-status-label { flex: none; padding: 5px 10px; box-shadow: inset 0 0 0 1px hsl(var(--foreground)); font: 500 .8125rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+/* Decisiones: el título es lo elegido y el párrafo, el porqué; debajo, lo descartado, tachado en gris tras su etiqueta. */
+.case-decisions { display: grid; gap: var(--story-item-gap); }
+.case-decision-why { max-width: 58ch; margin-top: .5rem; line-height: 1.6; text-wrap: pretty; }
+.case-decision-dropped { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: .75rem; line-height: 1.5; }
+.case-decision-label { flex: none; color: hsl(var(--muted-foreground)); font: 500 .8125rem/1.3 var(--font-mono); }
+.case-decision-dropped s { min-width: 0; overflow-wrap: break-word; color: hsl(var(--muted-foreground)); text-decoration-thickness: 1px; text-decoration-color: hsl(var(--foreground)); }
+/* Cómo lo trabajé: pasos en columnas sobre papel, sin filetes, con el mismo aire que «Qué construí». */
+.case-process { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--story-item-gap) clamp(24px, 3 * var(--vw), 48px); }
 
-.project-next { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: var(--section-pad); padding-block: 40px; box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
-.project-next b { overflow-wrap: anywhere; font: 250 clamp(2.6rem, 7 * var(--vw), 6rem)/.9 var(--font-display); letter-spacing: -.055em; transition: letter-spacing .4s; }
+/* Siguiente proyecto: sin margen propio; el aire lo da el final de la última sección. */
+.project-next { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-block: clamp(24px, 2.4 * var(--vw), 32px) clamp(28px, 2.6 * var(--vw), 36px); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
+.project-next b { overflow-wrap: anywhere; font: 250 clamp(2.4rem, 4.6 * var(--vw), 4rem)/.9 var(--font-display); letter-spacing: -.055em; transition: letter-spacing .4s; }
 .project-next:hover b, .project-next:focus-visible b { letter-spacing: -.035em; }
 
 @media (min-width: 861px) {
-  /* Pantalla completa garantizada: aviso + cabecera (46 + 64 px, como el hero) y este bloque suman el alto visible.
+  /* Pantalla completa garantizada: cabecera (64 px, como el hero; ya sin cinta encima) y este bloque suman el alto visible.
      La franja queda anclada abajo y hace de pliegue; si el texto no cabe, el bloque crece en vez de recortar. */
-  .case-first { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100 * var(--svh) - 46px - 64px); }
+  .case-first { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100 * var(--svh) - 64px); }
 }
 @media (min-width: 1025px) {
   .case-section { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; }
   .case-section-head { flex-direction: column; gap: 10px; padding-right: clamp(24px, 3 * var(--vw), 56px); }
-  .case-decisions dl { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  /* El contenido arranca a la altura del título, no del número (número .875rem + 10 px de hueco). */
+  .case-section-body { padding-top: calc(.875rem + 10px); }
 }
 @media (max-width: 860px) {
   .case-top { grid-template-columns: minmax(0, 1fr); }
@@ -142,13 +154,15 @@
   .project-showcase .case-gallery .project-media { height: clamp(16rem, 80 * var(--vw), 26rem); }
   .project-showcase .case-gallery[data-shape="mobile"] .project-media { height: min(70 * var(--vh), 36rem); }
   .project-showcase .case-gallery .project-media--casahumedo { height: auto; aspect-ratio: 16 / 9; }
-  .project-metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 0; }
+  /* Hasta 860 px, dos columnas también en móvil: los datos son cortos y seis filas sueltas alargaban la franja.
+     Con cinco casillas, el stack (la última) ocupa la fila entera. */
+  .project-metadata, .project-metadata[data-count] { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 0; }
   .project-metadata > div, .project-metadata > div:first-child, .project-metadata > div:last-child { padding-inline: var(--wrap-pad); box-shadow: inset -1px -1px 0 hsl(var(--foreground)); }
-  .project-metadata > div:nth-child(2n) { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+  .project-metadata > div:nth-child(2n), .project-metadata[data-count="5"] > div:last-child { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+  .project-metadata[data-count="5"] > div:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) {
-  .project-metadata { grid-template-columns: minmax(0, 1fr); }
-  .project-metadata > div, .project-metadata > div:first-child, .project-metadata > div:last-child, .project-metadata > div:nth-child(2n) { grid-column: auto; box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
+  .project-metadata > div, .project-metadata > div:first-child, .project-metadata > div:last-child { padding-inline: var(--wrap-pad) 12px; }
 }
 @media (max-width: 760px) {
   .project-actions .button { white-space: normal; }
