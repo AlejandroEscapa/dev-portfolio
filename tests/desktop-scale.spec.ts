@@ -152,10 +152,13 @@ test("header links land each section right under the header, from home and from 
       await page.locator(`.desktop-nav a[href$="#${hash}"]`).click();
       await expect(page).toHaveURL(new RegExp(`#${hash}$`));
       await expect.poll(() => page.evaluate(id => {
-        const header = document.querySelector(".site-header")!.getBoundingClientRect().bottom;
+        // La URL cambia un instante antes de que se monte la portada: sin la sección, se vuelve a intentar.
+        const section = document.getElementById(id);
+        const header = document.querySelector(".site-header");
+        if (!section || !header) return false;
         // Mi stack baja 16 px para que la cinta cruzada no asome; el resto queda pegado a la cabecera (1 px bajo su filete).
         const expected = id === "stack" ? -15 : 0;
-        return Math.abs(document.getElementById(id)!.getBoundingClientRect().top - header - expected) <= 2;
+        return Math.abs(section.getBoundingClientRect().top - header.getBoundingClientRect().bottom - expected) <= 2;
       }, hash)).toBe(true);
     }
   }
