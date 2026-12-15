@@ -69,15 +69,24 @@
 .project-showcase .case-gallery[data-media-count="0"] .project-diagram { max-width: 54rem; }
 
 /* Franja de datos: filetes a sangre y texto dentro de `.wrap`, un dato por casilla, de lo más corto a lo más largo.
-   Cada casilla mide lo que su dato (auto) y el stack, recortado a cuatro tecnologías, se queda el resto. */
+   En escritorio, Plataforma · Año · Estado · Origen llenan los 5/12 de la cabecera (el filete tras Origen continúa el
+   suyo) y Mi papel · Stack los 7/12; anchos medidos para que ningún dato se parta en ES ni EN, con el stack recortado
+   a cuatro. Entre 861 y 1024 px cada casilla mide lo que su dato. */
 .project-metadata { display: grid; grid-template-columns: repeat(5, auto) minmax(14rem, 1fr); margin: 0; padding-inline: var(--edge); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
 .project-metadata[data-count="5"] { grid-template-columns: repeat(4, auto) minmax(14rem, 1fr); }
-.project-metadata > div { min-width: 0; padding: clamp(16px, 1.6 * var(--vw), 24px) clamp(14px, 1.6 * var(--vw), 24px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
+@media (min-width: 1025px) {
+  .project-metadata { grid-template-columns: minmax(0, .93fr) minmax(0, .71fr) minmax(0, 1.56fr) minmax(0, 1.8fr) minmax(0, 2.6fr) minmax(0, 4.4fr); }
+  .project-metadata[data-count="5"] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 2.3fr) minmax(0, 2.6fr) minmax(0, 4.4fr); }
+}
+.project-metadata > div { min-width: 0; padding: clamp(16px, 1.6 * var(--vw), 24px) clamp(12px, 1.2 * var(--vw), 20px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
 .project-metadata > div:first-child { padding-left: 0; }
 .project-metadata > div:last-child { padding-right: 0; box-shadow: none; }
 .project-metadata > div[data-state="in-development"] dd::before, .project-metadata > div[data-state="evolving"] dd::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: hsl(var(--foreground)); vertical-align: .1em; }
 .project-metadata dt { color: hsl(var(--muted-foreground)); font: 500 .875rem/1.3 var(--font-mono); overflow-wrap: anywhere; }
 .project-metadata dd { margin: 6px 0 0; font-weight: 500; font-size: 1rem; line-height: 1.45; overflow-wrap: break-word; text-wrap: pretty; }
+/* Portátil estrecho: la letra baja un punto (dos por debajo de 1180 px) para que cada dato siga en una línea. */
+@media (min-width: 1025px) and (max-width: 1199px) { .project-metadata dd { font-size: .875rem; } }
+@media (min-width: 1025px) and (max-width: 1179px) { .project-metadata dt, .project-metadata dd { font-size: .8125rem; } .project-metadata > div { padding-inline: 10px; } .project-metadata > div:first-child { padding-left: 0; } .project-metadata > div:last-child { padding-right: 0; } }
 
 /* Historia (Ficha 2.0, ritmo del 14/12/2026): cada sección es una fila con su número y título a la izquierda (mismo
    5/12 que la cabecera) y el contenido a la derecha. Una sola regla para todas: --story-top del filete al número,

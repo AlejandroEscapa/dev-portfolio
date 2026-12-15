@@ -72,6 +72,30 @@ test("project pages fill the first screen and every project gets the same galler
   }
 });
 
+test("the project data strip continues the header rule and keeps every fact on one line", async ({ page }) => {
+  test.setTimeout(120_000);
+  const ids = ["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "agent-harness"];
+  for (const width of [1025, 1100, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const lang of ["", "/es"]) for (const id of ids) {
+      await page.goto(`${lang}/projects/${id}`);
+      await page.locator("main h1").waitFor();
+      const { offset, wrapped } = await page.evaluate(() => {
+        const strip = document.querySelector(".project-metadata")!;
+        const rule = document.querySelector(".project-header")!.getBoundingClientRect().right;
+        const cells = [...strip.children];
+        const lineHeight = parseFloat(getComputedStyle(strip.querySelector("dd")!).lineHeight);
+        return {
+          offset: Math.min(...cells.map(cell => Math.abs(cell.getBoundingClientRect().right - rule))),
+          wrapped: cells.filter(cell => cell.querySelector("dd")!.getBoundingClientRect().height > lineHeight * 1.5).map(cell => cell.querySelector("dt")!.textContent),
+        };
+      });
+      expect(offset, `${lang}/${id} ${width}`).toBeLessThanOrEqual(1);
+      expect(wrapped, `${lang}/${id} ${width}`).toEqual([]);
+    }
+  }
+});
+
 test("the scale is relative to the browser font size", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
