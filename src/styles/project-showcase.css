@@ -178,3 +178,9 @@
   @keyframes showcase-reveal { from { opacity: .55; } to { opacity: 1; } }
 }
 @media (prefers-reduced-motion: reduce) { .project-next b { transition: none; } }
+
+/* Movimiento aprobado el 14/12/2026: placa → escenario. La placa pulsada en la portada (ProjectWall) lleva el mismo
+   nombre que el escenario y el h1 de la ficha; el navegador interpola posición y tamaño. El resto de la página hace un
+   fundido corto. Con movimiento reducido no hay transición. */
+.project-showcase .case-gallery { view-transition-name: case-stage; }
+.project-showcase .project-heading h1 { view-transition-name: case-title; }
