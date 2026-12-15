@@ -68,11 +68,10 @@
 .project-showcase .case-gallery[data-media-count="0"] .project-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; height: auto; min-height: clamp(12rem, 22 * var(--vw), 17rem); padding: clamp(1.25rem, 3 * var(--vw), 2rem); }
 .project-showcase .case-gallery[data-media-count="0"] .project-diagram { max-width: 54rem; }
 
-/* Franja de datos: filetes a sangre y texto dentro de `.wrap`, un dato por casilla. Con seis casillas,
-   1,2 · 2,8 · 1 | 2,4 · 1,6 · 3 sobre 12; con cinco (sin año), 1,2 · 3,8 | …: en los dos casos el filete tras
-   las tres primeras (o dos) coincide con el de la cabecera (5/12). */
-.project-metadata { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2.8fr) minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1.6fr) minmax(0, 3fr); margin: 0; padding-inline: var(--edge); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
-.project-metadata[data-count="5"] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 3.8fr) minmax(0, 2.4fr) minmax(0, 1.6fr) minmax(0, 3fr); }
+/* Franja de datos: filetes a sangre y texto dentro de `.wrap`, un dato por casilla, de lo más corto a lo más largo.
+   Cada casilla mide lo que su dato (auto) y el stack, recortado a cuatro tecnologías, se queda el resto. */
+.project-metadata { display: grid; grid-template-columns: repeat(5, auto) minmax(14rem, 1fr); margin: 0; padding-inline: var(--edge); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
+.project-metadata[data-count="5"] { grid-template-columns: repeat(4, auto) minmax(14rem, 1fr); }
 .project-metadata > div { min-width: 0; padding: clamp(16px, 1.6 * var(--vw), 24px) clamp(14px, 1.6 * var(--vw), 24px); box-shadow: inset -1px 0 0 hsl(var(--foreground)); }
 .project-metadata > div:first-child { padding-left: 0; }
 .project-metadata > div:last-child { padding-right: 0; box-shadow: none; }
@@ -94,6 +93,8 @@
 .case-section-head h2 { margin: 0; font-size: clamp(1.75rem, 2.6 * var(--vw), 2.4rem); font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
 .case-section-body { min-width: 0; }
 /* Entradilla y cierre comparten letra y medida: las dos secciones de texto corrido se leen igual. */
+.case-stack { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.case-stack li { padding: 8px 12px; font: 500 .875rem/1.2 var(--font-mono); box-shadow: inset 0 0 0 1px hsl(var(--foreground)); }
 .case-challenge, .case-status { max-width: 52ch; font-size: clamp(1.05rem, 1.5 * var(--vw), 1.25rem); line-height: 1.55; text-wrap: pretty; }
 .case-capabilities, .case-decisions, .case-process { margin: 0; padding: 0; list-style: none; }
 .case-capabilities { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--story-item-gap) clamp(24px, 3 * var(--vw), 48px); }

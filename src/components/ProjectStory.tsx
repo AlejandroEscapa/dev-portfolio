@@ -2,12 +2,13 @@ import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { caseStoryTranslations } from "@/i18n/case-story-translations";
-import { storyKey, type CaseStudy } from "@/data/case-studies";
+import { STACK_PREVIEW, storyKey, type CaseStudy } from "@/data/case-studies";
 
 type Props = { project: CaseStudy; onShowCapability?: (capability: string) => void };
 
 /**
- * Parte inferior de la ficha (Ficha 2.0): El reto · Qué construí · Decisiones · Cómo lo trabajé · Estado.
+ * Parte inferior de la ficha (Ficha 2.0): El reto · Qué construí · Decisiones · Cómo lo trabajé · Estado · Stack completo
+ * (este último solo cuando la franja recorta el stack).
  * Siempre en ese orden; una sección sin contenido no se pinta y la numeración sigue seguida.
  */
 export function ProjectStory({ project, onShowCapability }: Props) {
@@ -62,6 +63,11 @@ export function ProjectStory({ project, onShowCapability }: Props) {
     body: <p className="case-status">{text("status")}</p>,
   });
   if (!sections.length) return null;
+  // La franja enseña cuatro tecnologías: aquí va la lista entera cuando hay más.
+  if (project.technologies.length > STACK_PREVIEW) sections.push({
+    id: "stack",
+    body: <ul className="case-stack">{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>,
+  });
 
   return <div className="case-story" id="case-story">
     {sections.map((section, index) => <section key={section.id} className={`case-section case-section--${section.id}`} aria-labelledby={`case-${section.id}-title`}>

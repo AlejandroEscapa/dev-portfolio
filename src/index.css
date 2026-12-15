@@ -63,7 +63,7 @@
 /* Cruce suave: dos cintas inclinadas menos de 2° en sentidos opuestos, más anchas que la página para que no asomen
    las esquinas. El bloque ya trae su aire, así que recorta un poco el de las secciones vecinas. */
 .cinta-cross { position: relative; height: 132px; margin-block: -16px; overflow: hidden; }
-.cinta-cross .cinta { position: absolute; left: -4%; right: -4%; top: 32px; transform: rotate(-1.8deg); }
+.cinta-cross .cinta { position: absolute; left: -4%; right: -4%; top: 32px; transform: rotate(-1.8deg); will-change: transform; backface-visibility: hidden; outline: 1px solid transparent; }
 .cinta-cross .cinta.ticker { top: 56px; transform: rotate(1.4deg); }
 .cinta-cross .cinta.slow .run { animation-duration: 70s; }
 /* En pantallas estrechas el mismo ángulo apenas se nota: más inclinación y más separación para que se lean las dos. */
@@ -149,18 +149,17 @@
 /* El óvalo de PHP es apaisado: más ancho para igualar el peso óptico de los demás. */
 .hero-tech-icon[data-icon="php"] { width: calc(var(--size) * 1.4); }
 .hero-band-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); box-shadow: inset 0 1px 0 hsl(var(--foreground)), inset 0 -1px 0 hsl(var(--foreground)); }
-/* Mismo aire arriba y abajo; el primer cuadro arranca en el filete izquierdo y el último cierra en el derecho. */
+/* Mismo aire arriba y abajo; el primer cuadro arranca en el filete izquierdo y el de acciones centra sus botones. */
 .hero-band-inner > * { padding: 36px clamp(20px, 2.4 * var(--vw), 40px); }
 .hero-band-inner > :first-child { padding-left: 0; }
-.hero-band-inner > :last-child { padding-right: 0; }
 .hero-band-inner > * + * { box-shadow: inset 1px 0 0 hsl(var(--foreground)); }
 /* Ahora y Recorrido son gemelos: misma etiqueta mono con mayúscula inicial sobre el texto. */
 .hero-note .label { margin-bottom: 12px; }
 .hero-note p:not(.label) { max-width: 40ch; font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
 .hero-now { text-transform: capitalize; }
 /* Tercer cuadro: las dos acciones como un par de botones de la misma altura (rojo y de filete, como en las fichas),
-   centradas en vertical y alineadas al filete derecho, en espejo del texto de «Ahora». */
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; align-content: center; gap: 10px; }
+   centradas en el cuadro en los dos ejes. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 10px; }
 /* En tableta el tercio es estrecho: los dos botones se apilan al ancho del cuadro, en vez de partirse desiguales. */
 @media (min-width: 761px) and (max-width: 1100px) { .hero-actions { flex-flow: column nowrap; align-items: stretch; justify-content: center; } .hero-actions .button { justify-content: space-between; } }
 .button { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; min-width: 44px; padding: 0 22px; border: 0; border-radius: 0; cursor: pointer; font: 600 .9375rem/1 var(--font-sans); transition: background .2s, transform .2s; }
@@ -172,7 +171,7 @@
 @media (max-width: 760px) {
   .hero-line { flex-wrap: wrap; justify-content: flex-start; }
   .hero-band-inner { grid-template-columns: minmax(0, 1fr); }
-  .hero-band-inner > *, .hero-band-inner > :last-child { padding-inline: 0; }
+  .hero-band-inner > * { padding-inline: 0; }
   .hero-actions { justify-content: flex-start; }
   .hero-band-inner > * + * { box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 }

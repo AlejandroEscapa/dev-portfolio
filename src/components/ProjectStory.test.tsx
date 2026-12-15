@@ -10,9 +10,10 @@ const find = (id: string) => caseStudies.find(project => project.id === id)!;
 const headings = (container: HTMLElement) => Array.from(container.querySelectorAll(".case-section-head")).map(head => head.textContent);
 
 describe("project story (Ficha 2.0)", () => {
-  it("renders the five sections in a fixed order for a full case", () => {
+  it("renders the sections in a fixed order for a full case, closing with the complete stack", () => {
     const { container } = render(<LanguageProvider><ProjectStory project={find("gamevision")} /></LanguageProvider>);
-    expect(headings(container)).toEqual(["01The challenge", "02What I built", "03Decisions", "04How I worked", "05Status and next step"]);
+    expect(headings(container)).toEqual(["01The challenge", "02What I built", "03Decisions", "04How I worked", "05Status and next step", "06Complete stack"]);
+    expect(within(container.querySelector(".case-stack") as HTMLElement).getAllByRole("listitem").map(li => li.textContent)).toEqual(find("gamevision").technologies);
     const decisions = within(container.querySelector(".case-decisions") as HTMLElement).getAllByRole("listitem");
     expect(decisions).toHaveLength(3);
     expect(decisions[0]).toHaveTextContent(en["case.study.gamevision.decision.catalog.why"]);
@@ -25,7 +26,7 @@ describe("project story (Ficha 2.0)", () => {
 
   it("omits empty sections and keeps the numbering continuous", () => {
     const { container } = render(<LanguageProvider><ProjectStory project={find("matchvision")} /></LanguageProvider>);
-    expect(headings(container)).toEqual(["01What I built", "02Status and next step"]);
+    expect(headings(container)).toEqual(["01What I built", "02Status and next step", "03Complete stack"]);
     expect(container.querySelector(".case-decisions")).toBeNull();
   });
 

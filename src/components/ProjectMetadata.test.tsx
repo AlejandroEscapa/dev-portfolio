@@ -5,16 +5,16 @@ import { caseStudies } from "@/data/case-studies";
 import { ProjectMetadata } from "./ProjectMetadata";
 
 describe("project metadata strip", () => {
-  it("shows platform, origin, year, role, status and stack, one fact per cell", () => {
+  it("orders the facts from shortest to longest and trims the stack to four", () => {
     render(<LanguageProvider><ProjectMetadata project={caseStudies.find(p => p.id === "gamevision")!} /></LanguageProvider>);
-    expect(screen.getAllByRole("term").map(d => d.textContent)).toEqual(["Platform", "Origin", "Year", "My role", "Status", "Stack"]);
+    expect(screen.getAllByRole("term").map(d => d.textContent)).toEqual(["Platform", "Year", "Status", "Origin", "My role", "Stack"]);
     expect(screen.getAllByRole("definition").map(d => d.textContent)).toEqual([
       "Android",
-      "Thesis, now personal",
       "2026",
-      "Solo design and development",
       "Evolving",
-      "Kotlin, Jetpack Compose, RAWG, Firebase, Room, Hilt, Cloudflare Workers",
+      "Thesis, now personal",
+      "Solo design and development",
+      "Kotlin, Jetpack Compose, RAWG, Firebase and 3 more",
     ]);
   });
 

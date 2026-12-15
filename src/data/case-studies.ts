@@ -46,6 +46,8 @@ export type CaseStudy = {
 };
 
 export const storyKey = (project: Pick<CaseStudy, "id">, ...parts: string[]) => ["case.study", project.id, ...parts].join(".");
+/** Tecnologías que caben en la franja de la ficha; si hay más, la historia añade «Stack completo». */
+export const STACK_PREVIEW = 4;
 
 export const caseStudies: CaseStudy[] = [
   {
