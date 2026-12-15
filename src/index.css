@@ -128,7 +128,7 @@
 .cutout-word { display: inline-flex; align-items: center; gap: 0 .03em; white-space: nowrap; }
 .cutout-letter { display: inline-grid; place-items: center; min-width: .52em; height: 1.06em; padding: 0 .08em; background-color: var(--paper); color: var(--ink); clip-path: var(--cut);
   background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 22%, transparent 24%); background-size: .07em .07em;
-  transform: translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  transform: translateY(var(--dy)) rotate(calc(var(--rotate) * (1 - var(--lift, 0)))) scale(var(--scale)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
 .cutout-letter i { display: block; font-style: normal; font-weight: 400; font-size: var(--size); font-size-adjust: ex-height .5; line-height: 1; }
 .cutout-letter[data-font="alfa"] i { font-family: "Alfa Slab One", serif; }
 .cutout-letter[data-font="anton"] i { font-family: "Anton", sans-serif; }
@@ -136,8 +136,45 @@
 .cutout-letter[data-font="bebas"] i { font-family: "Bebas Neue", sans-serif; }
 .cutout-letter[data-font="rubik"] i { font-family: "Rubik Mono One", monospace; }
 .cutout-letter[data-font="ultra"] i { font-family: "Ultra", serif; }
-@media (hover: hover) { .hero-name:hover .cutout-letter { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .cutout-letter { transition: none; } }
+/* Movimiento aprobado el 14/12/2026. Cada recorte va en un `.cutout-piece` (con sus variables de forma: --cut, --dy,
+   --rotate, --scale). La sombra dura vive en el envoltorio, en un ::before con el mismo recorte, porque el clip-path de
+   la letra la recortaría; así solo se animan transform y opacity (sin filter). «Levantar»: CutoutName fija --lift
+   (0–1), --rx y --ry según la cercanía del cursor; el recorte sube, se endereza, se inclina hacia el cursor y proyecta
+   una sombra de tinta sin desenfoque (humo en los papeles negros). «Pegar»: con [data-intro] (primera vez en la sesión)
+   cada recorte cae algo grande y girado y se asienta; `backwards` para no pisar el levantamiento al terminar. */
+.cutout-piece { --lift: 0; --rx: 0deg; --ry: 0deg; display: grid; position: relative; isolation: isolate;
+  transform: perspective(5em) translate3d(calc(var(--lift) * -.045em), calc(var(--lift) * -.09em), 0) rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 + var(--lift) * .08));
+  transition: transform .22s cubic-bezier(.23, 1, .32, 1); }
+.cutout-piece::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: hsl(var(--foreground)); clip-path: var(--cut);
+  opacity: calc(var(--lift) * .92);
+  transform: translate(calc(var(--lift) * .055em), calc(var(--lift) * .095em)) translateY(var(--dy)) rotate(calc(var(--rotate) * (1 - var(--lift)))) scale(var(--scale));
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .22s cubic-bezier(.23, 1, .32, 1); }
+.cutout-piece[data-dark]::before { background: hsl(var(--muted-foreground)); opacity: calc(var(--lift) * .9); }
+/* «Papel al aire» (15/12/2026): CutoutName despega de vez en cuando un recorte (o dos) con --lift bajo, aunque el
+   cursor esté en la pantalla (respeta los que el cursor levanta); [data-air] alarga las transiciones para que suba y se asiente despacio. */
+.cutout-piece[data-air], .cutout-piece[data-air]::before, .cutout-piece[data-air] .cutout-letter { transition-duration: .5s; transition-timing-function: cubic-bezier(.45, 0, .25, 1); }
+/* Entrada (15/12/2026, pulida): con data-intro="wait" el nombre espera oculto a sus fuentes (CutoutName, tope 0,6 s);
+   con data-intro="" cada recorte trae de pasteOrder su retraso, duración, tamaño, giro y desplazamiento, aparece y se
+   posa con una deceleración larga, sin rebote. La sombra acompaña la primera mitad y desaparece al apoyarse. */
+.hero-name[data-intro="wait"] .cutout-piece { opacity: 0; }
+.hero-name[data-intro=""] .cutout-piece { animation: cutout-paste var(--dur, .7s) var(--delay, 0s) cubic-bezier(.16, 1, .3, 1) backwards; }
+.hero-name[data-intro=""] .cutout-piece::before { animation: cutout-paste-shadow var(--dur, .7s) var(--delay, 0s) cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes cutout-paste {
+  from { opacity: 0; transform: perspective(5em) translate3d(var(--from-x, 0em), var(--from-y, -.08em), 0) rotate(var(--from, 0deg)) scale(var(--from-s, 1.08)); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: perspective(5em) translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes cutout-paste-shadow {
+  /* Cuanto más elevado aparece el recorte (--from-s), más separada su sombra. */
+  from { opacity: .45; transform: translate(calc((var(--from-s, 1.08) - 1) * .5em), calc((var(--from-s, 1.08) - 1) * .9em)) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
+  60% { opacity: 0; }
+  to { opacity: 0; transform: translate(0, 0) translateY(var(--dy)) rotate(var(--rotate)) scale(var(--scale)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cutout-letter, .cutout-piece { transition: none; }
+  .hero-name .cutout-piece { animation: none; transform: none; }
+  .cutout-piece::before { display: none; }
+}
 .hero-line { display: flex; justify-content: space-between; align-items: center; gap: 16px clamp(24px, 3 * var(--vw), 48px); margin-top: clamp(28px, 3 * var(--vw), 48px); padding-top: clamp(18px, 2 * var(--vw), 28px); box-shadow: inset 0 1px 0 hsl(var(--foreground)); }
 /* Puesto más grande (12/12/2026). Ocupa lo que dejan los logos y, si no cabe en una línea, se parte en dos solo entre
    bloques (tras un «·»), nunca a media frase; los logos no bajan de línea en escritorio. */
@@ -449,3 +486,27 @@ section.section-ruled { padding-top: 0; }
 .contact-icons a { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid hsl(var(--foreground)); background: transparent; color: hsl(var(--foreground)); transition: background-color .15s ease, color .15s ease; }
 .contact-icons a:hover, .contact-icons a:focus-visible { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 @media (max-width: 860px) { .cita { grid-template-columns: minmax(0, 1fr); } }
+
+/* Movimiento aprobado el 14/12/2026: View Transitions entre portada y ficha (ver project-showcase.css). */
+::view-transition-group(case-stage), ::view-transition-group(case-title) { animation-duration: .62s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+/* Vuela solo la imagen de llegada (el escenario y el h1), reducida al tamaño de la placa y del h3: la placa se convierte
+   en el marco, sin el texto doble de un fundido cruzado. */
+::view-transition-old(case-stage), ::view-transition-old(case-title) { animation: none; opacity: 0; }
+::view-transition-new(case-stage), ::view-transition-new(case-title) { animation: none; height: 100%; }
+::view-transition-new(case-stage) { object-fit: contain; }
+::view-transition-new(case-title) { width: auto; }
+/* La página de partida queda opaca debajo y la nueva se funde encima: dos fundidos cruzados dejarían ver el lienzo. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: .36s .06s cubic-bezier(.22, 1, .36, 1) both vt-in; }
+@keyframes vt-in { from { opacity: 0; } }
+/* Vuelta (15/12/2026, html[data-vt="back"], lib/case-transition), sobria: solo vuela el escenario. Se encoge hasta su
+   placa con una deceleración larga (.56 s) y a mitad de recorrido se funde con la placa en gris; el título no cruza la
+   pantalla, se va con la ficha (sin nombre compartido en la vuelta, ver project-showcase.css). La portada aparece en
+   .24 s sobre la ficha, que queda opaca debajo, como en la ida. */
+:root[data-vt="back"]::view-transition-group(case-stage) { animation-duration: .56s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+:root[data-vt="back"]::view-transition-old(case-stage) { opacity: 1; height: 100%; object-fit: contain; animation: .56s linear both vt-back-out; }
+:root[data-vt="back"]::view-transition-new(case-stage) { animation: .56s linear both vt-back-in; }
+:root[data-vt="back"]::view-transition-new(root) { animation-duration: .24s; animation-delay: 0s; }
+@keyframes vt-back-out { 0%, 18% { opacity: 1; } 62%, 100% { opacity: 0; } }
+@keyframes vt-back-in { 0%, 26% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

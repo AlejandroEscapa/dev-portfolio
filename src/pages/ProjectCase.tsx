@@ -26,7 +26,11 @@ export default function ProjectCase() {
   const goBack = (event: MouseEvent<HTMLAnchorElement>) => {
     if ((origin === "home" || origin === "home-ai" || origin === "archive") && window.history.state?.idx > 0 && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      if (origin === "home" || origin === "home-ai") navigate(path(backTo), { state: { projectFilter: location.state?.projectFilter } });
+      // Desde la portada se vuelve con el historial: misma posición y mismo filtro, y la placa recibe al escenario
+      // (lib/case-transition). Desde el ancla de IA se sigue empujando la portada.
+      // Si se cambió de idioma en la ficha (sustituye la entrada), la portada anterior está en el otro idioma: se empuja.
+      const sameLanguage = (location.state?.projectFrom ?? "").startsWith("/es") === location.pathname.startsWith("/es/");
+      if (origin === "home-ai" || (origin === "home" && !sameLanguage)) navigate(path(backTo), { state: { projectFilter: location.state?.projectFilter } });
       else navigate(-1);
     }
   };
@@ -48,7 +52,7 @@ export default function ProjectCase() {
   const next = featuredCaseStudies[(position + 1) % featuredCaseStudies.length];
   return <>
     <a className="skip-link" href="#main">{t("aria.skip_to_main")}</a><Nav />
-    <main id="main" tabIndex={-1} className="case-page project-showcase">
+    <main id="main" tabIndex={-1} className="case-page project-showcase" data-case-id={project.id}>
       {/* Primera pantalla: una rejilla 5/12 + 7/12 dentro de `.wrap` llena el alto disponible y la franja cierra en el pliegue. */}
       <div className="case-first">
         <div className="case-top wrap">

@@ -57,6 +57,11 @@ only when the owner asks.
 - Preserve keyboard access, visible focus, semantic links/buttons, layouts down to 320 px and `prefers-reduced-motion`.
 - Keep route and locale state working on direct navigation, reload and history. Project-detail back navigation
   depends on origin; keep the direct-link fallback to the archive and the scroll restoration in `RouteScroll`.
+- Motion (approved 14–15/12/2026, «taller de imprenta»): the hero name (`CutoutName`: settle-in once per session, cursor
+  lift, «papel al aire») and plate ⇄ stage between home and case (`src/lib/case-transition.ts`). Animate only
+  `transform`, `opacity` and `clip-path`; hard shadows; long ease-out, no bounce. View Transitions are started by hand:
+  React Router's `viewTransition` prop does nothing with `BrowserRouter`. Test anything that follows the cursor or
+  measures positions with the 90 % zoom. Covered by `tests/case-transition.spec.ts`. New motion needs owner approval.
 - Do not bring back the desktop-shell portfolio (dock, terminal, Spotlight, CRT, 3D hero, window chrome), Aurora or the
   signature hero unless the owner asks. Unused assets in `public/` stay.
 

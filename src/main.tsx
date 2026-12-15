@@ -15,11 +15,15 @@ import "@fontsource/bebas-neue/latin-400.css";
 import "@fontsource/rubik-mono-one/latin-400.css";
 import "@fontsource/ultra/latin-400.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { installCaseReturn } from "@/lib/case-transition";
 import { browserLanguages, readStoredLang, resolveEntryPath } from "@/lib/locale";
 
 // Spanish-preferring visitors who open an English URL land on /es/… before first paint.
 const entry = resolveEntryPath(window.location, readStoredLang(), browserLanguages());
 if (entry) window.history.replaceState(window.history.state, "", entry);
+
+// Antes que el router: la vuelta animada ficha → portada intercepta su popstate.
+installCaseReturn();
 
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>

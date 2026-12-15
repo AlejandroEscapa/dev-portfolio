@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
+import { rememberScroll, savedScroll } from "@/lib/scroll-memory";
 
 export function RouteScroll() {
   const location = useLocation();
   const navigationType = useNavigationType();
-  const positions = useRef(new Map<string, { x: number; y: number }>());
   const previousLocation = useRef(location);
 
   useLayoutEffect(() => {
@@ -21,11 +21,10 @@ export function RouteScroll() {
       // A shorter destination (lazy route fallback) clamps the scroll after the URL changed: that is not this entry's position.
       const entryKey = history.state?.key;
       if (entryKey && entryKey !== location.key) return;
-      positions.current.set(location.key, { x: window.scrollX, y: window.scrollY });
-      if (positions.current.size > 100) positions.current.delete(positions.current.keys().next().value!);
+      rememberScroll(location.key, window.scrollX, window.scrollY);
     };
     const frame = requestAnimationFrame(() => {
-      const saved = positions.current.get(location.key);
+      const saved = savedScroll(location.key);
       let target: HTMLElement | null = null;
       if (location.hash) {
         try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* Invalid URL escapes have no anchor target. */ }

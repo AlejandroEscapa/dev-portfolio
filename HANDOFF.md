@@ -1,6 +1,6 @@
 # Handoff
 
-Actualizado el 12 de diciembre de 2026. Solo lo que falta o sigue vigente; lo hecho está en el código y en git.
+Actualizado el 15 de diciembre de 2026. Solo lo que falta o sigue vigente; lo hecho está en el código y en git.
 
 ## Alcance acordado
 
@@ -15,6 +15,7 @@ Quedan marcados, no en curso. No se abren fases nuevas ni se amplía el alcance 
 
 - Ecosistema IA = Copiloto + AE Agent Harness. Orden común de portada y archivo: `displayOrder` en `src/data/case-studies.ts`.
 - `shape: "mobile"` en `ProjectMedia`; el CSS depende de `data-shape="mobile"`, no de nombres de fichero.
+- Movimiento (aprobado el 14 y pulido el 15/12/2026): nombre que se posa, se levanta con el cursor y «papel al aire»; placa ⇄ escenario entre portada y ficha (ida y vuelta). El sobre del formulario está descartado. Detalle y reglas en `DESIGN.md` («Movimiento y accesibilidad»).
 - Los logos son la primera diapositiva de las galerías de las tres apps (los tests lo esperan). Decisión abierta: empezar por una captura.
 
 ## Pendiente de pulido
