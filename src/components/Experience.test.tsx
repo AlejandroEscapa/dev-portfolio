@@ -65,15 +65,15 @@ describe("experience", () => {
   });
   it("lists development technologies lowercased and joined", () => {
     const { container } = setup();
-    expect(detail(container)).toHaveTextContent("php · laravel · sql server · mysql · android · magento · odoo · claude · cursor");
+    expect(detail(container)).toHaveTextContent("php · laravel · sql server · mysql · java (android) · cursor");
   });
   it("expands the detail with place, achievements and figures", () => {
     const { container } = setup();
     const panel = detail(container);
     expect(panel).toHaveTextContent(t("experience.creators.place"));
     expect(Array.from(panel.querySelectorAll(".rec-more li")).map(li => li.textContent)).toEqual(
-      [1, 2, 3, 4].map(n => t(`experience.creators.point_${n}`)));
-    expect(Array.from(panel.querySelectorAll(".rec-figures dt")).map(dt => dt.textContent)).toEqual(["44", "12"]);
+      [1, 2, 3, 4, 5].map(n => t(`experience.creators.point_${n}`)));
+    expect(Array.from(panel.querySelectorAll(".rec-figures dt")).map(dt => dt.textContent)).toEqual(["7"]);
     fireEvent.click(block(container, "MAS Ingeniería"));
     expect(panel).toHaveTextContent(`${t("experience.mas.period")} · 4 ${t("experience.duration.months")}`);
     expect(panel).toHaveTextContent(t("experience.mas.mode"));

@@ -12,7 +12,7 @@ type Entry = Span & { organization?: string; technologies?: string[]; current?: 
 
 // Meses de inicio y fin sacados de los periodos de translations.ts; el texto visible sigue saliendo de allí.
 const experience: Entry[] = [
-  { id: "creators", lane: "dev", from: month(2026, 7), to: END, organization: "Creators Co.", technologies: ["PHP", "Laravel", "SQL Server", "MySQL", "Android", "Magento", "Odoo", "Claude", "Cursor"], current: true, points: 4, figures: ["44", "12"] },
+  { id: "creators", lane: "dev", from: month(2026, 7), to: END, organization: "Creators Co.", technologies: ["PHP", "Laravel", "SQL Server", "MySQL", "Java (Android)", "Cursor"], current: true, points: 5, figures: ["7"] },
   { id: "mas", lane: "dev", from: month(2026, 3), to: month(2026, 6), organization: "MAS Ingeniería", technologies: ["Angular", "TypeScript", "RxJS", "Signals", "Stripe", "Docker"], points: 4, mode: true },
   { id: "udon", lane: "before", from: month(2025, 3), to: month(2026, 1), organization: "Udon Asian Food", points: 1, mode: true },
   { id: "pez", lane: "before", from: month(2024, 3), to: month(2024, 8), organization: "Pez Tomillo SL", points: 2, mode: true },
