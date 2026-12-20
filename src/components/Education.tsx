@@ -25,9 +25,9 @@ export function Education() {
       <h4>{t(`credential.${item.id}.title`)}</h4>
       <span className="lab">{item.issuer} · <span className="experience-period">{t(`credential.${item.id}.date`)}</span></span>
       <p className="credential-description">{t(`credential.${item.id}.description`)}</p>
-      {item.url ? <a href={item.url} className="cred" target="_blank" rel="noreferrer" aria-label={`${t("credential.view")}: ${t(`credential.${item.id}.title`)}`}>
+      {item.url && <a href={item.url} className="cred" target="_blank" rel="noreferrer" aria-label={`${t("credential.view")}: ${t(`credential.${item.id}.title`)}`}>
         {t("credential.view")}<ExternalLink size={15} aria-hidden="true" />
-      </a> : <span className="cred pending" role="note" aria-label={t("credential.unavailable")}>{t("credential.view")}<ExternalLink size={15} aria-hidden="true" /></span>}
+      </a>}
     </article>)}</div>
   </>;
 }

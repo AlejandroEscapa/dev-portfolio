@@ -27,7 +27,9 @@ test("certifications sit in one row on wide screens and in two by two on tablets
   expect(boxes[1].x).toBeGreaterThan(boxes[0].x);
   await expect(grid.getByRole("link")).toHaveCount(3);
   await expect(grid.getByRole("link", { name: "View credential: AI-Assisted Development: AI & Autonomous Agents Bootcamp", exact: true })).toHaveAttribute("href", "https://aula.elev8.school/cert/1940306502CF");
-  await expect(grid.getByRole("note", { name: "Credential unavailable" })).toBeVisible();
+  // BIG School no tiene URL verificada: su ficha no lleva botón.
+  await expect(grid.getByRole("note")).toHaveCount(0);
+  await expect(grid.locator(".credential-card--big .cred")).toHaveCount(0);
 });
 
 test("certifications are a block inside the education section", async ({ page }) => {

@@ -40,6 +40,7 @@ describe("education and certifications", () => {
     expect(dates).toEqual(["09/2026", "06/2026", "03/2026", "02/2026"]);
     const big = container.querySelector(".credential-card--big") as HTMLElement;
     expect(within(big).queryByRole("link")).not.toBeInTheDocument();
-    expect(within(big).getByRole("note", { name: "Credential unavailable" })).toBeVisible();
+    expect(within(big).queryByRole("note")).toBeNull();
+    expect(within(big).queryByText("View credential")).toBeNull();
   });
 });
