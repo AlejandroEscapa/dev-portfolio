@@ -23,8 +23,11 @@ const heroTech = [["PHP", "php"], ["Android", "android"], ["iOS", "swift"], ["Cl
 // Stack de la cinta gótica, antes de «Mi stack».
 const cintaStack = ["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server", "PHP", "MySQL", "TypeScript", "JavaScript", "Java", "Android", "Magento", "Odoo", "Business Central"];
 
+// CV en PDF de cada idioma (public/), aprobado por el propietario el 20/12/2026.
+const cvHref = { en: "/CV-Alejandro-Olivares-EN.pdf", es: "/CV-Alejandro-Olivares-ES.pdf" } as const;
+
 const Index = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   // Teletipo: dónde he trabajado y qué he construido, intercalados; los proyectos salen del catálogo, en su orden.
   const projectTicker: TickerItem[] = homeCaseStudies.map(project => [t(project.nameKey), project.platform === "AI" ? t("case.platform.ai") : project.platform]);
   const workTicker: TickerItem[] = [["Creators Co.", t("cinta.wms")], ["MAS Ingeniería", t("cinta.ticker.frontend")], ["Leasba", t("cinta.ticker.erp")]];
@@ -110,6 +113,7 @@ const Index = () => {
             <h2 className="section-title">{t("home.contact_heading")}</h2>
             <p className="inv">{t("contact.invitation")}</p>
             <p className="label contact-email"><a href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email}</a></p>
+            <p className="label contact-email"><a href={cvHref[lang]} type="application/pdf" download>{t("contact.cv")}</a></p>
             <div className="contact-icons">
               <a href={portfolioConfig.github} target="_blank" rel="noreferrer" aria-label={t("contact.icon_github")}><Github size={18} strokeWidth={1.5} aria-hidden="true" /></a>
               <a href={portfolioConfig.linkedin} target="_blank" rel="noreferrer" aria-label={t("contact.icon_linkedin")}><Linkedin size={18} strokeWidth={1.5} aria-hidden="true" /></a>

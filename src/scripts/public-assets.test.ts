@@ -10,6 +10,8 @@ const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "../../public")
 const toPublicPath = (src: string) => join(PUBLIC_DIR, src.replace(/^\//, ""));
 
 const FIXED = [
+  "/CV-Alejandro-Olivares-EN.pdf",
+  "/CV-Alejandro-Olivares-ES.pdf",
   "/apple-touch-icon.png",
   "/favicon.png",
   "/favicon.svg",
