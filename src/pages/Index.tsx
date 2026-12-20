@@ -4,7 +4,7 @@ import type { CSSProperties, FormEvent } from "react";
 import { ArrowDownRight, Github, Linkedin, Mail } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { useLanguage } from "@/context/LanguageContext";
-import { featuredCaseStudies } from "@/data/case-studies";
+import { homeCaseStudies } from "@/data/case-studies";
 import { ProjectWall } from "@/components/ProjectWall";
 import { Experience } from "@/components/Experience";
 import { CutoutName } from "@/components/CutoutName";
@@ -26,16 +26,18 @@ const cintaStack = ["Laravel", "Kotlin", "Angular", "Claude Code", "SQL Server",
 const Index = () => {
   const { t } = useLanguage();
   // Teletipo: dónde he trabajado y qué he construido, intercalados; los proyectos salen del catálogo, en su orden.
-  const projectTicker: TickerItem[] = featuredCaseStudies.map(project => [t(project.nameKey), project.platform === "AI" ? t("case.platform.ai") : project.platform]);
+  const projectTicker: TickerItem[] = homeCaseStudies.map(project => [t(project.nameKey), project.platform === "AI" ? t("case.platform.ai") : project.platform]);
   const workTicker: TickerItem[] = [["Creators Co.", t("cinta.wms")], ["MAS Ingeniería", t("cinta.ticker.frontend")], ["Leasba", t("cinta.ticker.erp")]];
   const ticker = projectTicker.flatMap((item, index) => index % 2 === 0 && workTicker[index / 2] ? [workTicker[index / 2], item] : [item]);
   const location = useLocation();
   const navigate = useNavigate();
   const requestedPlatform = new URLSearchParams(location.search).get("platform");
-  const platform = requestedPlatform && ["Android", "iOS", "Web", "AI"].includes(requestedPlatform) ? requestedPlatform : "all";
+  // Solo las plataformas con piezas en la portada: lo archivado no deja filtros vacíos.
+  const platforms = (["Android", "iOS", "Web", "AI"] as const).filter(item => homeCaseStudies.some(project => project.platform === item));
+  const platform = requestedPlatform && (platforms as readonly string[]).includes(requestedPlatform) ? requestedPlatform : "all";
   const setPlatform = (filter: string) => navigate({ pathname: location.pathname, search: filter === "all" ? "" : `?platform=${filter}`, hash: location.hash });
-  const filters = ["all", "Android", "iOS", "Web", "AI"] as const;
-  const visibleProjects = platform === "all" ? featuredCaseStudies : featuredCaseStudies.filter(project => project.platform === platform);
+  const filters = ["all", ...platforms] as const;
+  const visibleProjects = platform === "all" ? homeCaseStudies : homeCaseStudies.filter(project => project.platform === platform);
   const prepareContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const values = new FormData(event.currentTarget);

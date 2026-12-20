@@ -31,6 +31,8 @@ export type CaseStudy = {
   demoUrl?: string;
   githubUrl?: string;
   privateRepository?: boolean;
+  /** Solo en el archivo (/projects): fuera de la hoja de la portada y de su teletipo. */
+  archived?: boolean;
   story: {
     /** 01 · El reto. */
     challenge?: boolean;
@@ -95,6 +97,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "bd-peliculas",
+    archived: true,
     platform: "Web",
     category: "personal",
     contextKey: "case.context.bd-peliculas",
@@ -117,6 +120,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "casahumedo",
+    archived: true,
     platform: "Web",
     category: "personal",
     contextKey: "case.context.casahumedo",
@@ -170,7 +174,7 @@ export const caseStudies: CaseStudy[] = [
     category: "professional",
     contextKey: "case.context.copiloto-cerebro",
     roleKey: "case.role.workflow",
-    state: "prototype",
+    state: "evolving",
     // Texto profesional: solo se reordena; cualquier cambio de contenido pasa por el propietario.
     story: { capabilities: ["feature1", "feature2", "feature3", "feature4"], process: ["review"] },
     media: { type: "image", src: "/images/projects/copiloto-flujo.svg", altKey: "case.copilot.flow_alt", width: 1600, height: 900 },
@@ -179,7 +183,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     nameKey: "case.copilot.name",
     summaryKey: "case.copilot.summary",
-    technologies: ["Cursor", "Markdown", "Redmine"],
+    technologies: ["Cursor", "MCP", "Markdown"],
   },
   {
     id: "agent-harness",
@@ -204,10 +208,12 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-// Single display order shared by the home gallery and the /projects archive:
-// master's apps, personal work (mobile, then web), then applied AI.
-const displayOrder = ["gamevision", "matchvision", "sync-app", "bd-peliculas", "casahumedo", "copiloto-cerebro", "agent-harness"];
+// Single display order shared by the home gallery and the /projects archive (numbers Nº follow it):
+// the incident copilot first, then master's apps, personal mobile work and AI; archived projects close the list.
+const displayOrder = ["copiloto-cerebro", "gamevision", "matchvision", "sync-app", "agent-harness", "bd-peliculas", "casahumedo"];
 export const featuredCaseStudies = displayOrder.map(id => caseStudies.find(project => project.id === id)!);
+/** Home contact sheet: the catalogue without the projects that live only in the archive. */
+export const homeCaseStudies = featuredCaseStudies.filter(project => !project.archived);
 
 // Group labels shared by the home cards and the /projects sections.
 export type ProjectGroup = "mobile" | "personal" | "ai";

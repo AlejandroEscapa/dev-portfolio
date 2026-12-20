@@ -45,12 +45,15 @@ test("the home sheet filters by platform through the URL and ends with the archi
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const wall = page.locator("#projects");
-  await expect(wall.locator(".piece")).toHaveCount(7);
+  // La portada enseña cinco piezas (dos viven solo en el archivo); la celda cuenta las siete del catálogo.
+  await expect(wall.locator(".piece")).toHaveCount(5);
+  await expect(wall.locator(".piece").first()).toContainText("Incident Copilot");
+  await expect(wall.getByRole("button", { name: "Web" })).toHaveCount(0);
   const archive = wall.getByRole("link", { name: /See all 7 by group/ });
   await expect(archive).toHaveAttribute("href", "/projects");
-  // Siete piezas en tres columnas: la celda de archivo cierra la última fila ocupando las dos que quedan.
+  // Cinco piezas en tres columnas: la celda de archivo cierra la última fila ocupando la que queda.
   const [piece, last, cell] = await Promise.all([wall.locator(".piece").first().boundingBox(), wall.locator(".piece").last().boundingBox(), archive.boundingBox()]);
-  expect(Math.abs(cell!.width - (piece!.width * 2 - 1))).toBeLessThanOrEqual(2);
+  expect(Math.abs(cell!.width - piece!.width)).toBeLessThanOrEqual(2);
   expect(Math.abs(cell!.y - last!.y)).toBeLessThanOrEqual(1);
   expect(Math.abs(cell!.height - last!.height)).toBeLessThanOrEqual(1);
   // Cada resumen reserva tres líneas y ninguno las supera a 1440 px: todas las fichas comparten el mismo ritmo.

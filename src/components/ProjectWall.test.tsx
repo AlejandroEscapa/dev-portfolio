@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { featuredCaseStudies, isInDevelopment } from "@/data/case-studies";
+import { featuredCaseStudies, homeCaseStudies, isInDevelopment } from "@/data/case-studies";
 import { translations } from "@/i18n/translations";
 import { ProjectWall } from "./ProjectWall";
 
@@ -24,8 +24,14 @@ describe("ProjectWall", () => {
     await waitFor(() => expect(seen).toEqual({ projectOrigin: "home", projectFilter: "iOS", projectFrom: "/" }));
   });
 
+  it("opens the home sheet with the incident copilot and keeps archived projects for /projects only", () => {
+    expect(homeCaseStudies[0].id).toBe("copiloto-cerebro");
+    expect(homeCaseStudies.some(project => project.id === "casahumedo" || project.id === "bd-peliculas")).toBe(false);
+    expect(featuredCaseStudies.map(project => project.id)).toEqual(expect.arrayContaining(["bd-peliculas", "casahumedo"]));
+  });
+
   it("numbers pieces by catalogue index, not filtered index", () => {
-    const filtered = featuredCaseStudies.filter(project => project.platform === "AI");
+    const filtered = featuredCaseStudies.filter(project => project.platform === "Android");
     renderWall(<ProjectWall projects={filtered} title="Sheet" origin="home" />);
     const numbers = screen.getAllByRole("link").map(link => within(link).getByText(/^Nº \d\d$/).textContent);
     expect(numbers).toEqual(filtered.map(project => `Nº ${String(featuredCaseStudies.indexOf(project) + 1).padStart(2, "0")}`));
@@ -73,9 +79,10 @@ describe("ProjectWall", () => {
     expect(container.querySelector(".piece-archive-signature")).toHaveAttribute("aria-hidden", "true");
     expect(translations.es["projects.archive_title"]).toContain("{count}");
     unmount();
-    renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 6)} title="Sheet" origin="home" filter="all" archive />);
-    expect(screen.getByRole("link", { name: new RegExp(en["projects.archive_title"].replace("{count}", "6")) })).toHaveAttribute("href", "/projects");
-    expect(document.querySelector(".piece-archive")).toHaveStyle({ "--span-3": "3", "--span-2": "2" });
+    // La portada enseña menos piezas que el archivo: la celda cuenta el catálogo entero y cierra la fila.
+    renderWall(<ProjectWall projects={featuredCaseStudies.slice(0, 5)} title="Sheet" origin="home" filter="all" archive />);
+    expect(screen.getByRole("link", { name: new RegExp(en["projects.archive_title"].replace("{count}", "7")) })).toHaveAttribute("href", "/projects");
+    expect(document.querySelector(".piece-archive")).toHaveStyle({ "--span-3": "1", "--span-2": "1" });
   });
 
   it("omits the wall title when none is given: the home section's h2 already names it", () => {

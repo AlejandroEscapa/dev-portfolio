@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "@/components/LocaleLink";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { useLanguage } from "@/context/LanguageContext";
-import { isInDevelopment, type CaseStudy } from "@/data/case-studies";
+import { featuredCaseStudies, isInDevelopment, type CaseStudy } from "@/data/case-studies";
 import { canAnimateCase, loadCase, openCase } from "@/lib/case-transition";
 import { projectNumber } from "@/lib/project-number";
 
@@ -48,7 +48,7 @@ export function ProjectWall({ projects, title, note, origin, filter, archive = f
       </Link>)}
       {archive && filter === "all" && <Link className="piece-archive" to="/projects" style={{ "--span-3": span(projects.length, 3), "--span-2": span(projects.length, 2) } as CSSProperties}>
         <span className="label">{t("projects.archive_label")}</span>
-        <span className="piece-archive-title">{t("projects.archive_title").replace("{count}", String(projects.length))}</span>
+        <span className="piece-archive-title">{t("projects.archive_title").replace("{count}", String(featuredCaseStudies.length))}</span>
         <span className="piece-archive-foot"><span className="piece-archive-go">{t("projects.archive_cta")}</span><span className="piece-archive-signature" aria-hidden="true">Alejandro</span></span>
       </Link>}
     </div>
