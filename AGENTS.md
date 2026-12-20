@@ -41,8 +41,10 @@ only when the owner asks.
   project status. Do not invent employer names or dates; hospitality is described as three years while funding studies.
 - New content, links, media, demos, CV or screenshots need the owner's explicit approval. What already exists is not
   approval for more. Add a repository link only if it is public and verified.
-- The Creators Co. figures (44 and 12) are approved. Its work mode is unconfirmed and stays out of public copy.
-  BIG School has no verified credential URL and shows the unavailable state.
+- Creators Co. copy follows the owner's approval of 20/12/2026: a single figure (7 production systems). Its work mode
+  is unconfirmed and stays out of public copy. Never publish client names, internal URLs, company screenshots, prompts
+  or code, or what data an AI agent sees. Cursor is the work tool; Claude Code is listed only under projects.
+  BIG School has no verified credential URL: its card shows no credential button.
 - Keep EN and ES keys in sync in `src/i18n/translations.ts`.
 - Contact links open the visitor's email client; never imply automatic sending.
 
