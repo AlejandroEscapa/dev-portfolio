@@ -368,6 +368,12 @@ test("selecting trayectoria blocks on mobile keeps the clicked block in place", 
     const block = blocks.nth(index);
     // Lejos en el mapa hace falta llevarlo a la vista antes de medir; la medida es la del clic, no la del desplazamiento.
     await block.scrollIntoViewIfNeeded();
+    // Un bloque que queda bajo la ficha fija se recoloca al enfocarlo (a propósito): se mide uno que se vea entero.
+    await block.evaluate(element => {
+      const card = document.querySelector("#experience-detail")!.getBoundingClientRect();
+      const top = element.getBoundingClientRect().top;
+      if (top < card.bottom) window.scrollBy({ top: top - card.bottom - 16, behavior: "instant" });
+    });
     const before = await block.evaluate(element => element.getBoundingClientRect().top);
     await block.click();
     await expect(block).toHaveAttribute("aria-pressed", "true");
