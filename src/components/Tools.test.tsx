@@ -7,8 +7,8 @@ const expected = [
   { title: "Backend", work: ["PHP", "Laravel"], projects: ["Python"] },
   { title: "Databases", work: ["SQL Server", "MySQL"], projects: [] },
   { title: "Frontend", work: ["Angular", "TypeScript"], projects: ["Tailwind CSS"] },
-  { title: "Native mobile", work: ["Android", "Kotlin", "Java"], projects: ["Jetpack Compose", "Swift · SwiftUI"] },
-  { title: "Tools", work: ["Claude Code", "Cursor", "MCP", "Git"], projects: ["GitHub"] },
+  { title: "Native mobile", work: ["Android", "Java"], projects: ["Kotlin", "Jetpack Compose", "Swift · SwiftUI"] },
+  { title: "Tools", work: ["Cursor", "MCP", "Git"], projects: ["Claude Code", "GitHub"] },
 ];
 
 describe("my stack", () => {

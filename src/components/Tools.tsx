@@ -11,8 +11,8 @@ const rows: Row[] = [
   { id: "backend", items: [["PHP", "php", "production"], ["Laravel", "laravel", "production"], ["Python", "python", "projects"]] },
   { id: "data", items: [["SQL Server", "database", "production"], ["MySQL", "mysql", "production"]] },
   { id: "frontend", items: [["Angular", "angular", "production"], ["TypeScript", "typescript", "production"], ["Tailwind CSS", "tailwindcss", "projects"]] },
-  { id: "mobile", items: [["Android", "android", "production"], ["Kotlin", "kotlin", "production"], ["Java", "java", "production"], ["Jetpack Compose", "jetpack-compose", "projects"], ["Swift · SwiftUI", "swift", "projects"]] },
-  { id: "tools", items: [["Claude Code", "claude-code", "production"], ["Cursor", "cursor", "production"], ["MCP", "mcp", "production"], ["Git", "git", "production"], ["GitHub", "github", "projects"]] },
+  { id: "mobile", items: [["Android", "android", "production"], ["Java", "java", "production"], ["Kotlin", "kotlin", "projects"], ["Jetpack Compose", "jetpack-compose", "projects"], ["Swift · SwiftUI", "swift", "projects"]] },
+  { id: "tools", items: [["Cursor", "cursor", "production"], ["MCP", "mcp", "production"], ["Git", "git", "production"], ["Claude Code", "claude-code", "projects"], ["GitHub", "github", "projects"]] },
 ];
 
 export function Tools() {
