@@ -24,6 +24,13 @@ describe("public portfolio translations", () => {
     expect(translations.en["home.lede"]).toContain("seven production systems");
   });
 
+  it("says the kiosk payments ran on test hardware, not in production", () => {
+    expect(translations.es["experience.mas.point_2"]).toContain("hardware de pruebas");
+    expect(translations.es["experience.mas.point_2"]).not.toMatch(/producción/i);
+    expect(translations.en["experience.mas.point_2"]).toContain("test hardware");
+    expect(translations.en["experience.mas.point_2"]).not.toMatch(/production/i);
+  });
+
   it("keeps long project stories out of the initial catalog while preserving both locales", () => {
     for (const locale of ["en", "es"] as const) {
       for (const project of caseStudies) {

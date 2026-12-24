@@ -18,7 +18,7 @@ No recuperar métricas internas, notas académicas, CV, nombres de clientes o ma
 | UDON, PEZ TOMILLO SL y Alsea | Puestos y periodos del copy aprobado el 5 de noviembre, hoy en traducciones. | No inferir duración total sumando periodos parciales. |
 | Hilton Foods | Logística en Zaandam, octubre 2018–enero 2019, según EGO y export de LinkedIn coincidentes. | Periodo corregido con aprobación explícita el 17-11; sin ampliar funciones. |
 
-Tres años de hostelería mientras financiaba estudios es contexto previamente aprobado, no una métrica a recalcular con meses incompletos. El texto de transición aprobado es «Trabajé en cocina mientras estudiaba» / “I worked in kitchens while studying”. La jerarquía visual está implementada.
+La hostelería se describe sin duración total (24-12-2026; sustituye a «tres años»). El texto de transición aprobado es «Trabajé en cocina mientras estudiaba» / “I worked in kitchens while studying”. La jerarquía visual está implementada.
 
 Formación actual: Tokio School, máster móvil enero 2024–marzo 2026; DAM, IES San Andrés, noviembre 2021–mayo 2023. Las credenciales activas están en Education.tsx: Elev8, IBM AI Fundamentals, BIG School y Scrum. Revisar destinos/fechas antes del cierre; una descripción de curso no acredita dominio profesional. BIG School no tiene enlace activo.
 
