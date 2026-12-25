@@ -38,7 +38,8 @@ only when the owner asks.
 ## Content and privacy
 
 - Publish only facts verified in the approved sources. Do not infer client names, job titles, grades, metrics or
-  project status. Do not invent employer names or dates; hospitality is described as three years while funding studies.
+  project status. Do not invent employer names or dates; hospitality is described without a total
+  duration («Trabajé en cocina mientras estudiaba» / "I worked in kitchens while studying").
 - New content, links, media, demos, CV or screenshots need the owner's explicit approval. What already exists is not
   approval for more. Add a repository link only if it is public and verified.
 - Creators Co. copy follows the owner's approval of 20/12/2026: a single figure (7 production systems). Its work mode
